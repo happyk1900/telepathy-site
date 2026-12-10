@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://telepathy.id.vn/sitemap.xml
