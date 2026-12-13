@@ -110,16 +110,7 @@
 <span class="k">Thế giới nhân vật</span>
 <h2 class="big" style="color:var(--ink)">Thế giới nhân vật game hóa</h2>
 <p class="lead" style="margin-top:16px;max-width:640px">Vũ trụ nhân vật đa dạng. Tìm kiếm và kết nối đồng đội, ẩn danh và quy củ.</p>
-<div class="cgrid">
-<img src="assets/img/kd-ch-1.webp" width="900" height="1200" alt="Sứ Giả Địa Ngục, người đưa tin của cõi âm" loading="lazy">
-<img src="assets/img/kd-ch-2.webp" width="900" height="1200" alt="Sư Tử Hoa Sen, vững trãi và điềm tĩnh" loading="lazy">
-<img src="assets/img/kd-ch-3.webp" width="900" height="1200" alt="Tầm Long Cõi Thần, bật rada thần thánh" loading="lazy">
-<img src="assets/img/kd-ch-4.webp" width="900" height="1200" alt="Thủ Hộ Cõi Thần, bật rada thần thánh" loading="lazy">
-<img src="assets/img/kd-ch-5.webp" width="900" height="1200" alt="Hành Giả Cõi Thần, bật rada thần thánh" loading="lazy">
-<img src="assets/img/kd-ch-6.webp" width="900" height="1200" alt="Mèo Mecha Cyber, hệ thống phân tích chuẩn xác" loading="lazy">
-<img src="assets/img/kd-ch-7.webp" width="900" height="1200" alt="Kairos, chiến binh kỷ luật" loading="lazy">
-<img src="assets/img/kd-ch-8.webp" width="900" height="1200" alt="Cáo Lượng Tử, minh triết và nhạy bén" loading="lazy">
-</div>
+<div class="fanwrap"><div class="fan" id="fan"><button type="button" class="fc" style="--i:0" data-i="0" aria-label="Sứ Giả Địa Ngục, người đưa tin của cõi âm"><img src="assets/img/kd-ch-1.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:1" data-i="1" aria-label="Sư Tử Hoa Sen, vững trãi và điềm tĩnh"><img src="assets/img/kd-ch-2.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:2" data-i="2" aria-label="Tầm Long Cõi Thần, bật rada thần thánh"><img src="assets/img/kd-ch-3.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:3" data-i="3" aria-label="Thủ Hộ Cõi Thần, bật rada thần thánh"><img src="assets/img/kd-ch-4.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:4" data-i="4" aria-label="Hành Giả Cõi Thần, bật rada thần thánh"><img src="assets/img/kd-ch-5.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:5" data-i="5" aria-label="Mèo Mecha Cyber, hệ thống phân tích chuẩn xác"><img src="assets/img/kd-ch-6.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:6" data-i="6" aria-label="Kairos, chiến binh kỷ luật"><img src="assets/img/kd-ch-7.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:7" data-i="7" aria-label="Cáo Lượng Tử, minh triết và nhạy bén"><img src="assets/img/kd-ch-8.webp" width="900" height="1200" alt="" loading="lazy"></button></div><div class="mid"><button type="button" class="pbtn" id="fanbtn" aria-expanded="false">Xòe ra</button></div><p class="hint" id="fanhint" style="text-align:center;margin-top:14px">Chạm để xòe ra, chạm vào nhân vật để xem lớn.</p></div>
 </div>
 </section>
 
@@ -177,6 +168,7 @@
 <p class="copy">© 2026 Telepathy K-DRIVE. Bảo lưu mọi quyền.</p>
 </div></footer>
 
+<dialog class="dlg lb" id="lb" aria-label="Xem nhân vật"><button type="button" class="x" id="lbx" aria-label="Đóng">&times;</button><button type="button" class="lbn lbp" id="lbp" aria-label="Trước">&#8249;</button><button type="button" class="lbn lbq" id="lbq" aria-label="Sau">&#8250;</button><img id="lbi" alt="" width="900" height="1200"><p id="lbc"></p></dialog>
 <dialog class="dlg" id="dlg" aria-label="Chi tiết tính năng"><button type="button" class="x" id="dx" aria-label="Đóng">&times;</button><div class="in" id="din"></div></dialog>
 
 <template id="f1"><h3>Bắt đầu hành trình: giả lập lại cuộc sống của bạn</h3><p>K-DRIVE dựng lên một thế giới giả lập, nơi bản sao AI của bạn sống đúng nhịp sống của bạn.</p><p class="kick">Người nhắc bạn chăm sóc bản thân, chính là bạn.</p><div class="shots"><figure><img src="assets/img/kd-s1-1.webp" width="620" height="1211" alt="Màn hình chọn nhóm cuộc sống: văn phòng, F&amp;B, giao vận, nội trợ, sản xuất, học tập" loading="lazy"><figcaption>Bạn thuộc nhóm nào?</figcaption></figure><figure><img src="assets/img/kd-s1-2.webp" width="620" height="1211" alt="Nhóm Văn phòng và Kinh doanh: tòa văn phòng, bất động sản" loading="lazy"><figcaption>Văn phòng &amp; Kinh doanh</figcaption></figure><figure><img src="assets/img/kd-s1-3.webp" width="620" height="1211" alt="Nhóm F&amp;B, Dịch vụ và Bán lẻ: bán trà sữa, livestream bán hàng" loading="lazy"><figcaption>F&amp;B, Dịch vụ &amp; Bán lẻ</figcaption></figure><figure><img src="assets/img/kd-s1-4.webp" width="620" height="1211" alt="Nhóm Giao vận và An ninh: vận chuyển hàng, bảo vệ" loading="lazy"><figcaption>Giao vận &amp; An ninh</figcaption></figure><figure><img src="assets/img/kd-s1-5.webp" width="620" height="1211" alt="Nhóm Nội trợ và Cộng đồng" loading="lazy"><figcaption>Nội trợ &amp; Cộng đồng</figcaption></figure></div></template>
@@ -201,6 +193,23 @@ document.getElementById('fgrid').addEventListener('click',function(e){var c=e.ta
 function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');din.innerHTML='';if(last)last.focus()}
 document.getElementById('dx').addEventListener('click',close);
 dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
+/* quạt nhân vật */
+(function(){var fan=document.getElementById('fan'),btn=document.getElementById('fanbtn'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),cs=[].slice.call(fan.querySelectorAll('.fc')),cur=0,fromEl=null;
+var N=cs.length,ALT=["Sứ Giả Địa Ngục, người đưa tin của cõi âm", "Sư Tử Hoa Sen, vững trãi và điềm tĩnh", "Tầm Long Cõi Thần, bật rada thần thánh", "Thủ Hộ Cõi Thần, bật rada thần thánh", "Hành Giả Cõi Thần, bật rada thần thánh", "Mèo Mecha Cyber, hệ thống phân tích chuẩn xác", "Kairos, chiến binh kỷ luật", "Cáo Lượng Tử, minh triết và nhạy bén"];
+function set(o){fan.classList.toggle('open',o);btn.textContent=o?'Gom lại':'Xòe ra';btn.setAttribute('aria-expanded',o)}
+function show(i){cur=(i+N)%N;lbi.src='assets/img/kd-ch-'+(cur+1)+'.webp';lbi.alt=ALT[cur];lbc.textContent=(cur+1)+' / '+N}
+function openLb(i,el){fromEl=el;show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
+function closeLb(){if(lb.close)lb.close();else lb.removeAttribute('open');if(fromEl)fromEl.focus()}
+btn.addEventListener('click',function(){set(!fan.classList.contains('open'))});
+cs.forEach(function(c){c.addEventListener('click',function(){if(!fan.classList.contains('open')){set(true);return}openLb(+c.dataset.i,c)})});
+document.getElementById('lbx').addEventListener('click',closeLb);
+document.getElementById('lbp').addEventListener('click',function(){show(cur-1)});
+document.getElementById('lbq').addEventListener('click',function(){show(cur+1)});
+lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
+document.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+})();
 /* video */
 var yt=document.querySelector('.vp.yt');
 if(yt){yt.querySelector('.vplay').addEventListener('click',function(){var fr=yt.querySelector('.vframe');if(window.kdBgm)window.kdBgm.hold();fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.dataset.yt+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Trailer K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})}
