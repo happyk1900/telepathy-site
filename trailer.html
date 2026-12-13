@@ -6,10 +6,10 @@
 <title>K-DRIVE · Trailer</title>
 <meta name="description" content="Làm xong việc trong ngày, quét Radar, tìm người cùng giữ nhịp. Bảy ngày bên nhau, mở quà Tri kỷ.">
 <style>
-@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-Regular.ttf");font-weight:400;font-display:swap}
-@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-Medium.ttf");font-weight:500;font-display:swap}
-@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-Bold.ttf");font-weight:700;font-display:swap}
-@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-ExtraBold.ttf");font-weight:800;font-display:swap}
+@font-face{font-family:"BVP";src:url("BeVietnamPro-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:"BVP";src:url("BeVietnamPro-Medium.ttf");font-weight:500;font-display:swap}
+@font-face{font-family:"BVP";src:url("BeVietnamPro-Bold.ttf");font-weight:700;font-display:swap}
+@font-face{font-family:"BVP";src:url("BeVietnamPro-ExtraBold.ttf");font-weight:800;font-display:swap}
 :root{
   --bg:#05060f; --ink:#f4f6ff; --mute:#b9c0e0;
   --gold:#ffd75e; --gold2:#f0a800; --cyan:#7ff3ff; --violet:#6b5bff;
@@ -114,7 +114,7 @@ p,h1,h2{text-wrap:balance}
 
   <!-- 1. Cảnh Mushin thật của app -->
   <section class="scene s1" id="s1">
-    <video id="vid" src="trailer/mushin.mp4" playsinline preload="auto"></video>
+    <video id="vid" src="mushin.mp4" playsinline preload="auto"></video>
     <div class="shade"></div>
     <div class="cap">
       <p class="sub pop" id="mu">Hoàn thành việc thể chất và trí não, đó là lúc quả cầu Vô Ngã bừng sáng.</p>
@@ -123,7 +123,7 @@ p,h1,h2{text-wrap:balance}
 
   <!-- 2. Radar -->
   <section class="scene s2" id="s2">
-    <img class="bgimg" id="imgRadar" src="trailer/radar.webp" alt="Radar quét tìm đồng đội trên tay phi hành gia">
+    <img class="bgimg" id="imgRadar" src="radar.webp" alt="Radar quét tìm đồng đội trên tay phi hành gia">
     <div class="shade"></div>
     <div class="cap">
       <h2 class="big pop" id="r1">Radar mở ra.</h2>
@@ -144,10 +144,10 @@ p,h1,h2{text-wrap:balance}
   <!-- 4. Rương quà -->
   <section class="scene s4" id="s4">
     <i class="glow"></i>
-    <img class="chest" src="trailer/rg_A.webp" alt="Rương quà Tri kỷ"><img class="chest chestop" src="trailer/rg_A_mo.webp" alt="">
-    <img class="gift" src="trailer/gf_x01.webp" alt="" style="--x:-31cqw;--y:-30cqw;--r:-12deg;--d:.05s">
-    <img class="gift" src="trailer/gf_m05.webp" alt="" style="--x:31cqw;--y:-32cqw;--r:10deg;--d:.15s">
-    <img class="gift" src="trailer/gf_f03.webp" alt="" style="--x:0cqw;--y:-46cqw;--r:4deg;--d:.1s">
+    <img class="chest" src="rg_A.webp" alt="Rương quà Tri kỷ"><img class="chest chestop" src="rg_A_mo.webp" alt="">
+    <img class="gift" src="gf_x01.webp" alt="" style="--x:-31cqw;--y:-30cqw;--r:-12deg;--d:.05s">
+    <img class="gift" src="gf_m05.webp" alt="" style="--x:31cqw;--y:-32cqw;--r:10deg;--d:.15s">
+    <img class="gift" src="gf_f03.webp" alt="" style="--x:0cqw;--y:-46cqw;--r:4deg;--d:.1s">
     <div class="cap">
       <h2 class="big pop" id="c1">Rương mở. Quà quay ra.</h2>
       <p class="sub pop" id="c2">Món nhỏ thôi, nhưng là của hai người.</p>
@@ -156,7 +156,7 @@ p,h1,h2{text-wrap:balance}
 
   <!-- 5. Kết -->
   <section class="scene s5" id="s5">
-    <img class="bgimg" src="trailer/hac_long.webp" alt="Cùng nhau tìm kiếm Hắc Long Thần">
+    <img class="bgimg" src="hac_long.webp" alt="Cùng nhau tìm kiếm Hắc Long Thần">
     <div class="shade" style="height:46%"></div>
     <div class="cap">
       <div class="brand pop" id="e1">K-<b>DRIVE</b></div>
@@ -215,7 +215,7 @@ p,h1,h2{text-wrap:balance}
       for(k=0;k<n.length;k++){var q=t+k*.085;tone('sine',n[k],n[k],q,.55,.11);tone('sine',n[k]*2.005,n[k]*2.005,q,.3,.035);tone('triangle',n[k]*.5,n[k]*.5,q,.18,.03)}
       var e=t+n.length*.085+.02,l=n[n.length-1];tone('sine',l*1.5,l*1.5,e,.7,.05);tone('sine',l*2,l*2,e+.06,.6,.035)}
   };
-  var FILES={tap:'trailer/sfx_tap.mp3',coin:'trailer/sfx_coin.mp3',victory:'trailer/sfx_victory.mp3',unlock:'trailer/sfx_unlock_hac_long.mp3'};
+  var FILES={tap:'sfx_tap.mp3',coin:'sfx_coin.mp3',victory:'sfx_victory.mp3',unlock:'sfx_unlock_hac_long.mp3'};
   var VOL={tap:.7,coin:.8,victory:.9,unlock:.9};
   function snd(n,a){
     try{
