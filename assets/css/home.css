@@ -185,3 +185,7 @@ details p{margin:0 0 20px;color:var(--mut)}
 @keyframes bgmring{from{transform:scale(.9);opacity:.9}to{transform:scale(1.35);opacity:0}}
 .bgm-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.bgm-btn.on::after{animation:none}}
+
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.cgrid img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:6px;box-shadow:0 14px 30px rgba(22,15,59,.28)}
+@media(min-width:900px){.cgrid{grid-template-columns:repeat(4,1fr);gap:18px}}
