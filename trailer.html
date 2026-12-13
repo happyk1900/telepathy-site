@@ -224,13 +224,13 @@ p,h1,h2{text-wrap:balance}
     }catch(e){}
   }
 
-  var D=7500,TOTAL=38500;
-  function atl(ms,fn){at(ms+D,fn)}
+  var D=1900,SH=5500,TOTAL=32900+SH;
+  function atl(ms,fn){at(ms+D+SH,fn)}
   function play(){
     ac();reset();stage.classList.add('playing');
     var p=$('prog');void p.offsetWidth;p.style.transition='width '+TOTAL+'ms linear';p.style.width='100%';
 
-    /* 1. cảnh Mushin thật: video 15 giây (có tiếng riêng) */
+    /* 1. cảnh Mushin thật: video + nhạc của app, quả cầu nổ ở giây thứ 5,4 */
     show('s1');
     var v=$('vid');try{v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
     at(3400,function(){pop('mu')});
