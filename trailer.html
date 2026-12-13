@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>K-DRIVE · Trailer</title>
+<meta name="description" content="Làm xong việc trong ngày, quét Radar, tìm người cùng giữ nhịp. Bảy ngày bên nhau, mở quà Tri kỷ.">
+<style>
+@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-Medium.ttf");font-weight:500;font-display:swap}
+@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-Bold.ttf");font-weight:700;font-display:swap}
+@font-face{font-family:"BVP";src:url("trailer/BeVietnamPro-ExtraBold.ttf");font-weight:800;font-display:swap}
+:root{
+  --bg:#05060f; --ink:#f4f6ff; --mute:#b9c0e0;
+  --gold:#ffd75e; --gold2:#f0a800; --cyan:#7ff3ff; --violet:#6b5bff;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:"BVP",system-ui,sans-serif;overflow:hidden}
+body{display:grid;place-items:center}
+p,h1,h2{text-wrap:balance}
+
+.stage{position:relative;overflow:hidden;background:#05060f;
+  height:min(100svh,calc(100vw*16/9));width:calc(min(100svh,calc(100vw*16/9))*9/16);
+  container-type:size}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s .9s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .9s ease}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:auto 0 0 0;height:42%;background:linear-gradient(to top,rgba(3,4,14,.94),rgba(3,4,14,.72) 55%,rgba(3,4,14,0))}
+.cap{position:absolute;left:7%;right:7%;bottom:8%;display:flex;flex-direction:column;gap:1.4cqw;text-align:center}
+.big{font-size:6.4cqw;font-weight:800;line-height:1.2;letter-spacing:-.01em}
+.sub{font-size:4.1cqw;font-weight:500;line-height:1.45;color:var(--mute)}
+.pop{opacity:0;transform:translateY(2.4cqw);transition:opacity .8s ease,transform .8s ease}
+.on .pop.in,.pop.in{opacity:1;transform:none}
+
+/* ---- Cảnh 0: mở đầu ---- */
+.s0{display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 50% 38%,#16134a 0,#05060f 62%)}
+.s0 .inner{display:flex;flex-direction:column;align-items:center;gap:4cqw;padding:0 8%}
+.mini{width:22cqw;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9ecff,#6b7bff 45%,#1a1650 82%);box-shadow:0 0 6cqw rgba(107,91,255,.7);animation:float 3.4s ease-in-out infinite}
+.logo{font-size:9cqw;font-weight:800;letter-spacing:.01em}
+.logo b{color:var(--gold);font-weight:800}
+.btn{font:inherit;font-weight:700;font-size:4.4cqw;color:#1a1200;background:linear-gradient(145deg,var(--gold),var(--gold2));border:0;border-radius:99px;padding:3.2cqw 9cqw;cursor:pointer;box-shadow:0 1.6cqw 5cqw rgba(240,168,0,.35)}
+.btn:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.btn.ghost{background:rgba(255,255,255,.12);color:var(--ink);box-shadow:none;border:1.5px solid rgba(255,255,255,.35)}
+@keyframes float{50%{transform:translateY(-2cqw)}}
+
+/* ---- Cảnh 1: cảnh Mushin thật trong app (video + nhạc của app) ---- */
+.s1{background:#000}
+.s1 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.s1 .shade{height:20%}
+.s1 .cap{bottom:4.5%}
+.s1 .cap .sub{color:#fff3c4;font-weight:700;font-size:4.2cqw;text-shadow:0 .4cqw 2cqw rgba(0,0,0,.9)}
+
+/* ---- Cảnh 2: Radar (ảnh) ---- */
+.kb{animation:kb 9s ease-out forwards}
+@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+
+/* ---- Cảnh 3: Tri kỷ ---- */
+.s3{background:radial-gradient(circle at 50% 40%,#1b1450 0,#05060f 68%)}
+.s3 .mid{position:absolute;left:0;right:0;top:26%;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5cqw}
+.days{display:flex;gap:2.6cqw}
+.dot{width:8.4cqw;height:8.4cqw;border-radius:50%;border:.6cqw solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);transition:all .5s}
+.dot.lit{background:radial-gradient(circle at 35% 30%,#fffbe0,#ffd75e 50%,#d58a00);border-color:#ffe9a8;box-shadow:0 0 4cqw rgba(255,215,94,.8);transform:scale(1.12)}
+.count{font-size:17cqw;font-weight:800;color:var(--gold);line-height:1;text-shadow:0 0 5cqw rgba(255,215,94,.5)}
+.count small{font-size:5cqw;color:var(--mute);font-weight:500;margin-left:1.5cqw}
+.tk{font-size:7cqw;font-weight:800;color:#fff3c4}
+
+/* ---- Cảnh 4: rương quà ---- */
+.s4{background:radial-gradient(circle at 50% 44%,#2a1560 0,#05060f 66%)}
+.chest{position:absolute;left:50%;top:40%;width:50cqw;transform:translate(-50%,-50%);filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.6))}
+.s4.shake .chest{animation:shake .9s ease-in-out 2}
+.s4.open .chest{animation:none;transform:translate(-50%,-50%) scale(1.14);filter:drop-shadow(0 0 7cqw rgba(255,215,94,.9));transition:transform .4s,filter .4s}
+@keyframes shake{0%,100%{transform:translate(-50%,-50%) rotate(0)}20%{transform:translate(-50%,-50%) rotate(-5deg)}40%{transform:translate(-50%,-50%) rotate(5deg)}60%{transform:translate(-50%,-50%) rotate(-3deg)}80%{transform:translate(-50%,-50%) rotate(3deg)}}
+.glow{position:absolute;left:50%;top:40%;width:90cqw;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,215,94,0) 65%);opacity:0}
+.s4.open .glow{animation:glow 1.6s ease-out forwards}
+@keyframes glow{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.3)}}
+.gift{position:absolute;left:50%;top:40%;width:20cqw;opacity:0;transform:translate(-50%,-50%) scale(.3)}
+.s4.open .gift{animation:fly 1.6s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:var(--d)}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:1}100%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1) rotate(var(--r))}}
+
+/* ---- Cảnh 5: kết ---- */
+.s5 .cap{bottom:7%}
+.brand{font-size:9.5cqw;font-weight:800;letter-spacing:.01em}
+.brand b{color:var(--gold);font-weight:800}
+.tag{font-size:5.2cqw;font-weight:700;color:#fff3c4}
+.row{display:flex;gap:3cqw;justify-content:center;margin-top:2cqw}
+.row .btn{font-size:3.8cqw;padding:2.6cqw 6cqw}
+
+.bar{position:absolute;left:5%;right:5%;top:max(3cqw,env(safe-area-inset-top,0px));height:.8cqw;background:rgba(255,255,255,.16);border-radius:9px;z-index:5;overflow:hidden;opacity:0;transition:opacity .4s}
+.bar i{display:block;height:100%;width:0;background:var(--gold)}
+.playing .bar{opacity:1}
+.skip{position:absolute;right:4%;top:max(6cqw,calc(env(safe-area-inset-top,0px) + 3cqw));z-index:6;font:inherit;font-size:3.4cqw;font-weight:600;color:#fff;background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:1.2cqw 3.4cqw;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.playing .skip{opacity:1;pointer-events:auto}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.kb,.mini,.orb:before,.orb:after{animation:none!important}.s4.shake .chest{animation:none}}
+</style>
+</head>
+<body>
+<main class="stage" id="stage" aria-label="Trailer K-DRIVE">
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <button class="skip" id="skip" type="button">Tới đoạn cuối</button>
+
+  <!-- 0. Mở đầu -->
+  <section class="scene s0 on" id="s0">
+    <div class="inner">
+      <div class="mini" aria-hidden="true"></div>
+      <div class="logo">K-<b>DRIVE</b></div>
+      <p class="sub">Chăm chỉ không còn cô đơn.</p>
+      <button class="btn" id="go" type="button">Xem trailer</button>
+    </div>
+  </section>
+
+  <!-- 1. Cảnh Mushin thật của app -->
+  <section class="scene s1" id="s1">
+    <video id="vid" src="trailer/mushin.mp4" playsinline preload="auto"></video>
+    <div class="shade"></div>
+    <div class="cap">
+      <p class="sub pop" id="mu">Hoàn thành việc thể chất và trí não, đó là lúc quả cầu Vô Ngã bừng sáng.</p>
+    </div>
+  </section>
+
+  <!-- 2. Radar -->
+  <section class="scene s2" id="s2">
+    <img class="bgimg" id="imgRadar" src="trailer/radar.webp" alt="Radar quét tìm đồng đội trên tay phi hành gia">
+    <div class="shade"></div>
+    <div class="cap">
+      <h2 class="big pop" id="r1">Radar mở ra.</h2>
+      <p class="sub pop" id="r2">Quét một vòng, thấy những người cũng đang giữ nhịp quanh bạn. Không ai biết bạn ở đâu, chỉ biết bạn đang ở đó.</p>
+    </div>
+  </section>
+
+  <!-- 3. Tri kỷ -->
+  <section class="scene s3" id="s3">
+    <div class="mid">
+      <p class="big pop" id="t1">Hai người cùng giữ Vô Ngã.</p>
+      <div class="days" id="days"></div>
+      <div class="count" id="cnt">0<small>/ 7 ngày</small></div>
+      <p class="tk pop" id="t2">Bạn có một Tri kỷ.</p>
+    </div>
+  </section>
+
+  <!-- 4. Rương quà -->
+  <section class="scene s4" id="s4">
+    <i class="glow"></i>
+    <img class="chest" src="trailer/hop.webp" alt="Rương quà Tri kỷ">
+    <img class="gift" src="trailer/gf_x01.webp" alt="" style="--x:-31cqw;--y:-30cqw;--r:-12deg;--d:.05s">
+    <img class="gift" src="trailer/gf_m05.webp" alt="" style="--x:31cqw;--y:-32cqw;--r:10deg;--d:.15s">
+    <img class="gift" src="trailer/gf_f03.webp" alt="" style="--x:0cqw;--y:-46cqw;--r:4deg;--d:.1s">
+    <div class="cap">
+      <h2 class="big pop" id="c1">Rương mở. Quà quay ra.</h2>
+      <p class="sub pop" id="c2">Món nhỏ thôi, nhưng là của hai người.</p>
+    </div>
+  </section>
+
+  <!-- 5. Kết -->
+  <section class="scene s5" id="s5">
+    <img class="bgimg" src="trailer/hac_long.webp" alt="Cùng nhau tìm kiếm Hắc Long Thần">
+    <div class="shade" style="height:46%"></div>
+    <div class="cap">
+      <div class="brand pop" id="e1">K-<b>DRIVE</b></div>
+      <p class="tag pop" id="e2">Chăm chỉ không còn cô đơn.</p>
+      <div class="row pop" id="e3"><button class="btn ghost" id="again" type="button">Xem lại</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},stage=$('stage'),T=[];
+  var scenes=['s0','s1','s2','s3','s4','s5'];
+  function show(id){scenes.forEach(function(s){$(s).classList.toggle('on',s===id)})}
+  function at(ms,fn){T.push(setTimeout(fn,ms))}
+  function pop(id){$(id).classList.add('in')}
+  function reset(){
+    T.forEach(clearTimeout);T=[];
+    document.querySelectorAll('.pop').forEach(function(e){e.classList.remove('in')});
+    $('s4').className='scene s4';
+    try{$('vid').pause();$('vid').currentTime=0}catch(e){}
+    $('days').querySelectorAll('.dot').forEach(function(d){d.classList.remove('lit')});
+    $('cnt').firstChild.nodeValue='0';
+    $('imgRadar').classList.remove('kb');
+    $('prog').style.transition='none';$('prog').style.width='0';
+  }
+  (function(){var dd='';for(var k=0;k<7;k++)dd+='<i class="dot"></i>';$('days').innerHTML=dd})();
+
+  /* ---------- âm thanh: file sfx của app + âm tổng hợp (cùng bộ với app) ---------- */
+  var ctx=null,master=null;
+  function ac(){
+    if(!ctx){var C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ctx=new C();master=ctx.createGain();master.gain.value=.85;master.connect(ctx.destination)}
+    if(ctx.state==='suspended'){try{ctx.resume()}catch(e){}}
+    return ctx}
+  function tone(type,f0,f1,t0,dur,vol){
+    var o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);
+    if(f1&&f1!==f0)o.frequency.exponentialRampToValueAtTime(f1,t0+dur*.9);
+    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.012);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);
+    o.connect(g);g.connect(master);o.start(t0);o.stop(t0+dur+.05)}
+  function riser(t0,dur,vol){
+    var len=Math.floor(ctx.sampleRate*dur),b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0),i;
+    for(i=0;i<len;i++)d[i]=Math.random()*2-1;
+    var s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=b;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(400,t0);f.frequency.exponentialRampToValueAtTime(5000,t0+dur);
+    g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+dur*.9);g.gain.exponentialRampToValueAtTime(.0001,t0+dur+.04);
+    s.connect(f);f.connect(g);g.connect(master);s.start(t0)}
+  var SYN={
+    scan_sweep:function(t){riser(t,1,.07);tone('sine',220,990,t,1,.05);tone('triangle',440,1980,t+.05,.9,.018)},
+    scan_node:function(t,i){var SC=[523,587,659,784,880,1047],f=SC[Math.max(0,Math.min(5,i|0))];
+      tone('sine',f,f,t,.7,.13);tone('sine',f*2.005,f*2.005,t,.35,.04);tone('triangle',f*.5,f*.5,t,.22,.04);tone('sine',f*3,f*3,t+.05,.25,.015)},
+    scan_done:function(t){tone('sine',131,131,t,1.4,.07);
+      [523,659,784,1047].forEach(function(f,k){tone('triangle',f,f,t+k*.06,.9,.09);tone('sine',f*2,f*2,t+k*.06,.6,.03)});
+      [2093,2637,3136,3951].forEach(function(f,k){tone('sine',f,f,t+.25+k*.07,.6,.04)})},
+    thump:function(t){tone('sine',150,38,t,.38,.5);tone('triangle',90,40,t,.3,.3)},
+    sparkle:function(t,v){var SC={a:[1047,1319,1568],b:[1175,1568,1760],c:[1319,1760,2093],z:[1047,1319,1568,2093,2637]},n=SC[v]||SC.a,k;
+      for(k=0;k<n.length;k++){var q=t+k*.085;tone('sine',n[k],n[k],q,.55,.11);tone('sine',n[k]*2.005,n[k]*2.005,q,.3,.035);tone('triangle',n[k]*.5,n[k]*.5,q,.18,.03)}
+      var e=t+n.length*.085+.02,l=n[n.length-1];tone('sine',l*1.5,l*1.5,e,.7,.05);tone('sine',l*2,l*2,e+.06,.6,.035)}
+  };
+  var FILES={tap:'trailer/sfx_tap.mp3',coin:'trailer/sfx_coin.mp3',victory:'trailer/sfx_victory.mp3',unlock:'trailer/sfx_unlock_hac_long.mp3'};
+  var VOL={tap:.7,coin:.8,victory:.9,unlock:.9};
+  function snd(n,a){
+    try{
+      if(FILES[n]){var e=new Audio(FILES[n]);e.volume=VOL[n]||.8;var p=e.play();if(p&&p.catch)p.catch(function(){});return}
+      var c=ac();if(c&&SYN[n])SYN[n](c.currentTime+.02,a)
+    }catch(e){}
+  }
+
+  var D=1900,TOTAL=32900;
+  function atl(ms,fn){at(ms+D,fn)}
+  function play(){
+    ac();reset();stage.classList.add('playing');
+    var p=$('prog');void p.offsetWidth;p.style.transition='width '+TOTAL+'ms linear';p.style.width='100%';
+
+    /* 1. cảnh Mushin thật: video + nhạc của app, quả cầu nổ ở giây thứ 5,4 */
+    show('s1');
+    var v=$('vid');try{v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
+    at(900,function(){pop('mu')});
+
+    /* 2. Radar */
+    atl(7600,function(){show('s2');$('imgRadar').classList.add('kb')});
+    atl(7700,function(){snd('scan_sweep')});
+    atl(8700,function(){snd('scan_node',0)});
+    atl(9100,function(){snd('scan_node',2)});
+    atl(9500,function(){snd('scan_node',4)});
+    atl(10100,function(){snd('scan_done')});
+    atl(8300,function(){pop('r1')});
+    atl(9600,function(){pop('r2')});
+
+    /* 3. Tri kỷ */
+    atl(16000,function(){show('s3')});
+    atl(16600,function(){pop('t1')});
+    var dots=$('days').querySelectorAll('.dot');
+    for(var i=0;i<7;i++)(function(i){atl(17300+i*650,function(){dots[i].classList.add('lit');snd('tap');$('cnt').firstChild.nodeValue=String(i+1)})})(i);
+    atl(22000,function(){pop('t2');snd('sparkle','z');snd('coin')});
+
+    /* 4. Rương quà */
+    atl(24200,function(){show('s4');$('s4').classList.add('shake')});
+    atl(24300,function(){snd('thump')});
+    atl(25200,function(){snd('thump')});
+    atl(26200,function(){$('s4').classList.add('open');snd('victory')});
+    atl(27000,function(){snd('coin')});
+    atl(27200,function(){snd('sparkle','c')});
+    atl(26500,function(){pop('c1')});
+    atl(27500,function(){pop('c2')});
+
+    /* 5. Kết */
+    atl(31000,function(){show('s5');stage.classList.remove('playing')});
+    atl(31100,function(){snd('unlock')});
+    atl(31300,function(){snd('sparkle','z')});
+    atl(31700,function(){pop('e1')});
+    atl(32500,function(){pop('e2')});
+    atl(33300,function(){pop('e3')});
+  }
+  function toEnd(){
+    reset();stage.classList.remove('playing');show('s5');
+    ['e1','e2','e3'].forEach(pop);
+  }
+  $('go').onclick=play;$('again').onclick=play;$('skip').onclick=toEnd;
+  window.KDTrailer={play:play,end:toEnd};
+})();
+</script>
+</body>
+</html>

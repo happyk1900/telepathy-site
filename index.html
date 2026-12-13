@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" as="image" href="assets/img/kd-banner-s.webp" imagesrcset="assets/img/kd-banner-s.webp 1200w, assets/img/kd-banner.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="assets/css/home.css?v=17">
+<link rel="stylesheet" href="assets/css/home.css?v=19">
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua phần đầu trang</a>
@@ -121,7 +121,7 @@
 <p class="lead" style="margin-top:16px;max-width:620px">Xong nhiệm vụ thể chất. Hoàn thành tiếp nhiệm vụ trí não để đạt cảnh giới Vô Ngã.</p>
 <div class="two">
 <figure class="flat"><img src="assets/img/kd-viec-hom-nay-xong.webp" width="620" height="1213" alt="Việc hôm nay: bài uống nước, thở sâu, ghi chỉ số và vận động đã xong, việc chính chờ mở" loading="lazy"><figcaption>Xong nhiệm vụ thể chất</figcaption></figure>
-<figure class="vp" style="width:min(70vw,300px)"><div class="vframe"><video src="assets/media/kd-mang-xa-hoi.mp4" poster="assets/img/kd-mxh-poster.webp" playsinline preload="none" width="540" height="960" aria-label="Video: Vô Ngã, Radar đồng đội, kỷ luật và hộp quà vũ trụ" style="aspect-ratio:540/960"></video><button type="button" class="vplay" aria-label="Phát video"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><figcaption>Một ngày cùng K-DRIVE</figcaption></figure>
+<figure class="tf"><iframe id="tfr" src="trailer.html" title="Trailer K-DRIVE: Vô Ngã, Radar, kỷ luật, quà Tri kỷ" loading="lazy" allow="autoplay; fullscreen" width="360" height="640"></iframe><figcaption>Một ngày cùng K-DRIVE · <a href="trailer.html" style="color:var(--gold)">Xem toàn màn hình</a></figcaption></figure>
 </div>
 </div>
 </section>
@@ -210,6 +210,8 @@ document.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='A
 var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
 })();
+/* trailer nhúng: dừng nhạc nền khi bấm vào */
+(function(){var f=document.getElementById('tfr');if(!f)return;window.addEventListener('blur',function(){if(document.activeElement===f&&window.kdBgm)window.kdBgm.hold()})})();
 /* video */
 var yt=document.querySelector('.vp.yt');
 if(yt){yt.querySelector('.vplay').addEventListener('click',function(){var fr=yt.querySelector('.vframe');if(window.kdBgm)window.kdBgm.hold();fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.dataset.yt+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Trailer K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})}
