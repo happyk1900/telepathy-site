@@ -67,9 +67,11 @@ p,h1,h2{text-wrap:balance}
 
 /* ---- Cảnh 4: rương quà ---- */
 .s4{background:radial-gradient(circle at 50% 44%,#2a1560 0,#05060f 66%)}
-.chest{position:absolute;left:50%;top:40%;width:50cqw;transform:translate(-50%,-50%);filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.6))}
+.chest{position:absolute;left:50%;top:40%;width:66cqw;transform:translate(-50%,-50%);filter:drop-shadow(0 3cqw 5cqw rgba(0,0,0,.6))}
 .s4.shake .chest{animation:shake .9s ease-in-out 2}
-.s4.open .chest{animation:none;transform:translate(-50%,-50%) scale(1.14);filter:drop-shadow(0 0 7cqw rgba(255,215,94,.9));transition:transform .4s,filter .4s}
+.chestop{opacity:0;pointer-events:none}
+.s4.open .chest{animation:none;opacity:0}
+.s4.open .chestop{opacity:1;transform:translate(-50%,-50%) scale(1.1);filter:drop-shadow(0 0 7cqw rgba(255,215,94,.9));transition:transform .4s,filter .4s}
 @keyframes shake{0%,100%{transform:translate(-50%,-50%) rotate(0)}20%{transform:translate(-50%,-50%) rotate(-5deg)}40%{transform:translate(-50%,-50%) rotate(5deg)}60%{transform:translate(-50%,-50%) rotate(-3deg)}80%{transform:translate(-50%,-50%) rotate(3deg)}}
 .glow{position:absolute;left:50%;top:40%;width:90cqw;aspect-ratio:1;transform:translate(-50%,-50%) scale(.3);border-radius:50%;background:radial-gradient(circle,rgba(255,236,170,.95),rgba(255,215,94,0) 65%);opacity:0}
 .s4.open .glow{animation:glow 1.6s ease-out forwards}
@@ -142,7 +144,7 @@ p,h1,h2{text-wrap:balance}
   <!-- 4. Rương quà -->
   <section class="scene s4" id="s4">
     <i class="glow"></i>
-    <img class="chest" src="trailer/hop.webp" alt="Rương quà Tri kỷ">
+    <img class="chest" src="trailer/rg_A.webp" alt="Rương quà Tri kỷ"><img class="chest chestop" src="trailer/rg_A_mo.webp" alt="">
     <img class="gift" src="trailer/gf_x01.webp" alt="" style="--x:-31cqw;--y:-30cqw;--r:-12deg;--d:.05s">
     <img class="gift" src="trailer/gf_m05.webp" alt="" style="--x:31cqw;--y:-32cqw;--r:10deg;--d:.15s">
     <img class="gift" src="trailer/gf_f03.webp" alt="" style="--x:0cqw;--y:-46cqw;--r:4deg;--d:.1s">
@@ -222,16 +224,16 @@ p,h1,h2{text-wrap:balance}
     }catch(e){}
   }
 
-  var D=1900,TOTAL=32900;
+  var D=7500,TOTAL=38500;
   function atl(ms,fn){at(ms+D,fn)}
   function play(){
     ac();reset();stage.classList.add('playing');
     var p=$('prog');void p.offsetWidth;p.style.transition='width '+TOTAL+'ms linear';p.style.width='100%';
 
-    /* 1. cảnh Mushin thật: video + nhạc của app, quả cầu nổ ở giây thứ 5,4 */
+    /* 1. cảnh Mushin thật: video 15 giây (có tiếng riêng) */
     show('s1');
     var v=$('vid');try{v.currentTime=0;var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
-    at(900,function(){pop('mu')});
+    at(3400,function(){pop('mu')});
 
     /* 2. Radar */
     atl(7600,function(){show('s2');$('imgRadar').classList.add('kb')});
