@@ -54,9 +54,9 @@
 <h2 class="big">Hai phút cùng K-DRIVE</h2>
 <p class="lead" style="margin-top:18px">Nhìn nhanh thế giới nhỏ nơi bản sao AI của bạn sống, tập và rèn trí não mỗi ngày.</p>
 </div>
-<figure class="vp yt" data-yt="otgNnQaT3qQ">
+<figure class="vp">
 <div class="vframe">
-<img src="assets/img/kd-trailer-poster.webp" width="720" height="1280" alt="Ảnh bìa trailer K-DRIVE" loading="lazy">
+<video src="assets/media/kd-trailer.mp4" poster="assets/img/kd-trailer-poster.webp" playsinline preload="none" width="720" height="1280" aria-label="Trailer K-DRIVE"></video>
 <button type="button" class="vplay" aria-label="Phát trailer"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
 </div>
 <figcaption>Trailer K-DRIVE · 2 phút</figcaption>
@@ -202,9 +202,7 @@ function close(){if(dlg.close)dlg.close();else dlg.removeAttribute('open');din.i
 document.getElementById('dx').addEventListener('click',close);
 dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
 /* video */
-var yt=document.querySelector('.vp.yt');
-if(yt){yt.querySelector('.vplay').addEventListener('click',function(){var fr=yt.querySelector('.vframe');if(window.kdBgm)window.kdBgm.hold();fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.dataset.yt+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Trailer K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})}
-var ps=[].slice.call(document.querySelectorAll('.vp:not(.yt)')),vids=ps.map(function(p){return p.querySelector('video')});
+var ps=[].slice.call(document.querySelectorAll('.vp')),vids=ps.map(function(p){return p.querySelector('video')});
 function hold(){if(window.kdBgm)window.kdBgm.hold()}function rel(){if(window.kdBgm)window.kdBgm.release()}
 ps.forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('.vplay');if(!b)return;
  b.addEventListener('click',function(){vids.forEach(function(o){if(o!==v&&!o.paused)o.pause()});hold();v.muted=false;v.volume=1;v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){rel();v.removeAttribute('controls')})});
