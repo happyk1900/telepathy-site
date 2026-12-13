@@ -33,9 +33,12 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 /* hero */
 .hero{background:var(--ink);line-height:0}
 .hero img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:60% 50%}
-.intro{position:relative;background:radial-gradient(120% 90% at 50% 0%,#4a3499,#1d1352 55%,#110b2f);color:#fff;text-align:center;padding:8px 20px calc(var(--cut) + 44px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
+.intro{position:relative;background:radial-gradient(120% 90% at 50% 0%,#4a3499,#1d1352 55%,#110b2f);color:#fff;text-align:center;padding:36px 20px calc(var(--cut) + 44px);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--cut)),0 100%)}
 .intro .lg{width:min(560px,100%);margin:0 auto;aspect-ratio:16/9;object-fit:cover;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side,#000 62%,transparent 100%)}
-.intro .tag{max-width:520px;margin:-8px auto 24px;color:#d8d2ff;font-size:17px}
+.hh{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px 18px;padding:0 20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hh::-webkit-scrollbar{display:none}
+.hh img{flex:0 0 auto;width:min(80vw,340px);height:auto;scroll-snap-align:center;filter:drop-shadow(0 14px 24px rgba(0,0,0,.45))}
+.intro .tag{max-width:520px;margin:0 auto 26px;color:#fff;font-size:clamp(19px,3vw,24px);font-weight:600;line-height:1.5}
 .pbtn{display:inline-block;padding:16px 38px;background:linear-gradient(90deg,var(--org),#FFD000);color:#1d1000;font:800 14px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;border:0;cursor:pointer;clip-path:polygon(14px 0,100% 0,calc(100% - 14px) 100%,0 100%)}
 .pbtn.dk{background:var(--deep2);color:#fff}.pbtn.ln{background:#fff;color:var(--ink)}
 .pbtn[aria-disabled=true]{cursor:default}
@@ -152,6 +155,7 @@ details p{margin:0 0 20px;color:var(--mut)}
 
 @media(max-width:560px){.pbtn{font-size:12.5px;letter-spacing:.06em;padding:16px 26px}}
 @media(min-width:900px){
+.hh{justify-content:center;overflow:visible;gap:18px;margin:0 auto 26px;max-width:1100px}.hh img{width:calc(33.3% - 12px)}
 .bar .wrap{grid-template-columns:auto 1fr auto;gap:28px}
 .mn-b{display:none}.logo{justify-self:start}
 .nav{position:static;display:flex;flex-direction:row;padding:0;border:0;justify-self:center;gap:4px;background:none}
