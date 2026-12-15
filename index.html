@@ -14,7 +14,7 @@
 <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" as="image" href="assets/img/kd-banner-s.webp" imagesrcset="assets/img/kd-banner-s.webp 1200w, assets/img/kd-banner.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="assets/css/home.css?v=22">
+<link rel="stylesheet" href="assets/css/home.css?v=27">
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua phần đầu trang</a>
@@ -39,11 +39,11 @@
 
 <section class="intro">
 <div class="hh hh5" role="list" aria-label="Điểm nổi bật của K-DRIVE">
-<img role="listitem" src="assets/img/kd-hh3-1.webp" width="763" height="900" alt="Chú trọng bảo mật: kết nối ẩn danh cùng đồng đội">
-<img role="listitem" src="assets/img/kd-hh3-2.webp" width="755" height="900" alt="Rèn luyện mỗi ngày: thể chất và trí não, vận động và mini game">
-<img role="listitem" src="assets/img/kd-hh3-3.webp" width="873" height="900" alt="Công nghệ hiện đại: kết nối thiết bị, đồng bộ thông minh">
-<img role="listitem" src="assets/img/kd-hh3-4.webp" width="900" height="782" alt="AI đồng hành: phân tích và cảnh báo, ứng dụng phi y tế">
-<img role="listitem" src="assets/img/kd-hh3-5.webp" width="756" height="900" alt="Tôn trọng riêng tư: không thu thập dữ liệu cá nhân">
+<button type="button" role="listitem" class="bdb" aria-label="Phóng to: Chú trọng bảo mật: kết nối ẩn danh cùng đồng đội"><img style="--w:763" src="assets/img/kd-hh3-1.webp" width="763" height="900" alt="" ></button>
+<button type="button" role="listitem" class="bdb" aria-label="Phóng to: Rèn luyện mỗi ngày: thể chất và trí não, vận động và mini game"><img style="--w:755" src="assets/img/kd-hh3-2.webp" width="755" height="900" alt="" ></button>
+<button type="button" role="listitem" class="bdb" aria-label="Phóng to: Công nghệ hiện đại: kết nối thiết bị, đồng bộ thông minh"><img style="--w:873" src="assets/img/kd-hh3-3.webp" width="873" height="900" alt="" ></button>
+<button type="button" role="listitem" class="bdb" aria-label="Phóng to: AI đồng hành: phân tích và cảnh báo, ứng dụng phi y tế"><img style="--w:900" src="assets/img/kd-hh3-4.webp" width="900" height="782" alt="" ></button>
+<button type="button" role="listitem" class="bdb" aria-label="Phóng to: Tôn trọng riêng tư: không thu thập dữ liệu cá nhân"><img style="--w:756" src="assets/img/kd-hh3-5.webp" width="756" height="900" alt="" ></button>
 </div>
 <p class="tag">Ứng dụng sức khỏe của người Việt, có người bạn AI đồng hành.</p>
 <div class="row"><span class="pbtn" aria-disabled="true">Sắp ra mắt trên Android</span><a class="pbtn dk" href="#trailer">Xem trailer</a></div>
@@ -56,9 +56,9 @@
 <h2 class="big">Hai phút cùng K-DRIVE</h2>
 <p class="lead" style="margin-top:18px">Nhìn nhanh thế giới nhỏ nơi bản sao AI của bạn sống, tập và rèn trí não mỗi ngày.</p>
 </div>
-<figure class="vp yt" data-yt="BHZlIqhQOXQ">
+<figure class="vp yt" data-yt="12JWypxK9YQ">
 <div class="vframe">
-<img src="assets/img/kd-trailer-poster.webp" width="720" height="1280" alt="Ảnh bìa trailer K-DRIVE" loading="lazy">
+<img src="assets/img/kd-trailer-poster-2.webp" width="720" height="1280" alt="Ảnh bìa trailer K-DRIVE" loading="lazy">
 <button type="button" class="vplay" aria-label="Phát trailer"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
 </div>
 <figcaption>Trailer K-DRIVE · 2 phút</figcaption>
@@ -169,6 +169,7 @@
 <p class="copy">© 2026 Telepathy K-DRIVE. Bảo lưu mọi quyền.</p>
 </div></footer>
 
+<dialog class="bd" id="bd" aria-label="Xem huy hiệu"><button type="button" class="bdx" id="bdx" aria-label="Đóng">&times;</button><img id="bdi" alt="" width="900" height="900"></dialog>
 <dialog class="dlg lb" id="lb" aria-label="Xem nhân vật"><button type="button" class="x" id="lbx" aria-label="Đóng">&times;</button><button type="button" class="lbn lbp" id="lbp" aria-label="Trước">&#8249;</button><button type="button" class="lbn lbq" id="lbq" aria-label="Sau">&#8250;</button><img id="lbi" alt="" width="900" height="1200"><p id="lbc"></p></dialog>
 
 
@@ -176,6 +177,11 @@
 (function(){
 var mn=document.getElementById('mn');
 document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('click',function(){mn.checked=false})});
+/* phóng to huy hiệu */
+(function(){var d=document.getElementById('bd'),im=document.getElementById('bdi'),last=null;
+function cl(){if(d.close)d.close();else d.removeAttribute('open');if(last)last.focus()}
+document.querySelectorAll('.bdb').forEach(function(b){b.addEventListener('click',function(){last=b;var s=b.querySelector('img');im.src=s.src;im.alt=b.getAttribute('aria-label').replace('Phóng to: ','');if(d.showModal)d.showModal();else d.setAttribute('open','')})});
+d.addEventListener('click',cl);})();
 /* quạt nhân vật */
 (function(){var fan=document.getElementById('fan'),btn=document.getElementById('fanbtn'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),cs=[].slice.call(fan.querySelectorAll('.fc')),cur=0,fromEl=null;
 var N=cs.length,ALT=["Sứ Giả Địa Ngục, người đưa tin của cõi âm", "Sư Tử Hoa Sen, vững trãi và điềm tĩnh", "Tầm Long Cõi Thần, bật rada thần thánh", "Thủ Hộ Cõi Thần, bật rada thần thánh", "Hành Giả Cõi Thần, bật rada thần thánh", "Mèo Mecha Cyber, hệ thống phân tích chuẩn xác", "Kairos, chiến binh kỷ luật", "Cáo Lượng Tử, minh triết và nhạy bén"];
