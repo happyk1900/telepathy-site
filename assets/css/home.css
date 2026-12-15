@@ -212,3 +212,9 @@ details p{margin:0 0 20px;color:var(--mut)}
 .fgrid.nd .nd:last-child{grid-column:1/-1}
 @media(min-width:900px){.fgrid.nd{gap:22px}}
 @media(max-width:599px){.fgrid.nd{grid-template-columns:1fr;gap:16px}}
+
+/* 5 huy hiệu */
+.hh.hh5{flex-wrap:wrap;gap:14px 10px;max-width:520px}
+.hh.hh5 img{width:42vw;max-width:190px;height:auto}
+
+@media(min-width:900px){.hh.hh5{flex-wrap:nowrap;max-width:1180px;gap:18px}.hh.hh5 img{width:200px;max-width:none}.hh.hh5 img:nth-child(3){width:220px}}
