@@ -204,3 +204,11 @@ details p{margin:0 0 20px;color:var(--mut)}
 
 .tf{margin:0;text-align:center}.tf iframe{display:block;margin:0 auto;border:0;width:min(86vw,360px);aspect-ratio:9/16;height:auto;border-radius:22px;background:#05060f;box-shadow:0 20px 50px rgba(0,0,0,.5)}.tf figcaption{margin-top:10px;font-size:14px;color:var(--soft)}
 .vn .two .tf{width:min(86vw,360px)}.vn .two .tf iframe{width:100%}
+
+/* 7 ảnh tính năng */
+.fgrid.nd{grid-template-columns:1fr 1fr;gap:14px;max-width:920px;margin:30px auto 10px}
+.fgrid.nd .nd{margin:0}
+.fgrid.nd .nd img{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.fgrid.nd .nd:last-child{grid-column:1/-1}
+@media(min-width:900px){.fgrid.nd{gap:22px}}
+@media(max-width:599px){.fgrid.nd{grid-template-columns:1fr;gap:16px}}
