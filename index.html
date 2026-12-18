@@ -115,14 +115,37 @@
 </section>
 
 <section class="sec vn cut" id="dung-thu">
+<style>
+#dung-thu .dt-g{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px;max-width:860px}
+@media(min-width:760px){#dung-thu .dt-g{grid-template-columns:1fr 1fr}}
+#dung-thu .dt-b{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 22px 18px}
+#dung-thu .dt-b h3{margin:0 0 12px;font-size:17px;line-height:1.3;color:var(--gold);text-wrap:balance}
+#dung-thu .dt-b ul{list-style:none;margin:0;padding:0}
+#dung-thu .dt-b li{position:relative;padding:0 0 10px 20px;line-height:1.5;text-wrap:pretty}
+#dung-thu .dt-b li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+#dung-thu .dt-n{margin:16px 0 0;font-size:14px;opacity:.78;text-wrap:balance}
+</style>
 <div class="wrap">
 <span class="k" style="color:var(--gold)">Dùng thử</span>
 <h2 class="big">Dùng thử ngay trên web</h2>
-<p class="lead" style="margin-top:16px;max-width:620px">Không cần đăng nhập Gmail. Ghi số đo, chọn nhân vật, vào trạm và làm nhiệm vụ thể chất đơn giản. Bản thử chưa mở việc nhà, việc thêm và quét Radar. Tải app để dùng đầy đủ.</p>
-<div class="row" style="margin-top:28px"><a class="pbtn" href="https://happyk1900.github.io/kdrive-demo/" target="_blank" rel="noopener">Dùng thử trên web</a></div>
-<div class="two" style="grid-template-columns:1fr;margin-top:36px">
-<figure class="tf"><iframe id="tfr" src="trailer.html" title="Trailer K-DRIVE: Vô Ngã, Radar, kỷ luật, quà Tri kỷ" loading="lazy" allow="autoplay; fullscreen" width="360" height="640"></iframe><figcaption>Một ngày cùng K-DRIVE · <a href="trailer.html" style="color:var(--gold)">Xem toàn màn hình</a></figcaption></figure>
+<p class="lead" style="margin-top:16px;max-width:620px;text-wrap:pretty">Ở bản dùng thử này, bạn chơi theo chế độ không có thiết bị kết nối.</p>
+<div class="dt-g">
+<div class="dt-b"><h3>Trong bản thử bạn làm được</h3><ul>
+<li>Chọn nhân vật, vào Trạm Điều Phối, xem kho đồ và cửa hàng</li>
+<li>Ghi giấc ngủ và số đo, xem mục tiêu tương lai</li>
+<li>Làm việc chính và nhiệm vụ thể chất đơn giản: uống nước, vận động, hít thở, bước chân</li>
+<li>Chạm vào vệ tinh nhỏ để xem AI lắng nghe cơ thể bạn</li>
+</ul></div>
+<div class="dt-b"><h3>Khi tải app và kết nối thiết bị</h3><ul>
+<li>Đồng hồ và điện thoại tự đếm bước chân</li>
+<li>Đồng hồ và cân thông minh tự gửi số đo về app, không phải ghi tay</li>
+<li>Mở thêm việc nhà và việc thêm</li>
+<li>Radar quét thật để gặp đồng đội</li>
+<li>Tiến trình được lưu theo tài khoản của bạn</li>
+</ul></div>
 </div>
+<div class="row" style="margin-top:28px"><a class="pbtn" href="https://happyk1900.github.io/kdrive-demo/" target="_blank" rel="noopener">Dùng thử trên web</a></div>
+<p class="dt-n">Bản thử chạy trên trình duyệt, không lưu lại khi bạn đóng tab.</p>
 </div>
 </section>
 
