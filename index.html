@@ -15,6 +15,16 @@
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
 <link rel="preload" as="image" href="assets/img/kd-banner-s.webp" imagesrcset="assets/img/kd-banner-s.webp 1200w, assets/img/kd-banner.webp 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/home.css?v=29">
+<style>
+#trailer .tr{grid-template-columns:1fr;gap:34px}
+.vmed{display:grid;gap:30px;justify-items:center;min-width:0}
+.vmed .vh{width:min(100%,760px)}.vmed .vh .vframe{border-radius:22px}
+.vrow{display:flex;gap:22px;width:100%;justify-content:center}
+.vrow .vp{width:min(46%,300px);flex:none;margin:0}
+@media(max-width:700px){.vrow{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}.vrow .vp{width:72vw;max-width:300px;scroll-snap-align:center}}
+@media(min-width:900px){#trailer .tr{grid-template-columns:1fr;text-align:center}#trailer .tr .lead{margin-left:auto;margin-right:auto}}
+.vp[hidden]{display:none}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua phần đầu trang</a>
@@ -52,17 +62,29 @@
 <section class="sec dark cut-t" id="trailer" style="margin-top:-1px">
 <div class="wrap tr">
 <div>
-<span class="k">Trailer</span>
-<h2 class="big">Hai phút cùng K-DRIVE</h2>
-<p class="lead" style="margin-top:18px">Nhìn nhanh thế giới nhỏ nơi bản sao AI của bạn sống, tập và rèn trí não mỗi ngày.</p>
+<span class="k">Video</span>
+<h2 class="big">Xem K-DRIVE ngoài đời thật</h2>
+<p class="lead" style="margin-top:18px">Hai video thực tế và một trailer về thế giới nhỏ nơi bản sao AI của bạn sống, tập và rèn trí não mỗi ngày.</p>
 </div>
-<figure class="vp yt" data-yt="_wpIMzH_FDw">
-<div class="vframe">
-<img src="assets/img/kd-trailer-poster-4.webp" width="720" height="1280" alt="Ảnh bìa trailer K-DRIVE" loading="lazy">
-<button type="button" class="vplay" aria-label="Phát trailer"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+<div class="vmed">
+<figure class="vp yt vh" data-yt="1lIG9gRdQwI"><div class="vframe" style="aspect-ratio:16/9"><img src="https://i.ytimg.com/vi/1lIG9gRdQwI/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/1lIG9gRdQwI/hqdefault.jpg'" width="1280" height="720" alt="Video thực tế K-DRIVE" loading="lazy"><button type="button" class="vplay" aria-label="Phát video thực tế"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div><figcaption>Thực tế · K-DRIVE</figcaption></figure>
+<div class="vrow">
+<figure class="vp yt vv" data-yt="_BPc06unn_s">
+<div class="vframe" style="aspect-ratio:9/16">
+<img src="https://i.ytimg.com/vi/_BPc06unn_s/hq720.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/_BPc06unn_s/hqdefault.jpg'" width="720" height="1280" alt="Video thực tế K-DRIVE (dọc)" loading="lazy">
+<button type="button" class="vplay" aria-label="Phát: Video thực tế K-DRIVE (dọc)"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
 </div>
-<figcaption>Trailer K-DRIVE · 2 phút</figcaption>
+<figcaption>Thực tế · 2 phút 26 giây</figcaption>
 </figure>
+<figure class="vp yt vv" data-yt="_wpIMzH_FDw">
+<div class="vframe" style="aspect-ratio:9/16">
+<img src="assets/img/kd-trailer-poster-4.webp" width="720" height="1280" alt="Trailer K-DRIVE" loading="lazy">
+<button type="button" class="vplay" aria-label="Phát: Trailer K-DRIVE"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+</div>
+<figcaption>Trailer game · 2 phút</figcaption>
+</figure>
+</div>
+</div>
 </div>
 </section>
 
@@ -259,8 +281,7 @@ lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTo
 /* trailer nhúng: dừng nhạc nền khi bấm vào */
 (function(){var f=document.getElementById('tfr');if(!f)return;window.addEventListener('blur',function(){if(document.activeElement===f&&window.kdBgm)window.kdBgm.hold()})})();
 /* video */
-var yt=document.querySelector('.vp.yt');
-if(yt){yt.querySelector('.vplay').addEventListener('click',function(){var fr=yt.querySelector('.vframe');if(window.kdBgm)window.kdBgm.hold();fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+yt.dataset.yt+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Trailer K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})}
+[].slice.call(document.querySelectorAll('.vp.yt')).forEach(function(yt){yt.querySelector('.vplay').addEventListener('click',function(){var id=yt.dataset.yt;if(!id)return;var fr=yt.querySelector('.vframe');if(window.kdBgm)window.kdBgm.hold();fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Video K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})});
 var ps=[].slice.call(document.querySelectorAll('.vp:not(.yt)')),vids=ps.map(function(p){return p.querySelector('video')});
 function hold(){if(window.kdBgm)window.kdBgm.hold()}function rel(){if(window.kdBgm)window.kdBgm.release()}
 ps.forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('.vplay');if(!b)return;
