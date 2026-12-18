@@ -25,6 +25,20 @@
 @media(min-width:900px){#trailer .tr{grid-template-columns:1fr;text-align:center}#trailer .tr .lead{margin-left:auto;margin-right:auto}}
 .vp[hidden]{display:none}
 </style>
+<style>
+@property --scA{syntax:"<angle>";initial-value:0deg;inherits:false}
+.secret{width:min(100%,760px);margin:34px auto 0;padding:4px;border-radius:26px;background:conic-gradient(from var(--scA),#ff2d95,#ff9500,#ffe600,#2dff8a,#22d3ff,#7b5cff,#ff2d95);animation:scSpin 3.2s linear infinite,scGlow 1.6s ease-in-out infinite;position:relative}
+.secret::before{content:"";position:absolute;inset:-14px;border-radius:36px;background:inherit;filter:blur(22px);opacity:.55;z-index:-1;animation:scGlow 1.6s ease-in-out infinite}
+.sc-in{display:flex;align-items:center;justify-content:center;gap:14px;padding:26px 18px;border-radius:22px;background:#0b0820;text-align:center}
+.sc-in p{margin:0;font:800 clamp(19px,5.4vw,30px)/1.3 "Be Vietnam Pro",sans-serif;text-wrap:balance;background:linear-gradient(90deg,#ff2d95,#ffb800,#2dff8a,#22d3ff,#b28cff,#ff2d95);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:scTxt 3s linear infinite}
+.sc-st{flex:none;width:26px;height:26px;fill:#ffd84d;filter:drop-shadow(0 0 8px #ffd84d);animation:scTw 1.1s ease-in-out infinite}
+.sc-st.s2{animation-delay:.55s;fill:#7ff0ff;filter:drop-shadow(0 0 8px #7ff0ff)}
+@keyframes scSpin{to{--scA:360deg}}
+@keyframes scTxt{to{background-position:300% 0}}
+@keyframes scGlow{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes scTw{0%,100%{transform:scale(.7) rotate(0);opacity:.5}50%{transform:scale(1.2) rotate(25deg);opacity:1}}
+@media(prefers-reduced-motion:reduce){.secret,.secret::before,.sc-in p,.sc-st{animation:none}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Bỏ qua phần đầu trang</a>
@@ -92,6 +106,8 @@
 </figure>
 </div>
 </div>
+<div class="secret" role="note"><div class="sc-in"><svg class="sc-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.3 7.9.3-6.2 4.8 2.2 7.6L12 17l-6.5 4.5 2.2-7.6L1.5 9.1l7.9-.3z"/></svg><p>Tính năng đỉnh nhất còn ở phía sau</p><svg class="sc-st s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.3 7.9.3-6.2 4.8 2.2 7.6L12 17l-6.5 4.5 2.2-7.6L1.5 9.1l7.9-.3z"/></svg></div></div>
+
 </div>
 </section>
 
