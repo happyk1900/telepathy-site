@@ -72,7 +72,7 @@
 <figure class="vp yt vv" data-yt="gtTRoTlqb4o">
 <div class="vframe" style="aspect-ratio:9/16">
 <img src="assets/img/kd-video-bia.webp" width="720" height="1280" alt="Video K-DRIVE" loading="lazy">
-<button type="button" class="vplay" style="place-items:end center;padding-bottom:22%" aria-label="Phát: Video K-DRIVE"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+<button type="button" class="vplay" aria-label="Phát: Video K-DRIVE"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
 </div>
 <figcaption>K-DRIVE</figcaption>
 </figure>
@@ -288,11 +288,18 @@ lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTo
 /* trailer nhúng: dừng nhạc nền khi bấm vào */
 (function(){var f=document.getElementById('tfr');if(!f)return;window.addEventListener('blur',function(){if(document.activeElement===f&&window.kdBgm)window.kdBgm.hold()})})();
 /* video */
-[].slice.call(document.querySelectorAll('.vp.yt')).forEach(function(yt){yt.querySelector('.vplay').addEventListener('click',function(){var id=yt.dataset.yt;if(!id)return;var fr=yt.querySelector('.vframe');if(window.kdBgm)window.kdBgm.hold();fr.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Video K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})});
+var yts=[].slice.call(document.querySelectorAll('.vp.yt'));
+yts.forEach(function(y){y.__html=y.querySelector('.vframe').innerHTML});
+function ytStop(except){var any=false;yts.forEach(function(y){if(y===except)return;if(y.classList.contains('playing')){y.querySelector('.vframe').innerHTML=y.__html;y.classList.remove('playing')}});}
+window.__ytStop=ytStop;
+yts.forEach(function(yt){yt.addEventListener('click',function(e){if(!e.target.closest('.vplay'))return;var id=yt.dataset.yt;if(!id)return;
+ ytStop(yt);[].slice.call(document.querySelectorAll('video')).forEach(function(v){try{v.pause()}catch(x){}});
+ if(window.kdBgm)window.kdBgm.hold();
+ yt.querySelector('.vframe').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0&playsinline=1&modestbranding=1" title="Video K-DRIVE" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';yt.classList.add('playing')})});
 var ps=[].slice.call(document.querySelectorAll('.vp:not(.yt)')),vids=ps.map(function(p){return p.querySelector('video')});
 function hold(){if(window.kdBgm)window.kdBgm.hold()}function rel(){if(window.kdBgm)window.kdBgm.release()}
 ps.forEach(function(w){var v=w.querySelector('video'),b=w.querySelector('.vplay');if(!b)return;
- b.addEventListener('click',function(){vids.forEach(function(o){if(o!==v&&!o.paused)o.pause()});hold();v.muted=false;v.volume=1;v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){rel();v.removeAttribute('controls')})});
+ b.addEventListener('click',function(){if(window.__ytStop)window.__ytStop(null);vids.forEach(function(o){if(o!==v&&!o.paused)o.pause()});hold();v.muted=false;v.volume=1;v.setAttribute('controls','');var p=v.play();if(p&&p.catch)p.catch(function(){rel();v.removeAttribute('controls')})});
  v.addEventListener('play',function(){w.classList.add('playing');hold()});
  v.addEventListener('pause',function(){if(!v.ended){if(vids.every(function(o){return o.paused}))rel()}});
  v.addEventListener('ended',function(){w.classList.remove('playing');v.removeAttribute('controls');v.currentTime=0;if(vids.every(function(o){return o.paused}))rel()});
