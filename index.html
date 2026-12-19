@@ -16,13 +16,19 @@
 <link rel="preload" as="image" href="assets/img/kd-banner-s.webp" imagesrcset="assets/img/kd-banner-s.webp 1200w, assets/img/kd-banner.webp 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/home.css?v=29">
 <style>
-#trailer .tr{grid-template-columns:1fr;gap:34px}
+.needs{display:grid;grid-template-columns:1fr;gap:14px;width:min(100%,860px);margin:0 auto;text-align:left}
+.needs .nb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px}
+.needs .nb h3{margin:0 0 8px;font-size:18px;line-height:1.3;color:var(--gold);text-wrap:balance}
+.needs .nb p{margin:0;line-height:1.55;text-wrap:pretty}
+.needs-n{margin:18px auto 0;font-size:13px;opacity:.7;text-align:center;text-wrap:balance}
+@media(min-width:900px){.needs{grid-template-columns:1fr 1fr}}
+#can-gi .tr{grid-template-columns:1fr;gap:34px}
 .vmed{display:grid;gap:30px;justify-items:center;min-width:0}
 .vmed .vh{width:min(100%,760px)}.vmed .vh .vframe{border-radius:22px}
 .vrow{display:flex;gap:22px;width:100%;justify-content:center}
 .vrow .vp{width:min(30%,300px);flex:none;margin:0}
 @media(max-width:700px){.vrow{justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:6px 4px 14px;-webkit-overflow-scrolling:touch}.vrow .vp{width:72vw;max-width:300px;scroll-snap-align:center}}
-@media(min-width:900px){#trailer .tr{grid-template-columns:1fr;text-align:center}#trailer .tr .lead{margin-left:auto;margin-right:auto}}
+@media(min-width:900px){#can-gi .tr{grid-template-columns:1fr;text-align:center}#can-gi .tr .lead{margin-left:auto;margin-right:auto}}
 .vp[hidden]{display:none}
 </style>
 <style>
@@ -51,7 +57,7 @@
 <div class="bgmw"><button type="button" class="bgm-btn" id="bgmBtn" aria-label="Tắt nhạc nền" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path class="w2" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
 </div>
 <nav class="nav" aria-label="Chính">
-<a href="#trailer">Trailer</a><a href="#tong-quan">Tổng quan</a><a href="#tinh-nang">Tính năng</a><a href="#nhan-vat">Nhân vật</a><a href="#dung-thu">Dùng thử</a><a href="gioi-thieu.html">Giới thiệu</a><a href="lien-he.html">Liên hệ</a>
+<a href="#can-gi">Dành cho bạn</a><a href="#tong-quan">Tổng quan</a><a href="#dung-thu">Dùng thử</a><a href="gioi-thieu.html">Giới thiệu</a><a href="lien-he.html">Liên hệ</a>
 </nav>
 </header>
 
@@ -63,45 +69,24 @@
 
 <section class="intro">
 <h1 class="hl">K-DRIVE, ứng dụng chăm sóc sức khỏe</h1>
-<p class="hs">Thân khỏe, trí sáng, có AI đồng hành.</p>
-<div class="row"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dk" href="#trailer">Xem trailer</a><a class="pbtn dtry" href="https://happyk1900.github.io/kdrive-demo/" target="_blank" rel="noopener">Dùng thử trên web</a></div>
+<p class="hs">Thân khỏe, trí sáng. Có bạn bè động viên, có AI đồng hành.</p>
+<div class="row"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dk" href="#can-gi">Bạn cần gì?</a><a class="pbtn dtry" href="https://happyk1900.github.io/kdrive-demo/" target="_blank" rel="noopener">Dùng thử trên web</a></div>
 </section>
 
-<section class="sec dark cut-t" id="trailer" style="margin-top:-1px">
+<section class="sec dark cut-t" id="can-gi" style="margin-top:-1px">
 <div class="wrap tr">
 <div>
-<span class="k">Video</span>
-<h2 class="big">Xem K-DRIVE hoạt động</h2>
-<p class="lead" style="margin-top:18px">Mini game, kết nối thiết bị và trailer về thế giới nhỏ nơi bản sao AI của bạn sống, tập và rèn trí não mỗi ngày.</p>
+<span class="k">Dành cho bạn</span>
+<h2 class="big">Bạn đang cần điều gì?</h2>
+<p class="lead" style="margin-top:18px">Mỗi ngày vài việc nhỏ, có người bạn cùng nhịp. <span style="white-space:nowrap">K-DRIVE</span> giúp bạn giữ được điều đó.</p>
 </div>
-<div class="vmed">
-
-<div class="vrow">
-<figure class="vp yt vv" data-yt="sEbbl-8dINg">
-<div class="vframe" style="aspect-ratio:9/16">
-<img src="assets/img/kd-video-tri-nao.webp" width="720" height="1280" alt="Mini game rèn luyện trí não K-DRIVE" loading="lazy">
-<button type="button" class="vplay" aria-label="Phát: Mini game rèn luyện trí não"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
+<div class="needs">
+<div class="nb"><h3>Bạn muốn vừa khỏe người, vừa sáng đầu óc</h3><p>Mỗi ngày vài việc nhỏ cho cơ thể và vài bài rèn trí não, gom gọn trong một ứng dụng.</p></div>
+<div class="nb"><h3>Bạn muốn có đích đến rõ ràng</h3><p>Nhập chỉ số cơ thể của bạn, AI tính ra mốc mục tiêu phù hợp với bạn. Rồi <span style="white-space:nowrap">K-DRIVE</span> cùng bạn đi từng chút một mỗi ngày để tiến gần mốc đó.</p></div>
+<div class="nb"><h3>Bạn ngại tập một mình</h3><p>Tìm một người bạn cùng nhịp trên Radar. Nhắc nhau uống nước, đi đủ bước, ngủ sớm. Bạn bè chỉ thấy biệt danh của bạn.</p></div>
+<div class="nb"><h3>Bạn lo cho sức khỏe của con</h3><p>Cho con đeo đồng hồ, thỉnh thoảng đứng lên cân. Bạn xem thể chất của con ngay trong <span style="white-space:nowrap">K-DRIVE</span>. Thấy con cầm điện thoại quá lâu? Cho con vào ngay mini game thử trí nhớ, phản xạ và phán đoán không gian.</p></div>
 </div>
-<figcaption>Mini game rèn luyện trí não · 2 phút</figcaption>
-</figure>
-<figure class="vp yt vv" data-yt="_BPc06unn_s">
-<div class="vframe" style="aspect-ratio:9/16">
-<img src="assets/img/kd-video-the-chat.webp" width="720" height="1280" alt="Kết nối thiết bị, quản lý thể chất K-DRIVE" loading="lazy">
-<button type="button" class="vplay" aria-label="Phát: Kết nối thiết bị, quản lý thể chất K-DRIVE"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
-</div>
-<figcaption>Kết nối thiết bị, quản lý thể chất · 2 phút</figcaption>
-</figure>
-<figure class="vp yt vv" data-yt="_wpIMzH_FDw">
-<div class="vframe" style="aspect-ratio:9/16">
-<img src="assets/img/kd-trailer-poster-4.webp" width="720" height="1280" alt="Trailer K-DRIVE" loading="lazy">
-<button type="button" class="vplay" aria-label="Phát: Trailer K-DRIVE"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button>
-</div>
-<figcaption>Trailer ứng dụng K-DRIVE · 2 phút</figcaption>
-</figure>
-</div>
-</div>
-<div class="secret" role="note"><div class="sc-in"><svg class="sc-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.3 7.9.3-6.2 4.8 2.2 7.6L12 17l-6.5 4.5 2.2-7.6L1.5 9.1l7.9-.3z"/></svg><p>Tính năng đỉnh nhất còn ở phía sau</p><svg class="sc-st s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.3 7.9.3-6.2 4.8 2.2 7.6L12 17l-6.5 4.5 2.2-7.6L1.5 9.1l7.9-.3z"/></svg></div></div>
-
+<p class="needs-n">Các mốc trong ứng dụng chỉ để tham khảo, không phải tư vấn y khoa.</p>
 </div>
 </section>
 
@@ -160,32 +145,6 @@ function tap(){if(window.KDProfile){openAI();return}if(loaded)return;loaded=1;lo
 box.addEventListener('click',tap);go.addEventListener('click',tap);box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
 })();
 </script>
-</div>
-</section>
-
-<section class="sec dark cut" id="tinh-nang">
-<div class="wrap">
-<div class="secret" style="margin:0 auto 34px" role="note"><div class="sc-in"><svg class="sc-st" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.3 7.9.3-6.2 4.8 2.2 7.6L12 17l-6.5 4.5 2.2-7.6L1.5 9.1l7.9-.3z"/></svg><p>Tính năng đỉnh nhất còn ở phía sau</p><svg class="sc-st s2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5l2.6 7.3 7.9.3-6.2 4.8 2.2 7.6L12 17l-6.5 4.5 2.2-7.6L1.5 9.1l7.9-.3z"/></svg></div></div>
-<span class="k">Tính năng</span>
-<h2 class="big">Một ngày cùng K-DRIVE</h2>
-<div class="fgrid nd" id="fgrid">
-<figure class="nd"><img src="assets/img/kd-nd-1.webp" width="1000" height="1000" alt="1. Ghi chỉ số nhanh: đồng hồ, cân tự ghi, hoặc nhập tay"></figure>
-<figure class="nd"><img src="assets/img/kd-nd-2.webp" width="1000" height="1000" alt="2. Thế giới của bạn: cuộc sống của bạn bên ngoài được giả lập lại trong thế giới ảo"></figure>
-<figure class="nd"><img src="assets/img/kd-nd-3.webp" width="1000" height="1000" alt="3. Mục tiêu thể chất: có đích đến rõ ràng mỗi ngày" loading="lazy"></figure>
-<figure class="nd"><img src="assets/img/kd-nd-4.webp" width="1000" height="1000" alt="4. Mục tiêu não bộ: trí nhớ, phản xạ, phán đoán" loading="lazy"></figure>
-<figure class="nd"><img src="assets/img/kd-nd-5.webp" width="1000" height="1000" alt="5. Radar vũ trụ: xong nhiệm vụ để gặp đồng đội" loading="lazy"></figure>
-<figure class="nd"><img src="assets/img/kd-nd-6.webp" width="1000" height="1000" alt="6. Nhật ký hàng ngày: kể chuyện mỗi ngày" loading="lazy"></figure>
-<figure class="nd"><img src="assets/img/kd-nd-7.webp" width="1000" height="1000" alt="7. Thăng cấp, săn vật hiếm: vật phẩm siêu hiếm, độc bản" loading="lazy"></figure>
-</div>
-</div>
-</section>
-
-<section class="sec chars" id="nhan-vat" style="margin-top:-1px">
-<div class="wrap">
-<span class="k">Thế giới nhân vật</span>
-<h2 class="big" style="color:var(--ink)">Thế giới nhân vật game hóa</h2>
-<p class="lead" style="margin-top:16px;max-width:640px">Vũ trụ nhân vật đa dạng. Tìm kiếm và kết nối đồng đội, ẩn danh và an toàn.</p>
-<div class="fanwrap"><div class="fan" id="fan"><button type="button" class="fc" style="--i:0" data-i="0" aria-label="Sứ Giả Địa Ngục, người đưa tin của cõi âm"><img src="assets/img/kd-ch-1.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:1" data-i="1" aria-label="Sư Tử Hoa Sen, vững trãi và điềm tĩnh"><img src="assets/img/kd-ch-2.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:2" data-i="2" aria-label="Tầm Long Cõi Thần, bật rada thần thánh"><img src="assets/img/kd-ch-3.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:3" data-i="3" aria-label="Thủ Hộ Cõi Thần, bật rada thần thánh"><img src="assets/img/kd-ch-4.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:4" data-i="4" aria-label="Hành Giả Cõi Thần, bật rada thần thánh"><img src="assets/img/kd-ch-5.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:5" data-i="5" aria-label="Mèo Mecha Cyber, hệ thống phân tích chuẩn xác"><img src="assets/img/kd-ch-6.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:6" data-i="6" aria-label="Kairos, chiến binh kỷ luật"><img src="assets/img/kd-ch-7.webp" width="900" height="1200" alt="" loading="lazy"></button><button type="button" class="fc" style="--i:7" data-i="7" aria-label="Cáo Lượng Tử, minh triết và nhạy bén"><img src="assets/img/kd-ch-8.webp" width="900" height="1200" alt="" loading="lazy"></button></div><div class="mid"><button type="button" class="pbtn" id="fanbtn" aria-expanded="false">Xòe ra</button></div><p class="hint" id="fanhint" style="text-align:center;margin-top:14px">Chạm để xòe ra, chạm vào nhân vật để xem lớn.</p></div>
 </div>
 </section>
 
@@ -267,7 +226,6 @@ box.addEventListener('click',tap);go.addEventListener('click',tap);box.addEventL
 </div></footer>
 
 <dialog class="bd" id="bd" aria-label="Xem huy hiệu"><button type="button" class="bdx" id="bdx" aria-label="Đóng">&times;</button><img id="bdi" alt="" width="900" height="900"></dialog>
-<dialog class="dlg lb" id="lb" aria-label="Xem nhân vật"><button type="button" class="x" id="lbx" aria-label="Đóng">&times;</button><button type="button" class="lbn lbp" id="lbp" aria-label="Trước">&#8249;</button><button type="button" class="lbn lbq" id="lbq" aria-label="Sau">&#8250;</button><img id="lbi" alt="" width="900" height="1200"><p id="lbc"></p></dialog>
 
 
 <script>
@@ -279,23 +237,6 @@ document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('clic
 function cl(){if(d.close)d.close();else d.removeAttribute('open');if(last)last.focus()}
 document.querySelectorAll('.bdb').forEach(function(b){b.addEventListener('click',function(){last=b;var s=b.querySelector('img');im.src=s.src;im.alt=b.getAttribute('aria-label').replace('Phóng to: ','');if(d.showModal)d.showModal();else d.setAttribute('open','')})});
 d.addEventListener('click',cl);})();
-/* quạt nhân vật */
-(function(){var fan=document.getElementById('fan'),btn=document.getElementById('fanbtn'),lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc'),cs=[].slice.call(fan.querySelectorAll('.fc')),cur=0,fromEl=null;
-var N=cs.length,ALT=["Sứ Giả Địa Ngục, người đưa tin của cõi âm", "Sư Tử Hoa Sen, vững trãi và điềm tĩnh", "Tầm Long Cõi Thần, bật rada thần thánh", "Thủ Hộ Cõi Thần, bật rada thần thánh", "Hành Giả Cõi Thần, bật rada thần thánh", "Mèo Mecha Cyber, hệ thống phân tích chuẩn xác", "Kairos, chiến binh kỷ luật", "Cáo Lượng Tử, minh triết và nhạy bén"];
-function set(o){fan.classList.toggle('open',o);btn.textContent=o?'Gom lại':'Xòe ra';btn.setAttribute('aria-expanded',o)}
-function show(i){cur=(i+N)%N;lbi.src='assets/img/kd-ch-'+(cur+1)+'.webp';lbi.alt=ALT[cur];lbc.textContent=(cur+1)+' / '+N}
-function openLb(i,el){fromEl=el;show(i);if(lb.showModal)lb.showModal();else lb.setAttribute('open','')}
-function closeLb(){if(lb.close)lb.close();else lb.removeAttribute('open');if(fromEl)fromEl.focus()}
-btn.addEventListener('click',function(){set(!fan.classList.contains('open'))});
-cs.forEach(function(c){c.addEventListener('click',function(){if(!fan.classList.contains('open')){set(true);return}openLb(+c.dataset.i,c)})});
-document.getElementById('lbx').addEventListener('click',closeLb);
-document.getElementById('lbp').addEventListener('click',function(){show(cur-1)});
-document.getElementById('lbq').addEventListener('click',function(){show(cur+1)});
-lb.addEventListener('click',function(e){if(e.target===lb)closeLb()});
-document.addEventListener('keydown',function(e){if(!lb.open)return;if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
-var sx=null;lb.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
-lb.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
-})();
 /* trailer nhúng: dừng nhạc nền khi bấm vào */
 (function(){var f=document.getElementById('tfr');if(!f)return;window.addEventListener('blur',function(){if(document.activeElement===f&&window.kdBgm)window.kdBgm.hold()})})();
 /* video */
