@@ -57,7 +57,7 @@
 <div class="bgmw"><button type="button" class="bgm-btn" id="bgmBtn" aria-label="Tắt nhạc nền" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z" fill="currentColor"/><path class="w2" d="M15.5 9a4.2 4.2 0 0 1 0 6M18.2 6.5a8 8 0 0 1 0 11"/><path class="slash" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
 </div>
 <nav class="nav" aria-label="Chính">
-<a href="#can-gi">Dành cho bạn</a><a href="#tong-quan">Tổng quan</a><a href="#dung-thu">Dùng thử</a><a href="gioi-thieu.html">Giới thiệu</a><a href="lien-he.html">Liên hệ</a>
+<a href="#can-gi">Dành cho bạn</a><a href="#tong-quan">Tổng quan</a><a href="gioi-thieu.html">Giới thiệu</a><a href="lien-he.html">Liên hệ</a>
 </nav>
 </header>
 
@@ -70,7 +70,7 @@
 <section class="intro">
 <h1 class="hl">K-DRIVE, ứng dụng chăm sóc sức khỏe</h1>
 <p class="hs">Thân khỏe, trí sáng. Có bạn bè động viên, có AI đồng hành.</p>
-<div class="row"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dk" href="#can-gi">Bạn cần gì?</a><a class="pbtn dtry" href="https://happyk1900.github.io/kdrive-demo/" target="_blank" rel="noopener">Dùng thử trên web</a></div>
+<div class="row"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dk" href="#can-gi">Bạn cần gì?</a><a class="pbtn dtry" href="app/">Dùng thử trên web</a></div>
 </section>
 
 <section class="sec dark cut-t" id="can-gi" style="margin-top:-1px">
@@ -145,41 +145,6 @@ function tap(){if(window.KDProfile){openAI();return}if(loaded)return;loaded=1;lo
 box.addEventListener('click',tap);go.addEventListener('click',tap);box.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();tap()}});
 })();
 </script>
-</div>
-</section>
-
-<section class="sec vn cut" id="dung-thu">
-<style>
-#dung-thu .dt-g{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px;max-width:860px}
-@media(min-width:760px){#dung-thu .dt-g{grid-template-columns:1fr 1fr}}
-#dung-thu .dt-b{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:22px 22px 18px}
-#dung-thu .dt-b h3{margin:0 0 12px;font-size:17px;line-height:1.3;color:var(--gold);text-wrap:balance}
-#dung-thu .dt-b ul{list-style:none;margin:0;padding:0}
-#dung-thu .dt-b li{position:relative;padding:0 0 10px 20px;line-height:1.5;text-wrap:pretty}
-#dung-thu .dt-b li::before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
-#dung-thu .dt-n{margin:16px 0 0;font-size:14px;opacity:.78;text-wrap:balance}
-</style>
-<div class="wrap">
-<span class="k" style="color:var(--gold)">Dùng thử</span>
-<h2 class="big">Dùng thử ngay trên web</h2>
-<p class="lead" style="margin-top:16px;max-width:620px;text-wrap:pretty">Ở bản dùng thử này, bạn chơi theo chế độ không có thiết bị kết nối.</p>
-<div class="dt-g">
-<div class="dt-b"><h3>Trong bản thử bạn làm được</h3><ul>
-<li>Chọn nhân vật, vào Trạm Điều Phối, xem kho đồ và cửa hàng</li>
-<li>Ghi giấc ngủ và số đo, xem mục tiêu tương lai</li>
-<li>Làm việc chính và nhiệm vụ thể chất đơn giản: uống nước, vận động, hít thở, bước chân</li>
-<li>Chạm vào vệ tinh nhỏ để xem AI lắng nghe cơ thể bạn</li>
-</ul></div>
-<div class="dt-b"><h3>Khi tải app và kết nối thiết bị</h3><ul>
-<li>Đồng hồ và điện thoại tự đếm bước chân</li>
-<li>Đồng hồ và cân thông minh tự gửi số đo về app, không phải ghi tay</li>
-<li>Mở thêm việc nhà và việc thêm</li>
-<li>Radar quét thật để gặp đồng đội</li>
-<li>Tiến trình được lưu theo tài khoản của bạn</li>
-</ul></div>
-</div>
-<div class="row" style="margin-top:28px"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dtry" href="https://happyk1900.github.io/kdrive-demo/" target="_blank" rel="noopener">Dùng thử trên web</a></div>
-<p class="dt-n">Bản thử chạy trên trình duyệt, không lưu lại khi bạn đóng tab.</p>
 </div>
 </section>
 
