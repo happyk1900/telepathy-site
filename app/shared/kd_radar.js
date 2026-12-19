@@ -356,7 +356,7 @@
 
   /* ===== RADAR THẬT (đăng nhập tài khoản): hỏi đồng ý -> lấy vị trí gần đúng -> hỏi máy chủ ai ở quanh. Khách chơi thử vẫn dùng bản mô phỏng. ===== */
   function real() { try { if (window.KD_LOCK) return false; var g = localStorage.getItem('kdrive_guest'); if (g === 'true' || g === '1') return false; return !!(window.KDSync && KDSync.enabled && KDSync.enabled() && KDSync.api && localStorage.getItem('kdrive_session') === 'active'); } catch (e) { return false; } }
-  var K_LOC = 'kd_radar_loc_ok';
+  var K_LOC = 'kd_radar_loc_ok', K_BG = 'kd_radar_bg_ok';   /* K_BG: đồng ý hiện trên Radar cả khi đang ở Trạm (kd_presence.js) */
   function locOk() { try { return localStorage.getItem(K_LOC) === '1'; } catch (e) { return false; } }
   function hashDeg(str) { var h = 0, i; str = String(str || ''); for (i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h % 360; }
   function ringOf(km) { return km <= 3 ? 0 : km <= 6 ? 1 : 2; }
@@ -366,12 +366,25 @@
     ov.style.cssText = 'position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:"Be Vietnam Pro",system-ui,sans-serif';
     ov.innerHTML = '<div style="width:min(100%,360px);max-height:92vh;overflow-y:auto;background:#140f33;border:1px solid rgba(150,255,214,.35);border-radius:22px;padding:18px 16px 14px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)">' +
       '<div style="text-align:center;font-size:18px;font-weight:800;line-height:1.3;text-wrap:balance">Chia sẻ vị trí?</div>' +
-      '<div style="margin:10px 0 14px;font-size:13px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Chỉ gửi khi Đồng đội đang mở. Máy chủ làm tròn vị trí khoảng 2 km và xóa sau 5 phút. Người khác chỉ thấy biệt danh, linh vật và khoảng cách theo km. Nút Ẩn để dừng bất cứ lúc nào.</div>' +
+      '<div style="margin:10px 0 14px;font-size:13px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Chấm của bạn hiện trên Radar khi bạn đang dùng app, và biến mất khi bạn thoát. Máy chủ làm tròn vị trí khoảng 2 km và tự xóa sau tối đa 15 phút. Người khác chỉ thấy biệt danh, linh vật và khoảng cách theo km. Nút Ẩn để dừng bất cứ lúc nào.</div>' +
       '<button type="button" id="kdr-loc-y" style="display:block;width:100%;border:0;border-radius:14px;background:#FFC83A;color:#3a2200;font:800 15px \'Be Vietnam Pro\',system-ui,sans-serif;padding:12px;cursor:pointer">Đồng ý chia sẻ</button>' +
       '<button type="button" id="kdr-loc-n" style="display:block;width:100%;margin-top:6px;border:0;background:none;color:#cfc8f5;font:600 13px \'Be Vietnam Pro\',system-ui,sans-serif;padding:10px;cursor:pointer">Để sau</button></div>';
     root.appendChild(ov);
-    $('kdr-loc-y').onclick = function () { sfx('tap'); try { localStorage.setItem(K_LOC, '1'); } catch (e) {} ov.remove(); onYes(); };
+    $('kdr-loc-y').onclick = function () { sfx('tap'); try { localStorage.setItem(K_LOC, '1'); localStorage.setItem(K_BG, '1'); } catch (e) {} ov.remove(); onYes(); };
     $('kdr-loc-n').onclick = function () { sfx('tap'); ov.remove(); onNo(); };
+  }
+  function askBg(done) {
+    var old = $('kdr-bg'); if (old) old.remove();
+    var ov = document.createElement('div'); ov.id = 'kdr-bg'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Hiện trên Radar khi ở Trạm');
+    ov.style.cssText = 'position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:"Be Vietnam Pro",system-ui,sans-serif';
+    ov.innerHTML = '<div style="width:min(100%,360px);max-height:92vh;overflow-y:auto;background:#140f33;border:1px solid rgba(150,255,214,.35);border-radius:22px;padding:18px 16px 14px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)">' +
+      '<div style="text-align:center;font-size:18px;font-weight:800;line-height:1.3;text-wrap:balance">Hiện trên Radar khi bạn ở Trạm?</div>' +
+      '<div style="margin:10px 0 14px;font-size:13px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Bạn có muốn chấm của mình sáng trên Radar cả khi bạn chỉ đang ở Trạm, không cần mở Radar? Bạn thoát app thì chấm biến mất. Máy chủ làm tròn vị trí khoảng 2 km và tự xóa sau tối đa 15 phút. Nút Ẩn để dừng bất cứ lúc nào.</div>' +
+      '<button type="button" id="kdr-bg-y" style="display:block;width:100%;border:0;border-radius:14px;background:#FFC83A;color:#3a2200;font:800 15px \'Be Vietnam Pro\',system-ui,sans-serif;padding:12px;cursor:pointer">Đồng ý</button>' +
+      '<button type="button" id="kdr-bg-n" style="display:block;width:100%;margin-top:6px;border:0;background:none;color:#cfc8f5;font:600 13px \'Be Vietnam Pro\',system-ui,sans-serif;padding:10px;cursor:pointer">Chỉ khi tôi mở Radar</button></div>';
+    root.appendChild(ov);
+    $('kdr-bg-y').onclick = function () { sfx('tap'); try { localStorage.setItem(K_BG, '1'); } catch (e) {} ov.remove(); done(); };
+    $('kdr-bg-n').onclick = function () { sfx('tap'); try { localStorage.setItem(K_BG, '0'); } catch (e) {} ov.remove(); done(); };
   }
   function getPos(cb) {
     try {
@@ -385,8 +398,9 @@
     if (quiet !== true) $('kdr-status').textContent = 'Đang lắng nghe…';
     getPos(function (pos) {
       if (!pos) { scanning = false; dbg = 'không lấy được vị trí · ' + new Date().toTimeString().slice(0, 8); if (quiet === true) { status(); return; } people = []; paint(); $('kdr-status').textContent = 'Chưa lấy được vị trí. Hãy bật vị trí và cho phép ứng dụng, rồi bấm Quét.'; toast('Chưa lấy được vị trí'); return; }
-      var m = me(), t0 = new Date();
-      KDSync.api('POST', '/v1/radar/ping', { lat: pos.lat, lng: pos.lng, radius_km: 10, mascot: m.mascot, look: myLoadout() }).then(function (r) {
+      var m = me(), t0 = new Date(), lk = myLoadout();
+      try { localStorage.setItem('kd_radar_look', JSON.stringify(lk)); } catch (e) {}   /* Trạm dùng bản này khi báo vị trí (kd_presence.js) */
+      KDSync.api('POST', '/v1/radar/ping', { lat: pos.lat, lng: pos.lng, radius_km: 10, mascot: m.mascot, look: lk }).then(function (r) {
         scanning = false; if (!root || !root.classList.contains('on')) return;
         dbg = 'ping ' + r.status + (r.json && r.json.error ? ' ' + r.json.error : '') + ' · ' + (r.json && r.json.radar_code ? r.json.radar_code : '-') + ' · thấy ' + ((r.json && r.json.nearby) ? r.json.nearby.length : '-') + ' · ' + pos.lat.toFixed(3) + ',' + pos.lng.toFixed(3) + ' · ' + t0.toTimeString().slice(0, 8);
         if (r.status === 200 && r.json && r.json.radar_code) { try { localStorage.setItem('kd_radar_code', r.json.radar_code); } catch (e) {} }   /* lưu mã để hiện trong Hồ sơ của Trạm mình */
@@ -446,7 +460,7 @@
     document.addEventListener('pointerdown', function () { var idle = performance.now() - lastTouch > 180000; lastTouch = performance.now(); if (idle && root && root.classList.contains('on') && real() && !pulsing) { pulsing = true; notifyNew(function () { pulsing = false; }); } }, true);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && root && root.classList.contains('on') && real() && !pulsing) { pulsing = true; notifyNew(function () { pulsing = false; }); } });
   } catch (e) {}
-  function startReal() { autoStart(); if (locOk()) realScan(); else askLoc(realScan, function () { close(); }); }
+  function startReal() { autoStart(); if (locOk()) { var bg = null; try { bg = localStorage.getItem(K_BG); } catch (e) {} if (bg === null) askBg(realScan); else realScan(); } else askLoc(realScan, function () { close(); }); }
 
 
   /* ===== BẠN BÈ THẬT: kết bạn, lời chào soạn sẵn (chỉ gửi mã câu), chặn, báo cáo, hộp thư ===== */
@@ -989,7 +1003,7 @@
   function openList() { closeGrp(); closeRank(); closeSheet(); renderList(); if (real()) socLoad(renderRealList); listOpen = true; var s = $('kdr-list'); s.classList.add('on'); s.setAttribute('aria-hidden', 'false'); }
   function closeList() { if (!root) return; listOpen = false; var s = $('kdr-list'); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true'); }
   function toggleHide() {
-    hidden = !hidden; if (real()) { if (hidden) { try { localStorage.setItem(K_LOC, '0'); } catch (e) {} people = []; paint(); } else { later(startReal, 50); } }
+    hidden = !hidden; if (real()) { if (hidden) { try { localStorage.setItem(K_LOC, '0'); } catch (e) {} try { KDSync.api('POST', '/v1/radar/leave', {}); } catch (e) {} people = []; paint(); } else { later(startReal, 50); } }
     root.classList.toggle('hid', hidden); if (hidden) closeList(); $('kdr-hide').classList.toggle('on', hidden); $('kdr-hide-t').textContent = hidden ? 'Hiện' : 'Ẩn'; if (hidden) closeSheet(); status();
   }
 
