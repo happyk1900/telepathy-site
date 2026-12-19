@@ -1,0 +1,11 @@
+{
+  "name": "K-DRIVE",
+  "short_name": "K-DRIVE",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#e7d6f5",
+  "theme_color": "#f1d9ee",
+  "icons": [
+    { "src": "./k-icon-sci.png", "sizes": "192x192 512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

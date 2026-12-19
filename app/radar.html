@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="shared/kd_web.js"></script>
+<meta charset="UTF-8">
+<script src="shared/kd_lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0822">
+<title>Đồng đội Vũ Trụ</title>
+<script>window.KD_LOCK = /[?&]lock=1/.test(location.search); window.KD_FILM = (location.search.match(/[?&]film=(normal|god)/) || [])[1] || ''; if (window.KD_LOCK) { document.documentElement.classList.add('kd-lock'); } else if (window.KD_FILM) document.documentElement.classList.add('kd-film', 'kdf-wait'); else { try { localStorage.setItem('kd_radar_visited', '1'); } catch (e) {} }</script>
+<link rel="stylesheet" href="shared/kd_fonts.css">
+<style>html,body{margin:0;height:100%;background:#0a0822;overflow:hidden}
+/* chế độ phim giới thiệu: chỉ giữ sân Radar, ẩn thanh trên, chữ giải thích, nút; chờ lệnh bắt đầu từ phim cha */
+html.kd-film .kdr-dock,html.kd-film .kdr-top,html.kd-film .kdr-status,html.kd-film .kdr-note,html.kd-film .kdr-mytrust,html.kd-film .kdr-hide{visibility:hidden!important}
+html.kd-film #kd-snd-choice{display:none!important}
+html.kdf-wait .kdr,html.kdf-wait .kdr *{animation-play-state:paused!important}</style>
+<script src="shared/kdrive_brain.js"></script>
+<script src="shared/kd_kichban.js"></script>
+<script src="shared/kd_icons.js"></script>
+<script>if(!window.KD_FILM)document.write('<script src="shared/kd_music.js"><\/script>')</script>
+<script src="shared/kdrive_mascots.js"></script>
+<script>if(!window.KD_FILM)document.write('<script src="shared/kd_sfx.js"><\/script>')</script>
+<script src="shared/kdrive_core.js"></script>
+<script src="shared/kd_companion.js"></script>
+<script src="shared/kd_radar_items.js"></script>
+<script src="shared/kd_world_art.js"></script>
+<script src="shared/kd_theme.js"></script>
+<script src="Test nhanh/assets_shop_items.js"></script>
+<script src="shared/kd_portal.js"></script>
+<script src="shared/kd_radar_chip.js"></script>
+<script src="shared/kd_tier_art.js"></script>
+<script src="shared/kd_confirm.js"></script>
+<script>if(!window.KDSync)document.write('<script src="shared/kd_sync.js"><\/script>')</script>
+<script src="shared/kd_tram_shop.js"></script>
+<script src="shared/kd_tri_ky.js"></script>
+<script src="shared/kd_gifts.js"></script>
+<script src="shared/kd_radar.js"></script>
+</head>
+<body>
+<!-- RADAR VŨ TRỤ: trang riêng, tách khỏi Trạm điều phối để Trạm không phải chạy hiệu ứng Radar. Toàn bộ giao diện do shared/kd_radar.js dựng. -->
+<script>
+  window.KD_RADAR_PAGE = true;
+  (function () {
+    if (!window.KD_FILM && !window.KD_LOCK) try { if (window.KDScenario && KDScenario.needIntro()) { location.replace('gioi_thieu_thiet_bi.html'); return; } } catch (e) {}
+    /* PHIM: radar.html?film=normal|god chạy trong khung của phim giới thiệu (shared/kd_radarfilm.js). Nhân vật hiện dần theo tia quét, tia quét chậm lại còn 4 giây một vòng. */
+    function filmGo() {
+      KDRadar.open();
+      var st = document.querySelector('.kdr-stage'); if (!st) return;
+      var sr = st.getBoundingClientRect(), cx = sr.left + sr.width / 2, cy = sr.top + sr.height / 2, R = sr.width / 2, god = window.KD_FILM === 'god';
+      var rings = [].slice.call(document.querySelectorAll('.kdr-ring')).map(function (e) { return e.getBoundingClientRect().width / 2; }), core = document.querySelector('.kdr-core'), cr = core ? core.getBoundingClientRect().width / 2 : R * .095;
+      var sw = document.querySelector('.kdr-sweep'); if (sw && !god) sw.style.animationDuration = '4s';
+      [].slice.call(document.querySelectorAll('.kdr-dot')).forEach(function (d) {
+        var r = d.getBoundingClientRect(), dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy, th = Math.atan2(dx, -dy), dist = Math.sqrt(dx * dx + dy * dy); if (th < 0) th += Math.PI * 2;
+        var ta = god ? .5 + Math.min(1, dist / (R * 1.05)) * 3.2 : .55 + th / (Math.PI * 2) * 4;
+        d.style.animationDelay = ta.toFixed(2) + 's'; var inn = d.querySelector('.kdr-dot-in'); if (inn) inn.style.setProperty('--d', ta.toFixed(2) + 's');
+      });
+      window.__kdrfStart = function () { document.documentElement.classList.remove('kdf-wait'); };
+      var outer = rings.length ? Math.max.apply(null, rings) : R * .8;
+      try { parent.postMessage({ kdrf: 'ready', film: window.KD_FILM, cx: cx, cy: cy, R: outer, core: cr }, '*'); } catch (e) {}
+    }
+    function go() { if (window.KD_FILM) { filmGo(); return; } KDRadar.open(); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+    window.addEventListener('pageshow', function (e) { if (e.persisted) go(); });
+  })();
+</script>
+<script src="shared/kd_cdbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* ===== kd_train_soft.css: màu dịu, nhẹ mắt cho hạt (Hỏa), ô và dãy nhớ (Thủy), mục tiêu (Phong) =====
+   Tông phấn: ít chói, bóng sáng mờ, vẫn phân biệt rõ bằng sắc độ và viền trắng mảnh.
+   html[data-kdt="dark"]  = 3 bài Tập luyện (nền tối)   ·   html[data-kdt="light"] = 3 bài Test nhanh */
+
+/* ---------- Hỏa Luân (Tập luyện) ---------- */
+html[data-kdt="dark"] .orb{border:2px solid rgba(255,255,255,.7)}
+html[data-kdt="dark"] .orb-fire{background:radial-gradient(circle at 36% 30%,#FFF6DE 0%,#FFD27F 52%,#F4A261 100%);box-shadow:0 0 16px rgba(255,200,120,.5),inset 0 -5px 9px rgba(244,162,97,.35)}
+html[data-kdt="dark"] .orb-ice{background:radial-gradient(circle at 36% 30%,#F4FDFF 0%,#BDEBF5 55%,#8FD3E6 100%);box-shadow:0 0 12px rgba(150,220,240,.35);opacity:.9}
+html[data-kdt="dark"] .orb-purple{background:radial-gradient(circle at 36% 30%,#F8F1FF 0%,#D4C3F6 55%,#B39BEA 100%);box-shadow:0 0 12px rgba(190,165,240,.35);opacity:.9}
+html[data-kdt="dark"] .orb-green{background:radial-gradient(circle at 36% 30%,#F2FFF7 0%,#BDEFD3 55%,#8FDDB8 100%);box-shadow:0 0 12px rgba(150,225,190,.35);opacity:.9}
+html[data-kdt="dark"] .orb-blue{background:radial-gradient(circle at 36% 30%,#F0F5FF 0%,#C2D6F7 55%,#98B9EE 100%);box-shadow:0 0 12px rgba(150,185,240,.35);opacity:.9}
+html[data-kdt="dark"] .stage1-energy-core{background:radial-gradient(circle at 38% 32%,#FFF9EA 0%,#FFDDA0 40%,#F7B07C 76%,#EE9580 100%)!important;box-shadow:0 0 26px rgba(255,195,125,.5),0 0 54px rgba(255,170,110,.3)!important;border:3px solid rgba(255,255,255,.75)}
+html[data-kdt="dark"] .burst-btn-diagonal{background:radial-gradient(circle at 38% 32%,#FFF9EA 0%,#FFDDA0 40%,#F7B07C 76%,#EE9580 100%)!important;box-shadow:0 0 22px rgba(255,195,125,.5)!important;border:2.5px solid rgba(255,255,255,.75)}
+html[data-kdt="dark"] .burst-tap-shockwave{border:3px solid rgba(255,226,170,.85)!important;box-shadow:0 0 16px rgba(255,195,125,.5)!important}
+html[data-kdt="dark"] .floating-cps{color:#FFE2A8!important;text-shadow:0 0 14px rgba(255,170,110,.55)!important}
+html[data-kdt="dark"] .ms-slow{color:#F6A3A3!important;text-shadow:0 0 8px rgba(246,163,163,.4)!important}
+
+/* ---------- Thủy Luân (Tập luyện): ô và dãy nhớ ---------- */
+html[data-kdt="dark"] .grid-cell{background:rgba(255,255,255,.14)!important;border:1.5px solid rgba(255,255,255,.4)!important;border-radius:14px!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+html[data-kdt="dark"] .grid-cell.active-glow{background:rgba(150,215,240,.88)!important;box-shadow:0 0 16px rgba(150,215,240,.5)!important;border-color:rgba(255,255,255,.9)!important}
+html[data-kdt="dark"] .grid-cell.correct{background:rgba(150,226,190,.9)!important;box-shadow:0 0 14px rgba(150,226,190,.45)!important;border-color:rgba(255,255,255,.9)!important}
+html[data-kdt="dark"] .grid-cell.wrong{background:rgba(244,160,160,.85)!important;box-shadow:0 0 12px rgba(244,160,160,.4)!important;border-color:rgba(255,255,255,.85)!important}
+html[data-kdt="dark"] .grid-cell.reveal-hint{background:rgba(255,218,150,.75)!important;box-shadow:0 0 14px rgba(255,218,150,.45)!important}
+
+/* ---------- Phong Luân (Tập luyện) ---------- */
+html[data-kdt="dark"] .t-track-mode{background:radial-gradient(circle at 36% 30%,#FFFFFF 30%,#E6F5FD 72%,#C4E4F4 100%)!important;border:2px solid #A9D8EE!important;box-shadow:0 0 18px rgba(165,215,240,.55)!important}
+html[data-kdt="dark"] .t-track-mode.hovered{border-color:#9BE0C0!important;box-shadow:0 0 22px rgba(155,224,192,.6)!important;background:radial-gradient(circle at 36% 30%,#FFFFFF 30%,#E9FBF2 72%,#C6EFD9 100%)!important}
+html[data-kdt="dark"] .style-slash{background:radial-gradient(circle at 36% 30%,#FFFFFF 30%,#FDEAF0 72%,#F8CFDB 100%)!important;border:2.5px solid #F4B6C6!important;box-shadow:0 0 20px rgba(244,182,198,.55)!important}
+html[data-kdt="dark"] #custom-cursor{border:2px solid rgba(255,255,255,.9)!important;box-shadow:0 0 10px rgba(255,255,255,.45)!important}
+html[data-kdt="dark"] .flashbang-red{background:rgba(255,170,170,.22)!important}
+html[data-kdt="dark"] #warning-progress{background:#F4B6C6!important}
+
+/* ---------- Test nhanh (nền sáng) ---------- */
+html[data-kdt="light"] .orb-node.target-fire{background:radial-gradient(circle at 36% 30%,#FFF6DE 0%,#FFD9A0 45%,#F4A261 100%)!important;box-shadow:0 0 18px rgba(244,162,97,.45)!important;border:2px solid #fff!important}
+html[data-kdt="light"] .orb-node.noise-ice{background:radial-gradient(circle at 36% 30%,#F4FDFF 0%,#BDEBF5 62%,#8FD3E6 100%)!important;opacity:.92}
+html[data-kdt="light"] .orb-node.noise-purple{background:radial-gradient(circle at 36% 30%,#F8F1FF 0%,#D4C3F6 62%,#B39BEA 100%)!important;opacity:.92}
+html[data-kdt="light"] .mini-orb-preview.fire{background:radial-gradient(circle at 36% 30%,#FFF6DE 0%,#FFD9A0 45%,#F4A261 100%)!important;box-shadow:0 0 12px rgba(244,162,97,.4)!important}
+html[data-kdt="light"] .mini-orb-preview.ice{background:radial-gradient(circle at 36% 30%,#F4FDFF 0%,#BDEBF5 70%,#8FD3E6 100%)!important}
+html[data-kdt="light"] .mini-orb-preview.purple{background:radial-gradient(circle at 36% 30%,#F8F1FF 0%,#D4C3F6 70%,#B39BEA 100%)!important}
+html[data-kdt="light"] .burst-center-circle{background:radial-gradient(circle at 38% 32%,#FFF9EA 0%,#FFDDA0 42%,#F7B07C 78%,#EE9580 100%)!important;box-shadow:0 0 28px rgba(247,176,124,.5)!important}
+html[data-kdt="light"] .wind-target-orb{background:radial-gradient(circle at 36% 30%,#FFFFFF 28%,#E3F4FC 70%,#B7DDF0 100%)!important;border:2px solid #fff!important;box-shadow:0 0 16px rgba(150,210,235,.5),inset 0 0 10px rgba(255,255,255,.8)!important}
+html[data-kdt="light"] .wind-target-orb.locked-on{border-color:#9BE0C0!important;box-shadow:0 0 22px rgba(155,224,192,.65),inset 0 0 12px rgba(255,255,255,.9)!important}
+html[data-kdt="light"] .wind-target-orb.locked-tier4{border-color:#F6CE8A!important;box-shadow:0 0 24px rgba(246,206,138,.7),inset 0 0 14px rgba(255,255,255,.95)!important}
+html[data-kdt="light"] #warning-progress-fill{background:linear-gradient(90deg,#F6CE8A,#F4A3A3)!important}

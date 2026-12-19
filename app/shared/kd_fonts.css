@@ -1,0 +1,13 @@
+/* ===== kd_fonts.css: phông chữ đóng gói sẵn trong app, không tải từ Google Fonts =====
+   File chữ đặt trong assets/fonts/ (xem README.txt ở đó). Thiếu file nào thì app tự dùng chữ hệ thống thay thế, không báo lỗi. */
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Regular.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Medium.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url('../assets/fonts/BeVietnamPro-SemiBold.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Bold.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url('../assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype')}
+@font-face{font-family:'KDFraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/Fraunces-Variable.ttf') format('truetype')}
+@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/ShareTechMono-Regular.ttf') format('truetype')}
+
+/* Tiêu đề dùng Be Vietnam Pro ExtraBold (tên họ chữ cũ Playfair và Fraunces giữ nguyên để không phải sửa từng chỗ) */

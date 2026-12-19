@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="shared/kd_web.js"></script>
+    <meta charset="UTF-8">
+<script src="shared/kd_lang.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#e9d8f5">
+    <title>K-DRIVE Health // Tập Luyện Riêng</title>
+
+<link rel="stylesheet" href="shared/kd_fonts.css">
+
+    <style>
+        :root {
+            --ink-deep: #2a1d45;
+            --ink-soft: #5c4b7d;
+            --accent-purple: #4c3688;
+            --card-glass: rgba(255, 255, 255, 0.84);
+            --border-soft: rgba(255, 255, 255, 0.9);
+            --badge-red: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--ink-deep);
+            background: linear-gradient(180deg, #e7d6f5 0%, #f1d9ee 42%, #f8dce2 68%, #c7b6e4 100%);
+        }
+
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            height: 100%;
+            height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            padding: max(14px, env(safe-area-inset-top)) 18px max(16px, env(safe-area-inset-bottom)) 18px;
+        }
+
+        .top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        /* nút Lùi và Loa: dùng hình khối nổi như trong game */
+        .top-bar .icon-btn { width:46px; height:46px; border:0; border-radius:0; background:url(assets/ui/mg/p-lui.webp) center/contain no-repeat; font-size:0; color:transparent; filter:drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+        #kd-mu { width:46px!important; height:46px!important; border:0!important; border-radius:0!important; background:url(assets/ui/mg/p-loa.webp) center/contain no-repeat!important; box-shadow:none!important; -webkit-backdrop-filter:none!important; backdrop-filter:none!important; filter:drop-shadow(0 3px 5px rgba(0,0,0,.35)); font-size:0!important; }
+        #kd-mu svg { display:none!important; }
+        #kd-mu.off { filter:grayscale(1) opacity(.75) drop-shadow(0 3px 5px rgba(0,0,0,.35)); }
+        #kd-mu.off::after { content:''; position:absolute; left:50%; top:50%; width:34px; height:4px; border-radius:3px; background:#fff; box-shadow:0 0 0 1.5px rgba(60,40,90,.55); transform:translate(-50%,-50%) rotate(-45deg); }
+        .icon-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-soft);
+            background: var(--card-glass);
+            color: var(--ink-deep);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .serif-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 800;
+            color: var(--ink-deep);
+            margin-bottom: 6px;
+        }
+        .sub-desc {
+            font-size: 13.5px;
+            color: var(--ink-soft);
+            margin-bottom: 18px;
+            line-height: 1.45;
+        }
+
+        .drill-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .drill-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 20px;
+            border: 1.5px solid var(--border-soft);
+            background: var(--card-glass);
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 0 8px 20px rgba(76, 54, 136, 0.08);
+            transition: transform 0.15s ease;
+        }
+        .drill-card:active { transform: scale(0.97); }
+        .drill-title { font-size: 15.5px; font-weight: 800; color: var(--ink-deep); }
+        .drill-meta { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+
+        .drill-right { display: flex; align-items: center; gap: 10px; }
+        .pending-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--badge-red);
+            box-shadow: 0 0 10px rgba(239, 68, 68, 0.55);
+        }
+        .done-tag {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(220, 252, 231, 0.9);
+            color: #15803d;
+        }
+        .chevron { font-size: 18px; font-weight: 700; color: var(--ink-soft); }
+        .prog-row { display:flex; justify-content:space-between; align-items:center; gap:10px; margin:0 0 10px; }
+        .wal-chip { display:flex; align-items:center; gap:6px; border:0; border-radius:999px; padding:7px 12px; background:#fff; color:#d92b2b; font-weight:800; font-size:14px; font-family:inherit; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+        .wal-chip i { width:18px; height:18px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#ff9a9a,#d92b2b); display:inline-block; }
+        .wal-chip em { font-style:normal; color:#8a7aa8; font-size:12px; }
+        .wal-pop { margin:-4px 0 12px; background:#fff; color:#2a1c4a; border-radius:18px; padding:14px 16px; box-shadow:0 8px 24px rgba(0,0,0,.25); }
+        .wal-pop h4 { margin:0 0 8px; font-size:15px; }
+        .wal-pop .l { display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:6px 0; border-bottom:1px solid #eee; } .wal-pop .l b { white-space:nowrap; flex:none; } .wal-pop .t > span:last-child { white-space:nowrap; }
+        .wal-pop .t { display:flex; justify-content:space-between; font-weight:800; font-size:16px; padding-top:9px; }
+        .wal-pop small { display:block; color:#8a7aa8; font-size:11px; margin-top:6px; }
+        .wal-pop .b, .wal-chip .b { color:#2a7de1; font-weight:800; } .wal-pop .r, .wal-chip .r { color:#d92b2b; font-weight:800; } .wal-pop .g, .wal-chip .g { color:#b8860b; font-weight:800; } .wal-chip [role=img], .wal-pop [role=img] { color:#2a1c4a; }
+        /* ===== hộp việc nhà: kính viền tím, nổi khối, tự đổi sáng/tối theo giờ (html[data-ondark]) ===== */
+        .drill-list{gap:14px}
+        .drill-card{position:relative;overflow:hidden;padding:15px 14px 15px 16px;border-radius:22px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .08s,box-shadow .08s}
+        .drill-card::before{content:"";position:absolute;left:0;right:0;top:0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0));pointer-events:none}
+        .drill-card::after{content:"";position:absolute;left:0;top:14%;bottom:14%;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(180deg,#ffd34d,#f29a0c);box-shadow:0 0 10px rgba(255,190,50,.7)}
+        .drill-card:active{transform:translateY(4px)}
+        .drill-title{font-size:16px;letter-spacing:.005em}
+        .drill-meta{font-size:11.5px}
+        .pending-dot{width:14px;height:14px;background:radial-gradient(circle at 35% 30%,#ff9a9a,#e02b2b);box-shadow:0 0 0 3px rgba(255,80,80,.22),0 0 12px rgba(255,70,70,.7)}
+        .chevron{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-size:17px;line-height:1;color:#3a2000!important;background:linear-gradient(180deg,#fff3b0,#ffc83a 55%,#f29a0c);box-shadow:0 3px 0 #a85d05,inset 0 1px 0 rgba(255,255,255,.7)}
+        html[data-ondark="1"] .drill-card{background:rgba(26,16,66,.66);border:1.5px solid rgba(176,150,255,.6);box-shadow:0 5px 0 rgba(12,6,38,.7),0 12px 24px rgba(8,4,34,.4),inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 22px rgba(120,90,255,.16)}
+        html[data-ondark="1"] .drill-title{color:#fff}
+        html[data-ondark="1"] .drill-meta{color:#c9bff0}
+        html[data-ondark="0"] .drill-card{background:rgba(255,255,255,.80);border:1.5px solid rgba(150,120,225,.5);box-shadow:0 5px 0 #b9a6dd,0 12px 22px rgba(76,54,136,.2),inset 0 1px 0 #fff}
+        html[data-ondark="0"] .drill-title{color:#2a1d45}
+        html[data-ondark="0"] .drill-meta{color:#5c4b7d}
+        html[data-ondark="0"] #chore-progress { color: #2a1d45; text-shadow: 0 1px 8px rgba(255,255,255,.7); }
+        .drill-card .ct{width:42px;height:42px;flex:none;margin-right:10px;filter:drop-shadow(0 3px 4px rgba(20,10,60,.35))}
+        .drill-card .ctx{flex:1;min-width:0;text-align:left}
+        [hidden] { display: none !important; }
+    </style>
+<script src="shared/kd_sandbox.js"></script>
+<script src="shared/kd_chores_data.js"></script><script src="shared/kd_neon.js"></script>
+<script src="shared/kdrive_core.js"></script>
+<script src="shared/kd_worldbg.js"></script><script src="shared/kd_weather.js"></script>
+</head>
+<body>
+    <div class="app-shell">
+        <div class="top-bar">
+            <button type="button" class="icon-btn" onclick="kdGo('tram_dieu_phoi.html')">‹</button>
+        </div>
+
+        <h1 class="serif-heading" id="room-title">Tập luyện riêng</h1>
+
+        <div class="prog-row"><p class="sub-desc" id="chore-progress" style="font-weight:700;margin:0">Hôm nay: 0/6 việc</p></div>
+        <div class="drill-list" id="drill-list"></div>
+        <button type="button" class="drill-card" id="btn-sleep" hidden onclick="kdGo('tram_dieu_phoi.html')" style="justify-content:center;margin-top:14px"><div class="drill-title">Xong việc, tắt đèn đi ngủ</div></button>
+    </div>
+
+    <script src="shared/kd_sfx.js"></script>
+    <script src="shared/kd_tiles.js"></script><script src="shared/kd_confirm.js"></script>
+    <script src="shared/train_common.js"></script>
+    <script>
+        /* bấm nút: có tiếng "póc" rồi mới chuyển trang (chờ chút để tiếng kịp vang) */
+        function kdGo(u) { try { KDSfx.play('tap'); } catch (e) {} setTimeout(function () { window.location.href = u; }, 140); }
+        /* chạm vào bài tập thì hỏi lại trước khi bắt đầu */
+        function kdStart(u, name) {
+            if (!window.KDConfirm) { kdGo(u); return; }
+            KDConfirm.ask({ title: 'Bắt đầu ' + name + '?', body: '<p>Vào là làm việc nhà ngay, xong nhận Coin.</p>', ok: 'Bắt đầu làm', cancel: 'Chưa', onOk: function () { kdGo(u); } });
+        }
+
+        /* loại việc -> trang bài; id lẻ/chẵn trong từng loại -> bài 1 / bài 2 của trang đó */
+        const TYPE_PAGE = { memory: ['thuyluan.html', 'thuy_luan'], reflex: ['hoaluan.html', 'hoa_luan'], judgment: ['phongluan.html', 'phong_luan'] };
+        function currentCompanionId() {
+            try { return localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || (window.KD && KD.data && KD.data.active_mascot) || 'hero'; } catch (e) { return 'hero'; }
+        }
+        function choreSet() { return KDChoreData.chores(currentCompanionId()); }
+        function choreInfo(t) {
+            const pg = TYPE_PAGE[t.type], bai = (t.id % 2 === 1) ? 1 : 2;
+            return { url: pg[0] + '?c=' + t.id + (bai === 2 ? '&bai=2' : '') + '&t=' + encodeURIComponent(t.name), key: pg[1], bai: bai };
+        }
+        function esc(x) { return String(x).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+        /* chỉ số đo được của việc nhà hôm nay (không hiện điểm) */
+        function choreMetric(i) {
+            try { const k = 'chore_' + i.key + '_' + i.bai + '_m', t = TrainStore.get(k), d = TrainStore.get(k + '_d'); if (t && (d === TrainStore.today() || d === TrainStore.day())) return t; } catch (e) {}
+            return 'đã xong';
+        }
+        /* việc nhà nào làm đủ 3 lần trong ngày thì mai mới làm tiếp */
+        function choreFullNotice() { try { if (window.KDConfirm) KDConfirm.ask({ title: 'Đã đủ 3 lần hôm nay', body: 'Việc này mai làm tiếp nhé. Hôm nay mình nghỉ tay thôi.', icon: 'bed', tone: 'violet', hideNo: true, ok: 'Đã hiểu' }); } catch (e) {} }
+        function renderChores() {
+            const c = choreSet(), list = document.getElementById('drill-list');
+            try { sessionStorage.setItem('kd_chore_names', JSON.stringify(c.tasks.map(t => t.name))); } catch (e) {}
+            { const rt = document.getElementById('room-title'); if (window.KDNeon) KDNeon.sign(rt, c.room, 'home', currentCompanionId(), true); else rt.textContent = c.room; }
+            let done = 0;
+            list.innerHTML = c.tasks.map(t => {
+                const i = choreInfo(t), sc = TrainStore.bai(i.key, i.bai), ok = sc > 0, tries = TrainStore.choreTries ? TrainStore.choreTries(i.key, i.bai) : 0, full = tries >= (TrainStore.choreMax || 3);
+                if (ok) done++;
+                return '<button type="button" class="drill-card" data-url="' + esc(i.url) + '" data-name="' + esc(t.name) + '"' + (full ? ' data-full="1"' : '') + '>'
+                    + '<img class="ct" alt="" src="assets/ui/mg/p-' + ({memory:'thuy',reflex:'hoa',judgment:'phong'})[t.type] + '.webp"><div class="ctx"><div class="drill-title">' + esc(t.name) + '</div><div class="drill-meta">' + (ok ? 'Hôm nay: ' + choreMetric(i) + (tries ? ' · ' + tries + '/' + (TrainStore.choreMax || 3) + ' lần' : '') : 'Hôm nay: chưa làm') + '</div></div>'
+                    + '<div class="drill-right">' + (ok ? '<span class="done-tag">Xong</span>' : '<span class="pending-dot" title="Hôm nay bạn chưa làm việc này"></span>') + '<span class="chevron">›</span></div></button>';
+            }).join('');
+            list.querySelectorAll('.drill-card').forEach(b => b.addEventListener('click', () => { if (b.dataset.full) { choreFullNotice(); return; } kdGo(b.dataset.url); }));
+            document.getElementById('chore-progress').textContent = 'Hôm nay: ' + done + '/6 việc';
+            window.__choreDone = done;
+            document.getElementById('btn-sleep').hidden = done < 6;
+        }
+        window.addEventListener('DOMContentLoaded', renderChores);
+        window.addEventListener('pageshow', renderChores);
+
+        /* Ví hôm nay: tổng Coin kiếm trong ngày theo nguồn (đỏ = nhiệm vụ, vàng = phần cộng thêm nhờ gói) */
+        const WAL_ROWS = [['luong', (['school', 'uni'].indexOf(localStorage.getItem('kdrive_workplace')) >= 0 ? 'Điểm học tập' : 'Lương làm việc') + ' (chốt thành tích làm việc)'], ['chore', 'Việc nhà buổi tối'], ['do', 'Đo chỉ số'], ['care', 'Chăm sóc bản thân & bạn đồng hành'], ['kyluc', 'Phá kỷ lục'], ['thuong', 'Thưởng thêm (chuỗi ngày, xong đủ, bài đầu tiên...)']];
+        function isDoneToday(baseKey) {
+            return TrainStore.scoreToday(baseKey) > 0;
+        }
+
+
+    </script>
+<script src="shared/kd_icons.js"></script>
+<script src="shared/kd_music.js" data-ui="1"></script>
+<script src="shared/kd_voidfx.js"></script>
+<script src="shared/kd_cdbox.js"></script>
+</body>
+</html>

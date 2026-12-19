@@ -1,0 +1,1559 @@
+        :root {
+            --ink-deep: #2a1d45;
+            --ink-soft: #5c4b7d;
+            --ink-muted: #7e6e9e;
+            --accent-purple: #4c3688;
+            --accent-purple-dark: #38256b;
+            --card-glass: rgba(255, 255, 255, 0.8);
+            --card-glass-strong: rgba(255, 255, 255, 0.92);
+            --border-soft: rgba(255, 255, 255, 0.88);
+            --badge-red: #ef4444;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            color: var(--ink-deep);
+            background: linear-gradient(180deg, #e7d6f5 0%, #f1d9ee 42%, #f8dce2 68%, #c7b6e4 100%);
+        }
+
+        .pastel-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .cloud {
+            position: absolute;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.45);
+            filter: blur(2px);
+        }
+        .cloud-1 { width: 140px; height: 34px; top: 18%; left: -24px; }
+        .cloud-2 { width: 160px; height: 36px; top: 34%; right: -30px; opacity: 0.65; }
+        .mountain-layer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 32vh;
+            background:
+                radial-gradient(ellipse 85% 55% at 20% 100%, rgba(141, 120, 189, 0.52) 0%, transparent 72%),
+                radial-gradient(ellipse 90% 60% at 85% 100%, rgba(121, 98, 173, 0.48) 0%, transparent 72%);
+        }
+
+        .kd-has-scene .pastel-backdrop { display: none; }
+        /* Chữ nằm trực tiếp trên nền phong cảnh: đổi sang màu sáng khi nền tối (chiều, tối) */
+        html[data-ondark="1"] .btn-text-back,
+        html[data-ondark="1"] .serif-heading,
+        html[data-ondark="1"] .sub-desc,
+        html[data-ondark="1"] .disclaimer-note { color: #ffffff; text-shadow: 0 1px 3px rgba(40, 15, 70, 0.65), 0 2px 14px rgba(30, 20, 70, 0.5); }
+        html[data-ondark="1"] .glass-card { background: rgba(255, 255, 255, 0.88); }
+        .dev-steps { margin: 8px 0 0 18px; padding: 0; display: grid; gap: 4px; }
+        .app-shell {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            max-width: 440px;
+            height: 100%;
+            height: 100dvh;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .view-screen {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+            padding: max(14px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom)) 18px;
+            animation: viewFadeIn 0.35s ease;
+        }
+        .view-screen.active { display: flex; }
+        @keyframes viewFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* MÀN HÌNH 1 & 2: DỮ LIỆU CƠ THỂ & MỤC TIÊU */
+        .sub-nav { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; min-height: 34px; }
+        .btn-text-back { background: none; border: none; color: var(--ink-soft); font-family: 'Be Vietnam Pro', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; padding: 4px 2px; }
+        .btn-text-back:active { opacity: 0.6; }
+
+        .serif-heading { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 800; line-height: 1.15; color: var(--ink-deep); margin-bottom: 10px; }
+        .sub-desc { font-size: 14.5px; line-height: 1.5; color: var(--ink-soft); margin-bottom: 20px; }
+
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid var(--border-soft);
+            border-radius: 24px;
+            padding: 8px 18px;
+            box-shadow: 0 12px 30px rgba(76, 54, 136, 0.1);
+            margin-bottom: 18px;
+        }
+
+        .input-row, .metric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(92, 75, 125, 0.12);
+        }
+        .input-row:last-child, .metric-row:last-child { border-bottom: none; }
+        .input-label { font-size: 14.5px; font-weight: 600; color: var(--ink-deep); }
+        .input-hint { display: block; font-size: 11px; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+        .metric-name { font-size: 14.5px; font-weight: 500; color: var(--ink-deep); }
+        .metric-val-wrap { display: flex; align-items: baseline; gap: 4px; }
+        .metric-val { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--ink-deep); }
+        .metric-unit { font-size: 12.5px; font-weight: 500; color: var(--ink-soft); }
+
+        .pastel-input {
+            width: 126px;
+            padding: 9px 12px;
+            border-radius: 14px;
+            border: 1.5px solid rgba(92, 75, 125, 0.22);
+            background: rgba(255, 255, 255, 0.78);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--ink-deep);
+            text-align: right;
+            outline: none;
+            user-select: text;
+        }
+        .pastel-input:focus {
+            border-color: var(--accent-purple);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(76, 54, 136, 0.14);
+        }
+
+        .disclaimer-note { font-size: 12.5px; line-height: 1.45; color: var(--ink-soft); margin-bottom: 16px; padding: 0 4px; }
+
+        .btn-primary-pill {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 999px;
+            border: none;
+            background: var(--accent-purple);
+            color: #ffffff;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(76, 54, 136, 0.28);
+            transition: transform 0.16s ease, background 0.16s ease;
+        }
+        .btn-primary-pill:active { transform: scale(0.97); background: var(--accent-purple-dark); }
+
+        .btn-secondary-pill {
+            width: 100%;
+            padding: 12px 18px;
+            margin-top: 10px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(76, 54, 136, 0.35);
+            background: rgba(255, 255, 255, 0.72);
+            color: var(--accent-purple);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .btn-secondary-pill:active { transform: scale(0.97); }
+
+        .view-scroll { flex: 1; overflow-y: auto; padding-bottom: 12px; }
+        .view-scroll::-webkit-scrollbar { display: none; }
+
+        /* MÀN HÌNH CHÍNH: TRẠM ĐIỀU PHỐI */
+        .hub-top-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .icon-circle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1.5px solid var(--border-soft);
+            background: var(--card-glass);
+            color: var(--ink-deep);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 12px rgba(76, 54, 136, 0.08);
+            flex-shrink: 0;
+        }
+        .icon-circle-btn:active { transform: scale(0.92); }
+        .icon-circle-btn .kdi { font-size: 23px; }
+        .pg-ico { display: inline-flex; font-size: 22px; }
+        .sat .sat-ico { display: block; font-size: 0; line-height: 0; }
+        .mod-icon .kdi { font-size: 27px; }
+        .mod-icon.jewel, .module-card.featured .mod-icon.jewel { width: 50px; height: 50px; background: none; border-radius: 0; }
+        .module-card.featured .mod-icon .kdi { --kdi-a: #ffd54a; }
+        .comp-opt .co-lock svg.kdi, .comp-shop svg.kdi { width: 14px; height: 14px; display: inline-block; vertical-align: -.2em; }
+
+        .btn-profile-goal {
+            flex: 1;
+            height: 38px;
+            padding: 0 12px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(76, 54, 136, 0.22);
+            background: var(--card-glass-strong);
+            color: var(--accent-purple);
+            font-family: 'Be Vietnam Pro', sans-serif;
+            font-size: 12.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(76, 54, 136, 0.1);
+        }
+        .btn-profile-goal:active { transform: scale(0.95); }
+
+        .top-right-group {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .audio-wrap { position: relative; }
+        .volume-popover {
+            position: absolute;
+            top: 92px;
+            right: 0;
+            width: 145px;
+            padding: 10px 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1.5px solid rgba(76, 54, 136, 0.2);
+            box-shadow: 0 10px 25px rgba(42, 29, 69, 0.18);
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            z-index: 100;
+        }
+        .volume-popover.active { display: flex; }
+        .mode-btn { position: absolute; top: 46px; right: 0; font-size: 15px; font-weight: 800; }
+        .mode-btn b { width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: #20143d; font-size: 13px; }
+        .mode-popover { top: 92px; width: 190px; z-index: 101; }
+        .mode-popover button { display: flex; align-items: center; gap: 8px; text-align: left; padding: 7px 8px; border-radius: 10px; border: 1.5px solid transparent; background: transparent; font: inherit; font-size: 12.5px; color: var(--ink-deep); cursor: pointer; }
+        .mode-popover button.on { border-color: rgba(76,54,136,.35); background: rgba(124,92,224,.1); font-weight: 700; }
+        .mode-popover button i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; color: #20143d; flex-shrink: 0; }
+        .day-switch { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 4px; }
+        .day-switch:empty { display: none; }
+        .day-switch button { text-align: left; padding: 10px 14px; border-radius: 14px; border: 1.5px solid var(--border-soft); background: var(--card-glass); color: var(--ink-deep); font: 700 13px/1.35 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .day-switch button small { display: block; font-weight: 500; color: var(--ink-soft); font-size: 11.5px; margin-top: 2px; }
+        .day-switch button.on { background: rgba(246,173,59,.2); border-color: rgba(246,173,59,.75); color: #7a4a00; }
+        .volume-popover span { font-size: 11px; font-weight: 700; color: var(--ink-soft); text-align: center; }
+        .volume-popover input { width: 100%; accent-color: var(--accent-purple); }
+
+        /* NỬA TRÊN: QUẢ CẦU KẾT NỐI VỚI AI + CHẤM ĐỎ THÔNG BÁO */
+        .hub-upper-zone {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            padding: 8px 0;
+        }
+
+        .orb-wrapper {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sync-orb {
+            width: 162px;
+            height: 162px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.82);
+            background: radial-gradient(circle at 35% 30%, #fff4d2 0%, #ffd59e 48%, #f8b499 100%);
+            box-shadow:
+                0 0 40px rgba(255, 198, 140, 0.65),
+                0 16px 32px rgba(76, 54, 136, 0.14),
+                inset 0 0 20px rgba(255, 255, 255, 0.65);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px;
+            cursor: pointer;
+            animation: orbBreathe 4s ease-in-out infinite;
+            transition: transform 0.2s ease, box-shadow 0.25s ease;
+        }
+        .sync-orb:active { transform: scale(0.94); }
+        .sync-orb.scanning { animation: orbScan 0.7s ease-in-out infinite; }
+        .sync-orb.connected {
+            background: radial-gradient(circle at 35% 30%, #eafff2 0%, #b7f5d2 52%, #7ee2b8 100%);
+            box-shadow:
+                0 0 40px rgba(110, 231, 183, 0.65),
+                0 14px 28px rgba(21, 128, 61, 0.16),
+                inset 0 0 18px rgba(255, 255, 255, 0.7);
+        }
+        @keyframes orbBreathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        @keyframes orbScan {
+            0%, 100% { transform: scale(0.96); box-shadow: 0 0 20px rgba(76, 54, 136, 0.35); }
+            50% { transform: scale(1.07); box-shadow: 0 0 44px rgba(76, 54, 136, 0.55); }
+        }
+        .orb-title { font-size: 15.5px; font-weight: 800; color: var(--ink-deep); line-height: 1.3; }
+        .orb-sub { font-size: 11.5px; font-weight: 500; color: var(--ink-soft); margin-top: 5px; line-height: 1.3; }
+
+        /* CHẤM ĐỎ THÔNG BÁO NHIỆM VỤ GIỐNG ĐIỆN THOẠI */
+        .orb-notify-badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            min-width: 34px;
+            height: 34px;
+            padding: 0 8px;
+            border-radius: 999px;
+            border: 2.5px solid #ffffff;
+            background: var(--badge-red);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 800;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(239, 68, 68, 0.45);
+            z-index: 10;
+            animation: badgePop 1.8s ease-in-out infinite;
+        }
+        .orb-notify-badge.visible { display: flex; }
+        /* QUẢ CẦU KHẨN: còn mục check-in chưa ghi -> viền điện xẹt đổi màu cam/xanh, chữ chuyển ánh vàng cam, chấm đỏ có vòng lan */
+        .sync-orb.urgent { position: relative; }
+        .sync-orb.urgent::before, .sync-orb.urgent::after {
+            content: ''; position: absolute; border-radius: 50%; pointer-events: none; z-index: 0;
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 3px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 3px));
+        }
+        .sync-orb.urgent::before { inset: -8px; background: conic-gradient(from 0deg, transparent 0 40%, #ffb21f 58%, #fff 68%, #ff4d00 80%, transparent 94%);
+            filter: drop-shadow(0 0 6px rgba(255,170,0,.9)); animation: zapSpin 2.1s linear infinite, zapFlick 1.3s steps(1) infinite; }
+        .sync-orb.urgent::after { inset: -13px; background: conic-gradient(from 180deg, transparent 0 58%, #6feaff 70%, #fff 76%, #b86bff 85%, transparent 96%);
+            filter: drop-shadow(0 0 6px rgba(120,220,255,.9)); animation: zapSpin 3s linear infinite reverse, zapFlick 1.9s steps(1) infinite .4s; }
+        @keyframes zapSpin { to { transform: rotate(360deg); } }
+        @keyframes zapFlick { 0%, 100% { opacity: 1; } 18% { opacity: .35; } 24% { opacity: 1; } 55% { opacity: .6; } 61% { opacity: 1; } 83% { opacity: .45; } 88% { opacity: 1; } }
+        .sync-orb.urgent .orb-title::before { content: ''; display: inline-block; width: 15px; height: 17px; margin-right: 5px; vertical-align: -3px;
+            background: linear-gradient(180deg, #ffd54a, #ff7a00); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 1 4 13.5h6.2L9 23l10.5-13.2h-6.4z'/%3E%3C/svg%3E") center/contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 1 4 13.5h6.2L9 23l10.5-13.2h-6.4z'/%3E%3C/svg%3E") center/contain no-repeat; animation: zapFlick 1.3s steps(1) infinite; }
+        .sync-orb.urgent .orb-sub { font-weight: 800; background: linear-gradient(90deg, #7c2d12, #c2410c 35%, #9a3412 65%, #7c2d12); background-size: 220% 100%;
+            -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; animation: zapText 2.4s linear infinite; }
+        @keyframes zapText { to { background-position: -220% 0; } }
+        .orb-notify-badge.hot::after { content: ''; position: absolute; inset: -6px; border-radius: 999px; border: 2px solid rgba(239,68,68,.75); pointer-events: none; animation: badgePing 1.5s ease-out infinite; }
+        @keyframes badgePing { 0% { transform: scale(.85); opacity: .9; } 100% { transform: scale(1.5); opacity: 0; } }
+        @media (prefers-reduced-motion: reduce) { .sync-orb.urgent::before, .sync-orb.urgent::after, .sync-orb.urgent .orb-sub, .sync-orb.urgent .orb-title::before, .orb-notify-badge.hot::after { animation: none; } }
+
+        .orb-notify-badge:active { transform: scale(0.9); }
+        @keyframes badgePop {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+
+        /* VỆ TINH ĐỒNG HỒ & CÂN BAY LƠ LỬNG QUANH QUẢ CẦU */
+        .orb-wrapper { width: 100%; max-width: 340px; }
+        .orb-wrapper .orb-notify-badge { right: calc(50% - 81px - 8px); top: -8px; }
+        .sat {
+            position: absolute; top: 50%; width: 62px; height: 62px; margin-top: -31px;
+            border-radius: 50%; border: 0; background: none;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            font-size: 24px; cursor: pointer; padding: 0; color: var(--ink-deep);
+            animation: satFloat 3.6s ease-in-out infinite;
+            transition: opacity .3s;
+        }
+        .sat small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; white-space: nowrap; font-size: 11px; font-weight: 800; color: #fff; padding: 3px 9px; border-radius: 999px; background: rgba(38,20,88,.78); box-shadow: 0 2px 8px rgba(30,12,70,.35); text-shadow: none; }
+        .sat.left { left: 2px; }
+        .sat.right { right: 2px; animation-delay: -1.8s; }
+        .sat .sat-dot {
+            position: absolute; top: -7px; right: -5px; width: 26px; height: 26px; border-radius: 50%;
+            background: #e5393b; color: #fff; font: 800 16px/22px 'Be Vietnam Pro', system-ui, sans-serif; text-align: center;
+            border: 2px solid #fff; box-shadow: 0 4px 10px rgba(229,57,59,.5);
+        }
+        .sat[hidden] { display: none; }
+        .sat.absorbing { animation: none; pointer-events: none; }
+        .sat.left.absorbing { animation: absorbL .95s cubic-bezier(.5,0,.8,.4) forwards; }
+        .sat.right.absorbing { animation: absorbR .95s cubic-bezier(.5,0,.8,.4) forwards; }
+        @keyframes satFloat { 0%,100% { transform: translateY(-6px); } 50% { transform: translateY(6px); } }
+        @keyframes absorbL { to { transform: translateX(96px) scale(.1); opacity: 0; } }
+        @keyframes absorbR { to { transform: translateX(-96px) scale(.1); opacity: 0; } }
+        /* QUẢ CẦU NÓI CHUYỆN + CHẾ ĐỘ PHÁT SÁNG */
+        .sync-orb { position: relative; z-index: 1; }
+        .sync-orb.connected .orb-sub { min-height: 46px; }
+        .orb-sub.typing::after { content: '\258D'; margin-left: 1px; opacity: .55; animation: orbCaret .7s steps(2) infinite; }
+        @keyframes orbCaret { 50% { opacity: 0; } }
+        .sync-orb.connected::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none; background: conic-gradient(from 0deg, rgba(126,226,184,0) 0%, rgba(126,226,184,.95) 22%, rgba(126,226,184,0) 46%); -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%); mask: radial-gradient(circle, transparent 66%, #000 68%); animation: ledZ 3.4s linear infinite; }
+        .sync-orb.scanning::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; pointer-events: none; background: conic-gradient(from 0deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.9) 20%, rgba(255,255,255,0) 44%); -webkit-mask: radial-gradient(circle, transparent 66%, #000 68%); mask: radial-gradient(circle, transparent 66%, #000 68%); animation: ledZ 1s linear infinite; }
+        @keyframes ledZ { to { transform: rotate(360deg); } }
+        .sync-orb.kdo::after { display: none; }
+        .sync-orb.led { background: radial-gradient(circle at 35% 28%, #9b7bff 0%, #4a2fa3 40%, #170d45 100%); border-color: rgba(200,180,255,.75); box-shadow: 0 0 46px rgba(150,110,255,.8), 0 0 90px rgba(255,90,200,.35), inset 0 0 28px rgba(200,180,255,.55); animation: ledBeat 1.5s ease-in-out infinite, ledGlow 7s linear infinite; }
+        .sync-orb.led::after { background: conic-gradient(from 0deg, rgba(255,120,220,0) 0%, rgba(255,120,220,.95) 22%, rgba(120,200,255,.95) 34%, rgba(120,200,255,0) 50%); }
+        .sync-orb.led .orb-title, .sync-orb.led .orb-sub { color: #fff; text-shadow: 0 0 10px rgba(255,255,255,.4); }
+        @keyframes ledBeat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.055); } }
+        @keyframes ledGlow { 0%,100% { box-shadow: 0 0 46px rgba(150,110,255,.8), 0 0 90px rgba(255,90,200,.35), inset 0 0 28px rgba(200,180,255,.55); } 50% { box-shadow: 0 0 46px rgba(90,170,255,.8), 0 0 90px rgba(80,255,210,.35), inset 0 0 28px rgba(160,220,255,.55); } }
+        .orb-leds { position: absolute; left: 50%; top: 50%; width: 252px; height: 252px; margin: -126px 0 0 -126px; pointer-events: none; display: none; z-index: 0; perspective: 520px; animation: ledHue 6s linear infinite; }
+        .orb-leds.front { z-index: 3; clip-path: inset(50% 0 0 0); }
+        .orb-wrapper.led .orb-leds { display: block; }
+        .orb-leds .lr { position: absolute; inset: 0; transform-style: preserve-3d; }
+        .orb-leds .lt { position: absolute; inset: 0; }
+        .orb-leds .lr1 .lt { transform: rotateX(68deg); } .orb-leds .lr2 .lt { transform: rotateX(80deg); } .orb-leds .lr3 .lt { transform: rotateX(56deg); }
+        .orb-leds .ls { position: absolute; inset: 0; animation: ledZ 14s linear infinite; }
+        .orb-leds .lr2 .ls { animation-duration: 9s; animation-direction: reverse; } .orb-leds .lr3 .ls { animation-duration: 19s; }
+        .orb-leds i { position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: hsl(var(--h), 95%, 66%); box-shadow: 0 0 9px 1px hsl(var(--h), 100%, 60%); transform: rotate(var(--a)) translateY(var(--r)); }
+        @keyframes ledHue { to { filter: hue-rotate(360deg); } }
+        @media (prefers-reduced-motion: reduce) { .sync-orb.connected::after, .sync-orb.led, .orb-leds, .orb-leds .ls { animation: none !important; } }
+        .orb-pulse { animation: orbGulp .6s ease-out; }
+        @keyframes orbGulp { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
+        @media (prefers-reduced-motion: reduce) { .sat, .sat.absorbing { animation: none !important; } }
+
+        /* CHẤM ĐỎ 3 BÀI TẬP LUYỆN */
+        .train-dots { display: inline-flex; align-items: center; margin-right: 6px; }
+        .train-dots i { display: none; }
+        .train-dots .train-num { min-width: 30px; height: 30px; padding: 0 8px; border-radius: 999px; border: 2.5px solid #fff; background: var(--badge-red); color: #fff; font-size: 14px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(239,68,68,.45); animation: badgePop 1.8s ease-in-out infinite; }
+        @media (prefers-reduced-motion: reduce) { .train-dots .train-num { animation: none; } }
+
+        /* BẢNG TỔNG HỢP CHỈ SỐ */
+        .sum-row { display: flex; justify-content: space-between; align-items: baseline; padding: 9px 0; border-bottom: 1px dashed rgba(76,54,136,.16); font-size: 13.5px; }
+        .sum-row:last-child { border-bottom: 0; }
+        .sum-row b { color: var(--ink-deep); }
+        .sum-row span { color: var(--ink-soft); text-align: right; }
+        .sum-goals-h { margin: 14px 0 6px; font-weight: 800; font-size: 13px; color: var(--ink-deep); }
+        .sum-row .miss { color: #b45309; font-weight: 600; }
+        .modal-note { font-size: 11.5px; color: var(--ink-soft); margin: 4px 0 12px; line-height: 1.5; }
+
+        /* NỬA DƯỚI: 2 THẺ BÀI TẬP NÃO BỘ */
+        /* BẠN ĐỒNG HÀNH */
+        .companion { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 340px; min-height: 118px; flex-shrink: 0; padding: 0 4px; position: relative; }
+        .comp-side { position: relative; flex: 0 0 auto; width: 76px; height: 76px; }
+        .comp-avatar {
+            flex: 0 0 auto; width: 76px; height: 76px; padding: 0; border-radius: 50%; cursor: pointer;
+            border: 2px solid rgba(255,255,255,.9); background: rgba(255,255,255,.78); backdrop-filter: blur(6px);
+            box-shadow: 0 10px 22px rgba(76,54,136,.16); position: relative; overflow: visible;
+        }
+        .comp-avatar svg { width: 100%; height: 100%; display: block; }
+        .comp-avatar .comp-swap svg.kdi { width: 13px; height: 13px; }
+        .comp-avatar .comp-swap { position: absolute; right: -2px; bottom: -2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 1.5px solid rgba(76,54,136,.25); font-size: 11px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(76,54,136,.2); }
+        .comp-alert { position: absolute; top: -7px; right: -5px; width: 26px; height: 26px; border-radius: 50%; background: #e5393b; color: #fff; font: 800 16px/26px 'Be Vietnam Pro', system-ui, sans-serif; text-align: center; border: 2px solid #fff; box-shadow: 0 4px 10px rgba(229,57,59,.5); animation: none; pointer-events: none; }
+        @keyframes careBounce { 0%,100% { transform: translateY(0); } 45% { transform: translateY(-5px); } 60% { transform: translateY(0); } }
+        .care-cups { display: flex; gap: 6px; margin: 4px 0 10px; }
+        .care-cup { flex: 1; aspect-ratio: 1; max-width: 42px; border-radius: 12px; border: 1.5px solid rgba(76,54,136,.18); background: #fff; padding: 6px; cursor: pointer; }
+        .care-cup svg { width: 100%; height: 100%; fill: rgba(76,54,136,.1); stroke: rgba(76,54,136,.45); stroke-width: 1.4; stroke-linejoin: round; display: block; }
+        .care-cup.on { background: #dff3ff; border-color: #6ec3f4; }
+        .care-cup.on svg { fill: #6ec3f4; stroke: #2d8fd0; }
+        .care-bf { margin: 2px 0 12px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid rgba(76,54,136,.2); background: #fff; color: var(--ink-deep); font: 800 13px/1 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .care-bf.on { background: #e6f7ea; border-color: #86d6a4; color: #15683a; }
+        .care-tabs { display: flex; gap: 6px; margin: 0 0 12px; padding: 4px; border-radius: 14px; background: rgba(76,54,136,.08); }
+        .care-tabs button { flex: 1; padding: 9px 6px; border: 0; border-radius: 11px; background: transparent; color: var(--ink-soft); font: 800 13.5px/1 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .care-tabs button.on { background: #fff; color: var(--ink-deep); box-shadow: 0 2px 8px rgba(76,54,136,.14); }
+        .care-feel, .care-meals { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+        .care-feel button, .care-meal button, .care-bed { padding: 8px 12px; border-radius: 999px; border: 1.5px solid rgba(76,54,136,.2); background: #fff; color: var(--ink-deep); font: 700 12.5px/1.1 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .care-feel button.on, .care-meal button.on { background: #e6f7ea; border-color: #86d6a4; color: #15683a; }
+        .care-meal button.skip.on { background: #f1ecfb; border-color: #b9a6e6; color: #4c3688; }
+        .care-meal { flex: 1 1 100%; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+        .care-meal b { min-width: 48px; font-size: 13px; }
+        .care-two { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin: 4px 0 10px; }
+        .care-two label { font-size: 12px; font-weight: 700; color: var(--ink-soft); display: flex; flex-direction: column; gap: 3px; }
+        .care-line { font-size: 14px; line-height: 1.5; color: var(--ink-deep); font-weight: 600; margin: 4px 0 10px; }
+        .care-drinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 14px; }
+        .care-drink { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 78px; padding: 8px 4px; border-radius: 14px; border: 1.5px solid rgba(76,54,136,.16); background: #fff; font: 700 10.5px/1.2 'Be Vietnam Pro', system-ui, sans-serif; color: var(--ink-deep); cursor: pointer; text-align: center; }
+        .care-drink svg { width: 34px; height: 34px; display: block; }
+        .care-drink:active { transform: scale(.96); }
+        @media (prefers-reduced-motion: reduce) { .comp-alert { animation: none; } }
+        .comp-bubble {
+            position: relative; flex: 1; min-width: 0; padding: 10px 12px; border-radius: 16px 16px 16px 4px;
+            background: rgba(255,255,255,.9); border: 1.5px solid #fff; box-shadow: 0 8px 18px rgba(76,54,136,.14);
+            color: var(--ink-deep); font-size: 12.5px; line-height: 1.4; font-weight: 600; text-align: left;
+        }
+        /* thu gọn / mở bong bóng, nút ba chấm khi thu gọn (góc nhọn hướng vào miệng nhân vật) */
+        .companion:not(.open) .comp-bubble { display: none; }
+        .companion.open .comp-tab, .companion.open .radar-chip.show { display: none; }
+        .comp-bubble { padding-top: 12px; }
+        .comp-bubble b { padding-right: 30px; }
+        .comp-fold { position: absolute; top: 5px; right: 7px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: rgba(76,54,136,.09); color: var(--ink-deep); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+        .comp-fold::after { content: ""; position: absolute; inset: -9px; }
+        .comp-fold svg { width: 14px; height: 14px; display: block; }
+        .comp-more { display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px 5px 7px; white-space: nowrap; border: 0; border-radius: 999px; background: rgba(76,54,136,.08); color: var(--ink-soft); font: 700 11px/1.2 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .comp-more svg { width: 12px; height: 12px; display: block; }
+        .comp-more:active, .comp-fold:active { transform: scale(.95); }
+        /* sân khấu hát / DJ: khối nhân vật phải nổi lên trên màn sân khấu (z-index 2), tạm dừng lơ lửng để không kéo lệch vị trí đã tính */
+        body.stage-on .comp-side { z-index: 4; animation: none; }
+        body.stage-on .comp-tab, body.stage-on .radar-chip { opacity: 0; pointer-events: none; }
+        .comp-tab { position: absolute; left: 68px; top: 52px; width: 54px; height: 38px; padding: 0; box-sizing: border-box; border-radius: 5px 19px 19px 19px; border: 2px solid #fff; background: rgba(255,255,255,.92); box-shadow: 0 4px 12px rgba(60,30,90,.18); display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; }
+        .comp-tab::after { content: ""; position: absolute; inset: -12px; }
+        .comp-tab i { display: block; width: 6px; height: 6px; border-radius: 50%; background: #8a78c0; }
+        .comp-tab.new { background: #fff3d2; border-color: #ffc84a; animation: tabGlow 3.2s ease-in-out infinite; }
+        .comp-tab.new i { background: #b9770a; animation: none; }
+        .comp-tab.new i:nth-child(2) { animation-delay: .14s; } .comp-tab.new i:nth-child(3) { animation-delay: .28s; }
+        .comp-tab.new::before { content: ""; position: absolute; top: -4px; right: -3px; width: 11px; height: 11px; border-radius: 50%; background: #ffb020; border: 2px solid #fff; box-sizing: border-box; }
+        @keyframes tabBob { 0%,55%,100% { transform: translateY(0); } 18% { transform: translateY(-4px); } 36% { transform: translateY(0); } }
+        @keyframes tabGlow { 0%,100% { box-shadow: 0 4px 12px rgba(60,30,90,.18), 0 0 0 0 rgba(255,196,70,0); } 50% { box-shadow: 0 4px 12px rgba(60,30,90,.18), 0 0 0 7px rgba(255,196,70,.32); } }
+        @media (prefers-reduced-motion: reduce) { .comp-tab, .comp-tab i { animation: none !important; } }
+        body.night-quiet .comp-tab.new, body.night-sleep .comp-tab.new { animation: none; }
+        .comp-act { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+        .comp-shop { display: inline-flex; align-items: center; gap: 6px; border: 1.5px solid rgba(76,54,136,.18); background: rgba(139,111,224,.12); color: var(--ink-deep); border-radius: 999px; padding: 5px 11px; font: 800 11.5px/1 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .comp-shop:active { transform: scale(.97); }
+        .luan-tag { position: relative; display: inline-block; margin: 4px 0 10px; padding: 6px 15px; border-radius: 999px; background: linear-gradient(180deg, rgba(34,20,6,.88), rgba(14,8,26,.9)); border: 1.5px solid #ffd36b; font-size: 13px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: transparent; background-clip: padding-box; box-shadow: 0 0 0 1px rgba(255,236,170,.35), 0 0 16px rgba(255,200,80,.65), 0 0 38px rgba(255,170,40,.35), inset 0 0 12px rgba(255,205,90,.25); animation: luanGlow 1.8s ease-in-out infinite; overflow: hidden; isolation: isolate; }
+        .luan-tag::before { content: attr(data-t); position: absolute; inset: 6px 15px; background: linear-gradient(100deg, #f0b84a 0%, #fff0b8 22%, #ffffff 30%, #ffe08a 40%, #f2b53f 55%, #fff0b8 72%, #ffffff 80%, #f0b84a 100%); background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; animation: luanShine 2.6s linear infinite; text-shadow: none; filter: drop-shadow(0 0 5px rgba(255,214,110,.9)); white-space: nowrap; }
+        .luan-tag::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34%; left: -45%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.75), transparent); transform: skewX(-18deg); animation: luanSweep 3.2s ease-in-out infinite; pointer-events: none; mix-blend-mode: overlay; }
+        @keyframes luanShine { to { background-position: -240% 0; } }
+        @keyframes luanSweep { 0%, 55% { left: -45%; } 100% { left: 125%; } }
+        @keyframes luanGlow { 0%, 100% { box-shadow: 0 0 0 1px rgba(255,236,170,.35), 0 0 12px rgba(255,200,80,.5), 0 0 28px rgba(255,170,40,.25), inset 0 0 10px rgba(255,205,90,.2); } 50% { box-shadow: 0 0 0 1px rgba(255,246,200,.7), 0 0 24px rgba(255,214,110,.95), 0 0 56px rgba(255,170,40,.55), inset 0 0 16px rgba(255,214,110,.45); } }
+        @media (prefers-reduced-motion: reduce) { .luan-tag, .luan-tag::before, .luan-tag::after { animation: none; } }
+        .comp-bubble b { display: block; font-size: 11px; letter-spacing: .04em; color: var(--ink-soft); font-weight: 800; margin-bottom: 2px; text-transform: uppercase; }
+        /* cử động sống của bạn đồng hành: nhìn theo ngón tay, nảy khi chạm, lắc nhẹ lúc rảnh (dùng chung cho 8 nhân vật) */
+        .comp-avatar svg { transform: none; transition: none; transform-origin: 50% 85%; }
+        /* giờ ngủ: ẩn các chấm đỏ thúc giục; giữ 2 giây vào bạn đồng hành để xin thức thêm 30 phút */
+        /* Sổ ngày chốt 0:00. Từ 0:00 đến 5:00 (night-quiet): tắt MỌI thông báo đỏ (chấm quả cầu, đồng hồ, cân, chấm Tập luyện, thẻ Coin). Từ giờ ngủ (night-sleep): bạn ấy ngủ, màn hình dịu, thở chậm, Zzz; chấm đỏ việc hôm nay vẫn còn tới 0:00 */
+        body.night-sleep .comp-alert, body.night-quiet .comp-alert { display: none !important; }   /* đêm: chấm đỏ các nút vẫn hiện, chỉ lời nhắc của bạn đồng hành im */
+        #kd-sleepveil { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 40%, rgba(10,8,40,.10), rgba(6,4,28,.34)); opacity: 0; transition: opacity 1.4s ease; }
+        body.night-sleep #kd-sleepveil { opacity: 1; }
+        body.stage-on #kd-sleepveil { display: none; }
+        @keyframes sleepBreath { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+        body.night-sleep .comp-avatar:not(.poke):not(.wiggle) svg { animation: sleepBreath 4.8s ease-in-out infinite; }
+        .zzz { position: absolute; right: -4px; top: -2px; width: 34px; height: 44px; pointer-events: none; }
+        .zzz i { position: absolute; left: 0; bottom: 0; font: 800 12px/1 'Be Vietnam Pro', sans-serif; font-style: normal; color: #cfc4ff; opacity: 0; text-shadow: 0 0 8px rgba(160,140,255,.7); animation: zzzUp 3.6s ease-in infinite; }
+        .zzz i:nth-child(2) { font-size: 15px; animation-delay: 1.2s; } .zzz i:nth-child(3) { font-size: 18px; animation-delay: 2.4s; }
+        @keyframes zzzUp { 0% { opacity: 0; transform: translate(0, 0) scale(.7); } 25% { opacity: .95; } 100% { opacity: 0; transform: translate(14px, -34px) scale(1.15); } }
+        @media (prefers-reduced-motion: reduce) { body.night-sleep .comp-avatar svg { animation: none !important; } .zzz i { animation: none; opacity: .8; } .zzz i:nth-child(2) { left: 9px; bottom: 12px; } .zzz i:nth-child(3) { left: 20px; bottom: 26px; } #kd-sleepveil { transition: none; } }
+        .comp-hint { display: block; margin-top: 6px; font-size: 11.5px; font-style: normal; font-weight: 600; color: var(--ink-soft); }
+        .comp-avatar { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+        .wake-ring { position: absolute; inset: -5px; pointer-events: none; }
+        .wake-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+        .wake-ring circle { fill: none; stroke: #f5c451; stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+        .comp-avatar.poke svg { animation: compPoke .42s ease-out; }
+        .comp-avatar.wiggle svg, .comp-avatar.poke svg { animation: none !important; transform: none !important; }   /* bỏ nghiêng trái phải: chỉ giữ bay bồng bềnh (satFloat) */
+        @keyframes compPoke { 0% { transform: scale(1); } 30% { transform: scale(1.12, .86); } 60% { transform: scale(.94, 1.1); } 100% { transform: scale(1); } }
+        @keyframes compWiggle { 0%,100% { transform: none; } }
+        @media (prefers-reduced-motion: reduce) { .comp-avatar.poke svg, .comp-avatar.wiggle svg { animation: none; } .comp-avatar svg { transition: none; } }
+        /* hành động cùng bạn đồng hành: nhảy, hát, chơi DJ */
+        .comp-avatar.act-dance { animation: none; }
+        .comp-avatar.act-sing { animation: none; }
+        .comp-avatar.act-dj { animation: none; }
+        @keyframes actDance { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+        @keyframes actBob { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-6px) scale(1.04); } }
+        @keyframes actNod { 0% { transform: translateY(0); } 100% { transform: translateY(5px); } }
+        .act-x { position: absolute; pointer-events: none; }
+        .act-note { font: 800 20px/1 'Be Vietnam Pro', system-ui, sans-serif; color: #8B6FE0; animation: actNote 1.7s ease-out forwards; }
+        @keyframes actNote { 0% { opacity: 0; transform: translateY(0) rotate(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-62px) rotate(18deg); } }
+        .act-hp { top: -15px; left: 50%; transform: translateX(-50%); width: 76px; z-index: 2; }
+        .act-hp svg { width: 100%; height: auto; display: block; }
+        .act-disc { right: -30px; bottom: 2px; width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(circle, #FFD36B 0 10%, #2A1D45 11% 100%), conic-gradient(#2A1D45, #5B4A8A, #2A1D45); box-shadow: 0 0 0 2px #fff; animation: actSpin 1.2s linear infinite; }
+        .act-disc::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; border: 1px solid rgba(255,255,255,.35); }
+        @keyframes actSpin { to { transform: rotate(360deg); } }
+        .act-eq { left: -26px; bottom: 4px; display: flex; gap: 2px; align-items: flex-end; height: 26px; }
+        .act-eq i { display: block; width: 4px; height: 6px; border-radius: 2px; background: #8B6FE0; animation: actEq calc(var(--beat, .5s) * 1.3) ease-in-out infinite alternate; }
+        .act-eq i:nth-child(2) { animation-delay: -.12s; background: #F59E7B; } .act-eq i:nth-child(3) { animation-delay: -.24s; } .act-eq i:nth-child(4) { animation-delay: -.08s; background: #F59E7B; } .act-eq i:nth-child(5) { animation-delay: -.2s; }
+        @keyframes actEq { to { height: 26px; } }
+        .care-sel { width: 100%; padding: 10px 12px; border-radius: 12px; border: 1.5px solid rgba(76,54,136,.25); background: #fff; color: var(--ink-deep); font: 700 13px/1.3 'Be Vietnam Pro', system-ui, sans-serif; }
+        .act-row { display: grid; gap: 8px; margin: 6px 0 10px; }
+        .act-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; border-radius: 14px; border: 1.5px solid rgba(76,54,136,.2); background: rgba(139,111,224,.1); color: var(--ink-deep); font: 700 13px/1.3 'Be Vietnam Pro', system-ui, sans-serif; text-align: left; cursor: pointer; }
+        .act-btn b { font-weight: 800; font-size: 14px; } .act-btn span { font-weight: 600; font-size: 11.5px; color: var(--ink-soft); }
+        .act-btn.locked { background: rgba(0,0,0,.04); border-style: dashed; } .act-btn.ask { background: rgba(246,199,107,.35); border-style: solid; border-color: #E0A830; }
+        .act-btn:active { transform: scale(.98); }
+        @media (prefers-reduced-motion: reduce) { .comp-avatar.act-dance, .comp-avatar.act-sing, .comp-avatar.act-dj, .act-note, .act-disc, .act-eq i { animation: none; } }
+        @media (prefers-reduced-motion: reduce) { .comp-avatar, .comp-side { animation: none; } }
+        #hub-toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translate(-50%, 20px); max-width: 86vw; padding: 10px 16px; border-radius: 999px; background: rgba(42,29,69,.92); color: #fff; font: 700 12.5px/1.4 system-ui, sans-serif; z-index: 300; opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; text-align: center; }
+        #hub-toast.on { opacity: 1; transform: translate(-50%, 0); }
+        .comp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+        .comp-opt {
+            border: 2px solid rgba(76,54,136,.14); background: rgba(255,255,255,.9); border-radius: 18px; padding: 8px 6px 10px;
+            display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; font-family: inherit; color: var(--ink-deep); text-align: center;
+        }
+        .comp-opt svg { width: 84px; height: 84px; }
+        .comp-opt .co-name { font-weight: 800; font-size: 14px; }
+        .comp-opt .co-desc { font-size: 10.5px; line-height: 1.3; color: var(--ink-soft); padding: 0 4px; }
+        .comp-opt.sel { border-color: #8b6fe0; background: rgba(139,111,224,.12); box-shadow: 0 0 0 3px rgba(139,111,224,.18); }
+        .comp-opt.locked { opacity: .55; cursor: default; }
+        .comp-opt.locked svg { filter: grayscale(.85); }
+        .comp-note { grid-column: 1 / -1; font-size: 11.5px; line-height: 1.5; color: var(--ink-soft); background: rgba(124, 92, 214, .09); border: 1px solid rgba(124, 92, 214, .22); border-radius: 12px; padding: 9px 12px; }
+        .comp-note b { display: block; color: var(--ink-deep, #2a1d45); font-size: 12px; margin-bottom: 2px; }
+        .comp-opt .co-tag { display: inline-block; margin-top: 4px; font-size: 10px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: rgba(126, 110, 158, .15); color: var(--ink-soft); }
+        .comp-opt .co-tag.free { background: rgba(21, 128, 61, .14); color: #15803d; }
+        .comp-opt .co-lock { font-size: 10.5px; font-weight: 700; color: #8a6d1f; }
+        .comp-sub { font-size: 12.5px; color: var(--ink-soft); line-height: 1.45; margin: -4px 0 12px; }
+        .comp-h { margin: 4px 0 8px; font-size: 12px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-soft); grid-column: 1 / -1; }
+        .hub-lower-station {
+            flex-shrink: 0;
+            width: 100%;
+            position: relative;
+            background: linear-gradient(160deg, rgba(255,255,255,.34), rgba(255,255,255,.10));
+            backdrop-filter: blur(20px) saturate(1.5);
+            -webkit-backdrop-filter: blur(20px) saturate(1.5);
+            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            border-radius: 28px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: 0 16px 38px rgba(40, 24, 90, 0.22), inset 0 1.5px 0 rgba(255,255,255,.7), inset 0 -1px 0 rgba(255,255,255,.18);
+        }
+        /* mép sáng chạy dọc phía trên như mặt kính */
+        .hub-lower-station::before {
+            content: ''; position: absolute; left: 22px; right: 22px; top: 0; height: 1px; pointer-events: none;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
+        }
+        @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+            .hub-lower-station { background: rgba(255,255,255,.62); }
+        }
+
+        .module-card {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1.5px solid rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.58);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            cursor: pointer;
+            text-align: left;
+            transition: transform 0.16s ease;
+            box-shadow: 0 4px 12px rgba(76, 54, 136, 0.07);
+        }
+        .module-card:active { transform: scale(0.97); }
+
+        .module-card.featured {
+            background: linear-gradient(135deg, rgba(92, 64, 168, .78), rgba(58, 38, 126, .72));
+            border-color: rgba(255, 255, 255, 0.34);
+            box-shadow: 0 8px 22px rgba(46, 28, 110, 0.32), inset 0 1px 0 rgba(255,255,255,.28);
+        }
+        .module-card.featured .mod-title { color: #ffffff; }
+        .module-card.featured .mod-sub { color: rgba(255, 255, 255, 0.84); }
+        .module-card.featured .mod-icon { background: rgba(255, 255, 255, 0.18); color: #ffffff; }
+        .module-card.featured .mod-chevron { color: rgba(255, 255, 255, 0.88); }
+
+        .mod-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: rgba(76, 54, 136, 0.09);
+            color: var(--accent-purple);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+        .mod-text { flex: 1; min-width: 0; }
+        .mod-title { font-size: 14.5px; font-weight: 700; color: var(--ink-deep); line-height: 1.25; }
+        .mod-sub { font-size: 12px; color: var(--ink-soft); margin-top: 3px; }
+        .mod-chevron { font-size: 18px; font-weight: 700; color: var(--ink-muted); flex-shrink: 0; }
+
+        .system-footer {
+            text-align: center;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 9.5px;
+            letter-spacing: 1px;
+            margin-top: 10px;
+            flex-shrink: 0;
+        }
+        .system-footer a { color: rgba(255, 255, 255, 0.92); text-shadow: 0 1px 4px rgba(30, 20, 70, 0.7); text-decoration: none; }
+
+        /* POPUP NHIỆM VỤ & NHẬP TAY */
+        .pastel-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(42, 29, 69, 0.48);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            z-index: 200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .pastel-modal.active { display: flex; }
+        .modal-card {
+            width: 100%;
+            max-width: 380px;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: #fbfaff;
+            border: 1.5px solid #ffffff;
+            border-radius: 24px;
+            padding: 20px 18px;
+            text-align: left;
+            box-shadow: 0 20px 45px rgba(42, 29, 69, 0.24);
+        }
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .modal-title { font-family: 'Playfair Display', serif; font-size: 21px; font-weight: 800; color: var(--ink-deep); }
+        .btn-close-x {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(76, 54, 136, 0.1);
+            color: var(--ink-deep);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .task-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .task-item {
+            padding: 12px 14px;
+            border-radius: 16px;
+            background: rgba(243, 232, 255, 0.55);
+            border-left: 4px solid var(--accent-purple);
+        }
+        .task-item.alert { background: rgba(254, 226, 226, 0.65); border-left-color: #ef4444; }
+        .task-item.warn { background: rgba(254, 243, 199, 0.75); border-left-color: #d97706; }
+        .task-item-title .ti-bad { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; margin-left: 8px; border-radius: 50%; background: #e11d48; color: #fff; font: 800 13px/1 "Be Vietnam Pro", system-ui, sans-serif; vertical-align: 1px; box-shadow: 0 0 0 4px rgba(225, 29, 72, .16); }
+        .task-item .ti-red { color: #be123c; font-weight: 700; }
+        .task-item.ok { background: rgba(220, 252, 231, 0.7); border-left-color: #16a34a; }
+        .task-item-title { font-size: 13.5px; font-weight: 700; color: var(--ink-deep); }
+        .task-item-desc { font-size: 12px; color: var(--ink-soft); margin-top: 3px; line-height: 1.4; }
+
+        /* NHIỆM VỤ NGÀY + CHẤM ĐỎ +COIN */
+        .coin-tag { display: inline-flex; align-items: center; padding: 2px 7px; border-radius: 999px; background: #ef4444; color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .02em; line-height: 1.35; white-space: nowrap; box-shadow: 0 2px 6px rgba(239,68,68,.35); }
+        .coin-tag[hidden] { display: none; }
+        .coin-tag.soft { background: #7c5ce0; box-shadow: 0 2px 6px rgba(124,92,224,.35); }
+        .orb-tag { position: absolute; left: 50%; bottom: -8px; transform: translateX(-50%); z-index: 3; pointer-events: none; }
+        .module-card { position: relative; }
+        .module-card .coin-tag { position: absolute; top: -7px; right: 12px; }
+        .quest-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px 0 13px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.7); background: rgba(36,26,90,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: #fff; font: 700 13px 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(20,12,60,.35); }
+        .quest-chip:active { transform: scale(0.97); }
+        .quest-chip .qc-prog { font-weight: 800; color: #ffe6a8; }
+        .quest-chip.all-done { border-color: #86efac; }
+        .quest-chip.pulse { animation: questGlow 1.9s ease-in-out infinite; }
+        @keyframes questGlow {
+            0%, 100% { box-shadow: 0 6px 18px rgba(20,12,60,.35), 0 0 0 0 rgba(255,214,120,0); border-color: rgba(255,255,255,.7); }
+            50% { box-shadow: 0 6px 18px rgba(20,12,60,.35), 0 0 24px 7px rgba(255,214,120,.8); border-color: #ffe6a8; }
+        }
+        body.night-quiet .quest-chip.pulse, body.night-sleep .quest-chip.pulse { animation: none; }
+        @media (prefers-reduced-motion: reduce) { .quest-chip.pulse { animation: none; box-shadow: 0 0 0 3px rgba(255,214,120,.8), 0 6px 18px rgba(20,12,60,.35); } }
+        @media (max-height: 800px) { .quest-chip { min-height: 34px; font-size: 12px; margin-top: -6px; } }
+        /* THỜI TIẾT: nút nhỏ dưới thanh trên cùng, mở bảng chọn tỉnh */
+        .wx-chip { position: absolute; left: 18px; top: calc(max(14px, env(safe-area-inset-top)) + 46px); z-index: 6; display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px 0 9px; border-radius: 999px; border: 1.5px solid rgba(255,255,255,.85); background: rgba(255,255,255,.5); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: var(--ink-deep); font: 800 12.5px 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(40,30,90,.14); }
+        .wx-chip:active { transform: scale(0.96); }
+        .wx-chip svg { width: 18px; height: 18px; flex: none; }
+        html[data-ondark="1"] .wx-chip { background: rgba(36,26,90,.55); color: #fff; border-color: rgba(255,255,255,.55); }
+        .wx-row { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+        .wx-row label, .wx-lbl { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); }
+        .wx-row select.pastel-input { width: 100%; text-align: left; }
+        .wx-switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 2px; font-size: 14px; font-weight: 700; color: var(--ink-deep); }
+        .wx-switch input { width: 22px; height: 22px; accent-color: #4c3688; flex: none; }
+        .wx-test { margin-top: 6px; padding-top: 12px; border-top: 1.5px dashed rgba(92,75,125,.25); }
+        .wx-test .wx-lbl { display: block; margin-bottom: 8px; color: #b45309; }
+        .wx-test .wx-row { margin-bottom: 8px; }
+        .quest-bar { height: 8px; border-radius: 999px; background: rgba(76,54,136,.14); overflow: hidden; margin: 2px 0 14px; }
+        .quest-bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg, #8b5cf6, #f59e0b); transition: width .4s ease; }
+        .quest-sec { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-muted); margin: 14px 0 8px; }
+        .quest-row { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; margin-bottom: 8px; border-radius: 16px; border: 1.5px solid rgba(76,54,136,.14); background: rgba(243,232,255,.45); text-align: left; font-family: inherit; color: var(--ink-deep); cursor: pointer; }
+        .quest-row:active { transform: scale(.98); }
+        .quest-row.done { background: rgba(220,252,231,.7); border-color: rgba(22,163,74,.3); cursor: default; }
+        .quest-row.locked { opacity: .6; cursor: default; background: rgba(0,0,0,.04); }
+        .quest-row.static { cursor: default; }
+        .quest-ck { flex: none; width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(76,54,136,.4); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; color: #fff; }
+        .quest-row.done .quest-ck { background: #16a34a; border-color: #16a34a; }
+        .quest-tx { flex: 1; min-width: 0; }
+        .quest-tx b { display: block; font-size: 13.5px; font-weight: 700; }
+        .quest-tx small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--ink-soft); line-height: 1.35; }
+        .ins-why { margin-top: 6px; font-size: 12px; color: var(--ink-soft); }
+        .ins-why summary { cursor: pointer; font-weight: 700; color: var(--accent-purple); }
+        .ins-why ul { margin: 6px 0 0 18px; line-height: 1.45; }
+        .quest-note { font-size: 11.5px; color: var(--ink-soft); line-height: 1.45; margin: 4px 0 12px; }
+
+        /* NHẬP TAY: CÂN NẶNG + CHECK-IN, HỎI THIẾT BỊ */
+        .stepper { display: flex; align-items: center; gap: 8px; }
+        .stepper button { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid rgba(76,54,136,.35); background: rgba(255,255,255,.8); color: var(--accent-purple); font-size: 20px; font-weight: 800; line-height: 1; cursor: pointer; }
+        .stepper button:active { transform: scale(.92); }
+        .stepper .pastel-input { width: 92px; }
+        .ci-q { padding: 10px 0 4px; }
+        .ci-q > b { display: block; font-size: 13.5px; color: var(--ink-deep); margin-bottom: 7px; }
+        .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+        .chip-row button { flex: 1 1 28%; min-width: 0; padding: 10px 6px; white-space: nowrap; border-radius: 14px; border: 1.5px solid rgba(76,54,136,.25); background: rgba(255,255,255,.75); color: var(--ink-deep); font-family: 'Be Vietnam Pro', sans-serif; font-size: 13px; font-weight: 600; cursor: pointer; }
+        .chip-row button.sel { background: var(--accent-purple); border-color: var(--accent-purple); color: #fff; box-shadow: 0 4px 12px rgba(76,54,136,.28); }
+        .chip-row button:disabled { opacity: .5; }
+        .man-err { color: #b91c1c; font-size: 12.5px; font-weight: 600; margin: 0 0 10px; min-height: 0; }
+        .man-err:empty { display: none; }
+        .dev-ask-row { padding: 12px 0; border-bottom: 1px solid rgba(92,75,125,.12); }
+        .dev-ask-row:last-child { border-bottom: none; }
+        .dev-ask-row > b { display: block; font-size: 14.5px; color: var(--ink-deep); margin-bottom: 8px; }
+        .sum-row.tap { cursor: pointer; border-radius: 10px; }
+        .sum-row.tap:active { background: rgba(76,54,136,.08); }
+        .sum-row.tap .miss { text-decoration: underline; }
+        .sum-go { font-style: normal; font-weight: 800; color: var(--accent-purple); margin-left: 2px; }
+        .task-item.info { background: rgba(224, 242, 254, 0.7); border-left-color: #0284c7; }
+        .task-item .task-go { margin-top: 8px; padding: 7px 14px; border-radius: 999px; border: 1.5px solid rgba(76,54,136,.35); background: rgba(255,255,255,.8); color: var(--accent-purple); font-family: 'Be Vietnam Pro', sans-serif; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+
+        /* chất lượng đồ họa: Máy yếu / Tiêu chuẩn / Cao */
+        .gfx-title { margin: 12px 0 6px; font: 800 12.5px/1.2 'Be Vietnam Pro', system-ui, sans-serif; color: var(--ink-soft); }
+        .gfx-row { display: flex; gap: 6px; margin: 0 0 8px; }
+        .gfx-row .care-bf { flex: 1 1 0; margin: 0; padding: 9px 4px; white-space: nowrap; text-align: center; }
+
+        /* câu hỏi chăm sóc bản thân trong bong bóng: ô tích + "Để sau" */
+        .comp-ask { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+        .comp-ask button { font: 800 13px/1 'Be Vietnam Pro', system-ui, sans-serif; border-radius: 999px; cursor: pointer; min-height: 40px; }
+        .comp-ask .ask-yes { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px 0 10px; border: 1.5px solid #86d6a4; background: #f1fbf4; color: #15683a; }
+        .comp-ask .ask-no { padding: 0 12px; border: 1.5px solid rgba(76,54,136,.18); background: #fff; color: var(--ink-soft); font-weight: 700; }
+        .comp-ask .ask-box { width: 20px; height: 20px; border-radius: 6px; border: 2px solid #4fb577; background: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .15s; }
+        .comp-ask .ask-yes.done .ask-box { background: #2f9e5f; }
+        .comp-ask .ask-yes.done .ask-box::after { content: ''; width: 5px; height: 10px; border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: translateY(-1px) rotate(45deg); }
+        .comp-ask.chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+        .comp-ask .ask-chip { min-width: 0; padding: 0; border: 1.5px solid rgba(76,54,136,.22); background: #fff; color: var(--ink); }
+        .comp-ask .ask-chip:active { background: #f1fbf4; border-color: #86d6a4; }
+        .comp-ask button:active { transform: scale(.96); }
+
+        /* nút cài đặt: nằm cạnh nút đổi chế độ A B C D (khi ẩn nút ABCD lúc phát hành thì tự dịch sát lề) */
+        .set-btn { position: absolute; top: 46px; right: 46px; }   /* 46 = 38 (nút) + 8 (khe): thẳng cột với nút nhật ký ở hàng trên */
+        .mode-btn[hidden] { display: none; }
+        .mode-btn[hidden] ~ .set-btn { right: 0; }
+        .set-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 4px 0 8px; font: 700 13px/1.3 'Be Vietnam Pro', system-ui, sans-serif; color: var(--ink-deep); }
+        .set-row .care-sel { width: auto; max-width: 58%; flex: 0 1 auto; }
+        .privacy-note { margin: 6px 4px 14px; text-align: center; }
+        #sleep-card .input-row { flex-direction: column; align-items: stretch; gap: 4px; }
+        #sleep-card .pastel-input { width: 100%; max-width: none; text-align: left; }
+
+        /* nút Hiểu bạn: xem shared/kd_profile.js (.kdp-chip), nằm dưới chân quả cầu */
+        .orb-wrapper { margin-bottom: 10px; }
+
+/* ---------- huy hiệu thành viên cạnh chip thời tiết + tấm mời (tối đa 1 lần/ngày) ---------- */
+.kdm{position:absolute;left:130px;top:calc(max(14px, env(safe-area-inset-top)) + 44px);height:36px;z-index:6;display:inline-flex;align-items:center;gap:7px;padding:0 13px 0 4px;border-radius:999px;border:1.5px solid transparent;font:800 12px/1.05 'Be Vietnam Pro',system-ui,sans-serif;color:#3a2200;white-space:nowrap;cursor:pointer;
+ background:linear-gradient(#fff7da,#ffe28f) padding-box,linear-gradient(120deg,#fff4b8,#e8a93a 38%,#fff4b8 58%,#c98a1a) border-box;box-shadow:0 4px 16px rgba(232,169,58,.5)}
+.kdm:active{transform:scale(.96)}
+.kdm .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#8b4fd8,#55279a);color:#ffe9a0}
+.kdm small{display:block;margin-top:2px;font:700 9.5px/1.1 'Be Vietnam Pro',system-ui,sans-serif;opacity:.78}
+.kdm.on{background:linear-gradient(rgba(38,22,74,.86),rgba(38,22,74,.86)) padding-box,linear-gradient(120deg,#ffe58a,#c98a1a) border-box;color:#ffe9a0;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+.kdm.exp{background:linear-gradient(#ffdcc8,#ffa07c) padding-box,linear-gradient(120deg,#fff,#ff6a3d,#fff) border-box;color:#4a1500;box-shadow:0 0 0 4px rgba(255,120,70,.28),0 4px 16px rgba(255,106,61,.5)}
+.kdm.exp .ic{background:linear-gradient(#e0522a,#a8300f)}
+.kds-wrap{position:fixed;inset:0;z-index:900;display:flex;align-items:flex-end;background:rgba(14,8,34,.5);opacity:0;pointer-events:none;transition:opacity .25s}
+.kds-wrap.on{opacity:1;pointer-events:auto}
+.kds{width:100%;max-width:520px;margin:0 auto;padding:18px 20px max(22px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;color:#2a1a45;font-family:'Be Vietnam Pro',system-ui,sans-serif;background:linear-gradient(180deg,#fffdf6,#fff1cf);box-shadow:0 -10px 40px rgba(20,8,50,.5);border-top:2px solid #f0c15a;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.kds-wrap.on .kds{transform:none}
+.kds:before{content:"";display:block;width:42px;height:4px;border-radius:2px;background:rgba(90,50,10,.25);margin:-6px auto 12px}
+.kds h3{margin:0;font:800 21px/1.2 'Playfair Display','Be Vietnam Pro',serif;color:#3b1d6e}
+.kds p.sub{margin:4px 0 12px;font:500 13px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#5a4670}
+.kds .row{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font:600 13px/1.35 'Be Vietnam Pro',system-ui,sans-serif;color:#33224f}
+.kds .row i{flex:0 0 30px;height:30px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(#8b4fd8,#55279a);color:#ffe9a0}
+.kds .row b{font-weight:800}
+.kds .price{margin:12px 0 10px;padding:9px 12px;border-radius:12px;background:rgba(232,169,58,.18);font:700 12.5px/1.35 'Be Vietnam Pro',system-ui,sans-serif;color:#6a3d00;text-align:center}
+.kds .cta{display:block;width:100%;height:50px;border:0;border-radius:999px;font:800 16px 'Be Vietnam Pro',system-ui,sans-serif;color:#3a2000;background:linear-gradient(#ffd45a,#e8a025);box-shadow:0 6px 18px rgba(232,160,37,.5);cursor:pointer}
+.kds .later{display:block;margin:10px auto 0;background:none;border:0;font:700 13px 'Be Vietnam Pro',system-ui,sans-serif;color:#7a5f98;cursor:pointer}
+
+
+/* hàng trên cùng: Chọn tỉnh + Thành viên thay chỗ nút Chỉ số & Mục tiêu */
+.hub-top-mid{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-start;gap:8px}
+.hub-top-mid .wx-chip,.hub-top-mid .kdm{position:static;left:auto;top:auto;flex:none;height:38px;min-height:38px}
+.hub-top-mid .kdm{padding:0 12px 0 4px}
+.hub-top-mid .kdm .ic{width:30px;height:30px}
+.orb-goal{display:block;margin:6px auto 0;padding:3px 11px;border-radius:999px;border:1.2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.35);color:inherit;font:700 10.5px/1.3 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;pointer-events:auto}
+
+/* menu gọn: một nút ba chấm mở bảng Âm thanh, Chế độ thiết bị, Cài đặt, Đăng xuất */
+.hub-menu-wrap{position:relative}
+.hub-menu{display:none;position:absolute;right:0;top:46px;z-index:120;width:244px;padding:8px;flex-direction:column;gap:6px;border-radius:18px;border:1.5px solid var(--border-soft);background:var(--card-glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 32px rgba(20,10,50,.35)}
+.hub-menu.open{display:flex}
+.hub-menu .audio-wrap{position:static;display:flex;flex-direction:column;gap:6px}
+.hub-menu .icon-circle-btn{position:static!important;width:100%;height:44px;justify-content:flex-start;gap:12px;padding:0 12px;border-radius:12px;font-weight:700}
+.hub-menu .icon-circle-btn::after{content:attr(data-lbl);font:700 13.5px 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink-deep)}
+.hub-menu .mode-btn b{flex:none}
+.hub-menu .volume-popover{position:static;display:flex!important;width:100%;box-shadow:none;background:rgba(124,92,224,.08);border:0;border-radius:12px;padding:8px 12px}
+.hub-menu .mode-popover{display:none!important;width:100%;box-shadow:none;border:0;background:rgba(124,92,224,.06);border-radius:12px}
+.hub-menu .mode-popover.active{display:flex!important}
+
+.kdm[hidden]{display:none!important}
+
+/* huy hiệu thành viên: nhân vật của gói đứng nhô ra đầu thanh */
+.hub-top-mid .kdm{position:relative;height:38px;min-height:38px;margin-left:8px;padding:0 14px 0 48px;border:1.5px solid var(--c,#8a7fb8);color:#fff;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c,#8a7fb8) 38%,#1d1440),color-mix(in srgb,var(--c,#8a7fb8) 16%,#1a1238));
+  box-shadow:0 0 14px -2px color-mix(in srgb,var(--c,#8a7fb8) 70%,transparent),0 3px 10px rgba(0,0,0,.3)}
+.hub-top-mid .kdm .ic{position:absolute;left:-8px;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;display:block;overflow:hidden;color:inherit;
+  background:radial-gradient(circle at 40% 28%,color-mix(in srgb,var(--c,#8a7fb8) 50%,#fff),var(--c,#8a7fb8) 72%);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.hub-top-mid .kdm .ic svg{width:100%;height:100%;display:block}
+.hub-top-mid .kdm .tx{display:block;text-align:left}
+.kdm.free .ic{filter:grayscale(.85) brightness(.92);border-color:rgba(255,255,255,.65)}
+.kdm .dot{position:absolute;left:30px;bottom:-2px;width:16px;height:16px;border-radius:50%;background:#e53935;border:1.5px solid #fff;color:#fff;font:800 10px/13px 'Be Vietnam Pro',sans-serif;text-align:center;font-style:normal}
+.kdm.exp{box-shadow:0 0 0 3px rgba(255,120,70,.28),0 4px 16px rgba(255,106,61,.5)}
+.kdm.t4.on,.kdm.t4.exp{background:linear-gradient(100deg,#6b4a06,#c58a14 50%,#6b4a06);border-color:#ffe08a}
+.kdm.t4.on{box-shadow:0 0 18px 0 rgba(246,194,75,.6)}
+.kdm small{opacity:.88}
+/* thời tiết nằm trong menu ba chấm */
+.hub-menu .wx-item .wxt{margin-left:auto;order:2;font:800 13px 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink-deep)}
+.hub-menu .wx-item svg{width:22px;height:22px;flex:none}
+/* hạ quả cầu AI xuống một chút để không chạm huy hiệu Thành viên */
+.hub-upper-zone{padding-top:34px}
+
+        /* Mục tiêu: hàng chạm được + pop-up giải thích dùng chung */
+        button.metric-row.tap { width: 100%; background: none; border-left: 0; border-right: 0; border-top: 0; font: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+        button.metric-row.tap:active { background: rgba(120, 90, 200, .08); }
+        .metric-row .mr-go { font-style: normal; font-size: 22px; line-height: 1; color: #8a7fb8; margin-left: 2px; }
+        .goal-hint { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: rgba(255, 255, 255, .82); }
+        .gp-ov { position: fixed; inset: 0; z-index: 9500; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(8, 5, 22, .66); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+        .gp-ov.on { display: flex; }
+        .gp-card { width: 100%; max-width: 400px; max-height: 88vh; max-height: 88dvh; overflow-y: auto; border-radius: 24px; padding: 22px 20px 18px; background: linear-gradient(#4a3a86, #2c2166); border: 1px solid rgba(240, 196, 106, .45); box-shadow: 0 20px 60px rgba(0, 0, 0, .5); color: #fff; font-family: 'Be Vietnam Pro', system-ui, sans-serif; text-align: center; }
+        .gp-ic { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 12px; display: grid; place-items: center; background: radial-gradient(circle, rgba(240, 196, 106, .28), rgba(240, 196, 106, .05)); border: 1px solid rgba(240, 196, 106, .5); }
+        .gp-card h2 { margin: 0 0 10px; font-size: 21px; line-height: 1.25; font-weight: 800; }
+        .gp-card .gp-h2 { font-size: 18px; text-align: left; }
+        .gp-card p { margin: 0 0 9px; font-size: 14.5px; line-height: 1.58; color: #e4dcff; text-align: left; }
+        .gp-card p b { color: #f0c46a; }
+        .gp-card .gp-note { margin: 12px 0 14px; padding: 10px 12px; border-radius: 14px; background: rgba(240, 196, 106, .1); border: 1px dashed rgba(240, 196, 106, .45); font-size: 12.5px; line-height: 1.5; color: #f3e6c6; text-align: left; }
+        .gp-card .gp-ok { display: block; width: 100%; margin-top: 14px; padding: 13px; border-radius: 999px; border: 0; background: #6b4fd6; color: #fff; font: 700 15px 'Be Vietnam Pro', system-ui, sans-serif; cursor: pointer; }
+        .gp-card .gp-note + .gp-ok { margin-top: 0; }
+
+/* nhân vật gói thành viên đứng toàn thân, không cắt trong vòng tròn */
+.hub-top-mid .kdm{overflow:visible;padding-left:40px}.hub-top-mid .kdm .ic{position:absolute;left:2px;bottom:-9px;width:38px;height:46px;background:none;border-radius:0;display:block;pointer-events:none}.hub-top-mid .kdm .ic,.hub-top-mid .kdm .ic svg{outline:0!important;border:0!important;box-shadow:none!important}.hub-top-mid .kdm .ic svg{display:block;width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+
+.trip-tabs{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto}.trip-tabs button{flex:1;min-height:40px;padding:0 10px;border-radius:99px;border:1.5px solid rgba(120,120,160,.35);background:rgba(255,255,255,.5);color:inherit;font:700 13px 'Be Vietnam Pro',system-ui,sans-serif;white-space:nowrap}.trip-tabs button.on{background:#f6c24b;color:#3a2200;border-color:#f6c24b}
+#modal-quests .modal-card{max-width:none;width:100%;min-height:100dvh;border-radius:0;margin:0;overflow-y:auto}
+.trip-go{display:flex;gap:8px;margin:12px 0 8px}.trip-go button{flex:1;text-align:left;padding:10px 12px;border-radius:16px;border:1.5px solid #e0b24a;background:linear-gradient(160deg,#3a1d52,#1d1033);color:#ffe9a8;font:inherit}.trip-go b{display:block;font-size:13.5px}.trip-go span{display:block;font-size:11px;opacity:.8;margin-top:2px}
+
+/* Hành trình: giao diện tối gọn, không ảnh nền */
+#modal-quests .modal-card{background:linear-gradient(180deg,#1a0f3d,#0f0826);color:#f1ecff;padding-top:max(env(safe-area-inset-top),30px)}
+#modal-quests .modal-title{color:#fff}
+#modal-quests .btn-close-x{background:rgba(255,255,255,.12);color:#fff}
+#modal-quests .quest-bar{background:rgba(255,255,255,.14)}
+#modal-quests .quest-sec{color:#b9a9ee}
+#modal-quests .quest-row{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#f1ecff}
+#modal-quests .quest-row small,#modal-quests .quest-note{color:#bdb2e6}
+#modal-quests .quest-row.done{background:rgba(22,163,74,.2);border-color:rgba(74,222,128,.4)}
+#modal-quests .quest-row.locked{background:rgba(255,255,255,.04)}
+#modal-quests .btn-secondary-pill{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+#modal-quests .trip-tabs button{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e8e1ff}
+#modal-quests .trip-tabs button.on{background:#f6c24b;color:#3a2200;border-color:#f6c24b}
+
+/* Hôm nay: trau chuốt */
+#modal-quests .qh{display:flex;align-items:center;gap:16px;padding:16px;border-radius:24px;margin:2px 0 6px;background:radial-gradient(120% 140% at 0% 0%,rgba(139,92,246,.45),rgba(30,16,70,.9) 60%),#1a0f3d;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+#modal-quests .qh-ring{position:relative;width:96px;height:96px;flex:none}#modal-quests .qh-ring svg{width:100%;height:100%;filter:drop-shadow(0 0 8px rgba(246,194,75,.35))}
+#modal-quests .qh-n{position:absolute;inset:0;display:flex;align-items:baseline;justify-content:center;padding-top:28px;color:#fff}#modal-quests .qh-n b{font:800 34px/1 'Playfair Display',serif}#modal-quests .qh-n span{font:700 16px/1 'Be Vietnam Pro',sans-serif;opacity:.7;margin-left:2px}
+#modal-quests .qh-tx b{display:block;font:800 19px/1.2 'Playfair Display','Be Vietnam Pro',serif;color:#fff}#modal-quests .qh-tx span{display:block;margin-top:5px;font:500 12.5px/1.4 'Be Vietnam Pro',sans-serif;color:#cfc4f5}
+#modal-quests .qh-coin{display:inline-block;margin-top:9px;font:800 12px/1 'Be Vietnam Pro',sans-serif;font-style:normal;color:#3a2200;background:linear-gradient(#ffe08a,#f6b73c);padding:6px 11px;border-radius:99px;box-shadow:0 3px 10px rgba(246,183,60,.4)}
+#modal-quests .quest-sec{margin:20px 2px 10px;font:800 11px/1 'Be Vietnam Pro',sans-serif;letter-spacing:.12em;color:#a99be0}
+#modal-quests .quest-row.qr{display:flex;align-items:center;gap:13px;padding:14px;margin-bottom:10px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.14);box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s,border-color .15s}
+#modal-quests .quest-row.qr:not(.done):not(.locked):not(.static):active{transform:scale(.98);border-color:#f6c24b}
+#modal-quests .quest-row.core{border-color:rgba(167,139,250,.5);background:linear-gradient(160deg,rgba(139,92,246,.28),rgba(255,255,255,.05))}
+#modal-quests .qi{flex:none;width:46px;height:46px;border-radius:15px;display:grid;place-items:center;color:#e6dcff;background:rgba(255,255,255,.1);font:800 20px/1 system-ui}
+#modal-quests .quest-row.core .qi{background:linear-gradient(145deg,#8b5cf6,#5b34c9);color:#fff;box-shadow:0 4px 12px rgba(91,52,201,.5)}
+#modal-quests .quest-row.done .qi{background:linear-gradient(145deg,#34d399,#16a34a);color:#fff;box-shadow:0 4px 12px rgba(22,163,74,.4)}
+#modal-quests .quest-row.bonus:not(.done){background:linear-gradient(160deg,rgba(246,194,75,.28),rgba(255,255,255,.04));border-color:rgba(246,194,75,.55)}#modal-quests .quest-row.bonus:not(.done) .qi{background:linear-gradient(145deg,#ffd45a,#e8a025);color:#3a2200}
+#modal-quests .quest-row.done{background:rgba(22,163,74,.14);border-color:rgba(74,222,128,.35)}#modal-quests .quest-row.done .quest-tx b{opacity:.75}
+#modal-quests .quest-tx b{font:700 14.5px/1.25 'Be Vietnam Pro',sans-serif;color:#fff}#modal-quests .quest-tx small{margin-top:3px;font:500 12px/1.4 'Be Vietnam Pro',sans-serif;color:#bdb2e6}
+#modal-quests .coin-tag{flex:none;font:800 12.5px/1 'Be Vietnam Pro',sans-serif;color:#3a2200;background:linear-gradient(#ffe08a,#f6b73c);padding:7px 11px;border-radius:99px;box-shadow:0 3px 8px rgba(246,183,60,.35)}#modal-quests .coin-tag.soft{background:rgba(246,194,75,.2);color:#ffd873;box-shadow:none}
+#modal-quests .qd{flex:none;font:800 11px/1 'Be Vietnam Pro',sans-serif;color:#86efac;letter-spacing:.06em;text-transform:uppercase}
+#modal-quests .trip-go button{border-radius:20px;padding:14px}
+#modal-quests .trip-tabs{gap:6px;overflow:visible}#modal-quests .trip-tabs button{flex:1 1 0;min-width:0;padding:0 4px;font-size:12.5px}
+#modal-quests .modal-card{background:#140b30!important}
+
+/* Nút Hành trình ở Trạm: nút đặc biệt */
+.quest-chip{position:relative;min-height:58px!important;padding:0 16px 0 9px!important;gap:11px!important;border-radius:999px!important;border:2px solid transparent!important;overflow:hidden;
+ background:linear-gradient(135deg,#3b1d8a,#5b34c9 55%,#8a3fe0) padding-box,linear-gradient(120deg,#fff4b8,#f0b43a 35%,#fff4b8 55%,#d98a0b) border-box!important;
+ color:#fff;box-shadow:0 8px 24px rgba(91,52,201,.55),0 0 0 3px rgba(246,194,75,.18),inset 0 1px 0 rgba(255,255,255,.35)!important;backdrop-filter:none!important}
+.quest-chip::after{content:'';position:absolute;top:0;bottom:0;width:46px;left:-60px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-18deg);animation:qcSheen 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes qcSheen{0%,55%{left:-60px}100%{left:130%}}
+.quest-chip .qc-ring{position:relative;width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7a4ee0,#2a1470);box-shadow:0 0 14px rgba(246,194,75,.5)}
+.quest-chip .qc-ring svg{position:absolute;inset:2px;width:38px;height:38px}
+.quest-chip .qc-ring i{position:relative;font-style:normal;font-size:15px;color:#ffe08a;text-shadow:0 0 8px rgba(255,214,90,.9)}
+.quest-chip .qc-tx{display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15}
+.quest-chip .qc-tx b{font:800 17px/1.1 'Playfair Display','Be Vietnam Pro',serif;letter-spacing:.01em;color:#fff;text-shadow:0 1px 8px rgba(20,8,60,.6)}
+.quest-chip .qc-tx small{margin-top:3px;font:700 11.5px/1.2 'Be Vietnam Pro',sans-serif;color:#ffe6a8}
+.quest-chip .qc-go{font:800 22px/1 system-ui;color:#ffe08a;margin-left:2px}
+.quest-chip.all-done{background:linear-gradient(135deg,#0f6b4a,#19a874) padding-box,linear-gradient(120deg,#d9ffe9,#4ade80,#d9ffe9) border-box!important}
+@media (max-height:800px){.quest-chip{min-height:52px!important;margin-top:-4px}}
+
+/* ===== Hộp đăng xuất: nền tối Hắc Long Thần (không còn hộp trắng/hồng) + nền html tối để lúc chuyển cảnh không loé màu sáng ===== */
+html{background:#04030c}
+#modal-logout{background:rgba(2,1,10,.72)}
+#modal-logout .modal-card{background:#13102e;border:1px solid rgba(196,178,255,.25);color:#f3eeff;box-shadow:0 20px 50px rgba(0,0,0,.6)}
+#modal-logout .modal-title{color:#fff}
+#modal-logout .modal-note{color:#cdc4ee}
+#modal-logout .btn-close-x{background:rgba(255,255,255,.12);color:#fff}
+#modal-logout .btn-primary-pill{background:linear-gradient(180deg,#8b6df0,#5b3fc4);color:#fff}
+#modal-logout .btn-secondary-pill{background:rgba(255,255,255,.08);color:#f3eeff;border-color:rgba(196,178,255,.3)}
+
+/* ===== Capsule thời tiết ở thanh trên (kính mờ, viền neon nhẹ) ===== */
+.wx-cap-wrap{position:relative;flex:none}
+.wx-cap{display:inline-flex;align-items:center;gap:6px;height:38px;max-width:160px;padding:0 12px 0 9px;border-radius:999px;border:1.5px solid rgba(168,139,255,.6);background:rgba(34,22,78,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;font:800 12.5px/1 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.01em;box-shadow:0 0 10px rgba(124,92,224,.38),inset 0 0 0 1px rgba(255,255,255,.06);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.wx-cap:active{transform:scale(.95)}
+.wx-cap .wx-ic{display:grid;place-items:center;flex:none;color:#cfe3ff}
+.wx-cap .wx-ic svg{width:21px;height:21px}
+.wx-cap .wx-tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.wx-cap.wx-clear .wx-ic{color:#ffd76a;animation:wxSpin 14s linear infinite}
+.wx-cap.wx-partly .wx-ic,.wx-cap.wx-overcast .wx-ic,.wx-cap.wx-fog .wx-ic{animation:wxFloat 4s ease-in-out infinite}
+.wx-cap.wx-rain .wx-ic,.wx-cap.wx-drizzle .wx-ic{color:#8fd0ff;animation:wxBob 1.6s ease-in-out infinite}
+.wx-cap.wx-thunder .wx-ic{color:#ffe27a;animation:wxBob 1.1s ease-in-out infinite}
+@keyframes wxSpin{to{transform:rotate(360deg)}}
+@keyframes wxFloat{50%{transform:translateX(2px)}}
+@keyframes wxBob{50%{transform:translateY(1.5px)}}
+.hub-top-mid .wx-tip{left:0;right:auto}
+.wx-tip{position:absolute;right:0;top:44px;z-index:130;max-width:190px;padding:7px 11px;border-radius:12px;background:rgba(20,12,52,.92);border:1px solid rgba(168,139,255,.5);color:#fff;font:700 12px/1.3 'Be Vietnam Pro',system-ui,sans-serif;white-space:nowrap;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .35s,transform .35s}
+.wx-tip.on{opacity:1;transform:none}
+@media (max-width:359px){.wx-cap{max-width:112px;font-size:11.5px;padding:0 9px 0 7px}}
+@media (prefers-reduced-motion:reduce){.wx-cap .wx-ic{animation:none!important}}
+
+/* Hành trình dính sát hộp Nơi làm việc, không trôi theo bong bóng thoại */
+#quest-chip{align-self:center;flex:none;margin:0 0 10px!important;position:relative;z-index:2}
+
+/* Hộp thoại đầu tiên của bạn đồng hành */
+#fd{position:fixed;z-index:9900;background:#eeeef2;color:#241a4a;border-radius:22px;padding:16px 16px 14px;box-shadow:0 16px 40px rgba(0,0,0,.4);font-family:'Be Vietnam Pro',system-ui,sans-serif;animation:fdIn .35s ease both}
+@keyframes fdIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+#fd .fd-n{font-size:12px;font-weight:800;letter-spacing:.06em;color:#4a3a7a}
+#fd .fd-m{font-size:13px;color:#2f8f62;font-weight:600;margin-top:4px;min-height:0}
+#fd .fd-m:empty{display:none}
+#fd .fd-q{font-size:16.5px;font-weight:700;margin:8px 0 12px;line-height:1.35;padding-right:28px}
+#fd .fd-a{display:flex;flex-wrap:wrap;gap:8px}
+#fd .fd-c{min-width:44px;height:42px;padding:0 16px;border-radius:99px;border:2px solid #cfc8ee;background:#fff;color:#241a4a;font:800 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+#fd .fd-go{height:44px;padding:0 20px;border-radius:99px;border:0;background:linear-gradient(90deg,#6a4be0,#8f6bff);color:#fff;font:800 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+#fd .fd-lt{height:44px;padding:0 12px;border:0;background:none;color:#7d6e9c;font:700 14.5px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+#fd .fd-x{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:0;background:#e1dff0;color:#4a3a7a;font:800 22px/1 system-ui;cursor:pointer}
+#fd.fd-hint .fd-x{box-shadow:0 0 0 4px rgba(251,191,36,.6);animation:fdPulse 1.2s ease-in-out infinite}
+@keyframes fdPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+/* báo hiệu: bong bóng và nút mở lời nhắn sáng vàng nhịp thở khi tới bước nói chuyện đầu tiên */
+body.flow-comp #comp-tab,body.flow-comp #comp-bubble{background:#FBBF24!important;animation:fdBreath 1.2s ease-in-out infinite}
+@keyframes fdBreath{0%,100%{transform:scale(1);opacity:.88;box-shadow:0 0 10px rgba(251,191,36,.4)}50%{transform:scale(1.06);opacity:1;box-shadow:0 0 26px rgba(251,191,36,.85)}}
+@media (prefers-reduced-motion:reduce){body.flow-comp #comp-tab,body.flow-comp #comp-bubble,#fd.fd-hint .fd-x{animation:none}}
+
+/* màn Mục tiêu rèn luyện */
+.goal-meta{display:inline-flex;align-items:center;gap:8px;margin:2px 0 14px;padding:7px 14px;border-radius:99px;border:1.5px solid rgba(255,255,255,.4);background:rgba(255,255,255,.14);color:#ffe9b0;font:700 14px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.goal-meta .gm-ic{display:inline-flex}
+.goal-legal{display:flex;gap:11px;align-items:flex-start;margin:4px 0 16px;padding:11px 13px;border-radius:16px;background:rgba(20,14,40,.6);border:1px solid rgba(126,232,208,.4);color:#f1e8ff;font-size:12px;line-height:1.5}
+.goal-legal p{margin:0}.goal-legal p+p{margin-top:5px}.goal-legal .gl-ic{flex:none;margin-top:1px}
+.glass-card.editing .mr-go{display:none}
+.gm-step{display:inline-flex;gap:6px;margin-left:8px}.gm-step i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#6a4be0;color:#fff;font:800 20px/1 system-ui;font-style:normal;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view-goals .view-scroll{padding-bottom:max(84px,calc(env(safe-area-inset-bottom) + 40px))}
+
+/* Biểu tượng thành viên gọn: chỉ hình nhân vật, chạm mới ra bảng */
+.hub-top-mid .kdm{width:46px;height:46px;min-height:46px;padding:0;margin-left:4px;border:0;background:none;box-shadow:none;border-radius:50%;flex:none}
+.hub-top-mid .kdm .ic{position:relative;left:0;top:0;transform:none;width:44px;height:44px}
+.hub-top-mid .kdm .tx{display:none}
+.hub-top-mid .kdm .dot{left:28px;bottom:-1px}
+.comp-bubble.cb-in{animation:cbIn 1.5s ease both}@keyframes cbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.hub-top-mid .kdm .nhn{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:1px;white-space:nowrap;font:800 9.5px/1 'Be Vietnam Pro',system-ui,sans-serif;font-style:normal;color:#ffd54a;text-shadow:0 1px 4px rgba(0,0,0,.6);animation:kdnhn 1.4s ease-in-out infinite;pointer-events:none}
+@keyframes kdnhn{0%,100%{opacity:1}50%{opacity:.2}}
+.kds .gift{display:none;gap:8px;flex-wrap:wrap;margin:4px 0 10px}.kds.offer .gift{display:flex}.kds .gift span{background:rgba(90,50,140,.12);color:#4a2f7a;border-radius:99px;padding:5px 11px;font:700 12px 'Be Vietnam Pro',system-ui,sans-serif}
+.kds.offer .row{display:none}.kds.offer .price s{opacity:.55;font-weight:600;font-size:14px}.kds.offer .price b{font-size:26px;color:#3b1d6e}.kds.offer .price{text-align:left}
+@media (prefers-reduced-motion:reduce){.hub-top-mid .kdm .nhn{animation:none}}
+
+.kds.offer{text-align:center;background:radial-gradient(120% 80% at 50% 0%,#fff7d6,#fffdf6 55%,#fff1cf)}
+.kds.offer h3,.kds.offer p.sub{display:none}
+.kds.offer .gift{display:block;margin:2px 0 6px}
+.kdo-coin{width:84px;height:84px;margin:0 auto 6px;filter:drop-shadow(0 6px 16px rgba(230,160,30,.55));animation:kdoF 3s ease-in-out infinite}.kdo-coin svg{width:100%;height:100%;display:block}
+@keyframes kdoF{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.kdo-big{font:700 20px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:#3b1d6e}.kdo-big b{font:800 40px/1 'Playfair Display','Be Vietnam Pro',serif;color:#b36b00;margin:0 4px}
+.kdo-sub{margin-top:6px;font:500 13px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#6a5a85}
+.kds.offer .price{text-align:center;font:600 13.5px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#4a2f7a;background:rgba(232,169,58,.16)}.kds.offer .price b{font-size:18px;color:#3b1d6e}.kds.offer .price s{margin-left:4px;font-size:12px}
+@media (prefers-reduced-motion:reduce){.kdo-coin{animation:none}}
+
+.kdo-list{list-style:none;margin:12px 0 4px;padding:0;display:grid;gap:6px;text-align:left}
+.kdo-list li{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#fff;border:1px solid rgba(232,169,58,.45);font:600 13px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#3b1d6e}
+.kdo-list i{flex:none;width:8px;height:8px;border-radius:50%;background:#e8a025;box-shadow:0 0 6px rgba(232,160,30,.7)}
+.kdo-list span{flex:1}.kdo-list em{font-style:normal;font-weight:600;font-size:11px;color:#8a7aa6}
+.kds .kdo-list span{background:none;padding:0;border-radius:0;font:600 12.5px/1.25 'Be Vietnam Pro',system-ui,sans-serif;color:#3b1d6e}
+.kds .kdo-list{grid-template-columns:1fr 1fr;gap:6px}
+.kds .kdo-list li{padding:8px 10px;gap:8px;min-height:44px}
+.kds .kdo-list em{display:none}
+
+.kdo-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 0}
+.kdo-st div{padding:10px 8px;border-radius:14px;background:linear-gradient(#fff6d2,#ffe9a8);border:1px solid rgba(217,138,11,.55);text-align:center}
+.kdo-st b{display:block;font:800 24px/1.1 'Playfair Display','Be Vietnam Pro',serif;color:#9a5a00}
+.kdo-st span{display:block;margin-top:3px;font:600 11.5px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#5a4670}
+
+.kdo-gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 0}
+.kdo-g{padding:8px 4px 8px;border-radius:14px;background:#fff;border:1px solid rgba(232,169,58,.5);text-align:center;min-width:0}
+.kdo-g b{display:block;margin-top:6px;font:700 11.5px/1.25 'Be Vietnam Pro',system-ui,sans-serif;color:#3b1d6e}
+.kdo-g em{display:block;margin-top:2px;font:600 10.5px/1.2 'Be Vietnam Pro',system-ui,sans-serif;font-style:normal;color:#1c8a55}.kdo-g em s{color:#9a8fb0;margin-right:2px}.kdo-g em.free{color:#9a5a00}
+.kdo-pv{height:58px;display:grid;place-items:center;position:relative}
+.kdo-pf{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:#ece4ff;overflow:visible}.kdo-pf svg{width:100%;height:100%;display:block;border-radius:50%}
+.kdo-pt{padding:5px 8px;border-radius:99px;background:linear-gradient(#ffe58a,#e8a025);color:#4a2a00;font:800 10.5px/1.1 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 0 10px rgba(240,170,40,.6);animation:kdoGl 2.4s ease-in-out infinite}
+.kdo-ps{width:52px;height:52px;border-radius:50%;background:#171039;overflow:hidden}.kdo-ps i{display:block;width:100%;height:100%;border-radius:50%;animation:kdoSp 2.6s linear infinite}
+.kdo-pw{width:52px;height:52px;border-radius:50%;background:#171039;position:relative;overflow:hidden}.kdo-pw .kdw-fx{width:22%}.kdo-pw .kdw-fx i{animation-iteration-count:infinite!important}
+.kdo-po{width:46px;height:46px}
+.kdo-pg{max-width:100%;padding:6px 8px;border-radius:12px 12px 12px 3px;background:#e3dcff;color:#4c3688;font:600 9.5px/1.25 'Be Vietnam Pro',system-ui,sans-serif;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.kdo-sum{margin-top:10px;font:600 12px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#5a4670;text-align:center}.kdo-sum b{color:#9a5a00}
+@keyframes kdoSp{to{transform:rotate(360deg)}}@keyframes kdoGl{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@media (prefers-reduced-motion:reduce){.kdo-ps i,.kdo-pt{animation:none}}
+.kds .kdo-st span,.kds .kdo-g span{background:none!important;padding:0!important;border-radius:0!important}
+.kds .kdo-st span{display:block;margin-top:4px;font:600 11.5px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#5a4670}
+.kdo-pg{-webkit-line-clamp:2!important;font-size:9px!important}
+
+.kdo-wear{position:relative;width:54px;height:54px;border-color:#ffe58a;box-shadow:0 0 12px rgba(255,200,80,.7)}
+.kdo-wear .sp{position:absolute;width:7px;height:7px;background:#fff6c4;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:kdoTw 1.8s ease-in-out infinite}
+.kdo-wear .s1{left:-4px;top:2px}.kdo-wear .s2{right:-5px;top:14px;animation-delay:.6s;width:9px;height:9px}.kdo-wear .s3{right:6px;bottom:-4px;animation-delay:1.1s}
+@keyframes kdoTw{0%,100%{opacity:.15;transform:scale(.5)}50%{opacity:1;transform:scale(1.15)}}
+
+.kdo-rd{position:relative;background:radial-gradient(circle,#2a2370 0,#171039 70%);box-shadow:inset 0 0 0 1.5px rgba(126,232,176,.5)}
+.kdo-rd i{position:absolute;inset:0;background:conic-gradient(from 0deg,rgba(126,232,176,0) 0 250deg,rgba(126,232,176,.55) 340deg,rgba(126,232,176,0) 360deg);animation:kdoSp 2.2s linear infinite;border-radius:50%}
+.kdo-rd b{position:absolute;width:6px;height:6px;border-radius:50%;background:#ffd54a;box-shadow:0 0 6px #ffd54a;animation:kdoTw 2.2s ease-in-out infinite}
+.kdo-rd .d1{left:30%;top:28%}.kdo-rd .d2{left:62%;top:58%;animation-delay:.7s;background:#ff8fd0;box-shadow:0 0 6px #ff8fd0}.kdo-rd .d3{left:38%;top:68%;animation-delay:1.4s}
+
+.kdo-st.one{grid-template-columns:1fr}.kdo-st.one div{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 14px}.kdo-st.one b{font-size:34px;flex:none}.kdo-st.one span{margin:0!important}
+
+/* ===== SẢNH: THẺ TRƯỢT NGANG NƠI LÀM VIỆC / PHÒNG NGỦ ===== */
+.hub-lower-station.wcar.wcar{display:flex!important;flex-direction:row!important;gap:12px!important;padding:0!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;background:none!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border-radius:0!important}
+.hub-lower-station.wcar::-webkit-scrollbar{display:none}.hub-lower-station.wcar::before{display:none!important}
+.module-card.wc{flex:0 0 100%;width:100%;scroll-snap-align:center;scroll-snap-stop:always;display:block;padding:0;border-radius:24px;overflow:hidden;position:relative;text-align:left;border:1.5px solid rgba(255,214,120,.6);background:linear-gradient(170deg,#3a2a86,#231a5c);box-shadow:0 14px 34px rgba(20,10,60,.45),inset 0 1px 0 rgba(255,255,255,.18);color:#fff;cursor:default}
+.module-card.wc:active{transform:none}
+.wc .wc-art{height:112px;position:relative;overflow:hidden}.wc .wc-art svg{display:block;width:100%;height:100%}
+.wc .wc-art:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,20,80,0) 35%,rgba(35,26,92,.96))}
+.wc-pill{position:absolute;top:10px;left:10px;z-index:2;font:700 11px/1 'Be Vietnam Pro',system-ui,sans-serif;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:99px;padding:6px 11px;background:rgba(20,13,51,.62)}
+.wc-live{color:#7ee8b0;border-color:rgba(126,232,176,.6)}.wc-live i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7ee8b0;margin-right:6px;animation:wcBk 1.4s ease-in-out infinite}.wc-live.off{color:#ffc9a0;border-color:rgba(255,201,160,.6)}.wc-live.off i{background:#ffb070;animation:none}
+@keyframes wcBk{50%{opacity:.25}}
+.wc-swap{position:absolute;top:8px;right:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;border:1px solid rgba(255,255,255,.65);background:rgba(20,13,51,.62);color:#fff;font:700 11px/1 'Be Vietnam Pro',system-ui,sans-serif;border-radius:99px;padding:7px 11px;cursor:pointer}
+.wc-body{position:relative;z-index:2;padding:0 16px 14px;margin-top:-34px}
+.wc .mod-title{font:800 18px/1.25 'Be Vietnam Pro',system-ui,sans-serif;color:#fff}.wc .mod-sub{font:500 12px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#d9cff7;margin-top:2px}
+.wc-tm{display:flex;align-items:center;gap:12px;margin-top:10px}
+.wc-ring{--p:0%;width:46px;height:46px;border-radius:50%;background:conic-gradient(#ffd45a var(--p),rgba(255,255,255,.16) 0);display:grid;place-items:center;flex:none}.wc-ring b{width:36px;height:36px;border-radius:50%;background:#2a1f62;display:grid;place-items:center;font:800 11px 'Be Vietnam Pro',system-ui,sans-serif;color:#fff}
+.wc-tt strong{display:block;font:700 14px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#fff}.wc-tt span{display:block;font:500 11.5px/1.35 'Be Vietnam Pro',system-ui,sans-serif;color:#cfc6ee;margin-top:1px}
+.wc-cta{display:block;width:100%;margin-top:12px;height:46px;border:0;border-radius:99px;font:800 15px 'Be Vietnam Pro',system-ui,sans-serif;color:#4a2a00;background:linear-gradient(#ffe27a,#f2b72e);box-shadow:0 6px 16px rgba(242,183,46,.35);cursor:pointer}
+.wc-cta:active{transform:scale(.98)}.module-card.wc.closed .wc-cta{background:rgba(255,255,255,.16);color:#e0d8ff;box-shadow:none}
+.wc-lock{position:absolute;left:0;right:0;top:0;height:112px;z-index:2;display:grid;place-items:center;background:rgba(20,13,51,.5);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}.wc-lock[hidden]{display:none}.wc-lock i{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center;background:rgba(20,13,51,.6);color:#fff}
+.wc-bed .wc-pill{z-index:3}
+.wc-d7{display:flex;gap:5px;margin-top:10px}.wc-d7[hidden]{display:none}.wc-d7 i{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}.wc-d7 i.on{background:#ffd45a}
+.wc-bed .mod-sub{font-size:11.5px}
+.module-card.wc .coin-tag{top:-7px;right:14px;z-index:4}
+.wc-dots{display:flex;justify-content:center;gap:6px;margin:8px 0 0;flex:none}.wc-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:width .2s,background .2s;cursor:pointer}.wc-dots i.on{width:18px;border-radius:3px;background:#ffd45a}
+.wc-hint{position:fixed;left:0;right:0;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 330px);z-index:30;display:flex;align-items:center;justify-content:center;gap:10px;pointer-events:none;color:#fff;font:700 13px 'Be Vietnam Pro',system-ui,sans-serif;text-shadow:0 2px 8px rgba(0,0,0,.6)}.wc-hint[hidden]{display:none}
+.wc-hint span{padding:8px 14px;border-radius:99px;background:rgba(20,13,51,.8);border:1px solid rgba(255,214,120,.6)}
+.wc-hint svg{filter:drop-shadow(0 2px 6px rgba(0,0,0,.5));animation:wcSw 1.6s ease-in-out infinite}
+@keyframes wcSw{0%,100%{transform:translateX(30px)}50%{transform:translateX(-30px)}}
+@media (prefers-reduced-motion:reduce){.wc-hint svg{animation:none}.wc-live i{animation:none}}
+.kds.wp{max-height:90dvh;overflow:auto}.wp-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 10px}
+.wp-op{border:1.5px solid #e6dff5;border-radius:16px;background:#fff;padding:0 0 10px;text-align:left;cursor:pointer;overflow:hidden;font-family:'Be Vietnam Pro',system-ui,sans-serif}.wp-op.sel{border-color:#e8a025;box-shadow:0 0 0 1px #e8a025}
+.wp-op .wp-img{display:block;height:74px}.wp-op .wp-img svg{display:block;width:100%;height:100%}.wp-op b{display:block;margin:8px 10px 0;font:700 12.5px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#2a1a45}.wp-op small{display:block;margin:2px 10px 0;font:500 11.5px 'Be Vietnam Pro',system-ui,sans-serif;color:#6a5a85}
+.wc-tm[hidden]{display:none}
+.kds.wp{position:relative}.wp-x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(74,42,120,.1);color:#4a2a78;display:grid;place-items:center;cursor:pointer;z-index:2}
+.wp-op{text-align:center;padding-bottom:12px}.wp-op b{margin:10px 8px 0;font-size:15px;text-align:center}.wp-op .wp-img{height:92px}
+.wc .wc-art{height:150px}.wc-lock{height:150px}.wc-body{margin-top:-46px}
+.wc-art svg{transform:scale(1.02);animation:wcPan 14s ease-in-out infinite alternate}@keyframes wcPan{to{transform:scale(1.1) translateX(-6px)}}
+.wc-live{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.module-card.wc.closed .wc-cta{opacity:.5}
+.module-card.wc:not(.closed) .wc-cta{animation:wcGlow 2.4s ease-in-out infinite}@keyframes wcGlow{50%{filter:brightness(1.12) saturate(1.1)}}
+.module-card.wc:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.12) 50%,transparent 60%);background-size:250% 100%;animation:wcSheen 6s linear infinite}@keyframes wcSheen{from{background-position:150% 0}to{background-position:-100% 0}}
+@media (prefers-reduced-motion:reduce){.wc-art svg,.module-card.wc:before,.module-card.wc .wc-cta{animation:none!important}}
+
+/* ===== chữ không rơi lẻ một từ ở cuối dòng ===== */
+.kds p,.kds .sub,.kds h3,.gp-card p,.gp-card h2,.fd-q,.fd-m,.comp-bubble,.comp-ask,.kdg-tip p,.kdg-tip b,.mod-sub,.wc-tt strong,.kdp-ib b,.kdp-ib span,.kdc-ov p{text-wrap:balance}
+.wc-body{margin-top:-40px}.wc .wc-art{height:96px}.wc-lock{height:96px}
+.wc .mod-title{font-family:'Playfair Display','Be Vietnam Pro',serif;font-weight:800;font-size:19px}
+.wc-body .wc-tm{margin-top:8px}.wc-cta{margin-top:10px;height:44px;font-size:14.5px}
+.wc .mod-sub{display:none}.wc-bed .mod-sub{display:block;font-size:12px}
+.wc-bed.wc .wc-body{margin-top:-34px}
+.wc-art svg{animation:none}
+
+/* ảnh mẫu widget trong hộp mời */
+#fd .fd-pv{margin:0 0 12px}
+#fd .fd-pv .wpv-st{margin-top:auto!important;margin-bottom:2px}
+#fd .fd-pv .wpv-st span{height:32px;border-radius:16px;font-size:12.5px;font-weight:800}
+#fd .fd-pv .wpv-st span:not(.pay){background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3)}
+#fd .fd-pv .wpv-st span.pay{box-shadow:0 0 0 2px rgba(246,198,55,.35)}
+.wpv{position:relative;height:158px;border-radius:20px;overflow:hidden;background:#1b1244;border:1px solid rgba(255,255,255,.2)}
+.wpv-in{position:relative;height:100%;box-sizing:border-box;padding:10px 12px;display:flex;flex-direction:column;color:#fff}
+.wpv-top{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em}
+.wpv-lg{width:20px;height:20px;border-radius:6px;background:#f6c637;color:#3d2400;font-weight:800;font-size:11px;display:flex;align-items:center;justify-content:center;letter-spacing:0}
+.wpv-mid{display:flex;align-items:center;gap:9px;margin-top:8px}
+.wpv-av{width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid #4fd1a5;background:#2e2266;flex:none}
+.wpv-av svg{width:100%;height:100%;display:block}
+.wpv-mid i{display:block;font-style:normal;font-size:10px;font-weight:800;color:#ffd45a;letter-spacing:.05em}
+.wpv-mid em{display:block;font-style:normal;font-size:12px;font-weight:700;line-height:1.3;text-wrap:balance}
+.wpv-st{display:flex;gap:5px;margin-top:auto}
+.wpv-st span{flex:1;display:flex;align-items:center;justify-content:center;gap:4px;height:26px;border-radius:10px;background:rgba(20,12,60,.6);font-size:11px;font-weight:700}
+.wpv-st span.pay{background:#f6c637;color:#3d2400}
+/* mũi tên nhấp nháy: vuốt sang phòng ngủ */
+.wc-arrow{position:absolute;right:6px;top:50%;margin-top:-18px;width:34px;height:34px;border-radius:50%;background:rgba(20,13,51,.55);color:#ffd45a;display:flex;align-items:center;justify-content:center;pointer-events:none;animation:wcArr 1.2s ease-in-out infinite;z-index:5}
+@keyframes wcArr{0%,100%{opacity:.35;transform:translateX(0)}50%{opacity:1;transform:translateX(5px)}}
+@media (prefers-reduced-motion:reduce){.wc-arrow{animation:none}}
+
+.wpv-ac{display:flex;gap:8px;margin-top:auto;margin-bottom:5px}.wpv-ac span{flex:1;height:26px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}.wpv-ac .y{background:#f6c637;color:#3d2400}.wpv-ac .n{background:rgba(255,255,255,.2);color:#fff}.wpv-st{margin-top:0!important}
+
+/* ===== Hành trình vô ngã: nút Hắc Long Thần (đen than, vàng kim, lửa đỏ) ===== */
+html #quest-chip.vn{position:relative;overflow:hidden;min-height:62px!important;padding:0 14px 0 8px!important;gap:12px!important;border:2px solid transparent!important;border-radius:999px!important;color:#fff;
+ background:linear-gradient(100deg,#07070b 0%,#150a0c 55%,#2b0d0a 100%) padding-box,linear-gradient(100deg,#5c3f0c,#ffd45a,#7a5412,#ffefa6,#5c3f0c) border-box!important;background-size:100% 100%,300% 100%!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 0 1px rgba(255,212,90,.12)!important;animation:vnEdge 7s linear infinite}
+@keyframes vnEdge{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
+html #quest-chip.vn::after{content:'';position:absolute;top:0;bottom:0;width:44px;left:-70px;background:linear-gradient(100deg,transparent,rgba(255,214,120,.38),transparent);transform:skewX(-18deg);animation:qcSheen 4.2s ease-in-out infinite;pointer-events:none}
+#quest-chip.vn u{position:absolute;bottom:-4px;left:var(--x);width:3px;height:3px;border-radius:50%;background:#ff9a2e;box-shadow:0 0 6px 1px rgba(255,120,30,.9);opacity:0;animation:vnEmber var(--d) ease-out var(--w) infinite;pointer-events:none}
+@keyframes vnEmber{0%{transform:translateY(0) scale(1);opacity:0}15%{opacity:.9}100%{transform:translateY(-52px) translateX(6px) scale(.3);opacity:0}}
+#quest-chip.vn .vn-eye{position:relative;z-index:1;flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#2a1010,#0a0505);border:1.5px solid rgba(255,212,90,.55)}
+#quest-chip.vn .vn-eye svg{width:36px;height:36px}
+#quest-chip.vn-lock .vn-op{display:none}#quest-chip.vn-open .vn-cl{display:none}
+#quest-chip.vn-lock .vn-eye{border-style:dashed;filter:saturate(.7)}
+#quest-chip.vn-open .vn-eye{border-color:#ffd45a;box-shadow:0 0 0 2px rgba(255,90,30,.25),0 0 16px 3px rgba(255,100,30,.75);animation:vnEye 1.8s ease-in-out infinite}
+@keyframes vnEye{0%,100%{box-shadow:0 0 0 2px rgba(255,90,30,.25),0 0 12px 2px rgba(255,100,30,.6)}50%{box-shadow:0 0 0 4px rgba(255,90,30,.35),0 0 22px 6px rgba(255,140,40,.95)}}
+#quest-chip.vn-open .vn-op ellipse{animation:vnSlit 3.4s ease-in-out infinite;transform-origin:24px 24px}
+@keyframes vnSlit{0%,86%,100%{transform:scaleX(1)}92%{transform:scaleX(2.6)}}
+#quest-chip.vn .vn-tx{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;line-height:1.15;flex:1;min-width:0}
+#quest-chip.vn .vn-tx b{font:800 17px/1.1 'Playfair Display','Be Vietnam Pro',serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+#quest-chip.vn .vn-tx small{margin-top:3px;font:700 11.5px/1.2 'Be Vietnam Pro',sans-serif;color:#ffcf6b}
+#quest-chip.vn-lock .vn-tx small{color:#c9b98a}
+.vn-pips{display:flex;gap:4px;margin-top:6px}.vn-pips i{width:15px;height:3px;border-radius:2px;background:rgba(255,255,255,.2)}.vn-pips i.on{background:#ffd45a;box-shadow:0 0 6px rgba(255,212,90,.8)}
+#quest-chip.vn .vn-pl{position:relative;z-index:1;flex:none;display:inline-flex;align-items:center;gap:4px;font:800 11px/1 'Be Vietnam Pro',sans-serif;color:#ffd45a;padding:6px 10px;border-radius:99px;border:1px solid rgba(255,212,90,.45);background:rgba(255,212,90,.1);white-space:nowrap}
+#quest-chip.vn .qc-go{position:relative;z-index:1;color:#ffd45a;font:800 24px/1 system-ui;text-shadow:0 0 10px rgba(255,150,40,.9)}
+html #quest-chip.vn-open{background:linear-gradient(100deg,#120808 0%,#4a0f0a 55%,#8a1d0b 100%) padding-box,linear-gradient(100deg,#7a5412,#ffd45a,#ff8a2e,#ffefa6,#7a5412) border-box!important;background-size:100% 100%,300% 100%!important;animation:vnEdge 3.2s linear infinite,vnFire 2.2s ease-in-out infinite}
+@keyframes vnFire{0%,100%{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 18px 2px rgba(255,90,20,.45)}50%{box-shadow:0 8px 22px rgba(0,0,0,.55),0 0 30px 6px rgba(255,130,30,.7)}}
+#quest-chip.vn-shake{animation:vnShake .45s}
+@keyframes vnShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+html.kdfx-low #quest-chip.vn,html.kdfx-low #quest-chip.vn *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#quest-chip.vn,#quest-chip.vn *{animation:none!important}}
+
+html #quest-chip.vn{width:min(92vw,345px)}
+
+/* ===== Nâng cấp sảnh bằng CSS/SVG thuần ===== */
+html #quest-chip.vn-lock{background:linear-gradient(90deg,#1a0b2e,#0a0515)!important;background-size:100% 100%!important;border:1px solid rgba(212,175,55,.6)!important;animation:none!important;box-shadow:0 6px 18px rgba(0,0,0,.5)!important}
+html #quest-chip.vn-open{border:1px solid rgba(212,175,55,.75)!important}
+#quest-chip.vn .vn-eye{background:none!important;border:0!important;width:48px;height:48px;filter:drop-shadow(0 0 5px rgba(255,224,130,.75))}
+#quest-chip.vn .vn-eye svg{width:44px;height:44px}
+#quest-chip.vn-open .vn-eye{box-shadow:none!important;animation:none!important}
+#quest-chip.vn .vn-pl{background:rgba(0,0,0,.6)!important;color:#FFB300!important;border:0!important;border-radius:16px!important;padding:7px 11px}
+.module-card.wc{background:linear-gradient(180deg,#1c1936,#0f0d1f)!important}
+.wc .wc-art:after{background:linear-gradient(180deg,rgba(28,25,54,0) 35%,#1c1936)!important}
+.wc-ring{background:conic-gradient(#FFC107 var(--p),rgba(255,255,255,.16) 0)!important}
+.wc-tt strong{font-weight:500!important}
+.wc-cta{display:flex!important;align-items:center;justify-content:center;background:linear-gradient(90deg,#FF9900,#FFD000)!important;color:#2E1500!important;font-weight:700!important;box-shadow:0 4px 12px rgba(255,153,0,.35)!important}
+.module-card.wc.closed .wc-cta{background:rgba(255,255,255,.16)!important;color:#e0d8ff!important;box-shadow:none!important}
+#quest-chip.vn .vn-tx b{font-size:16.5px!important;white-space:nowrap}
+#quest-chip.vn .vn-tx small{font-size:11px!important;white-space:nowrap}
+#quest-chip.vn .vn-pl{font-size:10.5px!important;padding:6px 9px!important}
+#quest-chip.vn{gap:8px!important}
+
+/* Đổi bạn đồng hành: nền vũ trụ mộng mơ, thẻ kính mờ, chỉ hiện nỗi đau của từng bạn */
+#modal-companion .modal-card{background:radial-gradient(120% 70% at 50% -8%,rgba(255,150,220,.38),rgba(255,150,220,0) 58%),radial-gradient(90% 60% at 100% 100%,rgba(90,200,255,.28),rgba(90,200,255,0) 60%),radial-gradient(90% 60% at 0% 70%,rgba(160,120,255,.35),rgba(160,120,255,0) 62%),linear-gradient(180deg,#2a1a6e,#1a1050 55%,#120a3a);color:#fff;border:1px solid rgba(190,170,255,.35);position:relative;overflow:hidden auto}
+#modal-companion .modal-card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.9;animation:kdCmpTw 5s ease-in-out infinite alternate;background-image:radial-gradient(1.2px 1.2px at 12% 8%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 78% 14%,#fff 50%,transparent 52%),radial-gradient(1.4px 1.4px at 38% 26%,#dfe6ff 50%,transparent 52%),radial-gradient(1px 1px at 90% 38%,#fff 50%,transparent 52%),radial-gradient(1.3px 1.3px at 6% 52%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 64% 60%,#ffe8ff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 28% 78%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 84% 86%,#fff 50%,transparent 52%),radial-gradient(1.5px 1.5px at 50% 94%,#dfe6ff 50%,transparent 52%),radial-gradient(1px 1px at 18% 38%,#fff 50%,transparent 52%),radial-gradient(1.2px 1.2px at 72% 4%,#fff 50%,transparent 52%)}
+@keyframes kdCmpTw{0%{opacity:.35}100%{opacity:1}}
+#modal-companion .modal-card>*{position:relative;z-index:1}
+#modal-companion .modal-title{color:#fff}#modal-companion .comp-sub{color:#cfc4ff}
+#modal-companion .btn-close-x{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+#modal-companion .comp-opt{background:rgba(255,255,255,.07);border:1.5px solid rgba(190,170,255,.28);color:#fff;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+#modal-companion .comp-opt .co-name{color:#fff}
+#modal-companion .comp-opt .co-desc{color:#d7ccff;font-size:11.5px;line-height:1.4;padding:0 6px}
+#modal-companion .comp-opt.sel{border-color:#ffd36b;background:rgba(255,211,107,.12);box-shadow:0 0 0 3px rgba(255,211,107,.18),0 0 22px rgba(160,120,255,.35)}
+#modal-companion .comp-opt.locked{opacity:.78}#modal-companion .comp-opt.locked svg{filter:grayscale(.8) brightness(.9)}
+#modal-companion .comp-opt .co-lock{color:#ffe29a;margin-top:2px}
+#modal-companion .comp-h{color:#cfc4ff}
+@media (prefers-reduced-motion:reduce){#modal-companion .modal-card::before{animation:none}}
+
+#modal-companion .comp-cur{display:flex;align-items:center;gap:10px;margin:2px 0 12px;padding:8px 10px;border-radius:18px;background:rgba(255,255,255,.08);border:1px solid rgba(255,211,107,.4)}
+#modal-companion .cc-av{flex:0 0 52px;width:52px;height:52px}#modal-companion .cc-av svg{width:100%;height:100%;display:block}
+#modal-companion .cc-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;text-wrap:balance}
+#modal-companion .cc-tx b{color:#fff;font-size:14px;line-height:1.2}#modal-companion .cc-tx i{font-style:normal;color:#d7ccff;font-size:11px;line-height:1.3}
+#modal-companion .comp-cur .btn-primary-pill{flex:0 0 auto;width:auto;margin:0;padding:10px 14px;font-size:13px;line-height:1.2;max-width:42%;text-wrap:balance}
+#modal-companion .comp-cur .btn-primary-pill{background:linear-gradient(180deg,#ffe08a,#f2b84b);color:#3a2300;box-shadow:0 4px 14px rgba(242,184,75,.35)}
+
+body.night-sleep .comp-tab{display:none!important}
+
+/* ===== Giảm tải GPU trang chủ (chống nóng máy): bỏ làm mờ kính ở các thẻ đã có nền đặc, đổi hiệu ứng ánh chạy ngang sang transform ===== */
+#view-hub *, #kd-wake { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+#kd-wake { background: rgba(14, 8, 48, .97) !important; }
+.module-card.wc:before { inset: 0 auto 0 0 !important; width: 60% !important; background: linear-gradient(115deg, transparent, rgba(255,255,255,.12) 50%, transparent) !important; background-size: auto !important; animation: wcSheen2 6s linear infinite !important; will-change: transform; }
+@keyframes wcSheen2 { from { transform: translateX(-100%); } to { transform: translateX(170%); } }
+.quest-chip::after, html #quest-chip.vn::after { left: -70px !important; animation-name: qcSheen2 !important; will-change: transform; }
+@keyframes qcSheen2 { 0%, 55% { transform: translateX(0) skewX(-18deg); } 100% { transform: translateX(340px) skewX(-18deg); } }
+/* bỏ lớp phủ sáng chạy ngang thẻ và hộp điều khiển */
+.module-card.wc:before,.quest-chip::after,html #quest-chip.vn::after{display:none!important;animation:none!important;content:none!important}
+
+/* Modal Đổi bạn đồng hành: nút Jelly vàng cam, thẻ khóa kính mờ, ổ khóa viền vàng */
+#modal-companion .comp-cur .btn-primary-pill{background:linear-gradient(180deg,#ffe58a 0%,#ffb938 55%,#f08a12 100%);color:#3a2000;font-weight:800;border:0;box-shadow:inset 0 2px 0 rgba(255,255,255,.65),inset 0 -3px 0 rgba(160,80,0,.35),0 6px 16px rgba(240,138,18,.45)}
+#modal-companion .comp-cur .btn-primary-pill:active{transform:translateY(1px) scale(.98)}
+#modal-companion .comp-opt.locked{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:rgba(255,255,255,.14)}
+#modal-companion .comp-opt .co-lock{display:inline-flex;align-items:center;justify-content:center;gap:5px;color:#ffe29a;font-weight:700;letter-spacing:.2px}
+#modal-companion .comp-opt .co-lock svg.kdi{flex:none;color:#ffd36b;stroke:#ffd36b;filter:drop-shadow(0 0 4px rgba(255,211,107,.5))}
+
+/* ===== Nút Hành trình vô ngã: khung bảng rồng đen-vàng (ảnh Gemini), 2 trạng thái ===== */
+html #quest-chip.vn{box-sizing:border-box;width:min(92vw,357px)!important;height:84px!important;min-height:84px!important;margin:0 0 8px!important;padding:10px 82px 0 84px!important;gap:6px!important;border:0!important;border-radius:0!important;overflow:visible!important;animation:none!important;
+ display:flex;align-items:center;justify-content:center;background-color:transparent!important;background-repeat:no-repeat!important;background-position:center!important;background-size:100% 100%!important;box-shadow:none!important;-webkit-tap-highlight-color:transparent}
+html #quest-chip.vn-open{background-image:url(../assets/ui/vn_plaque_open.webp)!important;animation:vnGlow 3.4s ease-in-out infinite!important}
+html #quest-chip.vn-lock{background-image:url(../assets/ui/vn_plaque_lock.webp)!important}
+html #quest-chip.vn::after,html #quest-chip.vn::before{display:none!important}
+@keyframes vnGlow{0%,100%{filter:drop-shadow(0 0 4px rgba(150,90,255,.35))}50%{filter:drop-shadow(0 0 11px rgba(190,120,255,.75))}}
+html #quest-chip.vn .vn-tx{flex:1;min-width:0;align-items:center;text-align:center;gap:0}
+html #quest-chip.vn .vn-tx b{font-size:16.5px!important;line-height:1.1;letter-spacing:.01em;color:#fff2c4;text-shadow:0 0 8px rgba(255,190,70,.55),0 1px 3px rgba(0,0,0,.9)}
+html #quest-chip.vn .vn-tx small{margin-top:3px;font-size:11px!important;color:#e9c776;white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.9)}
+html #quest-chip.vn-lock .vn-tx b{color:#cfc4aa;text-shadow:0 1px 3px rgba(0,0,0,.9)}
+html #quest-chip.vn-lock .vn-tx small{color:#bfb08b}
+html #quest-chip.vn .vn-sub-lock{display:inline-flex;align-items:center;gap:4px}
+html #quest-chip.vn .vn-pips{margin:0 0 0 4px;gap:3px}
+html #quest-chip.vn .vn-pips i{width:9px;height:3px}
+html #quest-chip.vn .qc-go{position:absolute;right:64px;top:46%;transform:translateY(-50%);font-size:20px;color:#ffd45a}
+html.kdfx-low #quest-chip.vn-open{animation:none!important}
+@media (prefers-reduced-motion:reduce){html #quest-chip.vn-open{animation:none!important}}
+
+/* ===== Rồng ngọc ôm quả cầu AI (hiện khi đã có Hắc Long Thần) ===== */
+.orb-wrapper .orb-dragon{position:absolute;left:50%;top:50%;width:218px;height:273px;margin:-131px 0 0 -116px;z-index:0;rotate:-14deg;pointer-events:none;background:url(../assets/ui/vn_dragon_ring.webp) center/100% 100% no-repeat;opacity:.92;filter:drop-shadow(0 0 8px rgba(130,235,225,.4));transform-origin:53.5% 48%;animation:odBreathe 5s ease-in-out infinite}
+.orb-wrapper .orb-dragon[hidden]{display:none}
+/* Rồng thở chậm như người đang thư giãn: 5 giây một nhịp (khoảng 12 nhịp/phút), hít vào lâu hơn thở ra một chút, phình rất nhẹ quanh tâm quả cầu */
+@keyframes odBreathe{0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px rgba(130,235,225,.3))}46%{transform:scale(1.03);filter:drop-shadow(0 0 11px rgba(130,235,225,.5))}}
+html.kdfx-low .orb-wrapper .orb-dragon{filter:none}
+@media (prefers-reduced-motion:reduce){.orb-wrapper .orb-dragon{animation:none}}
+
+.orb-wrapper .sat,.orb-wrapper .orb-notify-badge,.orb-wrapper .orb-tag,.orb-wrapper .kdp-chip{z-index:3}
+
+/* Quả cầu AI đứng yên một chỗ (không phình/thở nữa), chỉ còn các vòng sáng và hạt LED xoay quanh. Nhịp thở thuộc về con rồng. */
+.sync-orb{animation:none}
+.sync-orb.led{animation:ledGlow 7s linear infinite}
+.sync-orb.scanning{animation:orbScan .7s ease-in-out infinite}
+
+/* Người mới chưa đạt Vô Ngã lần nào: chưa có nút Hành trình vô ngã (cờ body.fr-novn do tram_dieu_phoi.html đặt theo vnEver) */
+body.fr-novn #quest-chip{display:none!important}
+/* Giờ ngủ: cả Trạm không bấm được gì (chấm đỏ, quả cầu, nút, thẻ). Chỉ nút giữ 2 giây đánh thức (#kd-wake, nằm ngoài #view-hub) còn bấm được. */
+body.night-sleep #view-hub{pointer-events:none}
+body.night-sleep #view-hub *{pointer-events:none!important}
+
+/* chờ màn ăn mừng Vô Ngã: nút Hành trình vô ngã chưa hiện (giữ chỗ, không làm xô lệch bố cục) */
+body.mx-wait #quest-chip{visibility:hidden}
+
+/* ===== Bảng rồng: tên bạn miễn phí kế tiếp (vàng khắc) + số ngày Vô Ngã; cả bảng là một nút ===== */
+html #quest-chip.vn.vn-led{padding:0 82px 0 84px!important;display:flex;align-items:center;justify-content:center}
+#quest-chip.vn-led .vn-nm{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+#quest-chip.vn-led .vn-nm b{display:block;font:800 22px/1.05 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.5px;white-space:nowrap;background:linear-gradient(180deg,#fff3c4 0%,#ffd45a 38%,#b8800f 52%,#ffe08a 70%,#8a5a08 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 6px rgba(255,170,30,.45))}
+#quest-chip.vn-led .vn-nm-ln{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:6px}
+#quest-chip.vn-led .vn-nm-ln i{width:30px;height:1.5px;background:linear-gradient(90deg,transparent,#ffd45a)}
+#quest-chip.vn-led .vn-nm-ln i:last-child{transform:scaleX(-1)}
+#quest-chip.vn-led .vn-nm-ln span{font:800 14px/1.1 'Be Vietnam Pro',system-ui,sans-serif;color:#fff2c4;text-shadow:0 0 8px rgba(255,170,30,.8);white-space:nowrap}
+
+/* ===== nút nổi 3D (cùng kiểu nút Google ở trang đăng nhập): sáng ở mép trên, dày ở mép dưới, bấm thì lún xuống ===== */
+.wc-cta,.wc-cta.wc-cta{
+  background:linear-gradient(180deg,#FFE677 0%,#FFC21F 50%,#FF9A00 100%)!important;color:#2E1500!important;font-weight:800!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(160,70,0,.28),0 4px 0 #B4620A,0 10px 18px rgba(255,140,0,.32)!important;
+  transition:transform .08s ease,box-shadow .08s ease}
+.wc-cta:active{transform:translateY(3px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(160,70,0,.28),0 1px 0 #B4620A,0 4px 8px rgba(255,140,0,.28)!important}
+.module-card.wc.closed .wc-cta,.module-card.wc.closed .wc-cta.wc-cta{
+  background:linear-gradient(180deg,#6a5cb4 0%,#51428f 55%,#43357f 100%)!important;color:#ece6ff!important;opacity:.82!important;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.3),inset 0 -3px 0 rgba(10,5,40,.35),0 4px 0 #20155a,0 9px 16px rgba(10,5,40,.4)!important}
+.module-card.wc.closed .wc-cta:active{box-shadow:inset 0 2px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(10,5,40,.35),0 1px 0 #20155a,0 4px 8px rgba(10,5,40,.35)!important}
+.wc-wrap .wc-nav{
+  background:linear-gradient(180deg,#fff 0%,#f1e9ff 100%)!important;border:2px solid #ffd45a!important;color:#4c3688;
+  box-shadow:inset 0 -3px 0 rgba(120,90,200,.32),0 3px 0 #C58A12,0 8px 14px rgba(10,5,40,.5)!important}
+.wc-wrap .wc-nav:active{animation:none!important;transform:translateY(2px) scale(1)!important;box-shadow:inset 0 -2px 0 rgba(120,90,200,.32),0 1px 0 #C58A12,0 3px 8px rgba(10,5,40,.45)!important}
+.wc-swap,.wc-sched{
+  background:linear-gradient(180deg,#5b4da8 0%,#43357f 100%)!important;border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -2px 0 rgba(10,5,40,.35),0 3px 0 #1c1250,0 6px 10px rgba(10,5,40,.4)!important;
+  transition:transform .08s ease,box-shadow .08s ease}
+.wc-swap:active,.wc-sched:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -1px 0 rgba(10,5,40,.35),0 1px 0 #1c1250!important}
+.co-e-b{box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -3px 0 rgba(160,70,0,.28),0 4px 0 #B4620A,0 10px 18px rgba(255,140,0,.3)!important;transition:transform .08s,box-shadow .08s}
+.co-e-b:active{transform:translateY(3px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #B4620A!important}
+@media (prefers-reduced-motion:reduce){.wc-cta,.wc-swap,.wc-sched{transition:none}}
+
+/* thẻ kính: bỏ ảnh bìa, nhìn xuyên ra nền Trạm */
+html .module-card.wc{background:linear-gradient(180deg,rgba(34,22,82,.26),rgba(22,14,56,.42))!important;-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1.5px solid rgba(255,255,255,.3)!important;box-shadow:0 12px 30px rgba(15,8,45,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+html .wc .wc-art,html .wc .wc-lock{display:none!important}
+html .wc-body{margin-top:0!important;padding-top:46px}
+html .wc-bed.wc .wc-body{margin-top:0!important}
+html #card-part .mod-title{padding-left:44px}
+html .wc .mod-title,html .wc .wc-tt strong{text-shadow:0 1px 6px rgba(15,8,45,.6)}
+
+/* viền/hiệu ứng quanh avatar không được đè lên nút "..." và bong bóng hội thoại */
+.comp-tab,.comp-bubble{z-index:6}
+
+/* ===== NÚT KẸO v2 (Trạm): mặt gradient sáng và bão hòa, vệt bóng cong ở nửa trên, gờ dày cùng tông, vầng sáng cùng màu dưới nút, lún khi bấm ===== */
+html:root .wc-cta,html:root .wc-cta.wc-cta{position:relative;overflow:hidden;border:0!important;height:48px;letter-spacing:.01em;
+  background:linear-gradient(180deg,#fff7bf 0%,#ffd940 30%,#ffae12 70%,#ff8a00 100%)!important;color:#5a2800!important;text-shadow:0 1px 0 rgba(255,255,255,.65);opacity:1!important;
+  box-shadow:0 0 0 2px #fff1a0 inset,0 5px 0 #c4570a,0 6px 0 #7a3000,0 12px 22px rgba(255,160,20,.55)!important}
+html:root .wc-cta::before{content:"";position:absolute;left:5%;right:5%;top:3px;height:46%;border-radius:999px 999px 60% 60%/999px 999px 100% 100%;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.1));pointer-events:none}
+html:root .wc-cta::after{content:"";position:absolute;top:-20%;bottom:-20%;width:24%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:kdySw 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes kdySw{0%,58%{left:-40%}88%,100%{left:130%}}
+html:root .wc-cta:active{transform:translateY(5px)!important;box-shadow:0 0 0 2px #fff1a0 inset,0 1px 0 #c4570a,0 2px 0 #7a3000,0 4px 8px rgba(255,160,20,.4)!important}
+html:root .module-card.wc.closed .wc-cta,html:root .module-card.wc.closed .wc-cta.wc-cta{opacity:1!important;color:#fff!important;text-shadow:0 2px 0 rgba(40,10,110,.7);filter:none;animation:none;
+  background:linear-gradient(180deg,#d9c2ff 0%,#a578ff 28%,#6a3ee6 70%,#4a24b8 100%)!important;
+  box-shadow:0 0 0 2px rgba(235,220,255,.75) inset,0 5px 0 #331a8c,0 6px 0 #1a0a55,0 12px 22px rgba(130,80,255,.5)!important}
+html:root .module-card.wc.closed .wc-cta::after{display:none}
+html:root .module-card.wc.closed .wc-cta:active{transform:translateY(5px)!important;box-shadow:0 0 0 2px rgba(235,220,255,.7) inset,0 1px 0 #331a8c,0 2px 0 #1a0a55,0 4px 8px rgba(130,80,255,.4)!important}
+html:root .wc-swap,html:root .wc-sched{border:0!important;color:#fff!important;text-shadow:0 1px 0 rgba(40,10,110,.7);
+  background:linear-gradient(180deg,#d9c2ff 0%,#a578ff 30%,#6a3ee6 75%,#4a24b8 100%)!important;
+  box-shadow:0 0 0 1.5px rgba(235,220,255,.75) inset,0 3px 0 #331a8c,0 4px 0 #1a0a55,0 8px 14px rgba(130,80,255,.5)!important}
+html:root .wc-swap:active,html:root .wc-sched:active{transform:translateY(3px);box-shadow:0 0 0 1.5px rgba(235,220,255,.7) inset,0 0 0 #331a8c,0 1px 0 #1a0a55!important}
+html:root .wc-live{background:linear-gradient(180deg,#d8fff0,#5ff0b5 45%,#17c789)!important;color:#053a2c!important;border:0!important;text-shadow:0 1px 0 rgba(255,255,255,.6);backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 0 0 1.5px #e6fff6 inset,0 3px 0 #0a7a58,0 6px 12px rgba(30,220,150,.4)}
+html:root .wc-live i{background:#0a7a58;box-shadow:none}
+html:root .wc-live.off{background:linear-gradient(180deg,#f1ecff,#c9bdf2 50%,#9a8bd6)!important;color:#2a2150!important;box-shadow:0 0 0 1.5px #fff inset,0 3px 0 #54479a,0 6px 12px rgba(80,60,170,.4)}
+html:root .wc-live.off i{background:#54479a}
+html:root .wc-wrap .wc-nav{border:0!important;color:#5a2800;
+  background:linear-gradient(180deg,#fff7bf,#ffd940 40%,#ff9d0a)!important;
+  box-shadow:0 0 0 2px #fff1a0 inset,0 4px 0 #c4570a,0 5px 0 #7a3000,0 9px 14px rgba(255,160,20,.5)!important}
+html:root .wc-wrap .wc-nav:active{transform:translateY(3px) scale(1)!important;box-shadow:0 0 0 2px #fff1a0 inset,0 1px 0 #c4570a,0 2px 0 #7a3000!important}
+html:root .wc-wrap .wc-nav.end{opacity:.45}
+html:root .wc-ring{box-shadow:0 0 0 2px #fff0a0,0 3px 0 #b06a00,0 0 14px rgba(255,200,50,.55)}
+html:root .module-card.wc{background-image:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0) 34%),linear-gradient(180deg,rgba(104,84,208,.97),rgba(40,28,122,.99))!important;
+  border:2px solid rgba(214,200,255,.85)!important;
+  box-shadow:0 0 0 3px rgba(24,14,84,.55),0 5px 0 #1b1062,0 14px 22px rgba(10,5,50,.5)!important}
+html:root .wc .wc-art:after{background:linear-gradient(180deg,rgba(40,28,122,0) 35%,rgba(48,34,140,.98))!important}
+@media (prefers-reduced-motion:reduce){.wc-cta::after{animation:none;display:none}}
+
+/* ===== Thẻ việc chính: kính tím pastel (bỏ nền tím đặc), nhìn xuyên thấy phố ===== */
+html:root .module-card.wc{background-color:transparent!important;background-image:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0) 38%),linear-gradient(180deg,rgba(186,170,242,.58),rgba(132,112,214,.66))!important;
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+  border:1.5px solid rgba(255,255,255,.6)!important;
+  box-shadow:0 10px 26px rgba(70,48,150,.28),inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,255,255,.12)!important}
+html:root .wc .wc-art:after{background:linear-gradient(180deg,rgba(132,112,214,0) 35%,rgba(132,112,214,.6))!important}
+
+/* ===== Vòng avatar: một vòng sáng cùng màu thế giới, quầng neon mềm, nền kính (bỏ viền trắng và nền kem đặc) ===== */
+html:root:root .comp-avatar{border:3px solid var(--kw-ring,#86efbf)!important;background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 14px 2px var(--kw-ring,rgba(134,239,191,.75)),inset 0 0 10px rgba(255,255,255,.35),0 8px 18px rgba(60,40,140,.18)!important}
+html:root:root .comp-avatar:has(svg.kd-ct){border-color:transparent!important;box-shadow:none!important}
+
+/* ===== POPUP ĐẸP (Check-in, Thiết bị, Thời tiết, Cài đặt, Xoá dữ liệu, Phân tích): kính tím nhạt, viền sáng, chip pastel, nút chính vàng nổi 3D.
+   Bảng tối (Nhiệm vụ, Đăng xuất, Bạn đồng hành, Việc hôm nay) giữ kiểu riêng của chúng. ===== */
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .modal-card{
+  background:linear-gradient(180deg,#fdfcff 0%,#f0eaff 100%);
+  border:2px solid #d8ccff;border-radius:34px;padding:22px 20px 20px;max-width:400px;
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 26px 60px rgba(24,10,70,.45),0 0 38px rgba(150,120,255,.3)}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .modal-title{
+  font-family:'Be Vietnam Pro',system-ui,sans-serif;font-size:26px;font-weight:800;line-height:1.15;color:#1f1650;text-wrap:balance}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-close-x{
+  flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #cfc3f6;background:linear-gradient(180deg,#fff,#f1ecff);
+  color:#5b4a9a;font-size:18px;box-shadow:0 3px 0 #d9cff8,0 6px 14px rgba(90,60,170,.18)}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-close-x:active{transform:translateY(2px);box-shadow:0 1px 0 #d9cff8}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .glass-card{
+  background:linear-gradient(180deg,#fff,#faf7ff);border:1.5px solid #fff;border-radius:28px;box-shadow:0 10px 26px rgba(90,60,170,.16),0 0 0 1px rgba(205,191,242,.5)}
+/* chip lựa chọn: mỗi ô một màu pastel */
+.pastel-modal .chip-row{gap:10px}
+.pastel-modal .chip-row button{border-radius:999px;padding:13px 4px;font-size:14px;font-weight:700;color:#3a2a78;border:1.5px solid #cdbff2;
+  background:linear-gradient(180deg,#fff,#eef2ff);box-shadow:inset 0 1.5px 0 #fff,0 3px 0 #ddd3f6,0 7px 14px rgba(110,80,190,.14);transition:transform .12s}
+.pastel-modal .chip-row button:nth-child(6n+1){background:linear-gradient(180deg,#f7f9ff,#dfe7ff)}
+.pastel-modal .chip-row button:nth-child(6n+2){background:linear-gradient(180deg,#faf5ff,#e6d9ff)}
+.pastel-modal .chip-row button:nth-child(6n+3){background:linear-gradient(180deg,#fffaf3,#ffe3c8)}
+.pastel-modal .chip-row button:nth-child(6n+4){background:linear-gradient(180deg,#fff7fa,#ffd9e6)}
+.pastel-modal .chip-row button:nth-child(6n+5){background:linear-gradient(180deg,#fffaf0,#ffd9a6)}
+.pastel-modal .chip-row button:nth-child(6n+6){background:linear-gradient(180deg,#f5fcf9,#d6f1e4)}
+.pastel-modal .chip-row button:active{transform:translateY(2px)}
+.pastel-modal .chip-row button.sel{background:linear-gradient(180deg,#ffe48a,#ffbf33);border-color:#e39a14;color:#4a2c00;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),0 3px 0 #c98410,0 8px 16px rgba(201,132,16,.35)}
+/* nút chính: vàng bóng nổi 3D */
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-primary-pill{
+  position:relative;overflow:hidden;padding:17px 20px;font-size:18px;font-weight:800;color:#3b2300;border:0;
+  background:linear-gradient(180deg,#ffe795 0%,#ffcb40 46%,#f6a826 100%);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 5px 0 #c4800f,0 14px 24px rgba(196,128,15,.42);transition:transform .12s,box-shadow .12s}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-primary-pill:before{
+  content:"";position:absolute;left:8%;right:8%;top:3px;height:42%;border-radius:999px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(255,255,255,0));pointer-events:none}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-primary-pill:active{
+  transform:translateY(3px);background:linear-gradient(180deg,#ffe795 0%,#ffcb40 46%,#f6a826 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 2px 0 #c4800f,0 6px 12px rgba(196,128,15,.4)}
+/* nút phụ: trắng viền tím, cũng nổi */
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-secondary-pill,
+.pastel-modal .day-switch button{border:2px solid #cdbff2;background:linear-gradient(180deg,#fff,#f4f0ff);color:#4c3688;font-weight:800;
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #d9cff8,0 9px 16px rgba(90,60,170,.14);transition:transform .12s,box-shadow .12s}
+.pastel-modal:not(#modal-quests):not(#modal-logout):not(#modal-companion):not(#modal-tasks) .btn-secondary-pill:active,
+.pastel-modal .day-switch button:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #d9cff8}
+.pastel-modal .stepper button{border:2px solid #cdbff2;background:linear-gradient(180deg,#fff,#f1ecff);box-shadow:0 3px 0 #d9cff8}
+.pastel-modal .pastel-input{border:2px solid #d8ccff;border-radius:18px;background:#fff}
+@media (prefers-reduced-motion:reduce){.pastel-modal .chip-row button,.pastel-modal .btn-primary-pill,.pastel-modal .btn-secondary-pill{transition:none}}
+
+/* ===== CÀI ĐẶT và menu ba chấm: mục nào cũng là khối nổi, chữ ngắn gọn ===== */
+.pastel-modal .sum-goals-h{display:flex;align-items:center;gap:8px;margin:20px 0 9px;font:800 13px/1.2 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:#5b4a9a}
+.pastel-modal .sum-goals-h:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:linear-gradient(180deg,#ffd45a,#f5a623);box-shadow:0 0 0 3px rgba(245,166,35,.2)}
+.pastel-modal .modal-note{margin:2px 0 4px;font-size:13px;line-height:1.5;color:#6a5b8f;text-wrap:pretty}
+.pastel-modal .care-bf{display:block;width:100%;box-sizing:border-box;margin:2px 0 10px;padding:13px 16px;border-radius:20px;border:2px solid #cdbff2;text-align:center;
+  background:linear-gradient(180deg,#fff,#f3eeff);color:#3a2a78;font:800 15px/1.35 'Be Vietnam Pro',system-ui,sans-serif;text-wrap:balance;
+  box-shadow:inset 0 2px 0 #fff,0 4px 0 #d9cff8,0 10px 18px rgba(90,60,170,.14);transition:transform .12s,box-shadow .12s}
+.pastel-modal .care-bf:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #d9cff8}
+.pastel-modal .care-bf.on{background:linear-gradient(180deg,#f2fff7,#c9f3da);border-color:#6fcf97;color:#11522b;box-shadow:inset 0 2px 0 rgba(255,255,255,.9),0 4px 0 #8fd6ad,0 10px 18px rgba(46,160,100,.2)}
+.pastel-modal .gfx-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 8px}
+.pastel-modal .gfx-row .care-bf{margin:0 0 4px;padding:12px 2px;font-size:13.5px;white-space:nowrap}
+/* thẻ Level: huy hiệu vàng nổi + một câu ngắn */
+.pastel-modal .care-bf.lv-card{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px}
+.pastel-modal .lv-badge{flex:none;padding:9px 12px;border-radius:14px;background:linear-gradient(180deg,#ffe795,#ffc12f 55%,#f5a623);color:#3b2300;font:800 14px/1 'Be Vietnam Pro',system-ui,sans-serif;letter-spacing:.04em;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),0 3px 0 #c4800f}
+.pastel-modal .lv-txt{flex:1;min-width:0;font:700 14.5px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#11522b;text-wrap:pretty}
+.pastel-modal .set-row{margin:6px 0 10px;padding:6px 8px 6px 14px;border-radius:20px;background:#fff;border:1.5px solid #e3dbfa;box-shadow:0 3px 0 #ece6fb;font:800 14px/1.3 'Be Vietnam Pro',system-ui,sans-serif;color:#2f2266}
+.pastel-modal .set-row .care-sel{border:2px solid #cdbff2;border-radius:16px;background:linear-gradient(180deg,#fff,#f3eeff);box-shadow:0 3px 0 #d9cff8;color:#3a2a78;padding:10px 12px}
+.pastel-modal .care-sel{border:2px solid #cdbff2;border-radius:16px;background:#fff;box-shadow:0 3px 0 #d9cff8}
+/* menu ba chấm */
+.hub-menu{border:2px solid #d8ccff;border-radius:26px;padding:10px;gap:9px;background:linear-gradient(180deg,#fdfcff,#f0eaff);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),0 20px 46px rgba(24,10,70,.45),0 0 28px rgba(150,120,255,.28)}
+.hub-menu .icon-circle-btn{border:2px solid #cdbff2;border-radius:18px;background:linear-gradient(180deg,#fff,#f3eeff);box-shadow:inset 0 2px 0 #fff,0 4px 0 #d9cff8,0 8px 14px rgba(90,60,170,.12);transition:transform .12s,box-shadow .12s}
+.hub-menu .icon-circle-btn:active{transform:translateY(3px);box-shadow:inset 0 2px 0 #fff,0 1px 0 #d9cff8}
+.hub-menu .volume-popover{border-radius:18px;background:rgba(124,92,224,.1);border:1.5px solid #e0d7fa}
+@media (prefers-reduced-motion:reduce){.pastel-modal .care-bf,.hub-menu .icon-circle-btn{transition:none}}
+
+/* ===== HÀNH TRÌNH: nút nổi khối (tab, đóng, hàng việc, nút dưới) ===== */
+#modal-quests .btn-close-x{width:48px;height:48px;border-radius:50%;border:2px solid #7d62d6;background:linear-gradient(180deg,#5d43b8,#34207c);color:#fff;box-shadow:0 4px 0 #170c3d,inset 0 2px 0 rgba(255,255,255,.28);transition:transform .08s,box-shadow .08s}
+#modal-quests .btn-close-x:active{transform:translateY(3px);box-shadow:0 1px 0 #170c3d,inset 0 2px 0 rgba(255,255,255,.2)}
+#modal-quests .trip-tabs{gap:5px;padding:2px 2px 8px;margin-bottom:6px}
+#modal-quests .trip-tabs button{flex:1 1 auto;min-height:46px;border-radius:999px;border:2px solid #5b46a8;background:linear-gradient(180deg,#43308f,#291b62);color:#e8e1ff;font:800 12px 'Be Vietnam Pro',system-ui,sans-serif;padding:0 7px;box-shadow:0 4px 0 #120a30,inset 0 2px 0 rgba(255,255,255,.16);transition:transform .08s,box-shadow .08s}
+#modal-quests .trip-tabs button:active{transform:translateY(3px);box-shadow:0 1px 0 #120a30,inset 0 2px 0 rgba(255,255,255,.12)}
+#modal-quests .trip-tabs button.on{background:linear-gradient(180deg,#ffd84a,#f2a900);border-color:#ffe38a;color:#3a2200;box-shadow:0 4px 0 #b06a08,inset 0 2px 0 rgba(255,255,255,.55)}
+#modal-quests .trip-tabs button.on:active{box-shadow:0 1px 0 #b06a08,inset 0 2px 0 rgba(255,255,255,.4)}
+#modal-quests .qh{border:2px solid rgba(167,139,250,.45);box-shadow:0 6px 0 #0c0624,0 14px 28px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.14)}
+#modal-quests .qh-n b{font:800 34px/1 'Be Vietnam Pro',sans-serif}
+#modal-quests .qh-tx b{font:800 20px/1.2 'Be Vietnam Pro',sans-serif;text-wrap:balance}
+#modal-quests .qh-coin{box-shadow:0 3px 0 #a8640a,inset 0 2px 0 rgba(255,255,255,.5)}
+#modal-quests .quest-row.qr{border:2px solid rgba(255,255,255,.18);background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:0 5px 0 rgba(6,3,20,.7),inset 0 2px 0 rgba(255,255,255,.12);margin-bottom:14px}
+#modal-quests .quest-row.qr:not(.done):not(.locked):not(.static){cursor:pointer;transition:transform .08s,box-shadow .08s}
+#modal-quests .quest-row.qr:not(.done):not(.locked):not(.static):active{transform:translateY(4px);box-shadow:0 1px 0 rgba(6,3,20,.7),inset 0 2px 0 rgba(255,255,255,.1);border-color:#f6c24b}
+#modal-quests .quest-row.core{border-color:rgba(167,139,250,.7);background:linear-gradient(180deg,rgba(139,92,246,.38),rgba(139,92,246,.1));box-shadow:0 5px 0 #1a0d4a,inset 0 2px 0 rgba(255,255,255,.16)}
+#modal-quests .quest-row.bonus:not(.done){border-color:rgba(246,194,75,.8);background:linear-gradient(180deg,rgba(246,194,75,.34),rgba(246,194,75,.08));box-shadow:0 5px 0 #5a3a05,inset 0 2px 0 rgba(255,255,255,.18)}
+#modal-quests .quest-row.done{border-color:rgba(74,222,128,.6);background:linear-gradient(180deg,rgba(34,197,94,.3),rgba(22,163,74,.1));box-shadow:0 5px 0 #0b3a22,inset 0 2px 0 rgba(255,255,255,.14)}
+#modal-quests .quest-row.locked{box-shadow:0 4px 0 rgba(6,3,20,.6)}
+#modal-quests .qi{width:50px;height:50px;border-radius:16px;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 3px 0 rgba(0,0,0,.3)}
+#modal-quests .quest-row.core .qi{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 3px 0 #2c1678}
+#modal-quests .quest-row.done .qi{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 #0f7a3a}
+#modal-quests .quest-row.bonus:not(.done) .qi{box-shadow:inset 0 2px 0 rgba(255,255,255,.5),0 3px 0 #a8640a}
+#modal-quests .coin-tag{box-shadow:0 3px 0 #a8640a,inset 0 2px 0 rgba(255,255,255,.5)}
+#modal-quests .coin-tag.soft{box-shadow:none}
+#modal-quests .quest-tx small{text-wrap:pretty}
+#modal-quests .trip-go button{border:2px solid #ffd36b;background:linear-gradient(180deg,#4a2a6e,#26123f);box-shadow:0 5px 0 #0f0624,inset 0 2px 0 rgba(255,255,255,.16);transition:transform .08s,box-shadow .08s}
+#modal-quests .trip-go button:active{transform:translateY(4px);box-shadow:0 1px 0 #0f0624}
+#modal-quests .btn-secondary-pill{min-height:52px;border-radius:999px;border:2px solid #7d62d6;background:linear-gradient(180deg,#4b3597,#2d1c70);color:#fff;font:800 14.5px 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 5px 0 #170c3d,inset 0 2px 0 rgba(255,255,255,.2);transition:transform .08s,box-shadow .08s}
+#modal-quests .btn-secondary-pill:active{transform:translateY(4px);box-shadow:0 1px 0 #170c3d,inset 0 2px 0 rgba(255,255,255,.14)}
+@media (prefers-reduced-motion:reduce){#modal-quests *{transition:none!important}}
+
+/* biển Baby Boo (Hành trình vô ngã): hạ xuống, nằm sát hộp bên dưới */
+html #quest-chip,html #quest-chip.vn,html #quest-chip.vn.vn-led{margin:6px 0 -44px!important}
+/* kéo hộp xuống đè lên vùng trống 54px dành cho bóng ? để Baby Boo chạm sát hộp Giảng đường; bóng ? vẫn nổi lên trên */
+#wcar{position:relative;z-index:3}
+
+/* HÀNH TRÌNH: tràn hết màn hình, thẻ gọn lại */
+#modal-quests.pastel-modal{padding:0!important;align-items:stretch}
+#modal-quests .modal-card{border:0!important;box-shadow:none!important;height:100dvh;max-height:none!important;min-height:0!important;padding:max(env(safe-area-inset-top),24px) 10px 10px!important;display:flex;flex-direction:column;overflow:hidden!important}
+#modal-quests .modal-header{flex:none;margin-bottom:8px}
+#modal-quests .modal-title{font-size:22px}
+#modal-quests .btn-close-x{width:40px;height:40px}
+#modal-quests .trip-tabs{flex:none;margin-bottom:2px;padding-bottom:6px}
+#modal-quests .trip-tabs button{min-height:38px;font-size:12px}
+#modal-quests #trip-frame{flex:1 1 auto;height:auto!important;min-height:0;width:100%}
+#modal-quests #trip-today{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding-bottom:6px}
+#modal-quests #trip-today[hidden]{display:none}
+#modal-quests .modal-card>.btn-secondary-pill{flex:none;margin-top:6px;padding:11px;font-size:14px}
+#modal-quests .qh{padding:11px 13px;gap:12px;border-radius:18px}
+#modal-quests .qh-ring{width:68px;height:68px}
+#modal-quests .qh-n{padding-top:19px}#modal-quests .qh-n b{font-size:24px}#modal-quests .qh-n span{font-size:12px}
+#modal-quests .qh-tx b{font-size:16px}
+#modal-quests .quest-sec{margin:12px 2px 7px}
+#modal-quests .quest-row.qr{padding:9px 11px;gap:10px;margin-bottom:8px;border-radius:16px}
+#modal-quests .qi{width:36px;height:36px;border-radius:12px;font-size:17px}
+#modal-quests .quest-tx b{font-size:13.5px}#modal-quests .quest-tx small{font-size:11.5px;margin-top:2px}
+#modal-quests .coin-tag{padding:6px 9px;font-size:12px}
+#modal-quests .trip-go button{padding:10px}
+
+/* Hành trình vô ngã: biển to gọn thành nút nhỏ cạnh nhật ký (#vn-mini); biển cũ ẩn nhưng vẫn giữ để mã khác đọc trạng thái */
+#quest-chip{display:none!important}
+#vn-mini{position:relative;width:44px;height:44px;padding:0;border-radius:50%;border:2px solid #8b6bff;background:radial-gradient(circle at 35% 30%,#6b3fd0,#25115f);box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 3px 0 #170c3d,0 0 12px rgba(255,200,80,.35)}
+#vn-mini[hidden]{display:none!important}
+#vn-mini:active{transform:translateY(2px)}
+#vn-mini .vm-ring{position:absolute;inset:1px;width:40px;height:40px}
+#vn-mini .vm-eye{position:relative;width:22px;height:22px;filter:drop-shadow(0 0 4px rgba(255,214,90,.8))}
+#vn-mini .vm-n{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);min-width:26px;padding:1px 6px;border-radius:99px;background:#170c3d;border:1.5px solid #ffd45a;color:#fff2c4;font:800 10.5px/1.25 "Be Vietnam Pro",system-ui,sans-serif;text-align:center;white-space:nowrap}
+#vn-mini .vm-n:empty{display:none}
+@media (max-width:400px){#vn-mini{width:34px;height:34px}#vn-mini .vm-ring{width:30px;height:30px}#vn-mini .vm-eye{width:17px;height:17px}.top-right-group{gap:4px}}
+/* nút Hành trình nhỏ ẩn đúng như biển cũ: chưa chọn mức chơi, đang 7 ngày thích ứng, chưa đạt Vô Ngã lần nào */
+body.fr-none #vn-mini,body.fr-adapt #vn-mini,body.fr-novn #vn-mini{display:none!important}

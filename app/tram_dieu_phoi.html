@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="shared/kd_web.js"></script>
+    <meta charset="UTF-8">
+<script src="shared/kd_lang.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#e9d8f5">
+    <title>K-DRIVE Health // Trạm Điều Phối</title>
+
+<link rel="stylesheet" href="shared/kd_fonts.css">
+
+<script>/* nạp theo nhu cầu: các thư viện nặng chỉ dùng khi bấm vào một màn phụ thì mới đọc file. Chạm tới lần đầu thì nạp ngay (đồng bộ) nên mã gọi vẫn chạy như cũ; idle = tự nạp sau vài giây rảnh. */
+window.KDLazy=(function(){var st={};
+function real(n){var x=st[n];if(x.done)return window[n];x.done=1;var stubObj=x.stub;try{delete window[n]}catch(e){window[n]=undefined}
+try{var r=new XMLHttpRequest();r.open('GET',x.src,false);r.send();if(r.status===200||r.status===0){(0,eval)(r.responseText+'\n//# sourceURL='+x.src)}else throw 0}catch(e){x.done=0;window[n]=stubObj;return undefined}
+if(window[n]===undefined||window[n]===stubObj){x.done=0;window[n]=stubObj;return undefined}return window[n]}
+return{stub:function(n,src,o){if(window[n])return;var t=function(){};var p=new Proxy(t,{get:function(_,k){var r=real(n);return r?r[k]:undefined},set:function(_,k,v){var r=real(n);if(r)r[k]=v;return true},has:function(_,k){var r=real(n);return r?(k in r):false},apply:function(_,th,a){var r=real(n);return r?r.apply(th,a):undefined}});st[n]={src:src,stub:p,done:0};window[n]=p;
+if(o&&o.idle)(window.requestIdleCallback||function(f){return setTimeout(f,o.idle)})(function(){try{if(!st[n].done)real(n)}catch(e){}},{timeout:o.idle})},
+loaded:function(n){return !!(st[n]&&st[n].done)},later:function(n,fn){if(!st[n]||st[n].q)return;st[n].q=1;(window.requestIdleCallback||function(f){return setTimeout(f,3500)})(function(){try{real(n);fn&&fn()}catch(e){}},{timeout:6000})}}})();</script>
+    <script src="shared/kdrive_brain.js"></script>
+    <script src="shared/kd_fx.js"></script>
+    <script src="shared/kd_kichban.js"></script>
+    <script src="shared/kd_nhaplieu.js"></script>
+    <script src="shared/kdrive_insight.js"></script>
+    <script src="shared/train_common.js"></script>
+    <script src="shared/kd_scene.js"></script>
+    <script src="shared/kd_weather.js"></script>
+    <script src="shared/kd_icons.js"></script>
+    <script src="shared/kd_amlich.js"></script>
+    <script src="shared/kd_jewel.js"></script>
+    <script src="shared/kd_ico.js"></script>
+<script src="shared/kd_music.js"></script>
+<script src="shared/kd_wake.js"></script>
+<script src="shared/kd_baby_scene.js" defer></script>
+    <script src="shared/kdrive_mascots.js"></script>
+    <script src="shared/kd_sfx.js"></script>
+    <script src="shared/kdrive_core.js"></script>
+    <script src="shared/kd_tier_art.js"></script>
+    <script src="shared/kd_companion.js"></script>
+    <script src="shared/kd_radar_items.js"></script>
+<script src="shared/kd_mini.js"></script>
+    <script src="shared/kd_world_art.js"></script>
+    <script src="shared/kd_theme.js"></script>
+    <script src="shared/kd_orbface.js"></script>
+    <script src="Test nhanh/assets_shop_items.js"></script>
+    <script src="shared/kd_closet.js"></script>
+    <script src="shared/kd_garage.js"></script>
+    <script src="shared/kd_alive.js"></script>
+<script>KDLazy.stub('KDHonor','shared/kd_honor.js')</script>
+    <script src="shared/kd_guide.js"></script>
+<script>KDLazy.stub('KDHieu','shared/kd_hieu.js')</script>
+<script>KDLazy.stub('KDProfile','shared/kd_profile.js')</script>
+    <script src="shared/kd_tiles.js"></script><script>KDLazy.stub('KDWorkArt','shared/kd_workart.js')</script><script src="shared/kd_workchar.js"></script><script src="shared/kd_branchart.js"></script><script src="shared/kd_confirm.js"></script>
+<script>KDLazy.stub('KDDayScene','shared/kd_vongay.js');KDLazy.stub('KDRadarFilm','shared/kd_radarfilm.js')</script><script src="shared/kd_daily.js"></script><script src="shared/kd_daytest.js"></script>
+    <script src="shared/kd_actions.js"></script>
+    <script src="shared/kd_care.js"></script>
+    <script src="shared/kd_goalwhy.js"></script>
+    <script src="shared/kd_portal.js"></script>
+    <script src="shared/kd_radar_chip.js"></script>
+    <script src="shared/kd_mushin_fx.js"></script>
+
+    <link rel="stylesheet" href="shared/kd_hub.css">
+<script src="shared/kd_sandbox.js"></script>
+<script src="shared/kd_chores_data.js"></script><script src="shared/kd_neon.js"></script>
+<link rel="stylesheet" href="tram_dieu_phoi.css">
+<style>.module-card.wc[hidden]{display:none!important}</style><style id="fr-css">body.fr-nojob #wcar,body.fr-nojob #wc-dots,body.fr-none #wcar,body.fr-none .hub-lower-station,body.fr-none #wc-dots,body.fr-none .wc-dots,body.fr-none .system-footer{display:none!important}body.fr-none #quest-chip,body.fr-adapt #quest-chip{display:none!important}</style>
+<link rel="stylesheet" href="tram_kb.css">
+<style id="bi-new-css">
+#view-body-input{background:radial-gradient(120% 60% at 85% 0%,rgba(120,80,170,.4),transparent 60%),radial-gradient(1.2px 1.2px at 12% 10%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1px 1px at 82% 22%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1.4px 1.4px at 30% 55%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 70% 78%,rgba(255,255,255,.5),transparent 60%),linear-gradient(180deg,#0e0b2e,#1b1252 70%,#1c1250)}
+#view-body-input .view-scroll.bi{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.6vh,24px);padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(18px,calc(env(safe-area-inset-bottom,0px) + 12px))}
+#view-body-input .gn-top{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+#view-body-input .gn-h{margin:0;flex:1;min-width:0;color:#fff;font:800 22px/1.18 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;text-wrap:balance}
+.bi-err{width:100%;max-width:420px;margin:0;padding:9px 13px;border-radius:14px;background:rgba(255,120,120,.14);border:1px solid rgba(255,150,150,.5);color:#ffc2c2;font:700 13.5px/1.4 'Be Vietnam Pro',system-ui,sans-serif;text-align:center}
+.bi-card{width:100%;max-width:420px;padding:clamp(14px,2.2vh,20px) 14px;border-radius:20px;background:linear-gradient(135deg,rgba(196,178,255,.13),rgba(255,255,255,.04));border:1px solid rgba(196,178,255,.34);box-shadow:0 0 16px rgba(120,90,220,.12);flex:none}
+.bi-t{margin:0 0 10px 2px;color:#fff;font:800 15px/1.2 'Be Vietnam Pro',system-ui,sans-serif}
+.bi-g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.2vh,20px) 10px}
+.bi-f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.bi-f label{color:#CBD5E1;font:500 12.5px/1.25 'Be Vietnam Pro',system-ui,sans-serif}
+.bi-f select{width:100%;min-height:46px;box-sizing:border-box;-webkit-appearance:none;appearance:none;background-color:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;color:#fff;font:600 14.5px 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;text-align-last:center;padding:0 30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23cbd5e1' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;background-size:15px}
+.bi-f select option{color:#1a1242;background:#fff}
+.bi-f .kp-f{min-height:46px;justify-content:center;position:relative;text-align:center}.bi-f .kp-f svg{position:absolute;right:9px;top:50%;margin-top:-8px}.bi-f .kp-f .v{text-align:center}
+.bi-f .kp-seg{gap:6px}.bi-f .kp-seg button{height:46px;border-radius:12px;font-size:14.5px;border-color:rgba(255,255,255,.2);color:#fff}
+.bi-fine{margin:0;display:flex;align-items:center;gap:6px;color:#94A3B8;font:400 12.5px/1.4 'Be Vietnam Pro',system-ui,sans-serif}
+.bi-go{display:block;width:100%;max-width:420px;min-height:52px;margin-top:auto;border:0;border-radius:999px;background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;font:800 16px 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 4px 14px rgba(255,153,0,.4),0 2px 0 rgba(120,60,0,.35);cursor:pointer;flex:none}
+.bi-go:active{transform:scale(.98)}
+</style>
+<style id="goal-new-css">
+#view-goals{background:radial-gradient(120% 60% at 85% 0%,rgba(120,80,170,.4),transparent 60%),radial-gradient(1.2px 1.2px at 12% 10%,rgba(255,255,255,.7),transparent 60%),radial-gradient(1px 1px at 82% 22%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1.4px 1.4px at 30% 55%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 70% 78%,rgba(255,255,255,.5),transparent 60%),linear-gradient(180deg,#0e0b2e,#1b1252 70%,#1c1250)}
+#view-goals .view-scroll.gn{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;overflow:hidden;position:relative;padding-top:max(8px,env(safe-area-inset-top,0px));padding-bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 10px))}
+#view-goals .gn-top{width:100%;max-width:420px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex:none}
+#view-goals .gn-h{margin:0;flex:1;min-width:0;color:#fff;font:800 22px/1.18 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;text-wrap:balance}
+.gn-rb{flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.09);color:#E7E2FF;cursor:pointer;-webkit-tap-highlight-color:transparent}.gn-rb:active{transform:scale(.94)}
+.gn-qb{font:800 20px 'Be Vietnam Pro',system-ui,sans-serif}
+.gn-pbk{position:fixed;inset:0;z-index:24;background:transparent}
+.gn-pop{position:absolute;z-index:25;right:0;top:max(60px,calc(env(safe-area-inset-top,0px) + 58px));width:min(310px,100%);padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,rgba(40,31,102,.98),rgba(20,15,62,.99));border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 40px rgba(0,0,0,.6);text-align:left}
+.gn-pop b{display:block;font:800 13px 'Be Vietnam Pro',system-ui,sans-serif;color:#FFC93C}
+.gn-pop p{margin:7px 0 0;font:500 13px/1.45 'Be Vietnam Pro',system-ui,sans-serif;color:#E2DEFA;text-wrap:pretty}
+.gn-pop svg{vertical-align:-3px}
+#view-goals .goal-meta{margin:0;flex:none}
+.gn-hero{position:relative;flex:1 1 0;min-height:96px;max-height:214px;aspect-ratio:1;width:auto;margin:6px auto}
+.gn-hero svg.gn-rg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.gn-arc{fill:none;stroke:var(--c);stroke-width:9;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;filter:drop-shadow(0 0 6px var(--cg));animation:gnDraw 1s cubic-bezier(.3,.7,.2,1) var(--d) forwards}
+@keyframes gnDraw{to{stroke-dashoffset:0}}
+.gn-disc{position:absolute;left:14.6%;top:14.6%;width:70.8%;height:70.8%;border-radius:50%;overflow:hidden;background:radial-gradient(circle at 50% 38%,rgba(120,255,225,.30),rgba(70,60,170,.34) 55%,rgba(18,12,60,.72));box-shadow:inset 0 0 28px rgba(150,130,255,.35),0 0 38px rgba(90,70,200,.45);border:1px solid rgba(255,255,255,.16)}
+.gn-disc:after{content:"";position:absolute;inset:-30%;border-radius:50%;background:conic-gradient(from 0deg,rgba(120,255,225,0) 0 78%,rgba(120,255,225,.38) 98%,rgba(120,255,225,0) 100%);animation:gnSw 4.2s linear infinite}
+@keyframes gnSw{to{transform:rotate(360deg)}}
+.gn-av{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%);z-index:2;animation:gnFl 3.6s ease-in-out infinite}
+.gn-av svg{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+@keyframes gnFl{50%{transform:translate(-50%,-56%)}}
+.gn-bd{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;display:grid;place-items:center;color:#1a1242;background:var(--c);box-shadow:0 0 14px var(--cg),0 2px 0 rgba(0,0,0,.25);opacity:0;transform:scale(.4);animation:gnPop .5s cubic-bezier(.3,1.5,.5,1) var(--d) forwards}
+.gn-bd svg{width:17px;height:17px}
+@keyframes gnPop{to{opacity:1;transform:scale(1)}}
+.gn-grid{width:100%;max-width:420px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:0}.gn-grid.one{grid-template-columns:1fr}
+.gn-t{display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:8px 14px;min-height:58px;border-radius:18px;font:inherit;background:linear-gradient(135deg,var(--cf),rgba(255,255,255,.04));border:1px solid var(--cb);box-shadow:0 0 16px var(--cs);cursor:pointer;-webkit-tap-highlight-color:transparent;opacity:0;transform:translateY(8px);animation:gnUp .5s ease var(--d) forwards;transition:transform .12s ease}
+@keyframes gnUp{to{opacity:1;transform:none}}
+.gn-t:active{transform:scale(.97)}
+.gn-lb{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;color:#CBD5E1;line-height:1.2;white-space:nowrap}
+.gn-lb:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--cg);flex:none}
+.gn-t .metric-val-wrap{display:flex;align-items:baseline;gap:4px;margin-top:2px;white-space:nowrap}
+.gn-t .metric-val{font-size:24px;font-weight:800;color:var(--c);line-height:1.1;font-variant-numeric:tabular-nums}
+.gn-t .metric-unit{font-size:12px;font-weight:600;color:#b9b1e6}
+.gn-t .gn-ge{font-size:18px;font-weight:800;color:var(--c);opacity:.9;margin-right:-1px}
+.gn-t .gm-step{display:none;margin:8px 0 0}
+.gn-grid.editing .gm-step{display:inline-flex}
+#view-goals .goal-legal span:last-child{text-wrap:balance}
+#view-goals .goal-legal{width:100%;max-width:420px;margin:auto 0 0;padding:9px 13px;align-items:center;gap:9px;font-size:12.5px;flex:none}
+.gn-t{position:relative}.gn-wr{position:absolute;bottom:0;right:2px;width:40px;height:40px;display:grid;place-items:center;padding:0;border:0;background:none;color:var(--c);opacity:.85;cursor:pointer;-webkit-tap-highlight-color:transparent}.gn-wr svg{width:17px;height:17px}
+.gn-ed{display:flex;align-items:center;justify-content:center;gap:16px;margin:14px 0 4px}.gn-ed b{min-width:96px;text-align:center;font:800 34px/1.1 'Be Vietnam Pro',system-ui,sans-serif;color:var(--c,#fff);font-variant-numeric:tabular-nums}.gn-ed b small{display:block;font:600 13px 'Be Vietnam Pro',system-ui,sans-serif;color:#b9b1e6}.gn-ed i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#6a4be0;color:#fff;font:800 26px/1 system-ui;font-style:normal;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#view-goals .gn-t .metric-val-wrap{padding-right:22px}
+.gn-ok{display:block;width:100%;max-width:420px;min-height:52px;border:0;border-radius:999px;background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;font:800 16px 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 4px 14px rgba(255,153,0,.4),0 2px 0 rgba(120,60,0,.35);cursor:pointer}
+.gn-edit{display:block;margin:6px 0 0;min-height:44px;padding:0 18px;border:0;background:none;color:#B7A9FF;font:700 15px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+#gp-card.gn-why{background:linear-gradient(160deg,#3a2c78,#1b1445);border:1px solid var(--cb,rgba(240,196,106,.5));box-shadow:0 20px 60px rgba(0,0,0,.55),0 0 30px var(--cs,rgba(240,196,106,.12))}
+#gp-card.gn-why .gp-h2{display:flex;align-items:center;gap:10px}
+#gp-card.gn-why .gp-h2:before{content:'';flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:var(--c,#f0c46a);box-shadow:0 0 10px var(--cg,#f0c46a)}
+#gp-card.gn-why .gp-ok{background:linear-gradient(90deg,#FF9900,#FFD000)!important;color:#2a1700!important}
+#view-goals .gn-foot{position:sticky;bottom:calc(-1 * max(24px,calc(env(safe-area-inset-bottom,0px) + 16px)));width:calc(100% + 36px);margin:auto -18px calc(-1 * max(24px,calc(env(safe-area-inset-bottom,0px) + 16px)));padding:18px 18px max(10px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;background:linear-gradient(180deg,rgba(28,18,80,0),#1c1250 28%)}
+@media (prefers-reduced-motion:reduce){.gn-arc,.gn-bd,.gn-t{animation-duration:.01s!important;animation-delay:0s!important}.gn-disc:after,.gn-av{animation:none}}
+</style>
+<style id="pc-css">
+.pc[hidden]{display:none!important}
+.pc{flex:0 0 100%;width:100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;display:flex;flex-direction:column;justify-content:flex-end;position:relative;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#fff}
+.pc *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.pc img{display:block}
+.pc-cw{position:relative}
+.pc-card{position:relative;min-height:96px;border-radius:26px;padding:12px;background:radial-gradient(110% 100% at 20% 0%,rgba(132,96,238,.32),rgba(22,16,54,.93) 55%,rgba(15,11,40,.97));border:1.5px solid rgba(196,174,255,.36);box-shadow:0 18px 38px rgba(4,2,16,.85),inset 0 1.5px 1.5px rgba(255,255,255,.4),inset 0 -8px 20px rgba(8,5,24,.6);display:flex;align-items:center;gap:10px;transition:border-color .3s,box-shadow .3s}
+.pc-card.ok{border-color:rgba(255,214,102,.62);box-shadow:0 18px 38px rgba(4,2,16,.85),0 0 26px rgba(255,198,72,.24),inset 0 1.5px 1.5px rgba(255,245,200,.55),inset 0 -8px 20px rgba(8,5,24,.6)}
+.pc .pc-ring{position:relative;width:60px;height:60px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 28%,#2e2463,#140f33 80%)!important;box-shadow:0 6px 14px rgba(5,3,18,.65),inset 0 2px 5px rgba(255,255,255,.22)!important;display:flex;align-items:center;justify-content:center}
+.pc .pc-ring::before,.pc .pc-ring::after{display:none!important}
+.pc .pc-arc{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pc #pc-arc{transition:stroke-dashoffset .4s}
+.pc .pc-ring b{position:relative;width:auto;height:auto;background:none;font:800 14px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;display:block}
+.pc-gem{position:absolute;right:-3px;bottom:-3px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 32% 25%,#fff0a8,#f5a623 70%,#c77406);border:1.5px solid #fff;box-shadow:0 3px 6px rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center}
+.pc-card.ok .pc-gem{background:radial-gradient(circle at 32% 25%,#b8ffd2,#22c55e 75%,#15803d)}
+.pc-mid{flex:1;min-width:0}
+.pc-trow{display:flex;align-items:center;gap:2px}
+.pc .pc-ttl{font:800 16px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;white-space:nowrap;display:block;overflow:hidden;min-width:0;flex:0 1 auto}
+.pc-card.long{display:grid;grid-template-columns:60px minmax(0,1fr) 92px;column-gap:10px;row-gap:2px;align-items:center}
+.pc-card.long .pc-ring{grid-row:1/3;grid-column:1}
+.pc-card.long .pc-mid{display:contents}
+.pc-card.long .pc-trow{grid-column:2/4;grid-row:1;min-width:0}
+.pc-card.long .pc-seg{grid-column:2;grid-row:2;margin-top:0;width:100%}
+.pc-card.long .pc-act{grid-column:3;grid-row:2}
+.pc-leg[hidden]{display:none!important}
+.hub-lower-station.wcar{align-items:flex-end}
+.hub-lower-station.wcar.wcar{padding-top:54px!important}   /* chừa chỗ cho bong bóng ? nằm trên thẻ */
+.wc-wrap .wc-nav,#wc-dots{display:none!important}
+.pc-swap.lk{opacity:.55}
+.system-footer{position:relative;z-index:1;margin-top:12px!important;white-space:nowrap;overflow:hidden}
+.system-footer a{display:block;white-space:nowrap;font-size:min(9.5px,calc((100vw - 28px)/44));letter-spacing:min(1px,.14vw)}
+.pc-q{position:relative;flex:none;width:44px;height:44px;margin:-8px -8px -8px 0;border:0;background:none;padding:0;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .12s}
+.pc-q b{display:none}.pc-q:active{transform:scale(.9)}.pc-q img{position:absolute;left:8px;top:8px;width:28px;height:28px}.pc-q b{position:relative;font:800 15px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(40,10,90,.6)}
+.pc-seg{display:flex;gap:4px;margin-top:8px;max-width:120px}
+.pc-seg i{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.16);transition:.3s}
+.pc-seg i.on{background:linear-gradient(90deg,#ffe27a,#f59e0b);box-shadow:0 0 6px rgba(255,200,72,.7)}
+.pc .pc-act{position:relative;flex:none;width:92px;height:44px;border:0;background:none;padding:0;color:#fff;font:800 13.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;transition:transform .12s;animation:none!important;overflow:visible;box-shadow:none!important;margin:0}
+.pc .pc-act::after{display:none!important}
+.pc .pc-act:active{transform:scale(.94)}
+.pc .pc-act::before{content:"";position:absolute;inset:0;left:0;right:0;top:0;height:auto;border:0;border-style:solid;border-width:0 22px;border-image:url(assets/ui2/nut_dai_vang.webp) 0 35% fill/0 22px/0 stretch;filter:hue-rotate(228deg) saturate(.9) brightness(.95);background:none;border-radius:0}
+.pc-card.ok .pc-act::before{filter:none}
+.pc-card.ok .pc-act{color:#3b1e00}
+.pc .pc-act span{position:relative;z-index:1;text-shadow:0 1px 2px rgba(60,20,0,.5)}
+.pc-card.ok .pc-act span{text-shadow:none}
+.pc-swap{position:absolute;top:-13px;right:18px;z-index:3;width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:rgba(20,13,51,.85);color:#fff;display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;font-size:0}
+.pc-swap::after{content:"";position:absolute;inset:-8px}
+.pc-swap svg{width:14px;height:14px}
+.pc-tip{position:absolute;left:0;right:0;bottom:calc(100% + 10px);padding:10px 14px;border-radius:18px;background:rgba(32,22,76,.97);border:1px solid rgba(196,174,255,.5);box-shadow:0 12px 28px rgba(4,2,16,.8);font:600 13px/1.35 "Be Vietnam Pro",system-ui,sans-serif;color:#efeaff;text-wrap:balance;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:6}
+.pc-tip.show{opacity:1;transform:none}
+.pc-tip::after{content:"";position:absolute;left:var(--tx,112px);bottom:-6px;width:12px;height:12px;background:rgba(32,22,76,.97);border-right:1px solid rgba(196,174,255,.5);border-bottom:1px solid rgba(196,174,255,.5);transform:rotate(45deg)}
+.pc-nav{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:6px}
+.pc-nb{position:relative;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;transition:transform .12s,opacity .2s}
+.pc-nb:active{transform:scale(.9)}.pc-nb.end{opacity:.45}
+.pc-nb img{position:absolute;left:3px;top:3px;width:38px;height:38px}
+.pc-nb.r img{transform:scaleX(-1)}
+.pc-dots{display:flex;gap:8px;align-items:center;min-width:92px;justify-content:center}
+.pc-dots .dot{width:9px;height:9px;border-radius:50%;background:rgba(148,136,204,.4);cursor:pointer;transition:.25s}
+.pc-dots .dot.on{width:26px;height:10px;border-radius:99px;background:linear-gradient(180deg,#ffe896,#f59c24);box-shadow:0 0 14px rgba(255,195,68,.85)}
+.wc-wrap.pc-on .wc-nav{display:none!important}
+.wc-wrap.pc-on+.wc-dots{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.pc *,.pc-tip{transition:none!important}}
+</style>
+<style id="goal-ui2-css">
+/* Da giao diện mới cho "Chỉ số cơ thể mục tiêu" (Bên B): nền trời đêm, vòng kính, hàng có hình. Chỉ đổi giao diện. */
+#view-goals{background:#150f33 url(assets/ui2/nen_troi_dem.webp) center/cover no-repeat}
+#view-goals .gn-top{align-items:flex-start}
+#view-goals .gn-h{font:800 18px/1.18 'Be Vietnam Pro',system-ui,sans-serif;white-space:nowrap;margin-top:6px;background:linear-gradient(180deg,#fff 32%,#ffe69e);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 10px rgba(255,204,92,.35))}
+#view-goals .gn-rb{width:44px;height:44px;border:0;border-radius:0;background:url(assets/ui2/nut_tim.webp) center/100% 100% no-repeat;color:#f1ebff;transition:transform .12s}
+#view-goals .gn-rb.gn-qb{background-image:url(assets/ui2/nut_hoi.webp);font-size:0;color:transparent}
+#view-goals #gn-back{background-image:url(assets/ui2/nut_lui.webp)}#view-goals #gn-back svg{display:none}
+#view-goals .gn-rb:active{transform:scale(.92)}
+#view-goals .goal-meta{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;background:rgba(30,22,72,.82);border:1px solid rgba(186,152,255,.34);font:800 13.5px 'Be Vietnam Pro',system-ui,sans-serif;color:#f0eaff}
+#view-goals .gn-hero{position:relative;flex:1 1 0;min-height:110px;max-height:214px;aspect-ratio:1;width:auto;margin:2px auto}
+.gn-orbit{position:absolute;left:50%;top:50%;width:121%;max-width:none;height:auto;margin:-53% 0 0 -60.5%;pointer-events:none;opacity:.6;animation:gnOrb 40s linear infinite}
+@keyframes gnOrb{to{transform:rotate(360deg)}}
+html.kd-hid .gn-orbit{animation-play-state:paused}
+.gn-wheel{position:absolute;left:12.7%;top:12.7%;width:74.6%;height:74.6%;border-radius:50%;background:radial-gradient(circle,rgba(24,19,54,.88) 54%,rgba(96,82,164,.32) 72%,rgba(255,255,255,.08));border:1.5px solid rgba(255,255,255,.18);box-shadow:0 12px 32px rgba(8,5,24,.78),inset 0 2px 8px rgba(255,255,255,.22)}
+.gn-arcs{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);transform:rotate(0)}
+.gn-arcs circle{fill:none;stroke-width:7;stroke-linecap:round}
+#view-goals .gn-disc{left:28%;top:28%;width:44%;height:44%;background:radial-gradient(circle at 50% 35%,#3a2f75,#1b153c 76%);border:1.5px solid rgba(132,186,255,.38);box-shadow:0 0 24px rgba(96,165,255,.28),inset 0 4px 12px rgba(255,255,255,.2)}
+#view-goals .gn-disc:after{display:none}
+.gn-nd{position:absolute;width:17.8%;aspect-ratio:1;margin:-8.9% 0 0 -8.9%;z-index:4}
+.gn-nd .bg{position:absolute;inset:0;width:100%;height:100%}
+.gn-nd .ic{position:absolute;left:50%;top:50%;width:52%;height:52%;margin:-26% 0 0 -26%;object-fit:contain}
+#view-goals .gn-av{animation:none}
+#view-goals .gn-grid{display:flex;flex-direction:column;gap:9px;margin:0}
+#view-goals .gn-t{position:relative;flex-direction:row;align-items:center;gap:10px;min-height:0;padding:9px 10px;border-radius:20px;border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 20px rgba(10,7,29,.42),inset 0 1px 1.5px rgba(255,255,255,.3),inset 0 -8px 18px rgba(0,0,0,.24);opacity:0;animation:gnUp .4s ease var(--d) forwards}
+#view-goals .gn-t.t-or{background:linear-gradient(155deg,rgba(150,92,40,.62),rgba(46,30,62,.88));border-color:rgba(255,160,70,.34)}
+#view-goals .gn-t.t-go{background:linear-gradient(155deg,rgba(112,92,118,.62),rgba(42,34,68,.88));border-color:rgba(255,207,86,.34)}
+#view-goals .gn-t.t-cy{background:linear-gradient(155deg,rgba(46,94,146,.66),rgba(28,38,78,.88));border-color:rgba(86,204,255,.36)}
+#view-goals .gn-t.t-pu{background:linear-gradient(155deg,rgba(96,64,152,.66),rgba(38,27,74,.88));border-color:rgba(181,137,255,.36)}
+#view-goals .gn-t.t-bl{background:linear-gradient(155deg,rgba(52,84,170,.66),rgba(28,34,82,.88));border-color:rgba(120,160,255,.38)}
+#view-goals .gn-t.t-rd{background:linear-gradient(155deg,rgba(170,60,84,.6),rgba(44,28,70,.9));border-color:rgba(255,125,119,.4)}
+.gn-t .gn-ic{flex:none;width:44px;height:44px;padding:3px;object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
+#view-goals .gn-lb{flex:1;min-width:0;display:block;white-space:normal;font:800 13.5px/1.25 'Be Vietnam Pro',system-ui,sans-serif;color:#fff;text-wrap:balance}
+#view-goals .gn-lb:before{display:none}
+#view-goals .gn-t .metric-val-wrap{margin:0;padding:0;align-items:baseline}
+#view-goals .gn-t .metric-val{font-size:24px;font-weight:800;line-height:1}
+#view-goals .gn-t .metric-unit{font-size:13px;font-weight:800;color:var(--c)}
+#view-goals .gn-t .gn-wr{position:relative;flex:none;bottom:auto;right:auto;width:40px;height:40px;opacity:1;color:#fff6dc}
+.gn-wr img{position:absolute;inset:0;width:100%;height:100%}.gn-wr svg{position:relative;width:20px;height:20px}
+/* nút cà lê gọn: bỏ nút vàng to, chỉ còn vòng mảnh 30px (vùng chạm vẫn 44px) */
+#view-goals .gn-wr img{display:none}
+#view-goals .gn-t .gn-wr,#view-goals.gn-t1 .gn-t .gn-wr{width:44px!important;height:44px!important;margin:0 -5px 0 -3px}
+#view-goals .gn-wr::before{content:'';position:absolute;left:7px;top:7px;width:30px;height:30px;border-radius:50%;background:rgba(255,246,220,.10);border:1.5px solid rgba(255,214,130,.5)}
+#view-goals .gn-wr svg{width:16px;height:16px}
+#view-goals .goal-legal{background:rgba(30,22,72,.8);border:1px solid rgba(255,212,102,.34);border-radius:99px;color:#ffe9a8}
+#view-goals.gn-t1 .gn-hero{min-height:70px}
+#view-goals .gn-top{gap:6px}
+#view-goals.gn-t1 .gn-grid{gap:7px}
+#view-goals.gn-t1 .gn-t{padding:5px 8px 5px 10px;gap:8px;border-radius:18px}
+#view-goals.gn-t1 .gn-t .gn-ic{width:40px;height:40px;padding:2px}
+#view-goals.gn-t1 .gn-t .gn-wr{width:36px;height:36px}
+#view-goals.gn-t1 .gn-t .metric-val{font-size:21px}
+#view-goals.gn-t1 .gn-lb{font-size:12.5px}
+#view-goals.gn-t2 .gn-hero{display:none}
+@media (prefers-reduced-motion:reduce){.gn-orbit{animation:none}#view-goals .gn-t{animation:none;opacity:1}}
+</style>
+
+<style id="goal-cta-css">.btn-primary-pill.goal-cta{background:linear-gradient(180deg,#b79cff,#7a52f0 52%,#5b37d4)!important;color:#fff!important;border:0;border-radius:999px;font-weight:800;text-shadow:0 1px 0 rgba(40,15,120,.45);box-shadow:0 10px 26px rgba(122,82,240,.55),0 0 22px rgba(160,120,255,.35),inset 0 2px 0 rgba(255,255,255,.5),inset 0 -5px 0 rgba(45,20,130,.4)!important;transition:transform .12s ease,box-shadow .12s ease}.btn-primary-pill.goal-cta:active{transform:translateY(2px) scale(.985);box-shadow:0 5px 14px rgba(122,82,240,.5),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -2px 0 rgba(45,20,130,.4)!important}</style>
+<style id="co-css">#co-ov{position:fixed;inset:0;z-index:9500;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.72);animation:wcpIn .5s cubic-bezier(.2,.7,.25,1) both}#co-ov[hidden]{display:none}.co-panel{position:relative;width:min(100%,340px);height:min(74vh,480px);border-radius:24px;overflow:hidden;border:1.5px solid rgba(255,215,120,.4);box-shadow:0 20px 60px rgba(0,0,0,.6)}.co-panel .wc-pick{position:absolute;inset:0;padding:14px 12px 12px;border-radius:0;animation:none}.co-panel .wcp-h{font-size:16px;padding:2px 34px 0}.co-panel .wcp-g{grid-template-columns:1fr!important;grid-auto-rows:auto;flex:none;gap:12px;margin:auto 0}.co-panel .wcp-op{aspect-ratio:2/1;grid-column:auto!important}.co-panel .wcp-op b{font-size:14px}.co-panel .wcp-back{align-self:flex-start}.co-x{position:absolute;right:10px;top:10px;z-index:8;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font:700 15px/1 system-ui;cursor:pointer}</style>
+<style id="co-e-css">.co-empty{position:relative;margin:0 12px 10px;padding:18px 16px 18px;border-radius:22px;border:1.5px solid transparent;background:linear-gradient(180deg,rgba(26,18,64,.82),rgba(14,10,36,.88)) padding-box,linear-gradient(135deg,#FFD36B,#9a7be0 60%,#7B5EA7) border-box;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.12);color:#fff;text-align:center}.co-empty[hidden]{display:none}
+.co-e-h{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}.co-e-h svg{flex:none;width:34px;height:34px;display:block;filter:drop-shadow(0 0 8px rgba(255,200,70,.55))}.co-empty:has(.co-e-art) .co-e-h svg{display:none}.co-e-art{width:128px;margin:-4px auto 0;pointer-events:none}.co-e-art svg{width:100%;height:auto;display:block}
+.co-e-t{flex:none;white-space:nowrap;font:800 clamp(17px,5.6vw,22px)/1.2 'Be Vietnam Pro',system-ui,sans-serif;text-shadow:0 0 16px rgba(255,255,255,.18)}
+.co-e-s{margin:8px 0 14px;font:500 14px/1.45 'Be Vietnam Pro',system-ui,sans-serif;color:#d9d2ff;text-wrap:balance}
+.co-e-b{border:0;border-radius:999px;padding:14px 34px;background:linear-gradient(180deg,#FFB020,#FF8A00 55%,#FF9A10);background:linear-gradient(90deg,#FF9500,#FFD000);color:#2A1400;font:800 16px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 20px rgba(255,153,0,.45),inset 0 2px 0 rgba(255,255,255,.45),0 2px 0 rgba(120,60,0,.35);-webkit-tap-highlight-color:transparent}.co-e-b:active{transform:scale(.97)}</style>
+<style id="bed-css">.comp-avatar .bed-ring{position:absolute;inset:-8px;width:calc(100% + 16px);height:calc(100% + 16px);pointer-events:none;filter:drop-shadow(0 0 5px rgba(185,166,255,.65));overflow:visible}.comp-avatar .bed-ring circle{transition:stroke-dashoffset 1s linear}.comp-avatar .bed-moon{position:absolute;left:50%;top:-14px;margin-left:-10px;width:20px;height:20px;border-radius:50%;background:#2b2063;border:1.5px solid #b9a6ff;display:grid;place-items:center;pointer-events:none}.comp-avatar .bed-moon svg{width:12px;height:12px}</style>
+<style>/* khung bạn đồng hành giữ cao cố định: lời thoại dài, nút hỏi hay hiệu ứng nhảy không được đẩy quả cầu và rồng lên cao */
+#view-hub .companion{height:118px;min-height:118px;max-height:118px}</style>
+</head>
+<body>
+<script>/* nhẹ máy: bộ đếm giờ ngắn bỏ qua nhịp khi app ẩn; thẻ ngoài màn hình dừng animation và hiệu ứng mờ */
+(function(){var si=window.setInterval;window.setInterval=function(fn,ms){var a=[].slice.call(arguments,2);return si.call(window,function(){if(document.hidden&&ms<=60000)return;return typeof fn==='function'?fn.apply(this,a):0},ms)};
+var st=document.createElement('style');st.textContent='.wc.wc-off,.wc.wc-off *{animation-play-state:paused!important}.wc.wc-off *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}html.kd-hid *,html.kd-hid *::before,html.kd-hid *::after{animation-play-state:paused!important}html.kd-eco *{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}';document.head.appendChild(st);
+document.addEventListener('visibilitychange',function(){document.documentElement.classList.toggle('kd-hid',document.hidden)});
+/* Tiết kiệm pin và chống nóng máy: để yên 25 giây không chạm thì tạm dừng mọi hiệu ứng lặp (lá rơi, sao, ánh sáng) và bỏ làm mờ kính. Chạm vào là chạy lại. */
+(function(){var R=document.documentElement,t=0,held=[],L=25000;
+function on(){if(document.hidden||R.classList.contains('kd-eco'))return;R.classList.add('kd-eco');try{held=document.getAnimations().filter(function(a){try{return a.playState==='running'&&a.effect&&a.effect.getComputedTiming().iterations===Infinity}catch(e){return false}});held.forEach(function(a){try{a.pause()}catch(e){}})}catch(e){held=[]}}
+function off(){if(!R.classList.contains('kd-eco'))return;R.classList.remove('kd-eco');held.forEach(function(a){try{a.play()}catch(e){}});held=[];try{document.dispatchEvent(new Event('kd-eco-off'))}catch(e){}}
+function arm(){clearTimeout(t);off()}   /* anh DJ muốn mọi thứ luôn chuyển động, không dừng sau vài giây: tắt chế độ dừng khi để yên (app ẩn thì vẫn dừng như cũ) */
+['pointerdown','touchstart','keydown','wheel','scroll'].forEach(function(e){window.addEventListener(e,arm,{passive:true,capture:true})});
+document.addEventListener('visibilitychange',function(){if(!document.hidden)arm()});arm()})();
+
+document.addEventListener('DOMContentLoaded',function(){var car=document.getElementById('wcar');if(!car||!window.IntersectionObserver)return;var io=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('wc-off',e.intersectionRatio<0.4)})},{root:car,threshold:[0,0.4,0.7]});car.querySelectorAll('.wc').forEach(function(c){io.observe(c)})})})();
+</script>
+<script>/* làn việc thêm chạy riêng (khoá p2_*). Chỉ còn dọn một lần nếu máy còn dữ liệu tráo ca của bản cũ */
+try{sessionStorage.removeItem('kd_lane');var __ms=localStorage.getItem('kd_main_snap');if(__ms){var __o=JSON.parse(__ms);Object.keys(__o).forEach(function(k){localStorage.setItem(k,__o[k])});var __wp=localStorage.getItem('kd_main_wp');if(__wp)localStorage.setItem('kdrive_workplace',__wp);['kd_main_snap','kd_main_wp','kd_part_run','kd_part_snap'].forEach(function(k){localStorage.removeItem(k)})}}catch(e){}
+</script>
+
+
+    <div class="pastel-backdrop">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="mountain-layer"></div>
+    </div>
+
+
+    <div class="app-shell">
+
+        <!-- MÀN HÌNH 1: NHẬP DỮ LIỆU CƠ THỂ -->
+        <section id="view-body-input" class="view-screen">
+            <div class="view-scroll bi">
+                <div class="gn-top bi-top">
+                    <button type="button" class="gn-rb" id="btn-back-from-input" onclick="handleBackFromInput()" aria-label="Quay lại"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <h1 class="gn-h">Dữ liệu cơ thể</h1>
+                    <button type="button" class="gn-rb gn-qb" id="bi-q" aria-label="Giải thích" aria-expanded="false">?</button>
+                </div>
+                <p class="bi-err" id="bi-err" role="alert" style="display:none"></p>
+
+                <div class="bi-card">
+                    <div class="bi-g">
+                        <div class="bi-f"><label for="input-sex">Giới tính sinh học</label><select id="input-sex"><option value="">Chọn…</option><option value="male">Nam</option><option value="female">Nữ</option></select></div>
+                        <div class="bi-f"><label for="input-birth-year">Năm sinh</label><select id="input-birth-year"><option value="">Chọn…</option></select></div>
+                        <div class="bi-f"><label for="input-height">Chiều cao (cm)</label><select id="input-height"><option value="">Chọn…</option></select></div>
+                        <div class="bi-f"><label for="input-weight">Cân nặng (kg)</label><select id="input-weight"><option value="">Chọn…</option></select></div>
+                    </div>
+                </div>
+
+                <div class="bi-card" id="sleep-card">
+                    <div class="bi-t">Giờ ngủ và giờ thức dậy</div>
+                    <div class="bi-g">
+                        <div class="bi-f"><label for="input-bed">Ngày thường, đi ngủ</label><select id="input-bed"></select></div>
+                        <div class="bi-f"><label for="input-wake">Ngày thường, thức dậy</label><select id="input-wake"></select></div>
+                        <div class="bi-f"><label for="input-bed-we">Cuối tuần, đi ngủ</label><select id="input-bed-we"></select></div>
+                        <div class="bi-f"><label for="input-wake-we">Cuối tuần, thức dậy</label><select id="input-wake-we"></select></div>
+                    </div>
+                </div>
+
+                <p class="bi-fine"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg> Dữ liệu chỉ lưu trên điện thoại của bạn.</p>
+                <button type="button" class="bi-go" onclick="saveCoreProfileAndShowGoals()">Lưu và xem mục tiêu</button>
+            </div>
+        </section>
+
+        <!-- MÀN HÌNH 2: MỤC TIÊU CỦA BẠN -->
+        <section id="view-goals" class="view-screen">
+            <div class="view-scroll gn" id="gn-box">
+                <div class="gn-top">
+                    <button type="button" class="gn-rb" id="gn-back" onclick="openHubScreen()" aria-label="Quay lại"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+                    <h1 class="gn-h">Mục tiêu tương lai</h1>
+                    <button type="button" class="gn-rb gn-qb" id="gn-q" aria-label="Giải thích" aria-expanded="false">?</button>
+                </div>
+                <button type="button" class="goal-meta" id="goal-summary-desc" onclick="openBodyInputScreen(true)" aria-label="Sửa dữ liệu cơ thể"></button>
+                <div class="gn-hero" id="gn-hero" aria-hidden="true"></div>
+                <div class="gn-grid" id="gn-grid"></div>
+                <div class="goal-legal" id="goal-legal"></div>
+            </div>
+        </section>
+
+        <div class="gp-ov" id="gp-ov" role="dialog" aria-modal="true"><div class="gp-card" id="gp-card"></div></div>
+
+        <!-- MÀN HÌNH CHÍNH: TRẠM ĐIỀU PHỐI -->
+        <section id="view-hub" class="view-screen">
+            <div class="hub-top-bar">
+                
+
+                <div class="hub-top-mid" id="hub-top-mid">
+                    <button type="button" class="kdm" id="kdm" onclick="openMemberSheet()" hidden></button>
+<!-- CAPSULE THỜI TIẾT: "Tỉnh · 17°C". Chạm: hiện chú thích ngắn 1,5 giây. Đổi tỉnh ở Cài đặt. -->
+                    <div class="wx-cap-wrap">
+                        <button type="button" class="wx-cap" id="wx-cap" onclick="wxCapTap(event)" aria-label="Thời tiết"><span class="wx-ic" id="wx-cap-ic"></span><span class="wx-tx" id="wx-cap-tx">Hà Nội · --°C</span></button>
+                        <div class="wx-tip" id="wx-tip" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+
+                <div class="top-right-group">
+
+                    <!-- NÚT HÀNH TRÌNH: gọn, cạnh nhật ký; thay cho biển Hành trình to -->
+                    <button type="button" class="icon-circle-btn vn-mini" id="vn-mini" onclick="openQuestBoard()" aria-label="Mở Hành trình vô ngã" hidden>
+                        <svg class="vm-ring" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="3"/><circle id="vm-arc" cx="20" cy="20" r="17" fill="none" stroke="#ffd45a" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 107" transform="rotate(-90 20 20)"/></svg>
+                        <svg class="vm-eye" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#FFE082" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24c5-8 11-11 18-11s13 3 18 11c-5 8-11 11-18 11S11 32 6 24z" stroke-width="2.2"/><circle cx="24" cy="24" r="5.5" stroke-width="2.2"/><path d="M24 16.500v15" stroke-width="2.6"/></svg>
+                        <b class="vm-n" id="vm-n"></b>
+                    </button>
+
+                    <!-- NÚT NHẬT KÝ NHỎ -->
+                    <button type="button" class="icon-circle-btn diary-btn" id="diary-btn" onclick="goToModule('nhat_ky.html')" title="Nhật ký hằng ngày" aria-label="Nhật ký"><img src="assets/art/kd_diary_a.png" alt="" draggable="false"></button>
+
+                    <div class="hub-menu-wrap">
+                        <button type="button" class="icon-circle-btn" id="hub-menu-btn" onclick="toggleHubMenu(event)" aria-label="Menu: âm thanh, chế độ thiết bị, cài đặt, đăng xuất" aria-expanded="false" aria-controls="hub-menu"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="18.5" cy="12" r="1.9"/></svg></button>
+                        <div class="hub-menu" id="hub-menu" onclick="event.stopPropagation()">
+                            <div class="audio-wrap">
+                        <button type="button" class="icon-circle-btn" id="audio-toggle-btn" data-lbl="Âm thanh" onclick="toggleVolumeBox(event)" aria-label="Âm lượng"><i data-kdi="speakeroff"></i></button>
+                        <div class="volume-popover" id="volume-box" onclick="event.stopPropagation()">
+                            <span id="volume-label">Nhạc nền</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0" id="volume-slider" oninput="changeVolume(this.value)">
+                            <span id="sfx-label">Hiệu ứng (phím bấm, tiếng các bạn)</span>
+                            <input type="range" min="0" max="1" step="0.05" value="0.5" id="sfx-slider" oninput="changeSfx(this.value)" onchange="try{KDSfx.play('tap')}catch(e){}">
+                            <button type="button" id="mute-all-btn" onclick="toggleMuteAll()" style="margin-top:4px;padding:8px 10px;border-radius:12px;border:0;background:rgba(124,92,224,.16);color:var(--ink-soft);font:700 12px inherit;cursor:pointer">Tắt tất cả âm thanh</button>
+                        </div>
+                        <button type="button" class="icon-circle-btn mode-btn" id="mode-btn" data-lbl="Chế độ thiết bị" onclick="toggleModeBox(event)" aria-label="Đổi chế độ thiết bị A, B, C, D"><b id="mode-letter">A</b></button>
+                        <div class="volume-popover mode-popover" id="mode-box" onclick="event.stopPropagation()"></div>
+                        <button type="button" class="icon-circle-btn set-btn" id="set-btn" data-lbl="Cài đặt" onclick="openSettings()" aria-label="Cài đặt: đồ họa, giờ ngủ, giờ ăn, lời nhắc"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+                    </div>
+                            <button type="button" class="icon-circle-btn" id="logout-btn" data-lbl="Đăng xuất" onclick="askLogout()" title="Đăng xuất" aria-label="Đăng xuất"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H6.5A1.5 1.5 0 0 0 5 5.5v13A1.5 1.5 0 0 0 6.5 20H10"/><path d="M15 8l4 4-4 4"/><path d="M19 12H9.5"/></svg></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- NỬA TRÊN: QUẢ CẦU KẾT NỐI VỚI AI + CHẤM ĐỎ NHIỆM VỤ -->
+            <div class="hub-upper-zone">
+                <div class="orb-wrapper">
+                    <button type="button" class="sat left" id="sat-watch" onclick="openDeviceModal('watch')" aria-label="Đồng hồ thông minh"><span class="sat-ico" data-jewel="watch" data-size="62"></span><small>Đồng hồ</small><span class="sat-dot" aria-hidden="true">!</span></button>
+                    <button type="button" class="sat right" id="sat-scale" onclick="openDeviceModal('scale')" aria-label="Cân thông minh"><span class="sat-ico" data-jewel="scale" data-size="62"></span><small>Cân thông minh</small><span class="sat-dot" aria-hidden="true">!</span></button>
+                    <div class="sync-orb" id="sync-orb-btn" onclick="onOrbTap()">
+                        <div class="orb-txt"><div class="orb-title" id="orb-status-title">Kết nối với AI</div>
+                        <div class="orb-sub" id="orb-status-sub">Đồng bộ nhịp sinh học của bạn</div></div>
+                    </div>
+                    <span class="orb-dragon" id="orb-dragon" aria-hidden="true" hidden></span>
+                    <button type="button" class="orb-notify-badge" id="orb-notify-badge" onclick="openTasksPopup(event)" aria-label="Xem gợi ý cho cơ thể">0</button>
+                    <span class="coin-tag orb-tag" id="tag-measure" hidden></span>
+                    <button type="button" class="kdp-chip" id="ins-chip" onclick="openInsight()" aria-label="Phân tích và Cảnh báo"></button>
+                </div>
+
+                <!-- BẠN ĐỒNG HÀNH: nói lời nhắc của AI -->
+                <div class="companion open" id="companion">
+                    <div class="comp-side">
+                        <button type="button" class="comp-avatar" id="comp-avatar" onclick="touchAvatar()" aria-label="Mở trang bạn đồng hành"></button>
+                        <button type="button" class="comp-tab" id="comp-tab" onclick="compSetOpen(true)" aria-label="Mở lời nhắn" aria-expanded="false"><i></i><i></i><i></i></button>
+                    </div>
+                    <div class="comp-bubble" id="comp-bubble" role="status" onclick="nextCompanionLine()"></div>
+                    <button type="button" class="radar-chip" id="radar-chip" onclick="KDRadarChip.open()" aria-label="Mở Đồng đội Vũ Trụ"></button>
+                </div>
+            </div>
+
+            <!-- HÀNH TRÌNH: đứng cố định, dính sát hộp bên dưới -->
+            <button type="button" class="quest-chip" id="quest-chip" onclick="openQuestBoard()" aria-label="Mở bảng Nhiệm vụ ngày"></button>
+            <!-- NỬA DƯỚI: 2 THẺ NÃO BỘ -->
+            <div class="co-empty" id="co-empty" hidden>
+                <div class="co-e-h"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="coeg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffc93e"/><stop offset="1" stop-color="#e08a07"/></linearGradient></defs><rect x="6" y="7" width="19" height="29" rx="2.5" fill="url(#coeg)"/><rect x="22" y="16" width="13" height="20" rx="2.5" fill="#e8920c"/><rect x="22" y="16" width="13" height="20" rx="2.5" fill="url(#coeg)" opacity=".55"/><g fill="#6b3d00" opacity=".75"><rect x="10" y="11" width="4" height="4" rx=".8"/><rect x="17" y="11" width="4" height="4" rx=".8"/><rect x="10" y="18" width="4" height="4" rx=".8"/><rect x="17" y="18" width="4" height="4" rx=".8"/><rect x="10" y="25" width="4" height="4" rx=".8"/><rect x="17" y="25" width="4" height="4" rx=".8"/><rect x="26" y="21" width="3.4" height="3.4" rx=".7"/><rect x="26" y="28" width="3.4" height="3.4" rx=".7"/></g><rect x="3" y="35" width="34" height="2.4" rx="1.2" fill="#b86a05"/></svg><div class="co-e-t"><span id="co-e-t">Thiết lập nhịp làm việc</span></div></div>
+                <div class="co-e-s">Chọn công việc chính để đồng bộ nhịp sinh hoạt cùng bạn.</div>
+                <button type="button" class="co-e-b" onclick="coOpen()">Chọn việc chính</button>
+            </div>
+            <div class="hub-lower-station wcar" id="wcar">
+                <div class="pc" id="card-part" role="group" aria-label="Việc thêm" hidden>
+                    <div class="pc-cw">
+                        <div class="pc-tip" id="pc-tip" role="status" aria-live="polite"></div>
+                        <div class="pc-card" id="pc-card">
+                            <div class="pc-ring" id="part-ring">
+                                <svg class="pc-arc" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="pcg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff099"/><stop offset=".5" stop-color="#ffc83b"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,214,102,.22)" stroke-width="4.5"/><circle id="pc-arc" cx="30" cy="30" r="25" fill="none" stroke="url(#pcg)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+                                <b id="part-pct">0%</b>
+                                <span class="pc-gem" id="pc-gem" aria-hidden="true"></span>
+                            </div>
+                            <div class="pc-mid">
+                                <div class="pc-trow"><div class="pc-ttl" id="part-title">Việc thêm</div><button type="button" class="pc-q" id="pc-q" onclick="pcQ()" aria-label="Điều kiện mở khóa"><img src="assets/ui2/nut_hoi.webp" alt=""><b>?</b></button></div>
+                                <div class="pc-seg" id="pc-seg" aria-hidden="true"><i></i><i></i><i></i></div>
+                            </div>
+                            <button type="button" class="pc-act" id="part-cta" onclick="pcAct()"><span>Chi tiết</span></button>
+                        </div>
+                        <button type="button" class="pc-swap" id="part-swap" onclick="partPick()" aria-label="Đổi việc thêm"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Chọn lại</button>
+                        <span id="part-live" hidden></span><span id="part-left" hidden></span><div id="wc-art-part" hidden></div>
+                    </div>
+                    <div class="pc-nav">
+                        <button type="button" class="pc-nb end" id="pc-prev" onclick="pcNav(-1,this)" aria-label="Thẻ trước"><img src="assets/ui2/nut_lui.webp" alt=""></button>
+                        <div class="pc-dots" id="pc-dots"><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div>
+                        <button type="button" class="pc-nb r" id="pc-next" onclick="pcNav(1,this)" aria-label="Thẻ sau"><img src="assets/ui2/nut_lui.webp" alt=""></button>
+                    </div>
+                </div>
+                <div class="pc" id="card-work" role="group" aria-label="Việc chính">
+                    <div class="pc-cw">
+                        <div class="pc-tip" id="pw-tip" role="status" aria-live="polite"></div>
+                        <div class="pc-card" id="pw-card">
+                            <div class="pc-ring">
+                                <svg class="pc-arc" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="pcgw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff099"/><stop offset=".5" stop-color="#ffc83b"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,214,102,.22)" stroke-width="4.5"/><circle id="pw-arc" class="pc-arcp" cx="30" cy="30" r="25" fill="none" stroke="url(#pcgw)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+                                <b id="pw-pct">0%</b>
+                                <span class="pc-gem" id="pw-gem" aria-hidden="true"></span>
+                            </div>
+                            <div class="pc-mid">
+                                <div class="pc-trow"><div class="pc-ttl" id="pw-title">Tòa văn phòng</div><button type="button" class="pc-q" id="pw-q" onclick="pcQx('pw')" aria-label="Chi tiết"><img src="assets/ui2/nut_hoi.webp" alt=""><b>?</b></button></div>
+                                <div class="pc-seg" id="pw-seg" aria-hidden="true"><i></i><i></i><i></i></div>
+                            </div>
+                            <button type="button" class="pc-act" id="pw-act" onclick="pcActx('pw')"><span>Vào ngay</span></button>
+                        </div>
+                        <button type="button" class="pc-swap" id="pw-swap" onclick="openWorkPicker(event)" aria-label="Đổi việc chính"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Chọn lại</button>
+                    </div>
+                    <div class="pc-nav">
+                        <button type="button" class="pc-nb end" onclick="pcNav(-1,this)" aria-label="Thẻ trước"><img src="assets/ui2/nut_lui.webp" alt=""></button>
+                        <div class="pc-dots"><span class="dot on"></span><span class="dot"></span></div>
+                        <button type="button" class="pc-nb r" onclick="pcNav(1,this)" aria-label="Thẻ sau"><img src="assets/ui2/nut_lui.webp" alt=""></button>
+                    </div>
+                    <div class="pc-leg" hidden>
+                    <div class="wc-art" id="wc-art-work"></div>
+                    <span class="wc-pill wc-live" id="work-live"><i></i>Đang mở cửa</span>
+                    <button type="button" class="wc-sched" onclick="shiftOpen(event)" aria-label="Đổi lịch làm việc" id="wc-sched-t">Lịch làm</button>
+                    <button type="button" class="wc-swap" onclick="openWorkPicker(event)" aria-label="Đổi việc chính"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h14l-3-3M20 16H6l3 3"/></svg>Chọn lại<b class="wc-swn" id="wc-swn" hidden></b></button>
+                    <span class="coin-tag" id="tag-session" hidden></span>
+                    <div class="wc-body">
+                        <div class="mod-title" id="work-title">Tòa văn phòng</div>
+                                                <div class="wc-tm"><div class="wc-ring" id="work-ring"><b id="work-pct">0%</b></div><div class="wc-tt"><strong id="work-left">--</strong><div class="wc-close" id="work-close" hidden style="font:500 11.5px/1.35 'Be Vietnam Pro',system-ui,sans-serif;color:#ffd98a;margin-top:3px"></div></div></div>
+                        <button type="button" class="wc-cta" id="work-cta" onclick="goToModule('Test nhanh/test_thuy_luan.html')">Bắt đầu việc chính</button>
+                        <button type="button" id="wc-grad" hidden onclick="gradOpen(event)" style="display:none;margin:8px auto 0;border:1px solid rgba(255,255,255,.55);background:rgba(20,13,51,.5);color:#fff;font:700 12px/1 'Be Vietnam Pro',system-ui,sans-serif;padding:8px 18px;border-radius:999px;cursor:pointer">Tốt nghiệp</button>
+                    </div>
+                
+                    </div>
+                </div>
+                <div class="pc" id="card-bed" role="group" aria-label="Phòng ngủ">
+                    <div class="pc-cw">
+                        <div class="pc-tip" id="pb-tip" role="status" aria-live="polite"></div>
+                        <div class="pc-card" id="pb-card">
+                            <div class="pc-ring">
+                                <svg class="pc-arc" viewBox="0 0 60 60" aria-hidden="true"><defs><linearGradient id="pcgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff099"/><stop offset=".5" stop-color="#ffc83b"/><stop offset="1" stop-color="#e8890c"/></linearGradient></defs><circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,214,102,.22)" stroke-width="4.5"/><circle id="pb-arc" class="pc-arcp" cx="30" cy="30" r="25" fill="none" stroke="url(#pcgb)" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="157" stroke-dashoffset="157"/></svg>
+                                <b id="pb-pct">0%</b>
+                                <span class="pc-gem" id="pb-gem" aria-hidden="true"></span>
+                            </div>
+                            <div class="pc-mid">
+                                <div class="pc-trow"><div class="pc-ttl" id="pb-title">Phòng ngủ</div><button type="button" class="pc-q" id="pb-q" onclick="pcQx('pb')" aria-label="Chi tiết"><img src="assets/ui2/nut_hoi.webp" alt=""><b>?</b></button></div>
+                                <div class="pc-seg" id="pb-seg" aria-hidden="true"><i></i><i></i><i></i></div>
+                            </div>
+                            <button type="button" class="pc-act" id="pb-act" onclick="pcActx('pb')"><span>Vào ngay</span></button>
+                        </div>
+                        
+                    </div>
+                    <div class="pc-nav">
+                        <button type="button" class="pc-nb end" onclick="pcNav(-1,this)" aria-label="Thẻ trước"><img src="assets/ui2/nut_lui.webp" alt=""></button>
+                        <div class="pc-dots"><span class="dot on"></span><span class="dot"></span></div>
+                        <button type="button" class="pc-nb r" onclick="pcNav(1,this)" aria-label="Thẻ sau"><img src="assets/ui2/nut_lui.webp" alt=""></button>
+                    </div>
+                    <div class="pc-leg" hidden>
+                    <div class="wc-art" id="wc-art-bed"></div>
+                    <span class="wc-pill" id="bed-pill">Mở khi nhận lương</span>
+                    <span class="wc-lock" id="bed-lock" hidden><i><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></i></span>
+                    <span class="coin-tag" id="tag-luan" hidden></span>
+                    <div class="wc-body">
+                        <div class="mod-title" id="bed-title">Phòng ngủ</div>
+                        <div class="mod-sub" id="bed-sub">Việc nhà buổi tối</div>
+                        <div class="wc-d7" id="bed-d7" hidden></div>
+                        <div class="wc-tm" id="bed-tm"><div class="wc-ring" id="bed-ring"><b id="bed-pct">0%</b></div><div class="wc-tt"><strong id="bed-left">--</strong></div><span class="train-dots" hidden style="display:none!important" id="train-dots" aria-label="Bài tập hôm nay"><i data-k="thuy_luan" title="Thủy Luân"></i><i data-k="hoa_luan" title="Hỏa Luân"></i><i data-k="phong_luan" title="Phong Luân"></i><b class="train-num" id="train-num">3</b></span></div>
+                        <button type="button" class="wc-cta" id="bed-cta" onclick="goToModule('tap_luyen.html')">Vào phòng ngủ</button>
+                    </div>
+                
+                    </div>
+                </div>
+            </div>
+            <div class="wc-dots" id="wc-dots"><i class="on"></i><i></i></div>
+
+            <div class="system-footer">
+                <a href="https://telepathy.id.vn" target="_blank" rel="noopener noreferrer">[TELEPATHY CO. // HANOI, VN // K-DRIVE HEALTH // 2026]</a>
+            </div>
+        </section>
+    </div>
+
+
+    <!-- POPUP CHỌN BẠN ĐỒNG HÀNH -->
+    <div class="pastel-modal" id="modal-companion" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title" id="comp-title">Chọn bạn đồng hành</div>
+                <button type="button" class="btn-close-x" id="comp-close" onclick="closeModal('modal-companion')" aria-label="Đóng">✕</button>
+            </div>
+            <p class="comp-sub" id="comp-sub">Bạn đồng hành sẽ đứng ở trạm điều phối và nhắc bạn tập mỗi ngày. Thêm nhiều bạn mới sẽ mở dần theo hành trình Vô Ngã của bạn.</p>
+            <div class="comp-cur" id="comp-cur"><span class="cc-av" id="cc-av"></span><span class="cc-tx"><b id="cc-name"></b><i id="cc-pain"></i></span><button type="button" class="btn-primary-pill" id="comp-ok" onclick="confirmCompanion()">Đồng hành ngay</button></div>
+            <div class="comp-grid" id="comp-grid"></div>
+        </div>
+    </div>
+
+    <!-- POPUP THIẾT BỊ (ĐỒNG HỒ / CÂN) -->
+    <!-- POPUP THỜI TIẾT -->
+    <div class="pastel-modal" id="modal-weather" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title"><span class="wx-sic" id="wx-modal-ic" style="display:inline-grid;vertical-align:-5px;margin-right:6px;width:26px;height:26px"></span>Thời tiết</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-weather')" aria-label="Đóng">✕</button>
+            </div>
+            <div class="task-list"><div class="task-item"><div class="task-item-title" id="wx-head">Chưa chọn tỉnh</div><div class="task-item-desc" id="wx-desc"></div></div></div>
+            <div class="wx-row">
+                <label for="wx-prov">Tỉnh, thành của bạn</label>
+                <select id="wx-prov" class="pastel-input" onchange="wxPickProvince(this.value)"><option value="">Chọn…</option></select>
+            </div>
+            <label class="wx-switch"><span>Hiện thời tiết ở nút trên cùng</span><input type="checkbox" id="wx-on" onchange="wxToggle(this.checked)"></label>
+            <div class="modal-note" style="margin-top:4px">Mặc định tắt. Khi bật, app gửi tọa độ trung tâm của tỉnh bạn chọn tới <b>Open-Meteo</b> khoảng 30 phút một lần. Không gửi tên, tài khoản hay vị trí chính xác.</div>
+            <div class="wx-test" id="wx-test" hidden>
+                <span class="wx-lbl">Thử thời tiết (chỉ bản thử nghiệm)</span>
+                <div class="wx-row"><select id="wx-f-kind" class="pastel-input" onchange="wxForce()" aria-label="Kiểu trời"><option value="">Kiểu trời: theo thật</option><option value="clear">Trời quang</option><option value="partly">Ít mây</option><option value="overcast">Nhiều mây</option><option value="drizzle">Mưa phùn</option><option value="rain">Mưa</option><option value="thunder">Giông, sét</option><option value="fog">Sương mù</option></select></div>
+                <div class="wx-row"><select id="wx-f-wind" class="pastel-input" onchange="wxForce()" aria-label="Gió"><option value="-1">Gió: theo thật</option><option value="0">Lặng gió</option><option value="1">Gió nhẹ</option><option value="2">Gió mạnh</option></select></div>
+                <div class="wx-row"><select id="wx-f-season" class="pastel-input" onchange="wxForce()" aria-label="Mùa"><option value="">Mùa: theo lịch</option><option value="xuan">Xuân</option><option value="ha">Hè</option><option value="thu">Thu</option><option value="dong">Đông</option><option value="mua">Mùa mưa (miền Nam)</option><option value="kho">Mùa khô (miền Nam)</option></select></div>
+                <div class="wx-row"><select id="wx-f-temp" class="pastel-input" onchange="wxForce()" aria-label="Nhiệt độ"><option value="">Nhiệt độ: theo thật</option><option value="37">37 độ (nóng)</option><option value="27">27 độ</option><option value="13">13 độ (lạnh)</option></select></div>
+            </div>
+            <button type="button" class="btn-primary-pill" onclick="closeModal('modal-weather')">Xong</button>
+        </div>
+    </div>
+
+    <!-- POPUP ĐĂNG XUẤT: 3 lựa chọn cho mọi người chơi -->
+    <div class="pastel-modal" id="modal-logout" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Đăng xuất</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-logout')">✕</button>
+            </div>
+            <button type="button" class="btn-primary-pill" style="margin-top:6px" onclick="askSignOut()">Đăng xuất</button>
+            <div style="text-align:center;font-size:12px;opacity:.7;margin:4px 0 12px">Giữ nguyên mọi dữ liệu. Máy khác vào được ngay</div>
+            <button type="button" class="btn-secondary-pill" onclick="askRedo()">Chọn lại nhân vật</button>
+            <div style="text-align:center;font-size:12px;opacity:.7;margin:4px 0 12px">Nhập lại thông tin, giữ Coin, nhật ký</div>
+            <button type="button" class="btn-secondary-pill" style="color:#ff8fb0;border-color:#c0305a" onclick="closeModal('modal-logout');wipeReset();showModal('modal-wipe')">Xóa tất cả dữ liệu</button>
+            <div style="text-align:center;font-size:12px;opacity:.7;margin:4px 0 0">Về như người mới, không khôi phục</div>
+        </div>
+    </div>
+    <div class="pastel-modal" id="modal-wipe" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Xóa thật?</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-wipe')">✕</button>
+            </div>
+            <div class="modal-note" style="margin-top:0">Mất toàn bộ Coin, chuỗi ngày, nhật ký, đồ đã mua. Không thể khôi phục.</div>
+            <div class="modal-note" style="margin-top:8px">Dữ liệu cất trên máy này của các Gmail khác (nhật ký, chỉ số sức khỏe) cũng bị xóa. Chỉ muốn đổi Gmail thì đăng xuất rồi chọn Gmail khác, không cần xóa.</div>
+            <div class="modal-note" id="wipe-ask" style="margin-top:8px">Để xóa, gõ mã Đồng đội của bạn.</div>
+            <input type="text" id="wipe-code" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="wipeCheck()" style="width:100%;box-sizing:border-box;margin:8px 0 10px;padding:12px 14px;border-radius:14px;border:1.5px solid #c0305a;background:rgba(255,255,255,.06);color:inherit;font:inherit;font-weight:800;letter-spacing:.06em;text-align:center">
+            <button type="button" class="btn-primary-pill" id="wipe-go" disabled style="background:linear-gradient(180deg,#e0457a,#b02259);opacity:.45" onclick="wipeGo()">Xóa tất cả</button>
+            <button type="button" class="btn-secondary-pill" onclick="closeModal('modal-wipe')">Hủy</button>
+        </div>
+    </div>
+
+    <div class="pastel-modal" id="modal-settings" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Cài đặt</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-settings')">✕</button>
+            </div>
+            <div id="set-body"></div>
+            <button type="button" class="btn-secondary-pill" style="margin-top:12px" onclick="closeModal('modal-settings')">Đóng</button>
+        </div>
+    </div>
+
+    <div class="pastel-modal" id="modal-device" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title" id="device-title">Thiết bị</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-device')">✕</button>
+            </div>
+            <div class="task-list"><div class="task-item warn"><div class="task-item-desc" id="device-desc"></div></div></div>
+            <button type="button" class="btn-primary-pill" onclick="closeModal('modal-device'); runAIConnection()">Kết nối lại</button>
+            <div class="day-switch" id="device-switch"></div>
+        </div>
+    </div>
+
+    <!-- POPUP TỔNG HỢP CHỈ SỐ HÔM NAY -->
+    <!-- QUẢ CẦU HIỂU BẠN: mức bình thường của riêng bạn, nhận xét kèm "vì sao mình nói vậy" -->
+    <div class="pastel-modal" id="modal-insight" onclick="if(event.target===this) closeModal('modal-insight')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Quả cầu hiểu bạn</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-insight')">✕</button>
+            </div>
+            <div id="insight-body"></div>
+            <button type="button" class="btn-secondary-pill" onclick="closeModal('modal-insight')">Đóng</button>
+        </div>
+    </div>
+
+    <!-- BẢNG NHIỆM VỤ NGÀY: dẫn người chơi đi qua từng phần của app, mỗi việc có số Coin ghi rõ -->
+    <div class="pastel-modal" id="modal-quests" onclick="if(event.target===this) closeModal('modal-quests')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title">Hành trình</div>
+                <button type="button" class="btn-close-x" onclick="closeModal('modal-quests')">✕</button>
+            </div>
+            <div class="trip-tabs" id="trip-tabs">
+                <button type="button" class="on" data-t="today" onclick="tripTab('today')">Hôm nay</button>
+                <button type="button" data-t="road" onclick="tripTab('road')">Con đường</button>
+                <button type="button" data-t="dien" onclick="tripTab('dien')">Danh dự</button>
+                <button type="button" data-t="draw" onclick="tripTab('draw')">Cửu Giới</button>
+            </div>
+            <iframe id="trip-frame" title="Hành trình" hidden style="width:100%;height:calc(100dvh - 190px);border:0;border-radius:0;outline:0;background:transparent" allowtransparency="true"></iframe>
+            <div id="trip-today">
+            <div class="quest-bar" aria-hidden="true" style="display:none"><i id="quest-bar-fill"></i></div>
+            <div id="quest-list"></div>
+            <p class="quest-note" id="quest-note"></p>
+            <button type="button" class="btn-secondary-pill" onclick="tripTab('road')">Xem con đường phía trước ›</button>
+            </div>
+            <button type="button" class="btn-secondary-pill" onclick="closeModal('modal-quests')">Đóng</button>
+        </div>
+    </div>
+
+    <!-- POPUP GỢI Ý CHO CƠ THỂ TỪ CHẤM ĐỎ -->
+    <div class="pastel-modal" id="modal-tasks" onclick="if(event.target===this) popNudge(this)">
+        <div class="modal-card">
+            <div class="modal-header">
+                <div class="modal-title" id="tasks-title">Gợi ý cho cơ thể hôm nay</div>
+                <button type="button" class="btn-close-x" onclick="closeTasksBoard()">✕</button>
+            </div>
+            <div id="daily-box"></div>
+            <div class="sum-goals-h" id="tasks-sub" hidden>Gợi ý cho cơ thể</div>
+            <div class="task-list" id="task-list-container"></div>
+            <button type="button" class="btn-secondary-pill" onclick="closeTasksBoard()">Đóng</button>
+        </div>
+    </div>
+
+    <!-- Bảng ghi chỉ số hôm nay: dựng bởi shared/kd_nhaplieu.js -->
+
+    <script src="shared/kd_pick.js"></script>
+    <script src="tram_dieu_phoi.js"></script>
+
+    <div class="kds-wrap" id="wp-wrap" onclick="if(event.target===this)popNudge(this)" aria-hidden="true">
+        <div class="kds wp" role="dialog" aria-modal="true" aria-labelledby="wp-t">
+            <button type="button" class="wp-x" onclick="closeWorkPicker()" aria-label="Đóng"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+            <h3 id="wp-t" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Chọn việc chính</h3>
+            <div class="wp-grid" id="wp-grid"></div>
+        </div>
+    </div>
+    <div class="kds-wrap" id="kds-wrap" onclick="if(event.target===this)popNudge(this)" aria-hidden="true">
+        <div class="kds" role="dialog" aria-modal="true" aria-labelledby="kds-t">
+            <h3 id="kds-t">Thành viên K-DRIVE</h3>
+            <p class="sub" id="kds-sub">Mỗi ngày nhận thêm Coin để sắm đồ cho nhân vật của bạn.</p>
+            <div class="row"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v9M9.5 10c0-1.2 1-1.8 2.5-1.8s2.5.6 2.5 1.8-1 1.5-2.5 1.8-2.5.6-2.5 1.8 1 1.8 2.5 1.8 2.5-.6 2.5-1.8"/></svg></i><span><b>110 đến 300 Coin mỗi ngày</b></span></div>
+            <div class="row"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></i><span><b>Ví Coin viền vàng</b></span></div>
+            <div class="row"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 4v4h-4"/></svg></i><span><b>Tự gia hạn</b>, huỷ lúc nào cũng được</span></div>
+            <div class="gift" id="kds-gift"></div>
+            <div class="price" id="kds-price">Từ 39.000đ mỗi tháng</div>
+            <button type="button" class="cta" onclick="openMemberPage()" id="kds-cta">Xem các gói thành viên</button>
+            <button type="button" class="later" onclick="closeMemberSheet()">Để sau</button>
+        </div>
+    </div>
+<script src="shared/kd_voidfx.js"></script>
+<script src="shared/kd_godfx.js"></script>
+<script src="shared/kd_orb3d.js"></script>
+<script src="shared/kd_globe.js"></script>
+<script src="shared/kd_orbring.js"></script>
+<script src="shared/kd_earth.js"></script>
+<script src="shared/kd_charsync.js"></script>
+<script src="shared/kd_achieve.js"></script>
+<script>(function(){if(!window.KD_BOSS_SEED)return;function mk(){var b=document.createElement('button');b.textContent='Reset test';b.style.cssText='position:fixed;left:8px;top:160px;z-index:99998;font:700 11px sans-serif;padding:6px 10px;border-radius:10px;border:0;background:#5b2a86;color:#fff;opacity:.75';b.onclick=function(){if(confirm('Reset về ban đầu? Coin đỏ và vàng về 0, khóa lại nhân vật, gỡ 99 ngày Vô Ngã ảo. Lịch sử điểm và nhật ký được giữ nguyên.')&&KD.resetTest()){location.reload()}};document.body.appendChild(b)}function mk2(){var c=document.createElement('button');c.textContent='Mở 9 bạn';c.style.cssText='position:fixed;left:8px;top:196px;z-index:99998;font:700 11px sans-serif;padding:6px 10px;border-radius:10px;border:0;background:#1f7a6a;color:#fff;opacity:.75';c.onclick=function(){if(KD.unlockAll&&KD.unlockAll()){location.reload()}};document.body.appendChild(c)}function mk4(){var e=document.createElement('button');e.textContent='Nhật ký';e.style.cssText='position:fixed;left:8px;top:268px;z-index:99998;font:700 11px sans-serif;padding:6px 10px;border-radius:10px;border:0;background:#444a66;color:#fff;opacity:.75';e.onclick=function(){var a=[];try{a=JSON.parse(localStorage.getItem('kd_blackbox')||'[]')}catch(x){}var o=document.createElement('div');o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(10,8,30,.96);color:#e8e4ff;padding:calc(16px + env(safe-area-inset-top,0px)) 14px 14px;overflow:auto;font:12px/1.5 monospace;white-space:pre-wrap;user-select:text';o.textContent='NHẬT KÝ DỮ LIỆU (chạm bất kỳ đâu để đóng, chụp màn hình gửi em)\n\n'+(a.length?a.join('\n'):'(trống: chưa có sự kiện nào bị ghi)')+'\n\nLỖI (số lần, giờ gần nhất, nội dung @dòng)\n'+(function(){var r=[];try{r=JSON.parse(localStorage.getItem('kd_errlog')||'[]')}catch(x){}return r.length?r.map(function(q){return q.n+'x  '+q.t+'  '+q.k}).join('\n'):'(không có lỗi nào)'})();o.onclick=function(){o.remove()};document.body.appendChild(o)};document.body.appendChild(e)}function mk3(){var d=document.createElement('button');d.textContent='Thử Vô Ngã';d.style.cssText='position:fixed;left:8px;top:232px;z-index:99998;font:700 11px sans-serif;padding:6px 10px;border-radius:10px;border:0;background:#b07a10;color:#fff;opacity:.75';d.onclick=function(){try{KDMushin.replay()}catch(e){}};document.body.appendChild(d)}function mk5(){var f=document.createElement('button');f.textContent='Vô Ngã 99';f.style.cssText='position:fixed;left:8px;top:304px;z-index:99998;font:700 11px sans-serif;padding:6px 10px;border-radius:10px;border:0;background:#8a3d2a;color:#fff;opacity:.75';f.onclick=function(){if(KD.seedMushin99&&KD.seedMushin99()){location.reload()}};document.body.appendChild(f)}try{if(localStorage.getItem('kd_unlock9off')!=='1'){localStorage.removeItem('kd_test_unlock_all');localStorage.setItem('kd_unlock9off','1')}}catch(e){}function boot(){mk();mk2();mk3();mk4();mk5();var bx=document.createElement('div');bx.id='kd-testbox';try{bx.hidden=localStorage.getItem('kd_testbox')!=='1'}catch(e){bx.hidden=true}bx.style.cssText='position:fixed;inset:0;z-index:99997;pointer-events:none';[].slice.call(document.body.querySelectorAll('button')).forEach(function(x){if(x.style.zIndex==='99998'){x.style.pointerEvents='auto';x.style.opacity='.9';bx.appendChild(x)}});document.body.appendChild(bx);window.kdTestToggle=function(){bx.hidden=!bx.hidden;try{localStorage.setItem('kd_testbox',bx.hidden?'0':'1')}catch(e){}return !bx.hidden}}if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot)})();</script>
+<script>(function(){function go(){try{if(!window.kdBB)return;var L=localStorage,D=window.KD&&KD.data||{};var sum='Coin '+(D.coins==null?'?':D.coins)+', bạn='+(D.active_mascot||'?')+', flow='+(L.getItem('kdrive_flow')||'-')+', lịch sử='+(function(){try{return (KDriveCore.getHistory()||[]).length}catch(e){return '?'}})()+', phiên='+(L.getItem('kdrive_session')||'-')+', đã chọn bạn='+(L.getItem('kdrive_companion_chosen')||'-');if(L.getItem('kd_bb_last')!==sum){L.setItem('kd_bb_last',sum);kdBB('Trạm mở, trạng thái: '+sum)}}catch(e){}}if(document.readyState==='complete')setTimeout(go,1500);else window.addEventListener('load',function(){setTimeout(go,1500)})})();</script>
+<script src="shared/kd_cdbox.js"></script>
+</body>
+</html>

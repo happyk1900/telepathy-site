@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head><script src="shared/kd_web.js"></script>
+<meta charset="UTF-8">
+<script src="shared/kd_lang.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0a1c">
+<title>K-DRIVE // Tự Điểm Danh Ý Thức</title>
+<link rel="stylesheet" href="shared/kd_fonts.css">
+<script src="shared/kdrive_brain.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 90% at 50% 0,#1d1a45,#0b0a1c 70%);color:#eef0ff;font-family:"Be Vietnam Pro",system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:max(18px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}
+.top{width:100%;max-width:440px;display:flex;align-items:center;gap:10px}
+.back{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:999px;padding:9px 14px;font-weight:600;font-size:14px;font-family:inherit}
+h1{font-size:19px;margin:0}
+.card{width:100%;max-width:440px;margin-top:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px;text-align:center}
+p{font-size:14px;line-height:1.6;margin:8px 0;color:#d6d9f5}
+.orb{width:170px;height:170px;margin:22px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9f6ff,#5bc0eb 55%,#2a5fa8);box-shadow:0 0 60px rgba(91,192,235,.5);transform:scale(.6);transition:transform 4s ease-in-out}
+.orb.in{transform:scale(1)}
+.cue{font-size:22px;font-weight:700;min-height:30px}
+.time{font-size:34px;font-weight:800;letter-spacing:1px;margin:6px 0}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;font-weight:700;font-size:16px;font-family:inherit;color:#0b0a1c;background:linear-gradient(90deg,#ffe48a,#ffb84a)}
+.btn[disabled]{opacity:.45}
+.row{display:flex;gap:12px;margin-top:12px}
+.row label{flex:1;font-size:13px;text-align:left;color:#cfd2f0}
+.row input{width:100%;margin-top:6px;padding:11px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.35);color:#fff;font-weight:600;font-size:18px;font-family:inherit}
+.ok{color:#8ff0b8;font-weight:700}
+.small{font-size:12px;color:#aab0dd}
+.hide{display:none}
+@media (prefers-reduced-motion:reduce){.orb{transition:none}}
+</style>
+</head>
+<body>
+<div class="top"><button class="back" type="button" onclick="goBack()">‹ Quay lại</button><h1>Tự Điểm Danh Ý Thức</h1></div>
+
+<div class="card" id="s-intro">
+  <p>Dành cho bạn chưa có đồng hồ hoặc cân kết nối. Thở chánh niệm <b>3 phút</b> ngay trong app, rồi tự xác nhận khung giờ ngủ đêm qua. Đây mới là phần <b>Thân</b>: ngày chỉ được cộng Vô Ngã khi bạn cũng hoàn thành đủ 3 bài <b>Trí</b> (Thủy, Hỏa, Phong Luân) trong hôm nay.</p>
+  <p class="small">Mỗi ngày một lần. Ngày điểm danh được tính cho Cửa hàng và Đài Cửu Giới, nhưng không vào bảng xếp hạng (bảng xếp hạng chỉ nhận số liệu từ máy đo thật).</p>
+  <button class="btn" type="button" id="go">Bắt đầu thở 3 phút</button>
+</div>
+
+<div class="card hide" id="s-breath">
+  <div class="cue" id="cue">Hít vào</div>
+  <div class="orb" id="orb"></div>
+  <div class="time" id="tm">3:00</div>
+  <p class="small">Hít vào 4 giây, thở ra 4 giây. Giữ màn hình mở: đồng hồ tạm dừng khi bạn rời trang.</p>
+</div>
+
+<div class="card hide" id="s-sleep">
+  <p class="ok">Đã thở đủ 3 phút.</p>
+  <p>Đêm qua bạn ngủ từ mấy giờ đến mấy giờ? Bạn tự xác nhận, app không kiểm tra thay bạn.</p>
+  <div class="row">
+    <label>Đi ngủ<input type="time" id="t1" value="23:00"></label>
+    <label>Thức dậy<input type="time" id="t2" value="06:30"></label>
+  </div>
+  <button class="btn" type="button" id="fin">Xác nhận và điểm danh</button>
+</div>
+
+<div class="card hide" id="s-done"><p class="ok" id="dmsg"></p><button class="btn" type="button" onclick="goBack()">Xong</button></div>
+
+<script>
+(function(){
+  var TOTAL=180,left=TOTAL,timer=null,phase=0,elapsed=0,last=0,$=function(i){return document.getElementById(i)};
+  function show(id){['s-intro','s-breath','s-sleep','s-done'].forEach(function(k){$(k).classList.toggle('hide',k!==id)})}
+  window.goBack=function(){if(history.length>1)history.back();else location.href='tram_dieu_phoi.html'};
+  function fmt(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r}
+  function tick(){
+    var now=Date.now();
+    if(document.hidden){last=now;return}          /* rời trang: không đếm */
+    elapsed+=Math.min(1500,now-last);last=now;
+    var sec=elapsed/1000;left=Math.max(0,TOTAL-Math.floor(sec));$('tm').textContent=fmt(left);
+    var ph=Math.floor(sec/4)%2;if(ph!==phase||sec<.5){phase=ph;$('cue').textContent=ph===0?'Hít vào':'Thở ra';$('orb').classList.toggle('in',ph===0)}
+    if(sec>=TOTAL){clearInterval(timer);show('s-sleep')}
+  }
+  $('go').onclick=function(){
+    var C=window.KDriveCore;
+    if(C&&C.selfCheckToday&&C.selfCheckToday()){show('s-done');try{C.syncSelfMind()}catch(x){}$('dmsg').textContent=(C.mindDoneToday&&C.mindDoneToday())?'Hôm nay bạn đã đủ Thân và Trí. Hẹn bạn ngày mai.':'Thân đã xong. Còn Trí: hoàn thành cả 3 bài Thủy, Hỏa, Phong Luân hôm nay để được cộng Ngày Vô Ngã.';return}
+    var e=C&&C.mushinToday&&C.mushinToday();
+    if(e&&e.m==='A'&&e.v===true&&!e.x){show('s-done');$('dmsg').textContent='Hôm nay bạn đã có Ngày Vô Ngã từ máy đo thật, không cần điểm danh thêm.';return}
+    show('s-breath');elapsed=0;last=Date.now();phase=0;$('cue').textContent='Hít vào';setTimeout(function(){$('orb').classList.add('in')},60);
+    timer=setInterval(tick,250);
+  };
+  $('fin').onclick=function(){
+    var r=window.KDriveCore.markSelfCheck($('t1').value,$('t2').value,Math.min(TOTAL,Math.round(elapsed/1000)));
+    show('s-done');
+    try{window.KDriveCore.syncSelfMind()}catch(e){}
+    var mind=window.KDriveCore.mindDoneToday&&window.KDriveCore.mindDoneToday();
+    $('dmsg').textContent=r.ok?(mind?'Đã điểm danh. Thân và Trí đều xong, hôm nay được cộng 1 Ngày Vô Ngã.':'Thân đã xong. Còn Trí: hoàn thành cả 3 bài Thủy, Hỏa, Phong Luân trong hôm nay thì ngày này mới được cộng Vô Ngã.'):
+      (r.why==='done'?'Hôm nay bạn đã điểm danh rồi.':r.why==='breath'?'Bạn chưa thở đủ 3 phút.':r.why==='sleep'?'Giờ ngủ chưa hợp lệ.':'Chưa lưu được. Thử lại giúp mình nhé.');
+  };
+})();
+</script>
+</body>
+</html>

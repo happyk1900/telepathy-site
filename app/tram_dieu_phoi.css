@@ -1,0 +1,34 @@
+/* Nơi làm việc: hộp chọn chỗ làm mở ngay trong thẻ */
+.wc-pick{position:absolute;inset:0;z-index:6;padding:12px 10px 10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(180deg,rgba(24,18,56,.97),rgba(12,10,30,.98));animation:wcpIn .28s ease both;border-radius:inherit}
+.wc-pick[hidden]{display:none}
+.wc-pick.out{animation:wcpOut .26s ease both}
+@keyframes wcpIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes wcpOut{to{opacity:0;transform:scale(.92)}}
+.wcp-hr{font:600 13px/1.4 'Be Vietnam Pro',system-ui,sans-serif;color:#ffe9a8;text-align:center;text-wrap:balance;margin:2px 0 6px}
+.wcp-h{font:800 14px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:#FFE4A8;text-align:center;padding:2px 0 0}
+.wcp-h.sign{position:relative;margin:4px 40px 14px;padding:9px 6px 8px;border-radius:12px;background:linear-gradient(180deg,#24104a,#0e0622);border:2px solid #ffd060;box-shadow:0 0 0 2px #3b1d73,0 0 12px 1px rgba(255,185,50,.65),inset 0 0 9px rgba(255,170,40,.35);text-wrap:balance}
+.wcp-h.sign::before{content:"";position:absolute;inset:-6px;border-radius:16px;border:3px dotted #fff0b0;filter:drop-shadow(0 0 3px rgba(255,200,80,.9));pointer-events:none}
+.wcp-h.sign span{display:block;font:800 22px/1.15 'Be Vietnam Pro',system-ui,sans-serif;text-wrap:balance;letter-spacing:.02em;color:#ffd35a;background:radial-gradient(circle at 50% 50%,#fff4c4 0 34%,#ffb62e 40% 62%,rgba(255,140,20,.35) 70%) 0 0/3px 3px;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 3px rgba(255,190,60,1))}
+@media(prefers-reduced-motion:no-preference){.wcp-h.sign::before{animation:wcpBulb 1.4s steps(1,end) infinite}}@keyframes wcpBulb{0%,100%{opacity:.3}50%{opacity:1}}
+.wcp-g{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:8px}.wcp-op:last-child:nth-child(odd){grid-column:1/-1}.wcp-bg{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px}.wcp-br{flex:1;min-height:0;display:flex;align-items:center;gap:12px;padding:5px 12px;border-radius:14px;border:1.5px solid rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));color:#fff;font-family:inherit;text-align:left;cursor:pointer}.wcp-br:active{transform:scale(.98)}.wcp-br i{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#FF9900,#FFD000)}.wcp-br i svg{width:20px;height:20px}.wcp-br span{display:block;min-width:0}.wcp-br b{display:block;font:800 13.5px/1.2 'Be Vietnam Pro',system-ui,sans-serif;color:#FFE4A8}.wcp-br em{display:block;font:500 11px/1.25 'Be Vietnam Pro',system-ui,sans-serif;font-style:normal;color:rgba(255,255,255,.75);text-wrap:balance;margin-top:2px}.wcp-back{align-self:flex-end;border:0;background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:4px 12px;font:700 12px 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer}
+.wcp-op{position:relative;min-height:0;padding:0;border-radius:14px;overflow:hidden;border:1.5px solid rgba(255,255,255,.16);background:#1c1936;cursor:pointer;color:#fff;font-family:inherit}
+.wcp-op .wcp-img{position:absolute;inset:0;display:block}
+.wcp-op .wcp-img svg{width:100%;height:100%;display:block}
+.wcp-op b small{display:block;margin-top:3px;font:600 11px/1.25 'Be Vietnam Pro',system-ui,sans-serif;color:#ffe9a8;letter-spacing:.01em}.wcp-op b{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font:800 12.5px/1.2 'Be Vietnam Pro',system-ui,sans-serif;text-align:center;background:linear-gradient(180deg,transparent,rgba(10,8,26,.9))}
+.wcp-op.lk{filter:grayscale(1) brightness(.6);cursor:not-allowed}.wcp-op.sel{border-color:#FFD700;box-shadow:0 0 0 1px rgba(255,215,0,.3),0 0 14px rgba(255,215,0,.35)}
+.wcp-op:active{transform:scale(.97)}
+
+        /* NÚT NHẬT KÝ: sổ 3D đất sét (ảnh kd_diary_a.png), không khung nền để nổi bật hơn các nút khác */
+        .icon-circle-btn.diary-btn{width:50px;height:50px;border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;position:relative;overflow:visible;padding:0;margin:-6px 0}
+        .diary-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 4px 5px rgba(50,28,110,.38)) drop-shadow(0 0 9px rgba(255,208,128,.6))}
+        .icon-circle-btn.diary-btn:active{transform:scale(.9)}
+
+.wcp-t{display:inline-block;margin-top:3px;font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.1);color:#c9c2ea;letter-spacing:.1px}.wcp-t.on{background:rgba(70,210,140,.18);color:#7ff0b4}.wcp-br span{display:flex;flex-direction:column;align-items:flex-start}.wcp-op .wcp-t{position:absolute;left:8px;bottom:6px;margin:0;z-index:2;background:rgba(10,8,30,.78)}.wcp-op .wcp-t.on{background:rgba(10,40,28,.85)}
+/* Nhãn giờ mở của từng việc: tên việc ở đáy ô bên trái, nhãn giờ ở đáy ô bên phải cùng một hàng; ảnh nền vẫn hiện, tên dài thì xuống dòng thay vì chạm nhãn */
+.wcp-op b{top:auto;display:block;padding:12px 8px 5px 9px;text-align:left;line-height:1.12;font-size:11.5px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wcp-op .wcp-t{top:auto;bottom:5px;left:auto;right:6px;transform:none;font:700 9.5px/1.2 'Be Vietnam Pro',system-ui,sans-serif;padding:2px 7px;white-space:nowrap;margin:0}
+
+/* dòng khởi đầu của thẻ việc chính: chữ vàng ánh kim kèm hai mảnh vảy rồng */
+#work-left.wl-gold,#bed-left.wl-gold{display:flex;align-items:center;gap:10px;font-weight:800!important;font-size:18px!important;line-height:1.2}
+#work-left.wl-gold svg,#bed-left.wl-gold svg{flex:none;width:44px;height:30px;filter:drop-shadow(0 0 6px rgba(255,200,60,.45))}
+#work-left.wl-gold span,#bed-left.wl-gold span{display:block;text-wrap:balance;font-weight:800;background:linear-gradient(180deg,#fff6c4,#ffd04a 52%,#f0a020);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 1px 8px rgba(255,190,50,.35))}

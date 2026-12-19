@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+<script src="../shared/kd_lane.js"></script>
+<script src="../shared/kd_lang.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#FFE6D2">
+    <title>K-DRIVE // Công Việc Chính</title>
+    
+<link rel="stylesheet" href="../shared/kd_fonts.css">
+    
+    <style>
+        :root {
+            --ink-deep: #2a1d45;
+            --ink-soft: #5c4b7d;
+            --ink-muted: #8c7ca5;
+            --accent-purple: #4c3688;
+            --accent-purple-dark: #372567;
+            --card-glass: rgba(255, 255, 255, 0.78);
+            --card-glass-strong: rgba(255, 255, 255, 0.92);
+            --border-soft: rgba(255, 255, 255, 0.88);
+            --pill-bg: rgba(76, 54, 136, 0.12);
+            --pill-text: #4c3688;
+            --ok-green: #15803d;
+            --water-blue: #0284c7;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; touch-action: none; user-select: none; outline: none; -webkit-tap-highlight-color: transparent; }
+        
+        html, body { 
+            width: 100%; height: 100%; overflow: hidden; 
+            font-family: 'Be Vietnam Pro', sans-serif; 
+            color: var(--ink-deep);
+            background: linear-gradient(180deg, #e7d6f5 0%, #f1d9ee 42%, #f8dce2 68%, #c7b6e4 100%);
+        }
+
+        /* NỀN MÂY & NÚI PASTEL */
+        .pastel-backdrop {
+            position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+        }
+        .cloud {
+            position: absolute; border-radius: 999px; background: rgba(255, 255, 255, 0.45); filter: blur(2px);
+        }
+        .cloud-1 { width: 140px; height: 34px; top: 16%; left: -20px; }
+        .cloud-2 { width: 170px; height: 38px; top: 32%; right: -30px; opacity: 0.65; }
+        .mountain-layer {
+            position: absolute; bottom: 0; left: 0; width: 100%; height: 32vh;
+            background:
+                radial-gradient(ellipse 85% 55% at 20% 100%, rgba(141, 120, 189, 0.48) 0%, transparent 72%),
+                radial-gradient(ellipse 90% 60% at 85% 100%, rgba(121, 98, 173, 0.45) 0%, transparent 72%);
+        }
+
+        #dust-container { position: fixed; inset: 0; pointer-events: none; z-index: 2; overflow: hidden; }
+        .quantum-sparkle { 
+            position: absolute; border-radius: 50%; background: #ffffff; 
+            box-shadow: 0 0 8px #ffffff, 0 0 14px rgba(206, 147, 216, 0.6); 
+            opacity: 0; animation: sparkleFloat linear infinite; 
+        }
+        @keyframes sparkleFloat { 
+            0% { transform: translateY(105vh) scale(0.3); opacity: 0; } 
+            20% { opacity: 0.7; } 
+            50% { transform: translateY(50vh) translateX(15px) scale(1); opacity: 0.5; } 
+            80% { opacity: 0.7; } 
+            100% { transform: translateY(-10vh) translateX(-15px) scale(0.2); opacity: 0; } 
+        }
+
+        #task-arena { 
+            position: fixed; inset: 0; z-index: 10; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+        }
+        .play-area { 
+            width: 100%; max-width: 420px; height: 100vh; height: 100dvh; 
+            position: relative; overflow: hidden; margin: 0 auto; 
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: max(16px, env(safe-area-inset-top)) 20px max(16px, env(safe-area-inset-bottom)) 20px;
+        }
+
+        /* ==================== MÀN HÌNH BẮT ĐẦU ==================== */
+        #start-prompt-overlay { 
+            position: absolute; inset: 0; z-index: 500; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            padding: 24px 20px; gap: 14px;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        #start-prompt-overlay.hidden { 
+            opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; display: none !important; 
+        }
+
+        .orb-icon-circle {
+            width: 125px; height: 125px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #fff7d6 0%, #ffd9a6 48%, #f8b99d 100%);
+            box-shadow: 0 0 35px rgba(255, 200, 140, 0.65), 0 12px 25px rgba(76, 54, 136, 0.15), inset 0 0 15px rgba(255,255,255,0.8);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            display: flex; justify-content: center; align-items: center;
+            margin-bottom: 6px;
+            animation: orbBreathe 4s infinite ease-in-out;
+        }
+        .orb-icon-circle{background:none!important;box-shadow:none!important;border:0!important;width:150px;height:150px;filter:drop-shadow(0 10px 18px rgba(76,54,136,.22))}
+        .orb-plate{width:100%;height:100%;object-fit:contain;display:block}
+        @keyframes orbBreathe {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+        .orb-icon-svg { width: 44px; height: 44px; stroke: var(--accent-purple); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+        .start-title {
+            font-family: var(--font-head); font-size: 38px; font-weight: 800;
+            color: var(--ink-deep); text-align: center; line-height: 1.1; margin-bottom: 2px;
+        }
+        .start-subtitle {
+            font-size: 15px; font-weight: 600; color: var(--ink-soft);
+            text-align: center; line-height: 1.4; max-width: 320px; margin-bottom: 8px;
+        }
+
+        .btn-primary-pill {
+            width: 100%; max-width: 340px; padding: 15px 24px;
+            background: var(--accent-purple); color: #ffffff;
+            font-family: 'Be Vietnam Pro', sans-serif; font-size: 16px; font-weight: 700;
+            border-radius: 999px; border: none; cursor: pointer; text-align: center;
+            box-shadow: 0 10px 24px rgba(76, 54, 136, 0.3);
+            transition: transform 0.16s ease, background 0.16s ease;
+            margin-bottom: 4px;
+        }
+        .btn-primary-pill:active { transform: scale(0.97); background: var(--accent-purple-dark); }
+
+        .notice-card {
+            width: 100%; max-width: 340px;
+            background: var(--card-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid var(--border-soft); border-radius: 18px;
+            padding: 13px 16px; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft);
+            box-shadow: 0 8px 20px rgba(76, 54, 136, 0.06); text-align: center;
+        }
+
+        /* ==================== ĐẾM NGƯỢC 10S & HƯỚNG DẪN TRỰC QUAN ==================== */
+        #countdown-overlay { 
+            position: fixed; inset: 0; z-index: 50000; 
+            background: rgba(231, 214, 245, 0.95); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px 20px; 
+        }
+        #countdown-overlay.active { display: flex; }
+
+        .btn-skip-intro {
+            position: absolute; top: max(18px, env(safe-area-inset-top)); right: 20px;
+            padding: 6px 14px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.85); border: 1.5px solid var(--border-soft);
+            color: var(--accent-purple); font-size: 12px; font-weight: 700;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(76, 54, 136, 0.08);
+            display: flex; align-items: center; gap: 4px; z-index: 10;
+        }
+        .btn-skip-intro:active { transform: scale(0.94); }
+
+        .countdown-header-lbl {
+            font-size: 13.5px; font-weight: 800; color: var(--ink-soft);
+            letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 14px;
+        }
+
+        .countdown-circle-wrap {
+            position: relative; width: 132px; height: 132px;
+            display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+        }
+        .countdown-svg {
+            position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg);
+        }
+        .countdown-track {
+            fill: none; stroke: rgba(76, 54, 136, 0.16); stroke-width: 5;
+        }
+        .countdown-progress {
+            fill: none; stroke: var(--accent-purple); stroke-width: 5; stroke-linecap: round;
+            stroke-dasharray: 377; stroke-dashoffset: 0;
+            transition: stroke-dashoffset 1s linear;
+        }
+        .countdown-number { 
+            font-family: var(--font-head); font-size: 54px; font-weight: 800; color: var(--ink-deep); 
+            line-height: 1; text-align: center; z-index: 2;
+        }
+
+        .tutorial-card {
+            width: 100%; max-width: 330px; min-height: 195px;
+            background: var(--card-glass-strong); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid var(--border-soft); border-radius: 24px;
+            padding: 16px 18px; box-shadow: 0 14px 35px rgba(76, 54, 136, 0.1);
+            display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+            text-align: center;
+        }
+        .tutorial-label {
+            font-family: 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 700;
+            color: var(--ink-muted); letter-spacing: 1.5px; text-transform: uppercase;
+        }
+
+        .sample-shapes-row {
+            display: flex; align-items: center; justify-content: center; gap: 10px; margin: 10px 0;
+        }
+        .sample-shape-box {
+            width: 48px; height: 48px; border-radius: 12px;
+            background: rgba(255, 255, 255, 0.85); border: 1.5px solid rgba(76, 54, 136, 0.18);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 10px rgba(76, 54, 136, 0.06);
+            transition: all 0.3s ease;
+        }
+        .sample-shape-box.focused {
+            border-color: #10b981; border-width: 2px; transform: scale(1.08);
+            box-shadow: 0 6px 14px rgba(16, 185, 129, 0.25);
+        }
+        .sample-dot { width: 22px; height: 22px; border-radius: 50%; }
+        .sample-square { width: 20px; height: 20px; border-radius: 5px; }
+        .sample-triangle {
+            width: 0; height: 0;
+            border-left: 12px solid transparent; border-right: 12px solid transparent;
+            border-bottom: 22px solid #fbbf24;
+        }
+
+        .tutorial-instruction {
+            font-size: 14.5px; font-weight: 700; color: var(--ink-deep);
+            line-height: 1.45; min-height: 42px; display: flex; align-items: center; justify-content: center;
+        }
+
+        .step-dots-row {
+            display: flex; align-items: center; gap: 6px; margin-top: 4px;
+        }
+        .step-dot-pill {
+            width: 22px; height: 22px; border-radius: 50%;
+            background: rgba(76, 54, 136, 0.1); color: var(--ink-muted);
+            font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+            transition: all 0.25s ease;
+        }
+        .step-dot-pill.active {
+            background: var(--accent-purple); color: #ffffff;
+            box-shadow: 0 2px 6px rgba(76, 54, 136, 0.3);
+        }
+
+        .footer-step-counter {
+            font-size: 12px; font-weight: 700; color: var(--ink-soft);
+            margin-top: 14px; background: rgba(255, 255, 255, 0.6); padding: 4px 12px; border-radius: 999px;
+            border: 1px solid var(--border-soft);
+        }
+
+        /* ==================== GIAO DIỆN LÀM BÀI (IN-GAME) ==================== */
+        .game-top-bar { 
+            position: fixed; top: max(15px, env(safe-area-inset-top)); left: 0; width: 100vw; 
+            padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; 
+            z-index: 10000; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; 
+        }
+        .game-top-bar.visible { opacity: 1; pointer-events: auto; }
+
+        .health-container { display: flex; gap: 4px; align-items: center; }
+        .health-bar { width: 14px; height: 7px; background: rgba(76, 54, 136, 0.2); border-radius: 3px; transition: all 0.3s ease; }
+        .health-bar.green.active { background: #10b981; box-shadow: 0 0 8px rgba(16, 185, 129, 0.5); }
+        .health-bar.pink.active { background: #8b5cf6; box-shadow: 0 0 8px rgba(139, 92, 246, 0.5); }
+
+        .data-score { 
+            font-family: 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums; font-size: 14px; font-weight: bold; color: var(--ink-soft); 
+            display: flex; align-items: center; justify-content: center; position: relative; 
+            background: var(--card-glass-strong); padding: 5px 14px; border-radius: 999px;
+            box-shadow: 0 4px 12px rgba(76, 54, 136, 0.1); border: 1px solid var(--border-soft);
+        }
+        .data-score span { color: var(--accent-purple); font-size: 18px; font-weight: 800; margin-left: 6px; }
+
+        .game-bottom-bar { 
+            position: fixed; bottom: max(15px, env(safe-area-inset-bottom)); left: 0; width: 100vw; 
+            padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; 
+            z-index: 10000; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; 
+        }
+        .game-bottom-bar.visible { opacity: 1; pointer-events: auto; }
+
+        .btn-action { 
+            width: 40px; height: 40px; background: var(--card-glass-strong); 
+            border: 1.5px solid var(--border-soft); border-radius: 12px; 
+            display: flex; justify-content: center; align-items: center; cursor: pointer; 
+            backdrop-filter: blur(8px); box-shadow: 0 4px 12px rgba(76, 54, 136, 0.1);
+            color: var(--ink-deep); font-weight: 700; font-size: 16px;
+        }
+        .btn-action:active { transform: scale(0.92); }
+
+        .game-container { 
+            display: none; width: 100%; flex-direction: column; align-items: center; justify-content: center; 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+        }
+        .game-container.active { display: flex; }
+
+        .sequence-display-box {
+            width: 95%; max-width: 340px; background: var(--card-glass-strong); border-radius: 18px; 
+            border: 1.5px solid var(--border-soft); padding: 14px; margin-bottom: 12px;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            min-height: 85px; box-shadow: 0 10px 25px rgba(76, 54, 136, 0.08);
+        }
+        .sequence-inner { 
+            display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 7px; width: 100%; 
+        }
+
+        .timer-bar-container {
+            width: 95%; max-width: 340px; height: 6px; background: rgba(76, 54, 136, 0.15); border-radius: 999px;
+            margin-bottom: 16px; overflow: hidden;
+        }
+        .timer-bar-fill {
+            width: 100%; height: 100%; background: linear-gradient(90deg, #a78bfa, var(--accent-purple)); border-radius: 999px;
+            transform-origin: left; transform: scaleX(1); transition: transform linear;
+        }
+
+        .input-area { 
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; 
+            width: 90%; max-width: 320px; margin: 0 auto; 
+        }
+        .btn-symbol { 
+            padding: 0; height: 58px; width: 100%; display: flex; justify-content: center; align-items: center; 
+            background: var(--card-glass-strong); border: 1.5px solid var(--border-soft); border-radius: 14px; 
+            cursor: pointer; box-shadow: 0 4px 12px rgba(76, 54, 136, 0.06); transition: transform 0.12s ease;
+        }
+        .btn-symbol:active { background: #ffffff; transform: scale(0.96); box-shadow: 0 2px 6px rgba(76, 54, 136, 0.15); }
+
+        .hidden-box { 
+            min-width: 28px; height: 36px; display: inline-flex; justify-content: center; align-items: center; 
+            border: 1.5px dashed rgba(76, 54, 136, 0.35); border-radius: 8px; background: rgba(255, 255, 255, 0.6); 
+            color: var(--accent-purple); font-size: 15px; font-weight: bold;
+        }
+        .quantum-char { display: inline-flex; justify-content: center; align-items: center; width: 28px; height: 36px; }
+        .shape-svg { width: 32px; height: 32px; display: block; }
+        .shape-svg-small { width: 22px; height: 22px; display: block; }
+
+        /* ==================== MÀN HÌNH HOÀN THÀNH & KẾT QUẢ ==================== */
+        #freeze-overlay { 
+            position: fixed; inset: 0; background: rgba(42, 29, 69, 0.45); backdrop-filter: blur(10px); 
+            z-index: 200000; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 16px; 
+        }
+        #freeze-overlay.active { display: flex; }
+        .freeze-text { 
+            font-family: var(--font-head); font-size: 34px; font-weight: 800; color: #ffffff; 
+            letter-spacing: 1px; text-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+
+        #final-summary-overlay { 
+            position: absolute; inset: 0; z-index: 200; 
+            display: none; flex-direction: column; align-items: center; justify-content: center; 
+            padding: 16px; gap: 10px; overflow-y: auto; 
+        }
+        #final-summary-overlay.active { display: flex; }
+
+        .final-orb-badge {
+            width: 72px; height: 72px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #e0f2fe 0%, #bae6fd 60%, #7dd3fc 100%);
+            border: 2px solid #ffffff; box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+            display: flex; justify-content: center; align-items: center;
+        }
+        .final-orb-svg { width: 28px; height: 28px; stroke: #0284c7; fill: none; stroke-width: 2.2; }
+
+        .final-header { 
+            font-family: var(--font-head); font-size: 26px; color: var(--ink-deep); 
+            font-weight: 800; text-align: center; margin-bottom: 2px; 
+        }
+
+        .summary-card {
+            width: 100%; max-width: 340px; background: var(--card-glass-strong);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+            border: 1.5px solid var(--border-soft); border-radius: 22px;
+            padding: 16px 18px; box-shadow: 0 12px 30px rgba(76, 54, 136, 0.1);
+            display: flex; flex-direction: column; gap: 12px;
+        }
+        .score-row {
+            display: flex; justify-content: space-between; align-items: baseline;
+            border-bottom: 1px solid rgba(92, 75, 125, 0.12); padding-bottom: 10px;
+        }
+        .score-title { font-size: 15px; font-weight: 700; color: var(--ink-deep); }
+        .score-number { font-family: var(--font-head); font-size: 26px; font-weight: 800; color: var(--ink-deep); }
+        .score-unit { font-size: 16px; font-weight: 600; font-family: 'Be Vietnam Pro', sans-serif; color: var(--ink-soft); margin-left: 4px; }
+
+        .rank-row { display: flex; justify-content: space-between; align-items: center; }
+        .rank-label { font-size: 13.5px; font-weight: 600; color: var(--ink-deep); }
+        .rank-pill {
+            padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700;
+            background: var(--pill-bg); color: var(--pill-text);
+        }
+
+        .meta-metrics-row {
+            display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-soft);
+        }
+        .meta-metrics-row span:last-child {
+            font-family: 'Be Vietnam Pro', sans-serif; font-variant-numeric: tabular-nums; font-weight: 700; color: var(--ink-deep);
+        }
+
+        .status-badge-row {
+            display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ok-green);
+            padding-top: 4px; border-top: 1px solid rgba(92, 75, 125, 0.12);
+        }
+
+        /* HỘP THÔNG BÁO HẾT LƯỢT ĐO */
+        .exhausted-notice-box {
+            width: 100%; max-width: 340px; background: rgba(254, 242, 242, 0.9);
+            border: 1.5px solid rgba(239, 68, 68, 0.35); border-radius: 16px;
+            padding: 12px 14px; font-size: 12.5px; line-height: 1.5; color: #b91c1c;
+            text-align: center; font-weight: 600; box-shadow: 0 4px 12px rgba(239, 68, 68, 0.08);
+            display: none;
+        }
+
+        .result-btn-row { 
+            display: flex; gap: 10px; width: 100%; max-width: 340px; margin-top: 4px; 
+        }
+        .btn-secondary-pill {
+            flex: 1; padding: 13px 18px; border-radius: 999px;
+            background: rgba(255, 255, 255, 0.75); border: 1.5px solid rgba(76, 54, 136, 0.35);
+            color: var(--accent-purple); font-family: 'Be Vietnam Pro', sans-serif; font-size: 14.5px; font-weight: 700;
+            cursor: pointer; text-align: center;
+        }
+        .btn-secondary-pill:active { transform: scale(0.97); }
+
+        .btn-primary-pill-flex {
+            flex: 1.2; padding: 13px 18px; border-radius: 999px;
+            background: var(--accent-purple); border: none; color: #ffffff;
+            font-family: 'Be Vietnam Pro', sans-serif; font-size: 14.5px; font-weight: 700;
+            cursor: pointer; text-align: center; box-shadow: 0 8px 20px rgba(76, 54, 136, 0.25);
+        }
+        .btn-primary-pill-flex:active { transform: scale(0.97); background: var(--accent-purple-dark); }
+
+        .limit-card {
+            width: 100%; max-width: 340px; background: var(--card-glass);
+            border: 1.5px solid var(--border-soft); border-radius: 18px;
+            padding: 12px 14px; font-size: 12px; line-height: 1.45; color: var(--ink-soft);
+            box-shadow: 0 6px 16px rgba(76, 54, 136, 0.05); display: flex; gap: 8px; align-items: flex-start;
+        }
+        .notice-dot {
+            width: 8px; height: 8px; border-radius: 50%; background: #f59e0b;
+            margin-top: 4px; flex-shrink: 0; box-shadow: 0 0 6px rgba(245, 158, 11, 0.6);
+        }
+    
+    #btn-replay,#btn-next{font-size:14px!important;padding-left:10px!important;padding-right:10px!important;white-space:nowrap}
+    #btn-replay{flex:1.2}
+    #best-kept-note{background:rgba(255,255,255,.88);border-radius:12px;padding:6px 10px;color:#4b3f78}
+
+    .legal-note{font-size:12.5px;line-height:1.4;font-weight:600;color:#f3eeff;text-align:center;margin:4px 0 6px 0;padding:7px 12px;border-radius:12px;background:rgba(32,22,66,.62);text-shadow:0 1px 2px rgba(0,0,0,.35)}
+</style>
+<style id="kdrive-lofi">
+/* ===== K-DRIVE lo-fi: nền 4 buổi + token dùng chung (chỉ đổi giao diện, không đụng logic) ===== */
+:root{
+  --font-head:'Fraunces',Georgia,serif;
+  --sky1:#FFD9C2;--sky2:#FFEFD8;--sun:#FFC27A;--hill1:#CDB8DA;--hill2:#B79FCB;--hill3:#9C82B8;--cloud:#ffffffcc;
+  --card:#FFFFFFE6;--ink:#3B2A44;--ink2:#6A5675;--accent:#8A4B7A;--accent-d:#6E3A61;--accent-ink:#FFFFFF;--chip:#8A4B7A1F;--line:#8A4B7A33;
+  --rest:#E8A07A;--rest-bg:#FFE9DC;--overlay:#FFE9D6F2;--star-o:0;--ok:#2E7D4F;
+  --ink-deep:var(--ink);--ink-soft:var(--ink2);--ink-muted:var(--ink2);--accent-purple:var(--accent);--accent-purple-dark:var(--accent-d);
+  --card-glass:var(--card);--card-glass-strong:var(--card);--border-soft:var(--line);--pill-bg:var(--chip);--pill-text:var(--accent);--ok-green:var(--ok);
+}
+html[data-tod="trua"]{--sky1:#8FD3F4;--sky2:#E6F6FF;--sun:#FFF2A8;--hill1:#A9D8C0;--hill2:#86C4A8;--hill3:#6BAE92;--ink:#1F3A4A;--ink2:#4B6A78;--accent:#2F7A8F;--accent-d:#245F70;--chip:#2F7A8F1F;--line:#2F7A8F33;--rest-bg:#FFEBDD;--overlay:#E6F6FFF2}
+html[data-tod="chieu"]{--sky1:#F59E7B;--sky2:#FCD9A0;--sun:#FFB45C;--hill1:#C98298;--hill2:#A9668A;--hill3:#7F4F7D;--ink:#4A2A35;--ink2:#7A5560;--accent:#B0475C;--accent-d:#8F3849;--chip:#B0475C1F;--line:#B0475C33;--overlay:#FFE3CCF2}
+html[data-tod="toi"]{--sky1:#1B1B47;--sky2:#4D3C80;--sun:#FFF3C8;--hill1:#3C3268;--hill2:#2C2656;--hill3:#201C44;--cloud:#8E7DC355;--card:#2A2352EB;--ink:#F3EAFB;--ink2:#C9B8E4;--accent:#C0589B;--accent-d:#9A3F7C;--chip:#F2A6C033;--line:#F2A6C055;--rest-bg:#4A3560;--overlay:#1B1B47F2;--star-o:1;--ok:#7BE0A8;color-scheme:dark}
+html,body{background:var(--sky1)!important;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+.scene{position:fixed;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,var(--sky1),var(--sky2) 72%)}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .sun{fill:var(--sun);transition:all .6s}
+.scene .hl1{fill:var(--hill1)}.scene .hl2{fill:var(--hill2)}.scene .hl3{fill:var(--hill3)}
+.scene .cl{fill:var(--cloud);animation:kdDrift 40s linear infinite alternate}.scene .cl.b{animation-duration:55s}
+.scene .stars{opacity:var(--star-o);transition:opacity .6s}
+.scene .stars circle{fill:#FFF6D6;animation:kdTw 3s ease-in-out infinite}
+.scene .stars circle:nth-child(2n){animation-delay:1.2s}.scene .stars circle:nth-child(3n){animation-delay:2s}
+.scene .win{fill:#FFD27A}
+html[data-tod="sang"] .scene .win,html[data-tod="trua"] .scene .win{opacity:.25}
+@keyframes kdDrift{from{transform:translateX(-12px)}to{transform:translateX(18px)}}
+@keyframes kdTw{0%,100%{opacity:.35}50%{opacity:1}}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+#dust-container{opacity:.55}
+/* thẻ, nút, lớp phủ */
+.notice-card,.summary-card,.tutorial-card,.limit-card,.burst-panel-card,.sequence-display-box{border-color:var(--line)!important;border-radius:24px}
+.summary-card,.tutorial-card,.burst-panel-card,.notice-card,.limit-card{background:var(--card)!important;backdrop-filter:none!important}
+#countdown-overlay{background:var(--overlay)!important}
+.btn-skip-intro,.btn-action,.btn-secondary-pill{background:var(--card)!important;color:var(--ink)!important;border:1.5px solid var(--line)!important}
+.btn-secondary-pill{border-color:var(--accent)!important}
+.btn-primary-pill,.btn-primary-pill-flex,.step-dot-pill.active{background:var(--accent)!important;color:var(--accent-ink)!important}
+.btn-primary-pill:active{background:var(--accent-d)!important}
+.btn-primary-pill,.btn-primary-pill-flex,.btn-secondary-pill{min-height:48px}
+.countdown-track{stroke:var(--chip)!important}
+.step-dot-pill{background:var(--chip)!important;color:var(--ink2)!important}
+.health-bar{background:var(--chip)!important}
+.health-bar.active{background:var(--accent)!important;box-shadow:none!important}
+#tut-step-counter{background:var(--chip)!important;color:var(--ink2)!important}
+.data-score,.target-counter-pill,.time-counter-pill{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--ink2)!important}
+.sample-shape-box,.hidden-box{background:var(--chip)!important;border-color:var(--line)!important}
+.btn-symbol{background:var(--card)!important;border-color:var(--line)!important}
+.timer-bar-container,#warning-progress-bar{background:var(--chip)!important}
+.exhausted-notice-box{background:var(--rest-bg)!important;border-color:var(--rest)!important;color:var(--ink)!important;border-style:dashed!important}
+.rotating-burst-text text{fill:var(--ink)!important}
+.rank-pill{background:var(--chip)!important;color:var(--ink)!important}
+.status-badge-row{color:var(--ok)!important}
+.score-row,.status-badge-row{border-color:var(--line)!important}
+.notice-dot{background:var(--rest)!important}
+#freeze-overlay{background:rgba(40,20,50,.5)!important;backdrop-filter:none!important}
+button:focus-visible{outline:3px solid var(--accent)!important;outline-offset:2px}
+.data-score,.target-counter-pill,.time-counter-pill,.combo-badge{white-space:nowrap}
+.game-top-bar .data-score,.game-top-bar .time-counter-pill,.game-top-bar .target-counter-pill{padding:5px 10px!important;font-size:12.5px!important}
+.game-top-bar .data-score span{font-size:16px!important;margin-left:4px!important}
+.health-bar{width:11px!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>
+/* nền theo giờ; thêm #sang / #trua / #chieu / #toi vào địa chỉ để xem thử từng buổi */
+(function(){var T={sang:[300,160,42],trua:[338,64,28],chieu:[110,380,62],toi:[290,150,34]};
+function pick(){var f=(location.hash||'').replace('#','').split('-').filter(function(x){return T[x]})[0];var d=new Date(),h=d.getHours()+d.getMinutes()/60;
+ return f||(h>=5&&h<11?'sang':h>=11&&h<15?'trua':h>=15&&h<18.5?'chieu':'toi')}
+function apply(){var t=pick();document.documentElement.setAttribute('data-tod',t);var s=document.getElementById('sun');if(s){s.setAttribute('cx',T[t][0]);s.setAttribute('cy',T[t][1]);s.setAttribute('r',T[t][2])}}
+document.documentElement.setAttribute('data-tod',pick());document.addEventListener('DOMContentLoaded',apply);window.addEventListener('hashchange',apply)})();
+</script>
+<script src="../shared/kd_sandbox.js"></script>
+<script src="../shared/kd_worldbg.js"></script><script src="../shared/kd_world_art.js"></script><script src="../shared/kd_theme.js"></script><script src="../shared/kd_weather.js"></script>
+<link rel="stylesheet" href="../shared/kd_train_candy.css">
+</head>
+<body>
+
+    <div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice">
+    <g class="stars">
+      <circle cx="40" cy="70" r="1.6"/><circle cx="110" cy="130" r="1.2"/><circle cx="190" cy="60" r="1.8"/><circle cx="250" cy="170" r="1.3"/>
+      <circle cx="330" cy="90" r="1.6"/><circle cx="370" cy="210" r="1.2"/><circle cx="70" cy="250" r="1.4"/><circle cx="150" cy="300" r="1.1"/>
+      <circle cx="300" cy="320" r="1.5"/><circle cx="20" cy="380" r="1.2"/>
+    </g>
+    <circle id="sun" class="sun" cx="300" cy="150" r="42"/>
+    <g class="cl"><ellipse cx="90" cy="200" rx="56" ry="14"/><ellipse cx="120" cy="190" rx="34" ry="14"/></g>
+    <g class="cl b"><ellipse cx="320" cy="300" rx="64" ry="15"/><ellipse cx="290" cy="290" rx="34" ry="13"/></g>
+    <path class="hl1" d="M0 560 Q90 480 200 540 T400 520 V800 H0Z"/>
+    <path class="hl2" d="M0 630 Q110 560 230 620 T400 600 V800 H0Z"/>
+    <g transform="translate(300 600)"><rect x="0" y="0" width="46" height="34" rx="3" class="hl3"/><path d="M-6 2 L23 -22 L52 2Z" class="hl3"/><rect class="win" x="17" y="12" width="12" height="12" rx="2"/></g>
+    <path class="hl3" d="M0 700 Q120 650 250 700 T400 690 V800 H0Z"/>
+    <g class="hl3"><path d="M40 700 l14 -44 l14 44z"/><path d="M52 700 l12 -36 l12 36z"/><path d="M350 710 l12 -40 l12 40z"/></g>
+  </svg>
+</div>
+<div class="grain"></div>
+    <div id="dust-container"></div>
+
+    <!-- MÀN HÌNH ĐẾM NGƯỢC 10S & HƯỚNG DẪN 3 BƯỚC -->
+    <div id="countdown-overlay">
+        <button type="button" class="btn-skip-intro" onclick="skipCountdownIntro()">
+            <span>Bỏ qua</span>
+            <span>›</span>
+        </button>
+
+        <div class="countdown-header-lbl">Chuẩn bị ghi nhớ</div>
+
+        <div class="countdown-circle-wrap">
+            <svg class="countdown-svg" viewBox="0 0 132 132">
+                <circle class="countdown-track" cx="66" cy="66" r="60" />
+                <circle class="countdown-progress" id="countdown-progress-ring" cx="66" cy="66" r="60" />
+            </svg>
+            <div class="countdown-number" id="countdown-num">10</div>
+        </div>
+
+        <div class="tutorial-card">
+            <div class="tutorial-label" id="tut-label">Ví dụ</div>
+            
+            <div class="sample-shapes-row" id="tut-shapes-row">
+                <div class="sample-shape-box" id="sample-box-1">
+                    <div class="sample-dot" style="background:#f43f5e;"></div>
+                </div>
+                <div class="sample-shape-box" id="sample-box-2">
+                    <div class="sample-square" style="background:#10b981;"></div>
+                </div>
+                <div class="sample-shape-box" id="sample-box-3">
+                    <div class="sample-triangle"></div>
+                </div>
+            </div>
+
+            <div class="tutorial-instruction" id="tut-instruction">
+                Nhìn kỹ chuỗi ký hiệu hiện ra
+            </div>
+
+            <div class="step-dots-row" id="tut-dots-row">
+                <div class="step-dot-pill active" id="tut-dot-1">1</div>
+                <div class="step-dot-pill" id="tut-dot-2">2</div>
+                <div class="step-dot-pill" id="tut-dot-3">3</div>
+            </div>
+        </div>
+
+        <div class="footer-step-counter" id="tut-step-counter">1 trên 3</div>
+    </div>
+
+    <div id="task-arena">
+        <div class="play-area" id="play-area">
+
+            <!-- THANH TRÊN TRONG TRẬN -->
+            <div id="game-top-bar" class="game-top-bar">
+                <div class="health-container">
+                    <div class="health-bar green active" id="hp-g-1"></div>
+                    <div class="health-bar green active" id="hp-g-2"></div>
+                    <div class="health-bar green active" id="hp-g-3"></div>
+                    <div class="health-bar green active" id="hp-g-4"></div>
+                    <div class="health-bar green active" id="hp-g-5"></div>
+                </div>
+
+                <div class="data-score">Điểm: <span id="boo-points">0</span></div>
+
+                <div class="health-container">
+                    <div class="health-bar pink" id="hp-p-1"></div>
+                    <div class="health-bar pink" id="hp-p-2"></div>
+                    <div class="health-bar pink" id="hp-p-3"></div>
+                    <div class="health-bar pink" id="hp-p-4"></div>
+                    <div class="health-bar pink" id="hp-p-5"></div>
+                </div>
+            </div>
+
+            <!-- THANH DƯỚI TRONG TRẬN -->
+            <div id="game-bottom-bar" class="game-bottom-bar">
+                <button class="btn-action" onclick="confirmExitToLobby()" title="Quay lại trạm điều phối">‹</button>
+                <button class="btn-action" onclick="goToHoaLuan()" title="Chuyển sang việc kế tiếp">›</button>
+            </div>
+
+            <!-- MÀN HÌNH BẮT ĐẦU -->
+            <div id="start-prompt-overlay">
+                <div class="orb-icon-circle"><img class="orb-plate" alt="" src="../assets/ui/mg/p-thuy.webp">
+                </div>
+
+                <h1 class="start-title">Công Việc Chính</h1>
+
+                <button type="button" class="btn-primary-pill" id="btn-start-water" onclick="triggerStartGame()">Bắt đầu việc chính</button>
+
+            </div>
+
+            <!-- MÀN HÌNH KẾT THÚC VÒNG ĐO -->
+            <div id="freeze-overlay">
+                <div class="freeze-text">Hoàn thành</div>
+                <button type="button" class="btn-primary-pill" style="max-width: 240px;" onclick="showSummaryResults()">Xem kết quả</button>
+            </div>
+            
+            <!-- KHUNG LÀM BÀI TRẮC NGHIỆM KÝ HIỆU -->
+            <div id="game-container" class="game-container">
+                <div class="sequence-display-box" id="seq-box">
+                    <div class="sequence-inner" id="seq-area"></div>
+                </div>
+
+                <div class="timer-bar-container">
+                    <div class="timer-bar-fill" id="timer-bar-fill"></div>
+                </div>
+
+                <div class="input-area" id="input-area-2"></div>
+            </div>
+
+            <!-- MÀN HÌNH KẾT QUẢ TRÍ NHỚ -->
+            <div id="final-summary-overlay">
+                <div class="final-orb-badge">
+                    <svg class="final-orb-svg" viewBox="0 0 24 24">
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6M9 16h6"/>
+                    </svg>
+                </div>
+
+                <h2 class="final-header">Kết quả: Công Việc Chính</h2>
+
+                <div class="summary-card">
+                    <div class="score-row">
+                        <span class="score-title">Tổng điểm</span>
+                        <div>
+                            <span class="score-number" id="sum-score-total">0</span>
+                            <span class="score-unit">điểm</span>
+                        </div>
+                    </div>
+
+                    <div class="rank-row">
+                        <span class="rank-label">Khả năng lưu trữ thông tin</span>
+                        <span class="rank-pill" id="sum-rank-longterm">Cơ bản</span>
+                    </div>
+
+                    <div class="rank-row">
+                        <span class="rank-label">Xử lý việc tức thời</span>
+                        <span class="rank-pill" id="sum-rank-shortterm">Cơ bản</span>
+                    </div>
+
+                    <div class="meta-metrics-row">
+                        <span>Tốc độ nắm bắt việc</span>
+                        <span id="meta-ms-display">0 ms</span>
+                    </div>
+
+                    <div class="meta-metrics-row">
+                        <span>Khối lượng việc xử lý liền mạch</span>
+                        <span id="meta-maxlen-display">0 ký hiệu</span>
+                    </div>
+
+                    <div class="status-badge-row">
+                        <span>✓</span>
+                        <span>Hoàn thành việc chính</span>
+                    </div>
+                </div>
+
+                <div id="best-kept-note" style="display:none;font-size:12.5px;font-weight:700;color:var(--ink-soft);text-align:center;margin:2px 0 4px 0;">Điểm chưa vượt kỷ lục trước, hệ thống giữ mốc hiệu suất cao nhất của bạn!</div>
+
+
+                <!-- HỘP THÔNG BÁO KHI ĐÃ HẾT 3 LƯỢT ĐO -->
+                <div class="exhausted-notice-box" id="exhausted-notice-box">
+                    Bạn đã dùng hết 3/3 lượt làm của việc này.<br>Mỗi màn chơi chỉ làm 3 lần mỗi ngày, mai bạn làm tiếp nhé.
+                </div>
+
+                <!-- HÀNG NÚT KHI CÒN LƯỢT ĐO TRONG PHIÊN -->
+                <div class="result-btn-row" id="normal-btn-row">
+                    <button type="button" class="btn-secondary-pill" id="btn-replay" onclick="retryThuyLuan()">Chưa ưng, làm lại (2)</button>
+                    <button type="button" class="btn-primary-pill-flex" id="btn-next" onclick="goToHoaLuan()">Tiếp tục ca kế tiếp</button>
+                </div>
+
+                <!-- NÚT DUY NHẤT KHI ĐÃ HẾT 3 LƯỢT ĐO -->
+                <button type="button" class="btn-primary-pill" id="single-continue-btn" style="display: none; width: 100%; max-width: 340px;" onclick="goToHoaLuan()">Tiếp tục ca kế tiếp ›</button>
+
+                <div class="limit-card">
+                    <div class="notice-dot"></div>
+                    <div>Mỗi ngày gồm 3 bài việc chính. Nghỉ ngơi giữa các ca để hồi phục năng lượng trí não.</div>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        const ALL_SHAPES = {
+            'lightning': '<svg class="shape-svg" style="color: #F5B25C;" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+            'circle': '<svg class="shape-svg" style="color: #EE8FB0;" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>',
+            'triangle': '<svg class="shape-svg" style="color: #55C4A0;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 20 2 20 12 2"/></svg>',
+            'square': '<svg class="shape-svg" style="color: #EE7C86;" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>',
+            'star': '<svg class="shape-svg" style="color: #F2C25A;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8 12 2"/></svg>',
+            'diamond': '<svg class="shape-svg" style="color: #9B83E8;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>'
+        };
+
+        const ALL_SHAPES_SMALL = {
+            'lightning': '<svg class="shape-svg-small" style="color: #F5B25C;" viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+            'circle': '<svg class="shape-svg-small" style="color: #EE8FB0;" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9"/></svg>',
+            'triangle': '<svg class="shape-svg-small" style="color: #55C4A0;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 20 2 20 12 2"/></svg>',
+            'square': '<svg class="shape-svg-small" style="color: #EE7C86;" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/></svg>',
+            'star': '<svg class="shape-svg-small" style="color: #F2C25A;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8 12 2"/></svg>',
+            'diamond': '<svg class="shape-svg-small" style="color: #9B83E8;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 22 12 12 22 2 12 12 2"/></svg>'
+        };
+
+        /* dãy ký hiệu nhỏ: cùng hình nổi khối như nút Nhập lại */
+        { const GF = { lightning: 'tia-set', circle: 'tron', triangle: 'tam-giac', square: 'vuong', star: 'sao', diamond: 'thoi' };
+          Object.keys(GF).forEach(k => { ALL_SHAPES_SMALL[k] = '<span class="qc" data-k="' + k + '"><img alt="" src="../assets/ui/mg/g-' + GF[k] + '.webp"></span>'; }); }
+        const BASE_SYMBOLS = ['lightning', 'circle', 'triangle', 'square'];
+        const ADVANCED_SYMBOLS = ['lightning', 'circle', 'triangle', 'square', 'star', 'diamond'];
+
+        let consecutiveErrors = 0;
+        let consecutiveWins = 0;
+        let isStartingLock = false; 
+
+        // --- KHỞI TẠO VÀ ĐỒNG BỘ PHIÊN 30 PHÚT CHUNG DUY NHẤT (BÀI ĐẦU TIÊN) ---
+        const SESSION_TIMEOUT_MS = 30 * 60 * 1000;
+
+        function syncGlobalSession() {
+            let now = Date.now();
+            let startT = parseInt(localStorage.getItem('k_drive_global_session_start') || '0', 10);
+            
+            // Nếu chưa có phiên HOẶC đã quá 30 phút kể từ lúc mở phiên Thủy Luân
+            if (!startT || new Date(startT).toDateString() !== (window.kdDayDate ? kdDayDate() : new Date()).toDateString()) {   /* mỗi màn chơi chỉ làm 3 lượt mỗi ngày: sang ngày mới mới làm mới lượt (trước đây làm mới sau 30 phút) */
+                localStorage.setItem('k_drive_global_session_start', now);
+                localStorage.setItem('mod1_thuy_luan_retry_count', '0');
+                localStorage.setItem('mod1_hoa_luan_retry_count', '0');
+                localStorage.setItem('mod1_phong_luan_retry_count', '0');
+            }
+        }
+        syncGlobalSession();
+
+        function triggerStartGame() {
+            syncGlobalSession();
+            let latestRetry = parseInt(localStorage.getItem('mod1_thuy_luan_retry_count') || '0', 10);
+
+            if (latestRetry >= 3) {
+                lockScreenAndForceNext();
+                return;
+            }
+
+            if (isStartingLock) return; 
+            isStartingLock = true;
+
+            initAudio(); 
+            playStartSound();
+            let promptOverlay = document.getElementById('start-prompt-overlay');
+            if(promptOverlay) promptOverlay.classList.add('hidden');
+
+            setTimeout(() => { 
+                enterGamePlayArea();   /* bỏ phần hướng dẫn: vào chơi ngay */
+            }, 300);
+        }
+
+        /* ==================== ĐẾM NGƯỢC 10S & NHỊP 3 BƯỚC ==================== */
+        let countInterval = null;
+        const CIRCUMFERENCE = 377; // 2 * PI * 60
+        const INTRO_COUNTDOWN_TOTAL = 10;
+
+        function updateProgressRing(fraction) {
+            const ring = document.getElementById('countdown-progress-ring');
+            if (ring) {
+                const offset = CIRCUMFERENCE * (1 - fraction);
+                ring.style.strokeDashoffset = offset;
+            }
+        }
+
+        function setTutorialStep(step) {
+            const lbl = document.getElementById('tut-label');
+            const shapesRow = document.getElementById('tut-shapes-row');
+            const instruction = document.getElementById('tut-instruction');
+            const dotsRow = document.getElementById('tut-dots-row');
+            const counter = document.getElementById('tut-step-counter');
+
+            const b1 = document.getElementById('sample-box-1');
+            const b2 = document.getElementById('sample-box-2');
+            const b3 = document.getElementById('sample-box-3');
+            const d1 = document.getElementById('tut-dot-1');
+            const d2 = document.getElementById('tut-dot-2');
+            const d3 = document.getElementById('tut-dot-3');
+
+            [d1, d2, d3].forEach(d => d.classList.remove('active'));
+            [b1, b2, b3].forEach(b => b.classList.remove('focused'));
+
+            if (step === 1) {
+                lbl.style.display = 'block';
+                shapesRow.style.display = 'flex';
+                dotsRow.style.display = 'flex';
+                counter.style.display = 'block';
+
+                lbl.textContent = 'Ví dụ';
+                instruction.textContent = 'Nhìn kỹ chuỗi ký hiệu hiện ra';
+                d1.classList.add('active');
+                counter.textContent = '1 trên 3';
+
+            } else if (step === 2) {
+                lbl.style.display = 'block';
+                shapesRow.style.display = 'flex';
+                dotsRow.style.display = 'flex';
+                counter.style.display = 'block';
+
+                lbl.textContent = 'Thực hiện';
+                instruction.textContent = 'Chạm lại đúng thứ tự, từ ký hiệu đầu tiên';
+                b1.classList.add('focused');
+                d2.classList.add('active');
+                counter.textContent = '2 trên 3';
+
+            } else if (step === 3) {
+                lbl.style.display = 'none';
+                shapesRow.style.display = 'none';
+                dotsRow.style.display = 'none';
+                counter.style.display = 'block';
+
+                instruction.innerHTML = 'Chuỗi ký hiệu sắp hiện ra.<br><b style="color:var(--accent-purple);font-size:16px;">Tập trung ghi nhớ nhé!</b>';
+                counter.textContent = '3 trên 3';
+            }
+        }
+
+        function runCountdownBeforeStart() {
+            let countdownOverlay = document.getElementById('countdown-overlay');
+            let numEl = document.getElementById('countdown-num');
+            countdownOverlay.classList.add('active');
+            
+            let count = INTRO_COUNTDOWN_TOTAL;
+            numEl.style.fontSize = "54px";
+            numEl.innerText = count;
+
+            updateProgressRing(1);
+            setTutorialStep(1);
+
+            clearInterval(countInterval);
+            countInterval = setInterval(() => {
+                count--;
+
+                if (count >= 1) {
+                    numEl.innerText = count;
+                    updateProgressRing(count / INTRO_COUNTDOWN_TOTAL);
+
+                    if (count >= 7) {
+                        setTutorialStep(1);
+                    } else if (count >= 3) {
+                        setTutorialStep(2);
+                    } else {
+                        setTutorialStep(3);
+                    }
+
+                } else if (count === 0) {
+                    clearInterval(countInterval);
+                    numEl.innerText = "Bắt đầu";
+                    numEl.style.fontSize = "26px";
+                    updateProgressRing(0);
+                    setTutorialStep(3);
+
+                    setTimeout(() => {
+                        enterGamePlayArea();
+                    }, 550);
+                }
+            }, 1000);
+        }
+
+        function skipCountdownIntro() {
+            clearInterval(countInterval);
+            enterGamePlayArea();
+        }
+
+        function enterGamePlayArea() {
+            const countdownOverlay = document.getElementById('countdown-overlay');
+            countdownOverlay.classList.remove('active');
+            isPausedForStart = false; 
+
+            document.getElementById('game-top-bar').classList.add('visible'); 
+            document.getElementById('game-bottom-bar').classList.add('visible'); 
+            document.getElementById('game-container').classList.add('active'); 
+            startArena();
+        }
+
+        function lockScreenAndForceNext() {
+            let promptOverlay = document.getElementById('start-prompt-overlay');
+            if (promptOverlay) {
+                promptOverlay.classList.add('hidden');
+                promptOverlay.style.display = 'none';
+            }
+            document.getElementById('game-container').classList.remove('active');
+            
+            let finalScore = parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10);
+            let longtermRank = localStorage.getItem('mod1_thuy_luan_longterm') || 'Cơ bản';
+            let shorttermRank = localStorage.getItem('mod1_thuy_luan_shortterm') || 'Cơ bản';
+            let savedMs = localStorage.getItem('mod1_thuy_luan_ms') || '0';
+            let savedMaxLen = localStorage.getItem('mod1_thuy_luan_maxlen') || '0';
+
+            document.getElementById('sum-score-total').innerText = finalScore;
+            document.getElementById('sum-rank-longterm').innerText = longtermRank;
+            document.getElementById('sum-rank-shortterm').innerText = shorttermRank;
+            document.getElementById('meta-ms-display').innerText = `${savedMs} ms`;
+            document.getElementById('meta-maxlen-display').innerText = `${savedMaxLen} ký hiệu`;
+            
+            updateRetryUI();
+            document.getElementById('final-summary-overlay').classList.add('active');
+        }
+
+        function getLongTermMemoryRank(maxLen, totalMs, totalScore) {
+            if (totalScore < 500 || maxLen < 4) return "Cơ bản";
+            let avgMsPerSymbol = maxLen > 0 ? (totalMs / maxLen) : 9999;
+
+            if (maxLen >= 10 && (avgMsPerSymbol <= 350 || totalScore >= 4000)) return "Tối thượng";
+            if (maxLen >= 8 && (avgMsPerSymbol <= 420 || totalScore >= 2500)) return "Khá";
+            if (maxLen >= 6 && (totalScore >= 1000 || avgMsPerSymbol <= 500)) return "Trung bình";
+            return "Cơ bản";
+        }
+
+        function getShortTermMemoryRank(maxSeq, totalScore) {
+            if (totalScore < 500 || maxSeq < 4) return "Cơ bản";
+            if (maxSeq >= 10) return "Tối thượng";
+            if (maxSeq >= 8)  return "Khá";
+            if (maxSeq >= 6)  return "Trung bình";
+            return "Cơ bản";
+        }
+
+        let fxCtx = null;
+        let isPlaying = false;
+        let isPausedForStart = true;
+        let currentLevel = 1;
+        let highestSequenceReached = 0;
+        let hitsCount = 0;
+        let bestSequenceLen = 0;
+        let bestSequenceTime = 0;
+        let nextHpMilestone = 500;
+        let aScore = 0;
+        let pendingScore = 0;
+        let stabilityHP = 5;
+        let patternSeq = [];
+        let userSeq = [];
+        let canClick = false;
+        let gameLogicTimer = null;
+        let roundTimerInterval = null;
+
+        function initAudio() { 
+            try {
+                if (!fxCtx) fxCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (fxCtx && fxCtx.state === 'suspended') fxCtx.resume();
+            } catch(e) {}
+        }
+        ['touchstart', 'touchend', 'mousedown', 'keydown'].forEach(evt => { window.addEventListener(evt, initAudio, { passive: true }); });
+
+        function playStartSound() { playSound('start'); }
+
+        function playSound(type, pitchMultiplier = 1) {
+            /* âm thanh nhẹ riêng cho luân này (shared/kd_train_sfx.js) */
+            const MAP = { coin: 'tap', error: 'miss', wrong: 'miss', ready: 'cue', burstTap: 'hit' };
+            try { if (window.KDTrainSfx) KDTrainSfx.play('thuy', MAP[type] || type, pitchMultiplier); } catch (e) {}
+        }
+
+        function initSparkleParticles() {
+            let container = document.getElementById('dust-container');
+            if(!container) return;
+            for(let i=0; i<30; i++) {
+                let p = document.createElement('div');
+                p.className = 'quantum-sparkle';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                let size = Math.random() * 3 + 2;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.animationDuration = (Math.random() * 6 + 5) + 's';
+                p.style.animationDelay = (Math.random() * 4) + 's';
+                container.appendChild(p);
+            }
+        }
+
+        function getSymbolCount(level) { return Math.min(12, 3 + level); }
+        function getAvailableSymbolsForLevel(level) { 
+            return (level >= 3) ? ADVANCED_SYMBOLS : BASE_SYMBOLS; 
+        }
+
+        function buildKeyboard() {
+            let area = document.getElementById('input-area-2'); 
+            area.innerHTML = '';
+            let activeSymbols = getAvailableSymbolsForLevel(currentLevel);
+            
+            activeSymbols.forEach(key => {
+                let btn = document.createElement('button'); btn.className = 'btn-symbol'; 
+                btn.dataset.k = key; btn.setAttribute('aria-label', key); btn.innerHTML = '<img class="sg" alt="" src="../assets/ui/mg/g-' + ({lightning:'tia-set',circle:'tron',triangle:'tam-giac',square:'vuong',star:'sao',diamond:'thoi'})[key] + '.webp">';
+                btn.onclick = () => addToUserSeq(key); 
+                area.appendChild(btn);
+            });
+        }
+
+        function openArena() {
+            clearInterval(roundTimerInterval);
+            isStartingLock = false; 
+
+            let promptOverlay = document.getElementById('start-prompt-overlay');
+            if(promptOverlay) {
+                promptOverlay.classList.remove('hidden');
+                promptOverlay.style.display = 'flex';
+                promptOverlay.style.opacity = '1';
+            }
+
+            aScore = 0; pendingScore = 0; stabilityHP = 5; isPlaying = false; isPausedForStart = true;
+            currentLevel = 1; highestSequenceReached = 0; hitsCount = 0;
+            bestSequenceLen = 0; bestSequenceTime = 0; nextHpMilestone = 500;
+            consecutiveErrors = 0; consecutiveWins = 0;
+
+            document.getElementById('game-container').classList.remove('active');
+            updateHpDisplay(); 
+            document.getElementById('boo-points').innerText = "0";
+            document.getElementById('final-summary-overlay').classList.remove('active');
+            document.getElementById('freeze-overlay').classList.remove('active');
+            document.getElementById('countdown-overlay').classList.remove('active');
+            
+            document.getElementById('game-top-bar').classList.remove('visible');
+            document.getElementById('game-bottom-bar').classList.remove('visible');
+
+            buildKeyboard();
+        }
+
+        function updateHpDisplay() {
+            let hp = Math.min(10, Math.max(0, stabilityHP));
+            let greenCount = Math.min(5, hp);
+            let pinkCount = Math.max(0, hp - 5);
+
+            for(let i=1; i<=5; i++) {
+                document.getElementById('hp-g-'+i).classList.toggle('active', i <= greenCount);
+                document.getElementById('hp-p-'+i).classList.toggle('active', i <= pinkCount);
+            }
+        }
+
+        /* Test nhanh Trí nhớ có giới hạn 55 giây chơi thật (hoa 42 giây, phong 45 giây). Tập luyện dài gấp khoảng 2,7 lần: 120 / 120 / 150 giây mỗi bài. */
+        const CAP_SEC = 55; let capTm = null, capLeft = 0, capHud = null;
+        function capPaint() {
+            if (!capHud) { capHud = document.createElement('div'); capHud.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(max(20px,env(safe-area-inset-top,0px)) + 84px);z-index:10001;padding:3px 12px;border-radius:999px;background:rgba(20,14,40,.62);color:#fff;font:700 12.5px "Share Tech Mono",monospace;pointer-events:none'; document.body.appendChild(capHud); }
+            const n = Math.max(0, Math.ceil(capLeft)); capHud.textContent = 'Còn ' + Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0'); capHud.style.color = capLeft <= 10 ? '#ffb4a2' : '#fff'; capHud.style.display = '';
+        }
+        function stopCap() { if (capTm) { clearInterval(capTm); capTm = null; } if (capHud) capHud.style.display = 'none'; }
+        function startCap() {
+            stopCap(); capLeft = CAP_SEC; capPaint(); let last = Date.now();
+            capTm = setInterval(() => { const n = Date.now(), dt = (n - last) / 1000; last = n; if (document.hidden) return; capLeft -= Math.min(dt, 1); capPaint(); if (capLeft <= 0) { stopCap(); if (isPlaying) finishGame(); } }, 250);
+        }
+        function startArena() { 
+            isPlaying = true; hitsCount = 0; startCap(); runGame(); 
+        }
+        
+        function confirmExitToLobby() { 
+            clearInterval(roundTimerInterval);
+            window.location.href = (localStorage.getItem('kdrive_guest') === '1') ? '../index.html' : '../tram_dieu_phoi.html'; 
+        }
+
+        function revealCorrectAnswersForGame() {
+            let area = document.getElementById('seq-area');
+            area.innerHTML = patternSeq.map(key => {
+                return `<div class="quantum-char" style="opacity:0.75;">${ALL_SHAPES_SMALL[key]}</div>`;
+            }).join('');
+        }
+
+        function failSequence() { 
+            if(!isPlaying || isPausedForStart) return; 
+            canClick = false; 
+            clearInterval(roundTimerInterval);
+
+            stabilityHP -= 1; 
+            updateHpDisplay(); 
+            
+            pendingScore = 0;
+            document.getElementById('boo-points').innerText = Math.round(aScore);
+            consecutiveWins = 0; 
+            
+            consecutiveErrors++;
+            if (consecutiveErrors >= 2) {
+                consecutiveErrors = 0;
+                currentLevel = Math.max(1, currentLevel - 1);
+            }
+
+            buildKeyboard(); 
+            revealCorrectAnswersForGame();
+            
+            if(stabilityHP <= 0) { 
+                setTimeout(finishGame, 800); 
+            } else { 
+                clearTimeout(gameLogicTimer); 
+                setTimeout(() => { runGame(); }, 800); 
+            }
+        }
+
+        function processCorrectTap() { 
+            hitsCount++;
+            playSound('hit', 1 + Math.min(userSeq.length % 10, 9) * 0.05); 
+            let basePointPerItem = 15 + currentLevel * 5;
+            pendingScore += basePointPerItem; 
+            document.getElementById('boo-points').innerText = Math.round(aScore + pendingScore);
+
+            let totalSimulatedScore = aScore + pendingScore;
+            if (totalSimulatedScore >= nextHpMilestone) {
+                nextHpMilestone += 500;
+                stabilityHP = Math.min(10, stabilityHP + 1); 
+                updateHpDisplay();
+            }
+        }
+
+        function checkLevelUp() { 
+            clearInterval(roundTimerInterval);
+            consecutiveErrors = 0; 
+            consecutiveWins++;
+
+            let requiredWins = 2; 
+            if (consecutiveWins >= requiredWins) { 
+                consecutiveWins = 0; 
+                aScore += pendingScore + (currentLevel * 40); 
+                pendingScore = 0;
+                document.getElementById('boo-points').innerText = Math.round(aScore);
+
+                currentLevel = Math.min(9, currentLevel + 1); 
+                buildKeyboard(); 
+                playSound('level');
+                setTimeout(() => { runGame(); }, 800);
+            } else {
+                aScore += pendingScore;
+                pendingScore = 0;
+                document.getElementById('boo-points').innerText = Math.round(aScore);
+                setTimeout(() => { runGame(); }, 500);
+            }
+        }
+
+        function runGame() {
+            if(!isPlaying || isPausedForStart) return; 
+            patternSeq = []; userSeq = []; canClick = false; 
+            clearInterval(roundTimerInterval);
+            
+            let count = getSymbolCount(currentLevel);
+            highestSequenceReached = Math.max(highestSequenceReached, count);
+            let availableSymbols = getAvailableSymbolsForLevel(currentLevel);
+            
+            for(let i=0; i<count; i++) { 
+                patternSeq.push(availableSymbols[Math.floor(Math.random() * availableSymbols.length)]); 
+            }
+            
+            let area = document.getElementById('seq-area'); 
+            area.innerHTML = patternSeq.map(key => {
+                return `<div class="quantum-char">${ALL_SHAPES_SMALL[key]}</div>`;
+            }).join('');
+            area.scrollTop = 0; KDTrainUI.cmd('Ghi nhớ');
+            
+            let displayTimeMs = Math.max(800, 2200 - (currentLevel * 100));
+
+            gameLogicTimer = setTimeout(() => {
+                if(!isPlaying || isPausedForStart) return; 
+                
+                area.innerHTML = `<div class="hidden-box">?</div>`.repeat(patternSeq.length); 
+                canClick = true; KDTrainUI.cmd('Nhập lại'); playSound('cue');
+
+                let totalTimeMs = Math.max(4000, 9000 - (currentLevel * 300));
+                let startTime = Date.now();
+                let timerFill = document.getElementById('timer-bar-fill');
+                timerFill.style.transition = `transform ${totalTimeMs}ms linear`;
+                timerFill.style.transform = 'scaleX(0)';
+
+                roundTimerInterval = setInterval(() => {
+                    let elapsed = Date.now() - startTime;
+                    if (elapsed >= totalTimeMs) {
+                        clearInterval(roundTimerInterval);
+                        if (canClick) {
+                            canClick = false;
+                            playSound('wrong');
+                            failSequence();
+                        }
+                    }
+                }, 100);
+
+            }, displayTimeMs);
+        }
+        
+        function addToUserSeq(key) {
+            if(!canClick || !isPlaying || isPausedForStart) return;
+            if (userSeq.length === 0) { window.currentAttemptStart = Date.now(); }
+
+            if(key === patternSeq[userSeq.length]) {
+                userSeq.push(key); 
+                let html = userSeq.map(k => {
+                    return `<div class="quantum-char">${ALL_SHAPES_SMALL[k]}</div>`;
+                }).join(''); 
+                html += `<div class="hidden-box">?</div>`.repeat(patternSeq.length - userSeq.length); 
+                let area = document.getElementById('seq-area');
+                area.innerHTML = html;
+                
+                processCorrectTap(); 
+                if(userSeq.length === patternSeq.length) { 
+                    canClick = false; 
+                    clearInterval(roundTimerInterval);
+                    let timerFill = document.getElementById('timer-bar-fill');
+                    timerFill.style.transition = 'none';
+                    timerFill.style.transform = 'scaleX(1)';
+
+                    let attemptTime = Date.now() - window.currentAttemptStart;
+                    let pureSymbolLen = patternSeq.length;
+
+                    if (pureSymbolLen > bestSequenceLen || (pureSymbolLen === bestSequenceLen && attemptTime < bestSequenceTime)) {
+                        bestSequenceLen = pureSymbolLen;
+                        bestSequenceTime = attemptTime;
+                    }
+                    checkLevelUp(); 
+                }
+            } else { 
+                clearInterval(roundTimerInterval);
+                let timerFill = document.getElementById('timer-bar-fill');
+                timerFill.style.transition = 'none';
+                timerFill.style.transform = 'scaleX(1)';
+                playSound('wrong');
+                failSequence(); 
+            }
+        }
+
+        function finishGame() {
+            KDTrainUI.hide(); stopCap(); isPlaying = false; isPausedForStart = true; clearTimeout(gameLogicTimer);
+            clearInterval(roundTimerInterval);
+            aScore += pendingScore; pendingScore = 0; 
+            aScore += (stabilityHP * 15);
+
+            if (aScore < 100 || hitsCount < 3) {
+                aScore = 0; bestSequenceLen = 0; bestSequenceTime = 0;
+            }
+
+            let finalScore = Math.floor(aScore);
+
+            // Làm lại trong phiên: giữ điểm cao nhất
+            window.__keptBest = false;
+            let _pr = parseInt(localStorage.getItem('mod1_thuy_luan_retry_count') || '0', 10);
+            let _ps = parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10);
+            if (_pr > 0 && finalScore < _ps) { window.__keptBest = true; }
+            if (!window.__keptBest) {
+                localStorage.setItem('mod1_thuy_luan_score', finalScore);
+                localStorage.setItem('mod1_thuy_luan_longterm', getLongTermMemoryRank(bestSequenceLen, bestSequenceTime, finalScore));
+                localStorage.setItem('mod1_thuy_luan_shortterm', getShortTermMemoryRank(bestSequenceLen, finalScore));
+                localStorage.setItem('mod1_thuy_luan_ms', bestSequenceTime);
+                localStorage.setItem('mod1_thuy_luan_maxlen', bestSequenceLen);
+
+                localStorage.setItem('thuy_luan_score', finalScore);
+                if (finalScore >= KD_MIN_SCORE) { localStorage.setItem('thuy_luan_score_date', (window.kdDayDate?kdDayDate():new Date()).toDateString()); }
+
+            }
+
+            // Tăng số lượt đo riêng của Thủy Luân (KHÔNG reset hay ghi đè timestamp 30p)
+            let currentRetry = parseInt(localStorage.getItem('mod1_thuy_luan_retry_count') || '0', 10);
+            if (kdBelowMin()) { /* chưa đạt điểm tối thiểu: không tính lượt, phải làm lại */ } else {
+                currentRetry++;
+                localStorage.setItem('mod1_thuy_luan_retry_count', currentRetry);
+            }
+
+            document.getElementById('game-top-bar').classList.remove('visible');
+            document.getElementById('game-bottom-bar').classList.remove('visible');
+            document.getElementById('game-container').classList.remove('active');
+
+            document.getElementById('freeze-overlay').classList.add('active');
+        }
+
+        function showSummaryResults() {
+            initAudio();
+            document.getElementById('freeze-overlay').classList.remove('active');
+
+            let finalScore = parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10);
+            document.getElementById('sum-score-total').innerText = finalScore;
+            document.getElementById('sum-rank-longterm').innerText = localStorage.getItem('mod1_thuy_luan_longterm') || 'Cơ bản';
+            document.getElementById('sum-rank-shortterm').innerText = localStorage.getItem('mod1_thuy_luan_shortterm') || 'Cơ bản';
+            document.getElementById('meta-ms-display').innerText = `${localStorage.getItem('mod1_thuy_luan_ms') || '0'} ms`;
+            document.getElementById('meta-maxlen-display').innerText = `${localStorage.getItem('mod1_thuy_luan_maxlen') || '0'} ký hiệu`;
+            var _bk = document.getElementById('best-kept-note'); if (_bk) _bk.style.display = window.__keptBest ? 'block' : 'none';
+
+            updateRetryUI();
+            document.getElementById('final-summary-overlay').classList.add('active');
+            playSound('win');
+        }
+
+        /* Việc chính cần tối thiểu 250 điểm mỗi bài mới tính là xong. Chơi bỏ trống hoặc điểm quá thấp thì phải làm lại, không mất lượt. */
+        const KD_MIN_SCORE = 250;
+        function kdBelowMin() { return (parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10) || 0) < KD_MIN_SCORE; }
+        function kdMinNote(on) {
+            let n = document.getElementById('kd-min-note');
+            if (!n) {
+                const row = document.getElementById('normal-btn-row'); if (!row) return;
+                n = document.createElement('div'); n.id = 'kd-min-note';
+                n.style.cssText = 'display:none;margin:6px 0 10px;padding:10px 14px;border-radius:14px;background:rgba(255,180,90,.18);border:1px solid rgba(255,160,60,.55);font-size:13.5px;font-weight:700;line-height:1.45;text-align:center;color:inherit';
+                row.parentNode.insertBefore(n, row);
+            }
+            n.innerHTML = 'Bài này cần tối thiểu ' + KD_MIN_SCORE + ' điểm mới tính là xong việc.<br>Bạn mới đạt ' + (parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10) || 0) + ' điểm. Làm lại nhé, không mất lượt.';
+            n.style.display = on ? 'block' : 'none';
+        }
+        function updateRetryUI() {
+            if (kdBelowMin()) {
+                const nr = document.getElementById('normal-btn-row'), sb = document.getElementById('single-continue-btn'), rb = document.getElementById('btn-replay'), nx = document.getElementById('btn-next'), nb = document.getElementById('exhausted-notice-box');
+                if (nr) nr.style.display = 'flex'; if (sb) sb.style.display = 'none'; if (nb) nb.style.display = 'none';
+                if (rb) rb.innerText = 'Làm lại'; if (nx) nx.style.display = 'none';
+                kdMinNote(true); return;
+            }
+            { const nx = document.getElementById('btn-next'); if (nx) nx.style.display = ''; kdMinNote(false); }
+            let normalRow = document.getElementById('normal-btn-row');
+            let singleBtn = document.getElementById('single-continue-btn');
+            let replayBtn = document.getElementById('btn-replay');
+            let noticeBox = document.getElementById('exhausted-notice-box');
+
+            let currentRetry = parseInt(localStorage.getItem('mod1_thuy_luan_retry_count') || '0', 10);
+            let remaining = Math.max(0, 3 - currentRetry);
+
+            // KIỂM TRA LƯỢT ĐO VÀ HIỂN THỊ THÔNG BÁO RÕ RÀNG
+            if (remaining > 0) {
+                normalRow.style.display = 'flex';
+                singleBtn.style.display = 'none';
+                if (noticeBox) noticeBox.style.display = 'none';
+                replayBtn.innerText = `Chưa ưng, làm lại (${remaining})`;
+            } else {
+                normalRow.style.display = 'none';
+                singleBtn.style.display = 'block';
+                if (noticeBox) noticeBox.style.display = 'block';
+            }
+        }
+
+        function retryThuyLuan() {
+            syncGlobalSession();
+            let currentRetry = parseInt(localStorage.getItem('mod1_thuy_luan_retry_count') || '0', 10);
+            
+            if (currentRetry >= 3) {
+                lockScreenAndForceNext();
+                return;
+            }
+
+            playSound('coin');
+            document.getElementById('final-summary-overlay').classList.remove('active');
+            openArena();
+            triggerStartGame();
+        }
+
+        function goToHoaLuan() {
+            clearInterval(roundTimerInterval);
+            playSound('coin');
+            
+            setTimeout(() => {
+                window.location.href = 'test_hoa_luan.html';
+            }, 100);
+        }
+
+        initSparkleParticles();
+
+        let initialRetryCount = parseInt(localStorage.getItem('mod1_thuy_luan_retry_count') || '0', 10);
+        if (initialRetryCount >= 3) {
+            lockScreenAndForceNext();
+        } else {
+            openArena(); 
+        }
+    </script>
+<script src="../shared/kd_sfx.js"></script>
+<script src="../shared/kd_train_sfx.js"></script>
+<script src="../shared/kd_train_ui.js"></script>
+<script>KDTrainUI.init('thuy', { cmdOnly: true });</script>
+<script src="../shared/kd_music.js"></script>
+<script src="../shared/kdrive_core.js"></script>
+<script>KD.init({badgeHint:"Cửa hàng nằm ở Báo cáo tổng hợp, sau khi hoàn thành bài đo."})</script>
+<!-- chưa nhận lương: làm lại các bài thoải mái. Đã nhận lương (việc chính): khóa đến ngày mai, đưa về Trạm. Làn việc thêm không bị chặn. -->
+<script>try{if(!window.KD_LANE&&window.KD&&KD.workClosed&&KD.workClosed())location.replace('../tram_dieu_phoi.html')}catch(e){}</script>
+<script src="../shared/kd_voidfx.js"></script>
+<script src="../shared/kd_workart.js"></script><script src="../shared/kd_workjob.js"></script>
+</body>
+</html>

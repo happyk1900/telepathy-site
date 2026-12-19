@@ -1,0 +1,17 @@
+/* ===== kd_fonts.css: phông chữ đóng gói sẵn trong app, không tải từ Google Fonts =====
+   File chữ đặt trong assets/fonts/ (xem README.txt ở đó). Thiếu file nào thì app tự dùng chữ hệ thống thay thế, không báo lỗi. */
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Regular.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Medium.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url('../assets/fonts/BeVietnamPro-SemiBold.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Bold.ttf') format('truetype')}
+@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url('../assets/fonts/BeVietnamPro-ExtraBold.ttf') format('truetype')}
+/* Tiêu đề chính: TH Akami (Yandi Designs, giấy phép cá nhân và thương mại). Tên họ chữ cũ giữ nguyên để mọi tiêu đề tự đổi, chữ không có trong phông (· – — °) mượn Be Vietnam Pro. */
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/THAkami-Regular.ttf') format('truetype')}
+@font-face{font-family:'Playfair Display';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Bold.ttf') format('truetype');unicode-range:U+00B7,U+00B0,U+2013,U+2014,U+2022,U+2026}
+/* Tiêu đề chính: TH Akami (Yandi Designs, giấy phép cá nhân và thương mại). Tên họ chữ cũ giữ nguyên để mọi tiêu đề tự đổi, chữ không có trong phông (· – — °) mượn Be Vietnam Pro. */
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/THAkami-Regular.ttf') format('truetype')}
+@font-face{font-family:'Fraunces';font-style:normal;font-weight:100 900;font-display:swap;src:url('../assets/fonts/BeVietnamPro-Bold.ttf') format('truetype');unicode-range:U+00B7,U+00B0,U+2013,U+2014,U+2022,U+2026}
+@font-face{font-family:'Share Tech Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../assets/fonts/ShareTechMono-Regular.ttf') format('truetype')}
+
+/* TH Akami hẹp và thấp hơn Playfair nên tăng cỡ chữ tiêu đề nút Hành trình vô ngã cho cân đối */
+#quest-chip.vn .vn-tx b{font-size:22px!important;letter-spacing:.02em}
