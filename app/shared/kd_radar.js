@@ -866,7 +866,8 @@
   }
   function closeSheet() { cur = -1; var s = $('kdr-sheet'); s.classList.remove('on'); s.setAttribute('aria-hidden', 'true'); }
   function friends() { return people.filter(function (p) { return p.linked && !p.gone; }); }
-  function teamBadge() { var n = real() ? SOC.incoming.length + SOC.unread : friends().length, b = $('kdr-team-n'); if (b) b.textContent = n ? n : ''; }
+  function unreadFromFriends() { var set = {}, n = 0; (SOC.friends || []).forEach(function (f) { set[f.code] = 1; }); (SOC.inbox || []).forEach(function (m) { if (!m.read && set[m.code]) n++; }); return n; }   /* chỉ đếm lời chào chưa đọc của người còn là bạn: tin của người đã hủy kết bạn hay không còn trong danh sách không mở ra đọc được nên không được kẹt lại thành số */
+  function teamBadge() { var n = real() ? SOC.incoming.length + unreadFromFriends() : friends().length, b = $('kdr-team-n'); if (b) b.textContent = n ? n : ''; }
   function sendCheer(p) {
     if (p.sent >= DAILY) { toast('Hôm nay bạn đã gửi đủ ' + DAILY + ' lời cho ' + p.nick); return; }
     var pl = poolFor(p), t = pl[Math.floor(Math.random() * pl.length)]; sfx('tap'); p.sent++; p.log.push(['me', t]);
