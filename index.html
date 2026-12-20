@@ -279,8 +279,8 @@ box.addEventListener('click',tap);go.addEventListener('click',tap);box.addEventL
 <div class="alc"><button type="button" id="alp" aria-label="Xem ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="aln" aria-label="Xem ảnh tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
 </div>
 <div class="tl">
-<figure class="vp yt" data-yt="">
-<div class="vframe"><div class="vsoon"><img src="assets/img/kd-icon.webp" alt="" width="72" height="72" loading="lazy"><b>Trailer K-DRIVE</b><span>Sắp lên sóng trên YouTube</span></div></div>
+<figure class="vp yt" data-yt="_wpIMzH_FDw">
+<div class="vframe"><div class="vsoon"><img src="assets/img/kd-icon.webp" alt="" width="72" height="72" loading="lazy"><b>Trailer K-DRIVE</b></div><button type="button" class="vplay" aria-label="Xem trailer K-DRIVE"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg></span></button></div>
 <figcaption>Trailer K-DRIVE</figcaption>
 </figure>
 </div>
@@ -469,9 +469,8 @@ fill();var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=se
 .alf figcaption{margin-top:12px;font-size:14px;font-weight:700;color:var(--deep);text-align:center;text-wrap:balance}
 .alc{display:none}
 .tl{min-width:0}
-.tl .vp{width:100%;margin:0}
-.tl .vframe{aspect-ratio:16/9;border-radius:22px}
-.tl .vsoon{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:radial-gradient(120% 120% at 50% 0%,#3b2a9a,#160f3b 60%,#0a0716);line-height:1.4}.tl .vsoon img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.tl .vp{width:min(78vw,320px);margin:0 auto}
+.tl .vsoon{position:absolute;inset:0;display:grid;place-items:start center;align-content:start;padding-top:12%;gap:12px;text-align:center;padding:20px;color:#fff;background:radial-gradient(120% 120% at 50% 0%,#3b2a9a,#160f3b 60%,#0a0716);line-height:1.4}.tl .vsoon img{width:64px;height:64px;border-radius:16px;object-fit:cover}
 .tl .vsoon b{font-size:clamp(20px,4vw,26px);font-weight:800;color:var(--gold)}
 .tl .vsoon span{font-size:15px;color:#e6e1ff;text-wrap:balance}
 .tl .vp figcaption{color:var(--mut)}
