@@ -13,12 +13,49 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="preload" as="image" href="assets/img/kd-banner-s.webp?v=2" imagesrcset="assets/img/kd-banner-s.webp?v=2 1200w, assets/img/kd-banner.webp?v=2 2400w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/img/kd-hero-s.webp?v=3" imagesrcset="assets/img/kd-hero-s.webp?v=3 1200w, assets/img/kd-hero.webp?v=3 2400w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/home.css?v=29">
 <style>
-.hero{position:relative;overflow:hidden;background:#0a1030}
-.hero::before{content:"";position:absolute;inset:-40px;background:url(assets/img/kd-banner-s.webp?v=2) center/cover no-repeat;filter:blur(26px) brightness(.8)}
-.hero img{position:relative;display:block;width:100%;aspect-ratio:auto;min-height:0;height:min(calc(100vh - 58px),56.25vw);object-fit:contain}
+
+/* ===== hero: nền + nhân vật lơ lửng ===== */
+.hero{position:relative;background:#0a1030;line-height:0}
+.hero .hbg{position:absolute;inset:0;overflow:hidden}
+.hero .hbg::before{content:"";position:absolute;inset:-40px;background:url(assets/img/kd-hero-s.webp?v=3) center/cover no-repeat;filter:blur(26px) brightness(.8)}
+.hero .stage{--mx:0;--my:0;--sy:0;position:relative;margin:0 auto;width:min(100%,calc((100vh - 58px)*1.7778));aspect-ratio:16/9;perspective:900px}
+.hero .stage>img.bgimg{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;min-height:0;object-fit:cover;display:block}
+.hero .sp{position:absolute;pointer-events:none;transform-style:preserve-3d;transform:translate3d(calc(var(--mx)*var(--px)*1px),calc(var(--my)*var(--py)*1px + var(--sy)*var(--z)*-22px),0) rotateY(calc(var(--mx)*var(--z)*7deg)) rotateX(calc(var(--my)*var(--z)*-4deg))}
+.hero .sp .fl{display:block}
+.hero .sp img{display:block;width:100%;height:auto;aspect-ratio:auto;min-height:0;object-fit:contain;object-position:center;filter:drop-shadow(0 14px 18px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.12))}
+.hero .sp-sam{left:13%;top:31.5%;width:19.6%;--z:.6;--px:-10;--py:-5}
+.hero .sp-bear{left:59.6%;top:39%;width:24.1%;--z:1;--px:14;--py:8}
+.hero .sp-sam::after{content:"";position:absolute;left:12%;right:6%;bottom:-1.5%;height:5%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);transform:translateZ(-1px);z-index:-1}
+.hero .pend{--len:15vw;position:absolute;left:66%;top:7.5%;width:0;height:0;pointer-events:none;transform-origin:0 0}
+.hero .pend .rope{position:absolute;left:-2.5px;top:0;width:5px;height:var(--len);border-radius:3px;background:linear-gradient(180deg,rgba(210,244,255,.95),rgba(120,205,255,.9));box-shadow:0 0 8px 2px rgba(110,200,255,.55),0 0 18px 4px rgba(90,170,255,.3);overflow:hidden}
+.hero .pend .rope::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(160deg,rgba(255,255,255,.75) 0 3px,transparent 3px 9px);opacity:.55}
+.hero .pend .grp{position:absolute;left:calc(var(--sw,60vw)*-.3721);top:calc(var(--len) - var(--sw,60vw)*.0696);width:calc(var(--sw,60vw)*.373);transform-origin:99.76% 20.5%}
+.hero .pend .grp .sp{position:relative;width:100%;left:auto;top:auto;--z:.8;--px:8;--py:6}
+.hero .dev{position:absolute;left:66%;top:0;width:3.9%;--z:.5;--px:3;--py:0;transform:translate(-50%,0)}
+.hero .dev img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+@keyframes kdFloat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-9px) rotate(.6deg)}}
+@keyframes kdFloat2{0%,100%{transform:translateY(0) rotate(-.8deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+@keyframes kdSwing{0%{transform:rotate(-5.5deg)}100%{transform:rotate(5.5deg)}}
+@keyframes kdSway{0%{transform:rotate(3.5deg)}100%{transform:rotate(-3.5deg)}}
+@keyframes kdIn{from{opacity:0;transform:translateY(26px) scale(.92)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+.hero .sp-sam .fl{animation:kdFloat 6.4s ease-in-out infinite}
+.hero .sp-bear .fl{animation:kdFloat2 4.8s ease-in-out infinite}
+.hero .pend{animation:kdSwing 4.6s ease-in-out infinite alternate}
+.hero .pend .grp{animation:kdSway 4.6s ease-in-out infinite alternate;animation-delay:-.7s}
+.js .hero .sp img,.js .hero .pend .grp{opacity:0}
+.js.go .hero .sp-sam img{animation:kdIn .9s .25s cubic-bezier(.2,.8,.2,1) both}
+.js.go .hero .sp-bear img{animation:kdIn .9s .55s cubic-bezier(.2,.8,.2,1) both}
+.js.go .hero .pend .grp{opacity:1;transition:opacity .9s .9s}
+.js.go .hero .pend .grp .sp img{animation:kdIn .9s .9s cubic-bezier(.2,.8,.2,1) both}
+.js.go .hero .dev img{animation:kdIn .7s .1s both}
+.js .hero .dev img,.js .hero .pend .rope{opacity:0}
+.js.go .hero .pend .rope{opacity:1;transition:opacity .8s .6s}
+}
+@media(prefers-reduced-motion:reduce){.hero .pend .grp{animation:none}}
 .needs{display:grid;grid-template-columns:1fr;gap:14px;width:min(100%,860px);margin:0 auto;text-align:left}
 .needs .nb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px}
 .needs .nb h3{margin:0 0 8px;font-size:18px;line-height:1.3;color:var(--gold);text-wrap:balance}
@@ -85,9 +122,17 @@
 
 <main id="main">
 
-<section class="hero">
-<img src="assets/img/kd-banner.webp?v=2" srcset="assets/img/kd-banner-s.webp?v=2 1200w, assets/img/kd-banner.webp?v=2 2400w" sizes="100vw" width="2400" height="1350" alt="K-DRIVE Telepathy, ứng dụng chăm sóc sức khỏe: cô bé tóc tím, người bạn ngoài hành tinh, chú gấu phi công và cậu bé võ sĩ giữa bầu trời sao" fetchpriority="high">
+<section class="hero" id="hero">
+<div class="hbg" aria-hidden="true"></div>
+<div class="stage" id="stage">
+<img class="bgimg" src="assets/img/kd-hero.webp?v=3" srcset="assets/img/kd-hero-s.webp?v=3 1200w, assets/img/kd-hero.webp?v=3 2400w" sizes="100vw" width="2400" height="1350" alt="K-DRIVE Telepathy, ứng dụng chăm sóc sức khỏe. Thân khỏe, trí sáng. Có bạn bè động viên, có AI đồng hành." fetchpriority="high">
+<div class="sp sp-sam" aria-hidden="true"><span class="fl"><img src="assets/img/kd-sp-sam.webp?v=3" alt="" width="543" height="959" decoding="async"></span></div>
+<div class="sp sp-bear" aria-hidden="true"><span class="fl"><img src="assets/img/kd-sp-bear.webp?v=3" alt="" width="774" height="643" decoding="async"></span></div>
+<div class="pend" id="pend" aria-hidden="true"><div class="rope"></div><div class="grp"><div class="sp"><span class="fl"><img src="assets/img/kd-sp-grp.webp?v=3" alt="" width="826" height="751" decoding="async"></span></div></div></div>
+<div class="sp dev" aria-hidden="true"><img src="assets/img/kd-sp-dev.webp?v=3" alt="" width="101" height="135" decoding="async"></div>
+</div>
 </section>
+<script>document.documentElement.classList.add('js')</script>
 
 <section class="intro">
 <h1 class="hl sr">K-DRIVE, ứng dụng chăm sóc sức khỏe</h1>
@@ -264,5 +309,25 @@ document.addEventListener('visibilitychange',function(){if(document.hidden){if(p
 ui();start();
 })();</script>
 
+<script>
+(function(){
+var st=document.getElementById('stage'),pd=document.getElementById('pend');if(!st||!pd)return;
+var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var H=0,base=0,mx=0,my=0,tx=0,ty=0,raf=0;
+function layout(){H=st.offsetHeight;base=.182*H;st.style.setProperty('--sw',st.offsetWidth+'px');apply()}
+function apply(){var sc=window.pageYOffset||0,ex=rm?0:Math.min(.12*H,sc*.7);pd.style.setProperty('--len',(base+ex)+'px');st.style.setProperty('--sy',Math.min(1,sc/Math.max(H,1)).toFixed(3))}
+function tick(){raf=0;mx+=(tx-mx)*.12;my+=(ty-my)*.12;st.style.setProperty('--mx',mx.toFixed(3));st.style.setProperty('--my',my.toFixed(3));if(Math.abs(tx-mx)>.003||Math.abs(ty-my)>.003)raf=requestAnimationFrame(tick)}
+function kick(){if(!raf)raf=requestAnimationFrame(tick)}
+window.addEventListener('scroll',function(){apply()},{passive:true});
+window.addEventListener('resize',layout);
+if(!rm){
+st.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=st.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;kick()});
+st.addEventListener('pointerleave',function(){tx=0;ty=0;kick()});
+}
+layout();
+function go(){document.documentElement.classList.add('go')}
+var im=st.querySelector('.bgimg');if(im&&!im.complete){im.addEventListener('load',go);setTimeout(go,1800)}else go();
+})();
+</script>
 </body>
 </html>
