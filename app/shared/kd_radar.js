@@ -400,7 +400,7 @@
       if (!pos) { scanning = false; dbg = 'không lấy được vị trí · ' + new Date().toTimeString().slice(0, 8); if (quiet === true) { status(); return; } people = []; paint(); $('kdr-status').textContent = 'Chưa lấy được vị trí. Hãy bật vị trí và cho phép ứng dụng, rồi bấm Quét.'; toast('Chưa lấy được vị trí'); return; }
       var m = me(), t0 = new Date(), lk = myLoadout();
       try { localStorage.setItem('kd_radar_look', JSON.stringify(lk)); } catch (e) {}   /* Trạm dùng bản này khi báo vị trí (kd_presence.js) */
-      KDSync.api('POST', '/v1/radar/ping', { lat: pos.lat, lng: pos.lng, radius_km: 10, mascot: m.mascot, look: lk }).then(function (r) {
+      KDSync.api('POST', '/v1/radar/ping', { lat: pos.lat, lng: pos.lng, radius_km: 30, mascot: m.mascot, look: lk }).then(function (r) {
         scanning = false; if (!root || !root.classList.contains('on')) return;
         dbg = 'ping ' + r.status + (r.json && r.json.error ? ' ' + r.json.error : '') + ' · ' + (r.json && r.json.radar_code ? r.json.radar_code : '-') + ' · thấy ' + ((r.json && r.json.nearby) ? r.json.nearby.length : '-') + ' · ' + pos.lat.toFixed(3) + ',' + pos.lng.toFixed(3) + ' · ' + t0.toTimeString().slice(0, 8);
         if (r.status === 200 && r.json && r.json.radar_code) { try { localStorage.setItem('kd_radar_code', r.json.radar_code); } catch (e) {} }   /* lưu mã để hiện trong Hồ sơ của Trạm mình */
@@ -411,7 +411,7 @@
           return { real: true, dot: dt, mode: (dt && MODE[dt.md]) ? dt.md : '', sex: (dt && (dt.sx === 'm' || dt.sx === 'f')) ? dt.sx : '', frame: (fr0 && fr0.cls) || '', id: (n.mascot && window.KD_MASCOTS && KD_MASCOTS[n.mascot]) ? n.mascot : 'pig', lv: 3, ring: ringOf(km), ang: hashDeg(n.radar_code), nick: n.nick || 'Người bạn chưa biết tên', km: km, code: n.radar_code, linked: false, sent: 0, log: [], gone: false, streak: 0, bond: 0 };
         });
         paint();
-        if (quiet !== true) toast(people.length ? people.length + ' tín hiệu' : 'Chưa có ai quanh bạn lúc này');
+        if (quiet !== true) { toast(people.length ? people.length + ' tín hiệu' : 'Chưa có ai quanh bạn lúc này'); scanSound(people.length); }
       }, function () { scanning = false; });
     });
   }
@@ -436,7 +436,7 @@
     var u0 = SOC.unread, i0 = SOC.incoming.length;
     socPulse(function () {
       if (done) { try { done(); } catch (e) {} }
-      if (seenU >= 0 && (SOC.unread > seenU || SOC.incoming.length > seenI)) { sfx('tap'); toast(SOC.incoming.length > seenI ? 'Có lời mời kết bạn mới' : 'Bạn nhận được một lời chào'); }
+      if (seenU >= 0 && (SOC.unread > seenU || SOC.incoming.length > seenI)) { sfx('sparkle', 'a'); toast(SOC.incoming.length > seenI ? 'Có lời mời kết bạn mới' : 'Bạn nhận được một lời chào'); }
       seenU = SOC.unread; seenI = SOC.incoming.length;
       if (listOpen) renderRealList();
     });
@@ -834,7 +834,7 @@
   function status() {
     dbgShow();
     var n = people.filter(function (p) { return !p.gone && !p.off; }).length;
-    if (real() && !hidden) { $('kdr-status').textContent = (n ? 'Có ' + n + ' người quanh bạn (trong 10 km)' : (locOk() ? 'Chưa có ai quanh bạn lúc này.' : 'Đồng đội đang chờ bạn đồng ý chia sẻ vị trí.')) + (DEMO && dbg ? '  [' + dbg + ']' : ''); return; }
+    if (real() && !hidden) { $('kdr-status').textContent = (n ? 'Có ' + n + ' người quanh bạn (trong 30 km)' : (locOk() ? 'Chưa có ai quanh bạn lúc này.' : 'Đồng đội đang chờ bạn đồng ý chia sẻ vị trí.')) + (DEMO && dbg ? '  [' + dbg + ']' : ''); return; }
     $('kdr-status').textContent = hidden ? 'Bạn đang ẩn.' : (n && !real() ? 'Mô phỏng (chưa đăng nhập): ' + n + ' tín hiệu giả, không phải người thật.' : n ? (isGod() ? 'Tầm nhìn Thần Giới: ' + n + ' tín hiệu. Chạm một chấm để kết bạn.' : wide() ? 'Tầm nhìn mở rộng gấp đôi: ' + n + ' tín hiệu quanh bạn' : 'Quả cầu đang lắng nghe: ' + n + ' tín hiệu quanh bạn') : 'Chưa có tín hiệu.');
   }
   function toast(t) { var el = $('kdr-toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(function () { el.classList.remove('on'); }, 2400); }
@@ -1047,12 +1047,20 @@
   }
   /* Quét: một xung sóng lan ra, tín hiệu mới hiện lên; nghỉ 6 giây giữa hai lần quét */
   var scanCool = false;
+  /* Âm thanh khi quét: tia quét vút lên lúc bấm, rồi mỗi tín hiệu tìm được là một nốt chuông đi lên (tối đa 5 nốt), cuối cùng hợp âm xong. Không ai thì chỉ một tiếng tách nhẹ. Ban đêm (0h đến 5h) im lặng. */
+  function scanSound(n) {
+    try { if (window.quietNow && quietNow()) return; } catch (e) {}
+    if (!n) { sfx('scan_tick', 3); return; }
+    var k = Math.min(n, 5), i;
+    for (i = 0; i < k; i++) (function (j) { later(function () { sfx('scan_node', j); }, 140 * j); })(i);
+    later(function () { sfx('scan_done'); }, 140 * k + 90);
+  }
   function scan() {
-    if (scanCool || hidden) return; scanCool = true; sfx('tap'); closeSheet(); closeGrp();
+    if (scanCool || hidden) return; scanCool = true; sfx('scan_sweep'); closeSheet(); closeGrp();
     var pg = $('kdr-ping'), bt = $('kdr-scan'); if (pg) { pg.classList.remove('go'); void pg.offsetWidth; pg.classList.add('go'); } if (bt) bt.classList.add('cool');
     if (real()) { later(function () { if (locOk()) realScan(); else startReal(); }, 650); }
-    else later(function () { gen(); paint(); var n = people.filter(function (p) { return !p.gone && !p.off; }).length; toast(n + ' tín hiệu'); }, 650);
-    later(function () { scanCool = false; if (bt) bt.classList.remove('cool'); }, 6000);
+    else later(function () { gen(); paint(); var n = people.filter(function (p) { return !p.gone && !p.off; }).length; toast(n + ' tín hiệu'); scanSound(n); }, 650);
+    later(function () { scanCool = false; if (bt) bt.classList.remove('cool'); }, 10000);
   }
   /* Phi đội: bản giao diện thử (3 trên 5 ghế sáng) */
   var grpOpen = false;
