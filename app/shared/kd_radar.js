@@ -218,6 +218,10 @@
     '@keyframes kdrTkSp{to{rotate:360deg}}@keyframes kdrTkSh{0%,55%{background-position:130% 0}100%{background-position:-130% 0}}' +
     '@media (prefers-reduced-motion:reduce){.kdr-tkc .cd::before,.kdr-tkc .in::after{animation:none}.kdr-tkc .in img{transition:none}}' +
     '.kdr-sxp{position:relative;z-index:1;align-self:flex-end;margin:8px 4px 0 0;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);color:rgba(255,255,255,.42);cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}.kdr-sxp svg{width:26px;height:17px;display:block}.kdr-sxp.on{background:rgba(52,211,153,.2);border-color:#34d399;color:#fff;box-shadow:0 0 14px rgba(52,211,153,.7),inset 0 0 9px rgba(52,211,153,.35)}' +
+    '.kdr-vnr{position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #ffd54a;box-shadow:0 0 14px 3px rgba(255,200,70,.65),inset 0 0 10px rgba(255,220,120,.45);pointer-events:none;animation:kdrVn 2.4s ease-in-out infinite}' +
+    '.kdr-vnb{position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#ffe58a,#f0a800);border:2px solid #fff7d1;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;pointer-events:none;z-index:3}.kdr-vnb svg{width:13px;height:13px}' +
+    '.kdr-vnt{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(255,213,74,.18);border:1px solid rgba(240,168,0,.7);color:#8a5a00;font:800 11.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;text-wrap:balance}' +
+    '@keyframes kdrVn{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){.kdr-vnr{animation:none}}' +
     '.kdr-avw{position:relative;display:block;flex:none;width:max-content}.kdr-avw>.kdr-av{display:block}' +
     '.kdr-vb{position:absolute;right:-4px;top:-4px;width:15px;height:15px;border-radius:50%;box-sizing:border-box;border:2px solid #171039;z-index:2}.kdr-vb.dev{background:#34d399}.kdr-vb.self{background:transparent;border-color:#cfc6ff}' +
     '.kdr-row .kdr-vb,.kdr-sh-avw .kdr-vb{border-color:#faf8ff}.kdr-row .kdr-vb.self,.kdr-sh-avw .kdr-vb.self{border-color:#8a7fc0}.kdr-sh-avw .kdr-vb{width:20px;height:20px;right:-2px;top:0}' +
@@ -408,7 +412,7 @@
         people = (r.json.nearby || []).map(function (n) {
           var km = Math.max(2, Number(n.distance_km) || 2);
           var dt = (n.dot && typeof n.dot === 'object') ? n.dot : null, fr0 = dt && dt.frame ? lookIt(dt.frame) : null;
-          return { real: true, dot: dt, mode: (dt && MODE[dt.md]) ? dt.md : '', sex: (dt && (dt.sx === 'm' || dt.sx === 'f')) ? dt.sx : '', frame: (fr0 && fr0.cls) || '', id: (n.mascot && window.KD_MASCOTS && KD_MASCOTS[n.mascot]) ? n.mascot : 'pig', lv: 3, ring: ringOf(km), ang: hashDeg(n.radar_code), nick: n.nick || 'Người bạn chưa biết tên', km: km, code: n.radar_code, linked: false, sent: 0, log: [], gone: false, streak: 0, bond: 0 };
+          return { real: true, dot: dt, mode: (dt && MODE[dt.md]) ? dt.md : '', sex: (dt && (dt.sx === 'm' || dt.sx === 'f')) ? dt.sx : '', frame: (fr0 && fr0.cls) || '', id: (n.mascot && window.KD_MASCOTS && KD_MASCOTS[n.mascot]) ? n.mascot : 'pig', lv: 3, ring: ringOf(km), ang: hashDeg(n.radar_code), nick: n.nick || 'Người bạn chưa biết tên', km: km, code: n.radar_code, vn: n.vn === 1, linked: false, sent: 0, log: [], gone: false, streak: 0, bond: 0 };
         });
         paint();
         if (quiet !== true) { toast(people.length ? people.length + ' tín hiệu' : 'Chưa có ai quanh bạn lúc này'); scanSound(people.length); }
@@ -810,16 +814,18 @@
     if (wide()) { var bs = people.filter(function (p) { return !p.off; }).slice(), j, c; for (j = 0; j < 8 && bs.length; j++) { c = Object.assign({}, bs[j % bs.length], { ang: Math.random() * 360, nick: (bs[j % bs.length].nick || 'Bạn') + ' ' + (j + 2), linked: false, far: true, log: [], gone: false, gf: 0.8 + Math.random() * 0.17 }); people.push(c); } }
   }
 
+  /* Người đã đạt Vô Ngã hôm nay: viền vàng nhịp thở quanh chấm và huy hiệu hoa sen vàng (SVG, không dùng emoji) */
+  var VNMARK = '<i class="kdr-vnr" aria-hidden="true"></i><i class="kdr-vnb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="#7a4a00"><path d="M12 4c1.6 2.3 2.4 4.4 2.4 6.2 0 1.2-.5 2.4-2.4 3.6-1.9-1.2-2.4-2.4-2.4-3.6C9.6 8.4 10.4 6.3 12 4z"/><path d="M5 9c2 .2 3.8 1 4.9 2.5-.2 1.6-1.2 2.7-3 3.2C4.6 13.8 4 11.8 5 9zM19 9c1 2.8.4 4.8-1.9 5.7-1.8-.5-2.8-1.6-3-3.2C15.2 10 17 9.2 19 9z"/><path d="M4 16c3.5 0 6.2 1.6 8 4 1.8-2.4 4.5-4 8-4-1.2 3-4.5 5-8 5s-6.8-2-8-5z" opacity=".85"/></svg></i>';
   function paint() {
     var box = $('kdr-dots'); box.innerHTML = '';
     people.forEach(function (p, i) {
       if (p.off) return;
       var f = p.gf ? p.gf : RINGS[p.ring].f, rad = p.ang * Math.PI / 180;
       var x = 50 + f * 50 * Math.sin(rad), y = 50 - f * 50 * Math.cos(rad);
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'kdr-dot'; b.dataset.i = i; if (p.far && !isGod()) b.dataset.far = '1';
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'kdr-dot' + (p.vn ? ' vn' : ''); b.dataset.i = i; if (p.far && !isGod()) b.dataset.far = '1';
       b.style.left = x + '%'; b.style.top = y + '%'; b.style.animationDelay = (i * 0.12) + 's';
       b.setAttribute('aria-label', 'Tín hiệu ' + p.nick + (p.sex ? ', ' + SEXN[p.sex] : '') + ', ' + (p.real ? 'khoảng ' + p.km + ' km' : RINGS[p.ring].label));
-      b.innerHTML = '<span class="kdr-dot-in" style="--d:' + (p.ang / 60 - 6).toFixed(2) + 's"><span class="kdr-avw' + hlc(p.id) + godc(p) + '">' + TW(p, 'dot').b + '<span class="kdr-av ' + (p.frame || '') + ((p.real && p.dot && (p.dot.hat || p.dot.sticker || p.dot.mini)) ? ' wv' : '') + '">' + avOf(p) + '</span>' + miniOf(p) + fxOf(p, true) + TW(p, 'dot').f + sexBadge(p.sex) + (p.real ? (p.mode ? mBadge(p.mode) : '') : mBadge(modeOf(p))) + '</span><span class="kdr-nm"></span></span>';
+      b.innerHTML = '<span class="kdr-dot-in" style="--d:' + (p.ang / 60 - 6).toFixed(2) + 's"><span class="kdr-avw' + hlc(p.id) + godc(p) + '">' + TW(p, 'dot').b + '<span class="kdr-av ' + (p.frame || '') + ((p.real && p.dot && (p.dot.hat || p.dot.sticker || p.dot.mini)) ? ' wv' : '') + '">' + avOf(p) + '</span>' + miniOf(p) + fxOf(p, true) + TW(p, 'dot').f + sexBadge(p.sex) + (p.real ? (p.mode ? mBadge(p.mode) : '') : mBadge(modeOf(p))) + (p.vn ? VNMARK : '') + '</span><span class="kdr-nm"></span></span>';
       b.querySelector('.kdr-nm').textContent = p.nick; if (!p.real && isVip(p)) b.querySelector('.kdr-nm').insertBefore(crownEl(), b.querySelector('.kdr-nm').firstChild);
       b.onclick = function () { sfx('tap'); openSheet(i); };
       box.appendChild(b);
@@ -872,7 +878,7 @@
     var shc = $('kdr-sheet') && $('kdr-sheet').querySelector('.kdr-card'); if (shc) shc.className = 'kdr-card' + (p.pcard ? ' ' + p.pcard : '');
     var av = $('kdr-sh-av'); av.className = 'kdr-sh-av ' + (p.frame || ''); av.innerHTML = avOf(p, true); var mnx = miniOf(p) + fxOf(p); if (mnx) { var avw0 = document.querySelector('.kdr-sh-avw'); if (avw0) avw0.insertAdjacentHTML('beforeend', mnx); } try { var avw1 = document.querySelector('.kdr-sh-avw'); if (avw1) { Array.prototype.forEach.call(avw1.querySelectorAll('.tkw'), function (x) { x.remove(); }); var tws = TW(p, 'sheet'); if (tws.b) avw1.insertAdjacentHTML('afterbegin', tws.b); if (tws.f) avw1.insertAdjacentHTML('beforeend', tws.f); } } catch (e) {} $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = mBadge(modeOf(p)); $('kdr-sh-name').textContent = p.nick;
     var tt = $('kdr-sh-title'); tt.innerHTML = p.title ? '<span class="kdr-ttl" style="margin-left:0"></span>' : ''; if (p.title) tt.firstChild.textContent = p.title;
-    if (p.real) { $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = p.mode ? mBadge(p.mode) : ''; $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>'; $('kdr-sh-meta').firstChild.textContent = 'Cách bạn khoảng ' + p.km + ' km'; if (p.mode) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:6px">' + mTag(p.mode) + '</div>'); var sf = document.querySelector('.kdr-safe'); if (sf) sf.style.display = 'none'; closeList(); body(p); var s0 = $('kdr-sheet'); s0.classList.add('on'); s0.setAttribute('aria-hidden', 'false'); return; }
+    if (p.real) { $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = p.mode ? mBadge(p.mode) : ''; $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>' + (p.vn ? '<br><span class="kdr-vnt">Đã đạt Vô Ngã hôm nay</span>' : ''); $('kdr-sh-meta').firstChild.textContent = 'Cách bạn khoảng ' + p.km + ' km'; if (p.mode) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:6px">' + mTag(p.mode) + '</div>'); var sf = document.querySelector('.kdr-safe'); if (sf) sf.style.display = 'none'; closeList(); body(p); var s0 = $('kdr-sheet'); s0.classList.add('on'); s0.setAttribute('aria-hidden', 'false'); return; }
     var sf2 = document.querySelector('.kdr-safe'); if (sf2) sf2.style.display = '';
     $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>'; $('kdr-sh-meta').firstChild.textContent = 'Mã tần số: #' + p.code + ' • ' + (p.sex ? SEXN[p.sex] + ' • ' : '') + RINGS[p.ring].label + ' • Chuỗi ' + p.streak + ' ngày Mushin';
     $('kdr-sh-meta').insertAdjacentHTML('beforeend', mTag(modeOf(p)));
