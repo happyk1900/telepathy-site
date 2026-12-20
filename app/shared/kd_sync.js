@@ -9,6 +9,8 @@
   var API_URL = 'https://kdrive-server.telepathy-vn.workers.dev';   /* không có dấu / ở cuối */
   var K_TOK = 'kd_srv_tok', K_EXP = 'kd_srv_exp', K_STATE = 'kd_srv_state', K_Q = 'kd_srv_q', K_XQ = 'kd_srv_xq';
   var NET_MS = 12000;
+  /* Mã phiên bản gửi lên máy chủ. Bản Android: PHẢI bằng versionCode trong android/app/build.gradle (tăng cùng lúc). Bản web: 'web' (luôn mới, không bị chặn). */
+  var APP_VER = 'web';
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function plugin() { try { return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.GoogleAuth; } catch (e) { return null; } }
@@ -26,6 +28,7 @@
   function http(method, path, body, token) {
     var h = { 'Content-Type': 'application/json' };
     if (token) h['Authorization'] = 'Bearer ' + token;
+    h['X-KD-Ver'] = String(APP_VER);
     var ctl = (typeof AbortController !== 'undefined') ? new AbortController() : null;
     var t = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, NET_MS) : null;
     return fetch(API_URL + path, { method: method, headers: h, body: body === undefined ? undefined : JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
@@ -95,12 +98,37 @@
   /* mở app lên mà máy khác đã chiếm phiên từ trước (cờ còn lưu): đăng xuất ngay */
   function checkReplacedAtStart() { if (ls('kd_srv_replaced') === '1' && loggedIn()) { if (document.body) replaced(); else document.addEventListener('DOMContentLoaded', replaced); } }
 
+  /* Cổng phiên bản: máy chủ đòi bản mới hơn thì hiện màn "Cần cập nhật" che toàn app, bấm nút để tải bản mới. */
+  function needUpdate(j) {
+    try {
+      if (!document.body) { document.addEventListener('DOMContentLoaded', function () { needUpdate(j); }); return; }
+      if (document.getElementById('kd-update')) return;
+      var url = (j && typeof j.url === 'string' && /^https:\/\//.test(j.url)) ? j.url : 'https://telepathy.id.vn/tai-app.html';
+      var ov = document.createElement('div'); ov.id = 'kd-update'; ov.setAttribute('role', 'alertdialog'); ov.setAttribute('aria-modal', 'true');
+      ov.style.cssText = 'position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.94);font-family:"Be Vietnam Pro",system-ui,sans-serif';
+      ov.innerHTML = '<div style="width:min(100%,340px);background:#140f33;border:1px solid rgba(255,201,51,.45);border-radius:22px;padding:20px 16px 16px;color:#fff;text-align:center">' +
+        '<div style="font-size:18px;font-weight:800;line-height:1.3;text-wrap:balance">Vui lòng cập nhật K-DRIVE</div>' +
+        '<div style="margin:10px 0 16px;font-size:14px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Bản này đã cũ nên không còn kết nối được với máy chủ. Hãy tải bản mới để tiếp tục.</div>' +
+        '<a id="kd-update-go" href="' + url + '" style="display:block;padding:14px 10px;border-radius:14px;background:linear-gradient(90deg,#FF9900,#FFD000);color:#1d1000;font-weight:800;font-size:15px;text-decoration:none">Tải bản mới</a></div>';
+      document.body.appendChild(ov);
+    } catch (e) {}
+  }
+  /* khởi động: hỏi máy chủ bản tối thiểu; không có mạng hoặc lỗi thì cứ cho dùng (không khóa oan) */
+  function checkVersionAtStart() {
+    if (!API_URL || typeof APP_VER !== 'number') return;
+    http('GET', '/v1/app/config', undefined, null).then(function (r) {
+      var m = r && r.status === 200 && r.json && Number(r.json.min_version) || 0;
+      if (m > 0 && APP_VER < m) needUpdate(r.json);
+    });
+  }
+
   /* gọi API có thẻ phiên; thẻ hỏng hoặc hết hạn thì đăng nhập lại đúng một lần */
   function api(method, path, body) {
     if (!API_URL) return Promise.resolve({ status: 0, json: null });
     return sessionToken(false).then(function (tok) {
       if (!tok) return { status: 0, json: null };
       return http(method, path, body, tok).then(function (r) {
+        if (r.status === 426) { needUpdate(r.json); return r; }
         if (r.status === 401 && r.json && r.json.error === 'session_replaced') { replaced(); return r; }
         if (r.status === 401) return sessionToken(true).then(function (t2) { return t2 ? http(method, path, body, t2) : r; });
         return r;
@@ -583,6 +611,7 @@
   }
 
   try { checkReplacedAtStart(); } catch (e) {}
+  try { checkVersionAtStart(); } catch (e) {}
   window.KDSync = { fixVayRule: fixVayRule, pushProgress: pushProgress, sync: sync, login: login, loginEx: loginEx, release: release, deviceId: deviceId, bootstrap: bootstrap, state: state, claim: claim, buyItem: buyItem, exchange: exchange, flush: flush, syncDays: syncDays, api: api, remove: remove, enabled: function () { return !!API_URL; } };
   /* không còn gọi định kỳ 6 giờ một lần. Chỉ gửi bù việc đang chờ (nếu có) sau khi mở app. */
   if (API_URL) { setTimeout(function () { if (!loggedIn()) return; flush().then(function () { return bootstrap(); }).then(syncDays); }, document.readyState === 'complete' ? 1500 : 4000); document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(function () { flush().then(syncDays); }, 1500); }); }
