@@ -266,6 +266,28 @@ box.addEventListener('click',tap);go.addEventListener('click',tap);box.addEventL
 </div>
 </section>
 
+<section class="sec" id="album" aria-label="Album K-DRIVE">
+<div class="wrap">
+<div class="ah">
+<span class="k">Album</span>
+<h2 class="big" style="color:var(--ink)">Mỗi nhân vật là một thế giới</h2>
+<p>Chọn người bạn đồng hành, phi thuyền và hiệu ứng của riêng bạn. Mỗi lựa chọn mở ra một góc nhìn mới, để bạn tự sáng tạo câu chuyện của mình.</p>
+</div>
+<div class="alg">
+<div class="alb">
+<div class="alt" id="alt" tabindex="0" role="group" aria-label="Album ảnh màn hình, vuốt ngang để xem thêm"><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Căn phòng của Baby Boo"><img src="assets/img/al-baby-boo.webp?v=1" alt="Màn hình K-DRIVE: Căn phòng của Baby Boo" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Căn phòng của Baby Boo</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Tiệm nhân vật"><img src="assets/img/al-tiem.webp?v=1" alt="Màn hình K-DRIVE: Tiệm nhân vật" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Tiệm nhân vật</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Phi thuyền Đĩa Vịt Vàng"><img src="assets/img/al-phi-thuyen-vit.webp?v=1" alt="Màn hình K-DRIVE: Phi thuyền Đĩa Vịt Vàng" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Phi thuyền Đĩa Vịt Vàng</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Phi thuyền Đĩa Bánh Kem"><img src="assets/img/al-phi-thuyen-banh.webp?v=1" alt="Màn hình K-DRIVE: Phi thuyền Đĩa Bánh Kem" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Phi thuyền Đĩa Bánh Kem</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Hiệu ứng quanh nhân vật"><img src="assets/img/al-hieu-ung.webp?v=1" alt="Màn hình K-DRIVE: Hiệu ứng quanh nhân vật" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Hiệu ứng quanh nhân vật</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Trang chủ"><img src="assets/img/al-trang-chu.webp?v=1" alt="Màn hình K-DRIVE: Trang chủ" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Trang chủ</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Đoàn xiếc hội chợ"><img src="assets/img/al-xiec.webp?v=1" alt="Màn hình K-DRIVE: Đoàn xiếc hội chợ" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Đoàn xiếc hội chợ</figcaption></figure><figure class="alf"><button type="button" class="bdb" aria-label="Phóng to: Hẻm sau sân khấu"><img src="assets/img/al-hem.webp?v=1" alt="Màn hình K-DRIVE: Hẻm sau sân khấu" width="540" height="1052" loading="lazy" decoding="async"></button><figcaption>Hẻm sau sân khấu</figcaption></figure></div>
+<div class="alc"><button type="button" id="alp" aria-label="Xem ảnh trước"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="aln" aria-label="Xem ảnh tiếp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+</div>
+<div class="tl">
+<figure class="vp yt" data-yt="">
+<div class="vframe"><div class="vsoon"><img src="assets/img/kd-icon.webp" alt="" width="72" height="72" loading="lazy"><b>Trailer K-DRIVE</b><span>Sắp lên sóng trên YouTube</span></div></div>
+<figcaption>Trailer K-DRIVE</figcaption>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
 <section class="sec" style="margin-top:-1px">
 <div class="wrap end">
 <span class="k">Lời kết</span>
@@ -320,6 +342,9 @@ document.querySelectorAll('.nav a').forEach(function(a){a.addEventListener('clic
 function cl(){if(d.close)d.close();else d.removeAttribute('open');if(last)last.focus()}
 document.querySelectorAll('.bdb').forEach(function(b){b.addEventListener('click',function(){last=b;var s=b.querySelector('img');im.src=s.src;im.alt=b.getAttribute('aria-label').replace('Phóng to: ','');if(d.showModal)d.showModal();else d.setAttribute('open','')})});
 d.addEventListener('click',cl);})();
+/* album: nút trượt */
+(function(){var t=document.getElementById('alt'),p=document.getElementById('alp'),n=document.getElementById('aln');if(!t||!p||!n)return;function st(){var f=t.querySelector('.alf');return f?f.getBoundingClientRect().width+16:220}
+p.addEventListener('click',function(){t.scrollBy({left:-st(),behavior:'smooth'})});n.addEventListener('click',function(){t.scrollBy({left:st(),behavior:'smooth'})});})();
 /* trailer nhúng: dừng nhạc nền khi bấm vào */
 (function(){var f=document.getElementById('tfr');if(!f)return;window.addEventListener('blur',function(){if(document.activeElement===f&&window.kdBgm)window.kdBgm.hold()})})();
 /* video */
@@ -431,6 +456,37 @@ fill();var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=se
 .fbd .cp{display:block;margin:0 auto 12px;padding:9px 18px;border-radius:18px;border:1px solid #ffc933;background:transparent;color:#ffc933;font:700 14px "Be Vietnam Pro",sans-serif;cursor:pointer}
 @media (prefers-reduced-motion:no-preference){.fbd .mic.rec{animation:fbPulse 1.1s ease-in-out infinite}@keyframes fbPulse{50%{box-shadow:0 0 0 7px rgba(255,201,51,.25)}}}
 </style>
+<style>
+#album{background:var(--alt);padding:64px 0 72px}
+#album .ah{max-width:760px;margin-bottom:30px}
+#album .ah p{margin:18px 0 0;font-size:17px;line-height:1.65;color:var(--mut);text-wrap:pretty}
+.alg{display:grid;gap:34px;min-width:0}
+.alb{position:relative;min-width:0}
+.alt{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 16px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--p2) transparent}
+.alf{margin:0;flex:0 0 auto;width:min(54vw,210px);scroll-snap-align:start}
+.alf .bdb{display:block;width:100%;border-radius:22px;overflow:hidden;box-shadow:0 0 0 4px var(--deep2),0 18px 40px rgba(75,47,192,.28);background:var(--deep)}
+.alf img{display:block;width:100%;height:auto;aspect-ratio:540/1052;object-fit:cover}
+.alf figcaption{margin-top:12px;font-size:14px;font-weight:700;color:var(--deep);text-align:center;text-wrap:balance}
+.alc{display:none}
+.tl{min-width:0}
+.tl .vp{width:100%;margin:0}
+.tl .vframe{aspect-ratio:16/9;border-radius:22px}
+.tl .vsoon{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;padding:20px;color:#fff;background:radial-gradient(120% 120% at 50% 0%,#3b2a9a,#160f3b 60%,#0a0716);line-height:1.4}.tl .vsoon img{width:64px;height:64px;border-radius:16px;object-fit:cover}
+.tl .vsoon b{font-size:clamp(20px,4vw,26px);font-weight:800;color:var(--gold)}
+.tl .vsoon span{font-size:15px;color:#e6e1ff;text-wrap:balance}
+.tl .vp figcaption{color:var(--mut)}
+@media(min-width:900px){
+#album{padding:96px 0}
+.alg{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+.alf{width:200px}
+.alc{display:flex;gap:10px;margin-top:6px}
+.alc button{width:46px;height:46px;border-radius:50%;border:0;background:var(--deep2);color:#fff;display:grid;place-items:center;cursor:pointer}
+.alc button:hover{background:var(--p)}
+.alc svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.tl{padding-top:8px}
+}
+</style>
+
 <button type="button" class="fbfab" id="fbopen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4 3.5V17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M12 14.2s-3-1.8-3-3.9a1.7 1.7 0 0 1 3-1.1 1.7 1.7 0 0 1 3 1.1c0 2.1-3 3.9-3 3.9z"/></svg>Góp ý nhận coin miễn phí</button>
 <dialog id="fbdlg" class="fbd" aria-labelledby="fbt">
 <button type="button" class="x" id="fbx" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
