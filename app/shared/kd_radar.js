@@ -200,6 +200,7 @@
     '@keyframes kdrGone{to{opacity:0;transform:translate(-50%,-50%) scale(.3)}}' +
     '.kdr.hid .kdr-sweep{animation-play-state:paused;opacity:.15}.kdr.hid .kdr-dot{opacity:0;pointer-events:none}.kdr.hid .kdr-core{opacity:.35;animation:none}' +
     '.kdr-status{margin:14px 0 4px;font-size:14px;font-weight:600;text-align:center;color:#fff}' +
+    '.kdr-bgt{display:none;margin:auto 0 8px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,12,52,.55);color:#fff;font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;text-wrap:balance}.kdr-bgt.show{display:inline-flex;align-items:center;gap:8px}.kdr-bgt i{width:8px;height:8px;border-radius:50%;background:#8a84b3}.kdr-bgt.on i{background:#4be3a0;box-shadow:0 0 8px #4be3a0}.kdr-bgt+.kdr-dock{margin-top:0}' +
     '.kdr-note{margin:0;max-width:340px;font-size:11.5px;line-height:1.6;text-align:center;color:rgba(224,214,255,.72)}' +
     '.kdr-hide{display:none;margin-top:auto;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:600 13.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
 
@@ -233,6 +234,8 @@
     '.kdr-sxp{position:relative;z-index:1;align-self:flex-end;margin:8px 4px 0 0;display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.26);background:rgba(255,255,255,.06);color:rgba(255,255,255,.42);cursor:pointer;transition:background .25s,border-color .25s,color .25s,box-shadow .25s}.kdr-sxp svg{width:26px;height:17px;display:block}.kdr-sxp.on{background:rgba(52,211,153,.2);border-color:#34d399;color:#fff;box-shadow:0 0 14px rgba(52,211,153,.7),inset 0 0 9px rgba(52,211,153,.35)}' +
     '.kdr-vnr{position:absolute;inset:-7px;border-radius:50%;border:2.5px solid #ffd54a;box-shadow:0 0 14px 3px rgba(255,200,70,.65),inset 0 0 10px rgba(255,220,120,.45);pointer-events:none;animation:kdrVn 2.4s ease-in-out infinite}' +
     '.kdr-vnb{position:absolute;left:-7px;top:-7px;width:22px;height:22px;border-radius:50%;background:linear-gradient(160deg,#ffe58a,#f0a800);border:2px solid #fff7d1;box-shadow:0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center;pointer-events:none;z-index:3}.kdr-vnb svg{width:13px;height:13px}' +
+    '.kdr-mb{display:inline-flex;align-items:center;gap:7px;color:#4a3a9a;font:700 11px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;vertical-align:middle}.kdr-mbm{position:relative;flex:none;width:var(--z);height:var(--z)}.kdr-mbm img{display:block;width:100%;height:100%}.kdr-mb .kdr-mbm b{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);color:#fff!important;-webkit-text-fill-color:#fff!important;font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:800;line-height:1;text-shadow:0 0 4px rgba(124,243,255,1),0 0 9px rgba(124,243,255,.75),0 1px 2px rgba(0,0,0,.8)}' +
+    '.kdr-mbm:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.8) 50%,transparent 58%) 160% 0/250% 100% no-repeat;-webkit-mask:url(assets_radar/huy_hieu_thanh_vien.webp) center/contain no-repeat;mask:url(assets_radar/huy_hieu_thanh_vien.webp) center/contain no-repeat;animation:kdrMbShine 4.4s ease-in-out infinite}@keyframes kdrMbShine{0%{background-position:160% 0}55%,100%{background-position:-60% 0}}@media(prefers-reduced-motion:reduce){.kdr-mbm:after{animation:none;opacity:0}}' +
     '.kdr-vnt{display:inline-block;margin-top:6px;padding:3px 10px;border-radius:999px;background:rgba(255,213,74,.18);border:1px solid rgba(240,168,0,.7);color:#8a5a00;font:800 11.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;text-wrap:balance}' +
     '@keyframes kdrVn{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}@media(prefers-reduced-motion:reduce){.kdr-vnr{animation:none}}' +
     '.kdr-avw{position:relative;display:block;flex:none;width:max-content}.kdr-avw>.kdr-av{display:block}' +
@@ -314,7 +317,7 @@
     '.kdr-cmp{position:absolute;left:-6%;top:-6%;width:112%;height:112%;pointer-events:none;overflow:visible}' +
     '.kdr-sk{pointer-events:auto;cursor:pointer}' +
     '.kdr:not(.god) .kdr-av{background:radial-gradient(circle at 50% 38%,#4a3f94 0%,#241b57 62%,#140f38 100%)}' +
-    '.kdr-fact{display:flex;align-items:center;gap:12px;margin:34px auto 0;width:min(88vw,380px);box-sizing:border-box;padding:10px 16px;border-radius:16px;background:rgba(20,14,56,.6);border:1px solid rgba(160,190,255,.22);color:#dfe8ff;font:600 13px/1.45 "Be Vietnam Pro",system-ui,sans-serif;text-wrap:pretty;height:78px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s}' +
+    '.kdr-fact{display:flex;align-items:center;gap:12px;margin:34px auto 0;width:min(88vw,380px);box-sizing:border-box;padding:10px 14px;border-radius:0;background:none;border:0;color:#eef3ff;text-shadow:0 1px 3px rgba(8,6,30,.95),0 0 12px rgba(8,6,30,.9);font:600 13.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;text-wrap:pretty;height:78px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .9s ease}' +
     '.kdr-fact svg{flex:none;width:30px;height:30px}.kdr-fact span{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}.kdr-fact.out{opacity:0}.kdr-fact:empty{display:none}.kdr.god .kdr-fact{display:none}' +
     '.kdr-cmp .cd{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:600;font-size:30px;fill:#a9c3ee;fill-opacity:.9;letter-spacing:1px}' +
     '.kdr-cmp .cc{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:800;font-size:58px;filter:drop-shadow(0 0 8px rgba(120,160,255,.55))}' +
@@ -350,6 +353,13 @@
   }
   function ssStop() { clearTimeout(ssT); ssT = 0; }
 
+  /* Huy hiệu thành viên: khung huy hiệu, số cố định do máy chủ cấp (1, 2, 3...) nằm giữa. Không có số thì không hiện gì. */
+  function memberBadge(n, z) {
+    n = Math.floor(Number(n)); if (!(n > 0)) return ''; z = z || 34;
+    var d = String(n).length, f = Math.round(z * (d <= 2 ? .36 : d === 3 ? .29 : d === 4 ? .23 : .19) * 10) / 10;
+    return '<span class="kdr-mb" title="Thành viên số ' + n + '"><span class="kdr-mbm" style="--z:' + z + 'px"><img src="assets_radar/huy_hieu_thanh_vien.webp" alt="" draggable="false" decoding="async"><b style="font-size:' + f + 'px">' + n + '</b></span><span>Thành viên</span></span>';
+  }
+  window.KDMemberBadge = memberBadge;
   function build() {
     if (built) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -364,6 +374,7 @@
       '<div class="kdr-sweep" id="kdr-sweep"></div><div class="kdr-core"></div><div id="kdr-dots"></div><i class="kdr-ping" id="kdr-ping"></i></div>' +
       '<div class="kdr-fact" id="kdr-fact" role="note"></div>' +
       '<p class="kdr-sr" id="kdr-status" role="status"></p><p class="kdr-sr" id="kdr-mytrust"></p>' +
+      '<button type="button" class="kdr-bgt" id="kdr-bgt" aria-pressed="false"><i></i><span id="kdr-bgt-t"></span></button>' +
       '<div class="kdr-dock" id="kdr-dock">' +
       '<button type="button" class="kdr-db" id="kdr-team" aria-label="Bạn bè">' + '<img class="kdr-ic" src="assets/ui/radar_dock_team.webp" alt="" draggable="false">' + '<b id="kdr-team-n"></b><span>Bạn bè</span></button>' +
       '<button type="button" class="kdr-db" id="kdr-grp" aria-label="Trạm của bạn"><img class="kdr-ic" src="assets/ui/radar_dock_grp.webp" alt="" draggable="false"><span>Trạm</span></button>' +
@@ -396,6 +407,7 @@
     $('kdr-rk').onclick = function () { sfx('tap'); if (rankOpen) closeRank(); else openRank(); };
     $('kdr-team').onclick = function () { sfx('tap'); if (listOpen) closeList(); else openList(); };
     $('kdr-hide').onclick = toggleHide;
+    $('kdr-bgt').onclick = toggleBg;
     $('kdr-sxp').onclick = sxpClick;
     $('kdr-tkc').onclick = function () { sfx('tap'); try { if (window.KDTriKy) KDTriKy.openCloset(); } catch (e) {} };
     $('kdr-grp').onclick = function () { sfx('tap'); try { if (window.KDTramShop) KDTramShop.open(); else toast('Trạm chưa sẵn sàng'); } catch (e) {} };
@@ -466,7 +478,7 @@
         people = (r.json.nearby || []).map(function (n) {
           var km = Math.max(2, Number(n.distance_km) || 2);
           var dt = (n.dot && typeof n.dot === 'object') ? n.dot : null, fr0 = dt && dt.frame ? lookIt(dt.frame) : null;
-          return { real: true, dot: dt, mode: (dt && MODE[dt.md]) ? dt.md : '', sex: (dt && (dt.sx === 'm' || dt.sx === 'f')) ? dt.sx : '', frame: (fr0 && fr0.cls) || '', id: (n.mascot && window.KD_MASCOTS && KD_MASCOTS[n.mascot]) ? n.mascot : 'pig', lv: 3, ring: ringOf(km), ang: hashDeg(n.radar_code), nick: n.nick || 'Người bạn chưa biết tên', km: km, code: n.radar_code, vn: n.vn === 1, linked: false, sent: 0, log: [], gone: false, streak: 0, bond: 0 };
+          return { real: true, dot: dt, mode: (dt && MODE[dt.md]) ? dt.md : '', sex: (dt && (dt.sx === 'm' || dt.sx === 'f')) ? dt.sx : '', frame: (fr0 && fr0.cls) || '', id: (n.mascot && window.KD_MASCOTS && KD_MASCOTS[n.mascot]) ? n.mascot : 'pig', lv: 3, ring: ringOf(km), ang: hashDeg(n.radar_code), nick: n.nick || 'Người bạn chưa biết tên', mn: (dt && Number(dt.mn) > 0) ? Math.floor(Number(dt.mn)) : 0, km: km, code: n.radar_code, vn: n.vn === 1, linked: false, sent: 0, log: [], gone: false, streak: 0, bond: 0 };
         });
         paint();
         if (quiet !== true) { toast(people.length ? people.length + ' tín hiệu' : 'Chưa có ai quanh bạn lúc này'); scanSound(people.length); }
@@ -816,10 +828,10 @@
   function renderRealList() {
     var box = $('kdr-rows'); box.innerHTML = '';
     if (window.KDTriKy && window.KDRadarCtx) { KDTriKy.list(box); return; }   /* bảng Tri kỷ mới (shared/kd_tri_ky.js); không nạp được thì dùng bảng cũ bên dưới */
-    function row(code, nick, sub, btns) {
+    function row(code, nick, sub, btns, mn) {
       var r = document.createElement('div'); r.className = 'kdr-row';
       r.innerHTML = '<div class="kdr-row-t"><div class="kdr-row-n"><span class="nm"></span></div><div class="kdr-row-s"></div></div>';
-      r.querySelector('.nm').textContent = nick || 'Người bạn chưa biết tên'; r.querySelector('.kdr-row-s').textContent = sub;
+      r.querySelector('.nm').textContent = nick || 'Người bạn chưa biết tên'; r.querySelector('.kdr-row-s').textContent = sub; if (mn) r.querySelector('.kdr-row-n').insertAdjacentHTML('beforeend', ' ' + memberBadge(mn));
       btns.forEach(function (b) { r.appendChild(b); }); box.appendChild(r);
     }
     function mk(t, fn, dis) { var b = document.createElement('button'); b.type = 'button'; b.className = 'kdr-chip'; b.textContent = t; b.disabled = !!dis; b.onclick = fn; return b; }
@@ -842,7 +854,7 @@
         });
       }); un.style.cssText = 'min-height:28px;border:0;background:none;color:#a23b5c;font:600 11.5px "Be Vietnam Pro",system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:0 4px';
       col.appendChild(un);
-      row(f.code, f.nick, 'Còn ' + left + ' lượt hôm nay', [col]);
+      row(f.code, f.nick, 'Còn ' + left + ' lượt hôm nay', [col], f.mn);
     });
     if (SOC.unread) api('inbox', { mark_read: true }).then(function () { SOC.unread = 0; teamBadge(); });
   }
@@ -891,7 +903,22 @@
     if (!d) { d = document.createElement('div'); d.id = 'kdr-dbg'; d.style.cssText = 'position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:25;font:600 10px/1.35 monospace;color:#bfffe6;text-align:center;pointer-events:none;text-shadow:0 1px 2px #000'; root.appendChild(d); }
     d.textContent = (DEMO && real()) ? dbg : '';
   }
+  /* Công tắc "Hiện ở Trạm": chấm của mình có sáng trên Radar cả khi chỉ đứng ở Trạm hay không (kd_presence.js đọc cùng cờ K_BG) */
+  function bgOn() { try { return localStorage.getItem(K_BG) === '1'; } catch (e) { return false; } }
+  function bgPaint() {
+    var b = $('kdr-bgt'); if (!b) return;
+    var show = real() && locOk() && !hidden;
+    b.classList.toggle('show', show);
+    var on = bgOn(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('kdr-bgt-t').textContent = on ? 'Hiện ở Trạm: Bật' : 'Hiện ở Trạm: Tắt';
+  }
+  function toggleBg() {
+    sfx('tap'); var on = !bgOn();
+    try { localStorage.setItem(K_BG, on ? '1' : '0'); } catch (e) {}
+    bgPaint(); toast(on ? 'Chấm của bạn sẽ hiện cả khi bạn ở Trạm' : 'Chấm của bạn chỉ hiện khi bạn mở Radar');
+  }
   function status() {
+    bgPaint();
     dbgShow();
     var n = people.filter(function (p) { return !p.gone && !p.off; }).length;
     if (real() && !hidden) { $('kdr-status').textContent = (n ? 'Có ' + n + ' người quanh bạn (trong 30 km)' : (locOk() ? 'Chưa có ai quanh bạn lúc này.' : 'Đồng đội đang chờ bạn đồng ý chia sẻ vị trí.')) + (DEMO && dbg ? '  [' + dbg + ']' : ''); return; }
@@ -932,7 +959,7 @@
     var shc = $('kdr-sheet') && $('kdr-sheet').querySelector('.kdr-card'); if (shc) shc.className = 'kdr-card' + (p.pcard ? ' ' + p.pcard : '');
     var av = $('kdr-sh-av'); av.className = 'kdr-sh-av ' + (p.frame || ''); av.innerHTML = avOf(p, true); var mnx = miniOf(p) + fxOf(p); if (mnx) { var avw0 = document.querySelector('.kdr-sh-avw'); if (avw0) avw0.insertAdjacentHTML('beforeend', mnx); } try { var avw1 = document.querySelector('.kdr-sh-avw'); if (avw1) { Array.prototype.forEach.call(avw1.querySelectorAll('.tkw'), function (x) { x.remove(); }); var tws = TW(p, 'sheet'); if (tws.b) avw1.insertAdjacentHTML('afterbegin', tws.b); if (tws.f) avw1.insertAdjacentHTML('beforeend', tws.f); } } catch (e) {} $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = mBadge(modeOf(p)); $('kdr-sh-name').textContent = p.nick;
     var tt = $('kdr-sh-title'); tt.innerHTML = p.title ? '<span class="kdr-ttl" style="margin-left:0"></span>' : ''; if (p.title) tt.firstChild.textContent = p.title;
-    if (p.real) { $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = p.mode ? mBadge(p.mode) : ''; $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>' + (p.vn ? '<br><span class="kdr-vnt">Đã đạt Vô Ngã hôm nay</span>' : ''); $('kdr-sh-meta').firstChild.textContent = 'Cách bạn khoảng ' + p.km + ' km'; if (p.mode) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:6px">' + mTag(p.mode) + '</div>'); var sf = document.querySelector('.kdr-safe'); if (sf) sf.style.display = 'none'; closeList(); body(p); var s0 = $('kdr-sheet'); s0.classList.add('on'); s0.setAttribute('aria-hidden', 'false'); return; }
+    if (p.real) { $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = p.mode ? mBadge(p.mode) : ''; $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>' + (p.vn ? '<br><span class="kdr-vnt">Đã đạt Vô Ngã hôm nay</span>' : ''); $('kdr-sh-meta').firstChild.textContent = 'Cách bạn khoảng ' + p.km + ' km'; if (p.mode) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:6px">' + mTag(p.mode) + '</div>'); if (p.mn) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:8px">' + memberBadge(p.mn, 52) + '</div>'); var sf = document.querySelector('.kdr-safe'); if (sf) sf.style.display = 'none'; closeList(); body(p); var s0 = $('kdr-sheet'); s0.classList.add('on'); s0.setAttribute('aria-hidden', 'false'); return; }
     var sf2 = document.querySelector('.kdr-safe'); if (sf2) sf2.style.display = '';
     $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>'; $('kdr-sh-meta').firstChild.textContent = 'Mã tần số: #' + p.code + ' • ' + (p.sex ? SEXN[p.sex] + ' • ' : '') + RINGS[p.ring].label + ' • Chuỗi ' + p.streak + ' ngày Mushin';
     $('kdr-sh-meta').insertAdjacentHTML('beforeend', mTag(modeOf(p)));
@@ -1254,17 +1281,17 @@
     if (!cmp.ord || !cmp.ord.length) { cmp.ord = cmp.facts.map(function (f, k) { return k; }); for (var q = cmp.ord.length - 1; q > 0; q--) { var r = Math.floor(Math.random() * (q + 1)), tmp = cmp.ord[q]; cmp.ord[q] = cmp.ord[r]; cmp.ord[r] = tmp; } if (cmp.last != null && cmp.ord[cmp.ord.length - 1] === cmp.last && cmp.ord.length > 1) cmp.ord.unshift(cmp.ord.pop()); }
     var f = cmp.facts[cmp.ord.pop() % cmp.facts.length]; cmp.last = cmp.facts.indexOf(f); factSay(f.ic, f.t);
   }
-  function factSay(ic, text) {
-    var el = $('kdr-fact'); if (!el) return; el.classList.add('out');
-    setTimeout(function () { el.innerHTML = factIcon(ic) + '<span></span>'; el.lastChild.textContent = text; el.classList.remove('out'); }, el.innerHTML ? 450 : 0);
+  function factSay(ic, text, hold) {
+    var el = $('kdr-fact'); if (!el) return; var wait = (el.innerHTML && !el.classList.contains('out')) ? 900 : 0; clearTimeout(cmp.factH); el.classList.add('out');
+    setTimeout(function () { el.innerHTML = factIcon(ic) + '<span></span>'; el.lastChild.textContent = text; el.classList.remove('out'); clearTimeout(cmp.factH); cmp.factH = setTimeout(function () { el.classList.add('out'); }, hold || 8000); }, wait);
   }
-  function factTimer(ms) { clearInterval(cmp.factT); cmp.factT = setInterval(factShow, ms || 15000); }
+  function factTimer(ms) { clearInterval(cmp.factT); cmp.factT = setInterval(factShow, ms || 12000); }
   function factStart() {
     cmp.facts = skyFacts(); cmp.ord = null; cmp.last = null; factShow(); factTimer();
     clearInterval(cmp.factR); cmp.factR = setInterval(function () { cmp.facts = skyFacts(); }, 300000);
     var el = $('kdr-fact'); if (el && !el._tap) { el._tap = 1; el.addEventListener('click', function () { factShow(); factTimer(); }); }
   }
-  function skyTap(e) { var n = e.target && e.target.closest ? e.target.closest('.kdr-sk') : null; if (n) { factSay(n.getAttribute('data-k') || 'star', n.getAttribute('data-t')); factTimer(22000); } }
+  function skyTap(e) { var n = e.target && e.target.closest ? e.target.closest('.kdr-sk') : null; if (n) { factSay(n.getAttribute('data-k') || 'star', n.getAttribute('data-t'), 13000); factTimer(20000); } }
   function cmpDraw() {
     var g = $('kdr-cmp-g'), i, t; if (!g) return;
     g.setAttribute('transform', 'rotate(' + (-cmp.s).toFixed(1) + ')');
@@ -1307,7 +1334,7 @@
     cmp.tmo = setTimeout(function () { if (cmp.got || cmp.warned || !root || !root.classList.contains('on')) return; cmp.warned = true; toast(cmpNeedAsk() ? 'Chạm vào vòng la bàn để bật la bàn' : 'Máy không có cảm biến la bàn, vòng la bàn đứng yên'); }, 2500);
   }
   function cmpStop() {
-    if (!cmp.on) return; cmp.on = false; clearTimeout(cmp.tmo); clearInterval(cmp.skyT); clearInterval(cmp.factT); clearInterval(cmp.factR);
+    if (!cmp.on) return; cmp.on = false; clearTimeout(cmp.tmo); clearInterval(cmp.skyT); clearInterval(cmp.factT); clearInterval(cmp.factR); clearTimeout(cmp.factH);
     window.removeEventListener('deviceorientationabsolute', cmpOnOri, true);
     window.removeEventListener('deviceorientation', cmpOnOri, true);
     if (cmp.raf) { cancelAnimationFrame(cmp.raf); cmp.raf = 0; }

@@ -311,7 +311,7 @@
       box.appendChild(el('div', 'tk-lb', 'Lời mời<i></i>'));
       inc.forEach(function (f, i) {
         var im = MODEN[f.md] ? f.md : '';
-        var r = el('div', 'tk-inv', '<span class="tk-num d">' + pad(fr.length + 1 + i) + mbadge(im, '') + '</span><div class="t"><b>Bạn ' + pad(fr.length + 1 + i) + (im ? '-' + im : '') + '</b><small>' + (im ? MODEN[im][1] + ' · muốn kết nối' : 'Muốn kết nối với bạn') + '</small></div>');
+        var r = el('div', 'tk-inv', '<span class="tk-num d">' + pad(fr.length + 1 + i) + mbadge(im, '') + '</span><div class="t"><b>Bạn ' + pad(fr.length + 1 + i) + (im ? '-' + im : '') + '</b><small>' + (im ? MODEN[im][1] + ' · muốn kết nối' : 'Muốn kết nối với bạn') + '</small>' + (window.KDMemberBadge && f.mn ? '<div style="margin-top:3px">' + KDMemberBadge(f.mn) + '</div>' : '') + '</div>');
         var ok = el('button', 'tk-btn', 'Nhận'), no = el('button', 'tk-btn no', XICO); ok.type = no.type = 'button'; no.setAttribute('aria-label', 'Từ chối');
         ok.onclick = function () { sfx('tap'); c.api('respond', { code: f.code, accept: true }).then(refresh); };
         no.onclick = function () { sfx('tap'); c.api('respond', { code: f.code, accept: false }).then(refresh); };
@@ -326,7 +326,7 @@
       var card = el('div', 'tk-card' + (done ? ' done' : '') + (un ? ' new' : ''));
       var hearts = ''; for (var h = 0; h < 3; h++) hearts += HEART(left > h);
       var mk = MODEN[f.md] ? f.md : '', bk = BOX[f.box] ? f.box : '';
-      card.innerHTML = '<div class="tk-r1"><span class="tk-num' + (done ? ' g' : '') + '">' + pad(no) + mbadge(mk, '') + (un ? '<i class="dot">' + un + '</i>' : '') + '</span><div class="t"><b>Bạn ' + pad(no) + (mk ? '-' + mk : '') + '</b>' + (mk ? '<span class="tk-sb">' + MODEN[mk][1] + '</span>' : '') + '<div class="tk-pips" aria-label="Còn ' + left + ' lượt hôm nay">' + hearts + '</div></div></div>' +
+      card.innerHTML = '<div class="tk-r1"><span class="tk-num' + (done ? ' g' : '') + '">' + pad(no) + mbadge(mk, '') + (un ? '<i class="dot">' + un + '</i>' : '') + '</span><div class="t"><b>Bạn ' + pad(no) + (mk ? '-' + mk : '') + '</b>' + (mk ? '<span class="tk-sb">' + MODEN[mk][1] + '</span>' : '') + '<div style="margin-top:3px">' + (window.KDMemberBadge ? KDMemberBadge(f.mn) : '') + '</div><div class="tk-pips" aria-label="Còn ' + left + ' lượt hôm nay">' + hearts + '</div></div></div>' +
         '<div class="tk-tr">' + track(k, k >= CYCLE) + '</div>' +
         '<div class="tk-cap"><span>' + (chain >= CYCLE ? '<span class="gd">Chuỗi chung ' + chain + ' ngày</span>' : '<b>' + k + '/' + CYCLE + '</b> ngày chung') + '</span>' + (bk ? '<span class="tk-bxl" data-b="' + bk + '">' + bxChip(bk) + '</span>' : '<span>' + dayState(f) + '</span>') + '</div>' + (bk ? '<div class="tk-ds">' + dayState(f) + '</div>' : '');
       var bl = card.querySelector('.tk-bxl'); if (bl) { bl.style.cursor = 'pointer'; bl.onclick = function () { sfx('tap'); openBox(bl.getAttribute('data-b'), bl.getAttribute('data-b')); }; }

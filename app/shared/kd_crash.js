@@ -146,7 +146,7 @@
       /* chạm lỡ tay không bỏ qua cảnh nữa: chỉ nút "Bỏ qua" nhỏ ở góc (hiện sau màn chào K-DRIVE) */
       (function () {
         var sb = document.createElement('button'); sb.type = 'button'; sb.textContent = 'Bỏ qua';
-        sb.style.cssText = 'position:fixed;right:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2147483600;pointer-events:auto;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(10,6,30,.55);color:#fff;font:700 12px "Be Vietnam Pro",system-ui,sans-serif;opacity:0;transition:opacity .4s;cursor:pointer';
+        sb.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 18px);z-index:2147483600;pointer-events:auto;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(10,6,30,.55);color:#fff;font:700 12px "Be Vietnam Pro",system-ui,sans-serif;opacity:0;transition:opacity .4s;cursor:pointer';
         box.appendChild(sb); setTimeout(function () { sb.style.opacity = '1'; }, 2600); sb.onclick = skip;
       })();
 

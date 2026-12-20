@@ -17,6 +17,16 @@
       '.orb-leds,.orb-notify-badge,#orb-notify-badge{display:none!important}';
     document.head.appendChild(st);
   }
+  /* đặt tâm vòng đúng tâm quả cầu thật (đo lại mỗi lần, không dựa vào 50%/50% của khung) */
+  function place() {
+    try {
+      var o = orbEl(), w = document.querySelector('.orb-wrapper'); if (!o || !w || !rg || !o.offsetWidth) return;
+      var half = parseFloat(rg.getAttribute('width')) / 2; if (!half) return;
+      var cx = o.offsetLeft + o.offsetWidth / 2, cy = o.offsetTop + o.offsetHeight / 2;
+      if (o.offsetParent !== w) { var a = o.getBoundingClientRect(), b = w.getBoundingClientRect(), k = b.width ? w.offsetWidth / b.width : 1; cx = (a.left + a.width / 2 - b.left) * k; cy = (a.top + a.height / 2 - b.top) * k; }
+      rg.style.left = cx + 'px'; rg.style.top = cy + 'px'; rg.style.marginLeft = -half + 'px'; rg.style.marginTop = -half + 'px';
+    } catch (e) {}
+  }
   function build(nt, r) {
     var key = nt + '/' + r; if (built === key) return; built = key;
     NT = nt; R = r; CIRC = 2 * Math.PI * R;
@@ -24,6 +34,7 @@
     if (!rg) { rg = document.createElementNS(SV, 'svg'); rg.setAttribute('class', 'orb-prog'); rg.setAttribute('aria-hidden', 'true'); rg.setAttribute('hidden', ''); wrap.appendChild(rg); }
     rg.setAttribute('width', half * 2); rg.setAttribute('height', half * 2); rg.setAttribute('viewBox', '0 0 ' + half * 2 + ' ' + half * 2);
     rg.style.marginLeft = -half + 'px'; rg.style.marginTop = -half + 'px';
+    place();
     CX = half; CY = half;
     rg.innerHTML = '<defs><filter id="fSoft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.2"/></filter>' +
       '<linearGradient id="gArc" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#ffe28a"/></linearGradient>' +
@@ -72,6 +83,7 @@
       if (!orb || !s || !s.total) { if (rg) rg.setAttribute('hidden', ''); lastNT = -1; lastDone = -1; setAll(false); return; }
       var r = Math.round(orb.offsetWidth / 2 * 1.13);
       if (!orb.offsetWidth) return;
+      place();
       build(s.total, r); if (!rg) return; rg.removeAttribute('hidden');
       var old = lastDone; dn = s.done; lastNT = s.total; lastAuto = auto;
       go(dn / NT, night()); setAll(dn >= NT && NT > 0);
@@ -82,4 +94,9 @@
   window.KDOrbRing = { refresh: refresh };
   ['kd-daily', 'kd-level', 'visibilitychange'].forEach(function (n) { (n === 'visibilitychange' ? document : window).addEventListener(n, function () { if (lastAuto && !document.hidden) setTimeout(function () { refresh(lastAuto); }, 60); }); });
   ensureStyle();
+  /* máy khác nhau (Note 20...) bố cục chốt trễ: đo lại khi đổi cỡ, xoay, tải xong, nạp font, và vài nhịp đầu */
+  ['resize', 'orientationchange', 'pageshow', 'load'].forEach(function (n) { window.addEventListener(n, function () { place(); setTimeout(place, 250); }); });
+  try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(); }); } catch (e) {}
+  try { var ro = new ResizeObserver(function () { place(); }), t0 = setInterval(function () { var o = orbEl(), w = document.querySelector('.orb-wrapper'); if (o && w) { ro.observe(o); ro.observe(w); clearInterval(t0); } }, 300); setTimeout(function () { clearInterval(t0); }, 15000); } catch (e) {}
+  [400, 1200, 2500, 5000].forEach(function (ms) { setTimeout(place, ms); });
 })();

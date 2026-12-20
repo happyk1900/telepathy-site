@@ -398,6 +398,7 @@
       if (r.status === 200 && r.json) {
         ls(K_STATE, JSON.stringify(r.json));
         if (r.json.radar_code) ls('kd_radar_code', r.json.radar_code);
+        { var mno = Math.floor(Number(r.json.member_no)); if (mno > 0) ls('kd_member_no', String(mno)); }   /* số thành viên cố định: nhớ trên máy để trang đăng nhập hiện lại */
         if (r.json.subscription && r.json.subscription.tier) ls('kd_plan_tier', r.json.subscription.tier);
         applySub(r.json.subscription);
         if (r.json.launch_gift) noteGift(r.json.launch_gift);
