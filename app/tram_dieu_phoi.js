@@ -138,7 +138,10 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             if (saved && saved.error) { biErr('Chưa lưu được. Kiểm tra lại.'); return; }
             biErr('');
             playTapSound(820);
-            openGoalsScreen();
+            /* mục tiêu do máy chủ tính: chờ tối đa 6 giây rồi vào màn Mục tiêu; chưa có thì tự cập nhật khi có mạng */
+            let _go = false; const goNext = () => { if (_go) return; _go = true; openGoalsScreen(); };
+            setTimeout(goNext, 6000);
+            if (saved && saved.ready && saved.ready.then) saved.ready.then(goNext, goNext); else goNext();
         }
 
 
@@ -1948,6 +1951,9 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             if (seen === n) return;
             if (flowOn() || document.querySelector('#fd, #kdl, .pastel-modal.active, .kdp-ov.on, .kdc-ov.on, .kdcf-ov.on, .gp-ov.on, #sh-ov')) { if (liTry++ < 10) setTimeout(lvIntro, 2500); return; }
             try { localStorage.setItem('kdrive_lv_seen', n); } catch (e) { kdErr(e); }
+            /* máy mới / vừa xoá dữ liệu / vừa đăng nhập (chưa từng ghi Level) và ban đêm: chỉ ghi nhớ, không tự bật bảng Việc hôm nay; vào thẳng Trạm. Chỉ bật khi Level đổi thật vào ban ngày. */
+            let qn = false; try { qn = !!quietNow(); } catch (e) { kdErr(e); }
+            if (seen === '' || qn) return;
             openTasksPopup();   /* Level đã gộp vào màn Việc hôm nay: không còn bảng Level riêng */
         } catch (e) { kdErr(e); } }; setTimeout(lvIntro, 3200); }
         setTimeout(() => { try { if (window.KDDaily && KDDaily.hasLevel() && !workChosen() && !flowOn() && !document.querySelector('.pastel-modal.active, .kdp-ov.on, .kdc-ov.on')) coDismiss(); } catch (e) { kdErr(e); } }, 2600);

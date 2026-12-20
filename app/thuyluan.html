@@ -225,6 +225,7 @@
     <link rel="stylesheet" href="shared/train_skin.css">
     <script src="shared/kd_icons.js"></script>
     <script src="shared/train_common.js"></script>
+    <script src="shared/kd_rank.js"></script>
     <script src="shared/kd_tier_art.js"></script>
 <script src="shared/kdrive_mascots.js"></script>
     <script src="shared/kd_sfx.js"></script>
@@ -387,14 +388,7 @@
         const ADVANCED_SYMBOLS = ['lightning', 'circle', 'triangle', 'square', 'star', 'diamond'];
 
         
-        function getRankByStructure(completedLevel, score) {
-            if (score < 200 || completedLevel <= 1) return { name: "Kém", feedback: "Bạn đã hoàn thành mức cơ bản (lưới 3×3). Luyện thêm vài lượt để quen nhịp nhé." };
-            if (completedLevel === 2) return { name: "Trung Bình", feedback: "Bạn nhớ khá tốt ở lưới 5×5. Nhịp chơi đang ổn định." };
-            if (completedLevel === 3) return { name: "Giỏi", feedback: "Làm tốt lắm! Bạn đã vượt qua lưới 7×7." };
-            if (completedLevel === 4) return { name: "Xuất Sắc", feedback: "Rất ấn tượng! Bạn đã vượt qua lưới 9×9." };
-            if (completedLevel >= 5) return { name: "Thần Đồng", feedback: "Tuyệt vời! Bạn đã chinh phục cả lưới lớn nhất." };
-            return { name: "Kém", feedback: "Hãy thử thêm một lượt nữa nhé." };
-        }
+        function getRankByStructure(completedLevel, score) { return { name: KDRank.name('ts', completedLevel, score), feedback: KDRank.text('ts', completedLevel, score) }; }
 
         function getRankHTML(rankName) { return trainRankHTML(rankName); }
         /* việc nhà: không hiện điểm, hiện chuỗi dài nhất và thời gian xử lý */
@@ -822,7 +816,7 @@
 
             playSound('end'); document.getElementById('freeze-overlay').classList.add('active');
 
-            setTimeout(() => {
+            setTimeout(() => { KDRank.gate([['ts', highestCompletedLevel, Math.floor(aScore)]], () => {
                 document.getElementById('freeze-overlay').classList.remove('active');
                 
                 let romanName = (cGame === '1') ? 'Kết quả bài 1' : 'Kết quả bài 2';
@@ -842,13 +836,16 @@
 
                 document.getElementById('result-overlay').classList.add('active');
                 playSound('win');
-            }, 1800);
+            }); }, 1800);
         }
 
         function retryCurrentStage() { playSound('katana'); document.getElementById('result-overlay').classList.remove('active'); openArena(cGame); }
         function proceedNextStage() { playSound('coin'); document.getElementById('result-overlay').classList.remove('active'); openArena('2'); }
 
         function showFinalSummary() {
+            KDRank.gate([['ts', highestCompletedLevel, Math.max(sessionScoreG1, sessionScoreG2)]], __showFinalSummaryNow);
+        }
+        function __showFinalSummaryNow() {
             let vid = document.getElementById('sanctum-video');
             vid.classList.remove('playing-mode');
             setTimeout(() => vid.classList.add('loaded'), 400);

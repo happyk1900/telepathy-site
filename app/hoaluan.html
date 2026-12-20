@@ -267,6 +267,7 @@
     <link rel="stylesheet" href="shared/train_skin.css">
     <script src="shared/kd_icons.js"></script>
     <script src="shared/train_common.js"></script>
+    <script src="shared/kd_rank.js"></script>
     <script src="shared/kd_tier_art.js"></script>
 <script src="shared/kdrive_mascots.js"></script>
     <script src="shared/kd_sfx.js"></script>
@@ -445,32 +446,10 @@
         const BURST_NEED_1 = [5, 6, 7, 8, 9];        /* lần/giây cần đạt để được +1 sinh lực, bài 1 (một tay) */
         const BURST_NEED_2 = [6, 8, 10, 12, 13];     /* bài 2 (hai tay) */
 
-        /* ===== THANG XẾP HẠNG =====
-           Mốc cũ nằm ngoài khả năng con người nên ba bậc trên cùng không ai với tới.
-           Mốc mới dựa trên số liệu thật:
-           - Gõ ngón tay tối đa của người trưởng thành khoảng 5-7 lần/giây; người luyện nhiều 8-10.
-             Bài này còn phải nhắm trúng quả cầu nên chậm hơn gõ thuần tuý, vì vậy mốc đặt thấp hơn một bậc.
-           - Phản ứng đơn giản trên màn cảm ứng đã là 280-300 ms, mà bài này còn phải TÌM hạt ở vị trí
-             ngẫu nhiên rồi đưa tay tới, cộng thêm vài trăm ms. Máy cũng tự ăn 50-200 ms độ trễ cảm ứng.
-           Mục tiêu: người bình thường rơi vào khoảng giữa thang, còn chỗ để tiến lên. */
-        function getReflexRankByMs(ms) {
-            if (ms <= 0 || ms > 1500) return "Kém";
-            if (ms <= 380) return "Thần Đồng";
-            if (ms <= 450) return "Xuất Sắc";
-            if (ms <= 550) return "Giỏi";
-            if (ms <= 650) return "Trung Bình";
-            return "Kém";
-        }
-
+        /* ===== HẠNG: do máy chủ chấm (shared/kd_rank.js). Các hàm dưới chỉ đọc kết quả đã nhận. ===== */
+        function getReflexRankByMs(ms) { return KDRank.name('rf', ms); }
         /* twoHands = true cho bài 2 (chạm hai tay), false cho bài 1 (một tay) */
-        function getBurstRankByCps(cps, twoHands) {
-            var T = twoHands ? [7, 9, 11, 13] : [4, 5, 6, 7];
-            if (cps >= T[3]) return "Thần Đồng";
-            if (cps >= T[2]) return "Xuất Sắc";
-            if (cps >= T[1]) return "Giỏi";
-            if (cps >= T[0]) return "Trung Bình";
-            return "Kém";
-        }
+        function getBurstRankByCps(cps, twoHands) { return KDRank.name('bc', cps, twoHands ? 1 : 0); }
         var RANK_ORDER = ['Kém', 'Trung Bình', 'Giỏi', 'Xuất Sắc', 'Thần Đồng'];
         /* việc nhà (?c=): không tính theo điểm. Xong việc = chạm trúng ít nhất KD_MIN_HITS hạt; hạng theo phản xạ trung bình */
         var KD_MIN_HITS = 5;
@@ -483,14 +462,7 @@
         };
         function betterRank(a, b) { return RANK_ORDER.indexOf(a) >= RANK_ORDER.indexOf(b) ? a : b; }
 
-        function getOverallFeedback(score) {
-            if (score < 250) return "Chưa đạt 250 điểm.";
-            if (score >= 8000) return "Rất xuất sắc! Tay và mắt của bạn phối hợp cực kỳ nhanh nhạy.";
-            if (score >= 6000) return "Tốc độ rất nhanh, tay và mắt phối hợp rất tốt.";
-            if (score >= 4000) return "Phản xạ ổn định, nhịp chạm đều và vững.";
-            if (score >= 2000) return "Tốc độ ở mức khá, luyện thêm đều đặn sẽ nhanh hơn nữa.";
-            return "Khởi đầu tốt. Luyện thêm vài lượt để quen tay nhé.";
-        }
+        function getOverallFeedback(score) { return KDRank.text('ov', score); }
 
         function getRankHTML(rankName) { return trainRankHTML(rankName); }
         /* hạng phản xạ: chỉ khi đủ 95% chính xác (xem QUY TẮC KỶ LỤC PHẢN XẠ) */
@@ -908,7 +880,7 @@
 
             playSound('end'); document.getElementById('freeze-overlay').classList.add('active');
 
-            setTimeout(() => {
+            setTimeout(() => { KDRank.gate([['rf', avgMs], ['rf', reactionTimes.length ? Math.round(reactionTimes.reduce((a, b) => a + b, 0) / reactionTimes.length) : 0], ['bc', (cGame === '1') ? bestCpsG1 : bestCpsG2, cGame === '2' ? 1 : 0]], () => {
                 document.getElementById('freeze-overlay').classList.remove('active');
                 
                 let romanName = (cGame === '1') ? 'Kết quả bài 1' : 'Kết quả bài 2';
@@ -950,7 +922,7 @@
 
                 document.getElementById('result-overlay').classList.add('active');
                 playSound('win');
-            }, 1800);
+            }); }, 1800);
         }
 
         function retryCurrentStage() { 
@@ -968,6 +940,12 @@
         }
 
         function showFinalSummary() {
+            let tot = sessionScoreG1 + sessionScoreG2;
+            let am = sessionMs.length > 0 ? Math.round(sessionMs.reduce((a, b) => a + b, 0) / sessionMs.length) : 0;
+            if (tot < 250) am = 1500;
+            KDRank.gate([['rf', am], ['ov', tot]], __showFinalSummaryNow);
+        }
+        function __showFinalSummaryNow() {
             let vid = document.getElementById('sanctum-video');
             vid.classList.remove('playing-mode');
             setTimeout(() => vid.classList.add('loaded'), 400);

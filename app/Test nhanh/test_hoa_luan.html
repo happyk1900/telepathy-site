@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
 <script src="../shared/kd_lane.js"></script>
 <script src="../shared/kd_lang.js"></script>
+<script src="../shared/kd_rank.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#FFE6D2">
     <title>K-DRIVE // Việc Phát Sinh</title>
@@ -889,24 +890,9 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             finishGame();
         }
 
-        function getReactionRank(avgMs, score) {
-            if (score < 500) return "Cơ bản";
-            const acc = parseFloat(localStorage.getItem('mod1_hoa_luan_acc') || '0');
-            if (!(acc >= MIN_ACC)) return "Cơ bản";   /* chưa đủ 95% chính xác hoặc chưa hoàn thành bài */
-            if (avgMs <= 0) return "Cơ bản";
-            if (avgMs <= 360) return "Tối thượng";
-            if (avgMs <= 440) return "Khá";
-            if (avgMs <= 550) return "Trung bình";
-            return "Cơ bản";
-        }
+        function getReactionRank(avgMs, score) { const acc = parseFloat(localStorage.getItem('mod1_hoa_luan_acc') || '0'); return KDRank.name('re', avgMs, score, acc >= MIN_ACC ? 1 : 0); }
 
-        function getBurstRank(cps, score) {
-            if (score < 500) return "Cơ bản";
-            if (cps >= 14.0) return "Tối thượng"; // Chuẩn gắt cũ: trên 14 lần/giây (bấm trên 30 cái/7s)
-            if (cps >= 9.0)  return "Tầm cao";   // Từ 9 - 13.9 lần/giây
-            if (cps >= 5.0)  return "Tầm trung"; // Từ 5 - 8.9 lần/giây
-            return "Cơ bản";
-        }
+        function getBurstRank(cps, score) { return KDRank.name('bu', cps, score); }
 
         function finishGame() {
             KDTrainUI.hide();
@@ -947,7 +933,7 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             document.getElementById('freeze-overlay').classList.add('active');
         }
 
-        function showSummaryResults() {
+        function __showSummaryResultsNow() {
             initAudio();
             document.getElementById('freeze-overlay').classList.remove('active');
 
@@ -1023,7 +1009,10 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             triggerStartGame();
         }
 
-        function lockScreenAndForceNext() {
+        function kdHoaQ() { const sc = parseInt(localStorage.getItem('mod1_hoa_luan_score') || '0', 10), ms = parseInt(localStorage.getItem('mod1_hoa_luan_avg_ms') || '0', 10), cps = parseFloat(localStorage.getItem('mod1_hoa_luan_burst_cps') || '0'), acc = parseFloat(localStorage.getItem('mod1_hoa_luan_acc') || '0'); return [['re', ms, sc, acc >= MIN_ACC ? 1 : 0], ['bu', cps, sc]]; }
+        function lockScreenAndForceNext() { KDRank.gate(kdHoaQ(), __lockScreenAndForceNextNow); }
+        function showSummaryResults() { KDRank.gate(kdHoaQ(), __showSummaryResultsNow); }
+        function __lockScreenAndForceNextNow() {
             let promptOverlay = document.getElementById('start-prompt-overlay');
             if (promptOverlay) { promptOverlay.classList.add('hidden'); promptOverlay.style.display = 'none'; }
 

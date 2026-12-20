@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <script src="../shared/kd_lane.js"></script>
 <script src="../shared/kd_lang.js"></script>
+<script src="../shared/kd_rank.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FFE6D2">
 <title>K-DRIVE // Chốt thành tích làm việc hôm nay</title>
@@ -617,39 +618,21 @@ if(window.__DEMO__||/demo/.test(location.hash)){
   }
 }
 
-/* ---------- xếp hạng (cùng ngưỡng với 3 file test, giữ nguyên) ---------- */
-function reactionRank(ms,score){if(score<500||!ms)return'Cơ bản';if(ms<=280)return'Tối thượng';if(ms<=380)return'Khá';if(ms<=500)return'Trung bình';return'Cơ bản'}
-function burstRank(cps,score){if(score<500)return'Cơ bản';if(cps>=14)return'Tối thượng';if(cps>=9)return'Tầm cao';if(cps>=5)return'Tầm trung';return'Cơ bản'}
+/* ---------- xếp hạng: do máy chủ chấm từ số đo thô của 3 bài ---------- */
 function isRankBasic(r){return !r||r.indexOf('Cơ bản')>=0||r.indexOf('CHƯA ĐỦ')>=0}
 
 var TIERS=['','Thử Việc','Chính Thức','Chuyên Viên','Trưởng Nhóm','Giám Đốc'];
 var globalEvalData=null, variantIndices={sticker:0,prop:0,bg:0,quote:0};
 
-function computeNewEvaluation(w,f,p,sub){
-  var total=w+f+p,MAX=6600;
-  var wF=w<500,fF=f<500,pF=p<500,alarm=(total<1800)||wF||fF||pF;
-  var pct=Math.min(100,Math.max(12,Math.round(total/MAX*100))),level=2,title,desc,fore;
-  if(alarm){level=1;pct=Math.min(32,pct);var fl=[];if(wF)fl.push('Trí nhớ');if(fF)fl.push('Phản xạ');if(pF)fl.push('Phán đoán');
-    title='Hôm nay nên cho não nghỉ một chút.';
-    desc='Chỉ số hôm nay đang thấp ('+pct+'%). '+(fl.length?'Môn '+fl.join(', ')+' đang dưới mốc 500 data của bài đo này. ':'')+'Bạn có thể nghỉ ngơi, hít thở sâu rồi đo lại.';
-    fore='Việc nặng lúc này có thể làm bạn chậm và dễ nhầm hơn. Chỉ là ước lượng tham khảo.';
-  }else if(total<3300){level=2;pct=Math.min(52,Math.max(33,pct));title='Não bộ đang khởi động chậm rãi.';
-    desc='Chỉ số hôm nay ở mức cơ bản ('+pct+'%). Nghỉ một chút rồi đo lại có thể cho kết quả khác.';
-    fore='Nhịp độ tăng cao có thể làm bạn phản ứng chậm hơn. Chỉ là ước lượng tham khảo.';
-  }else if(total<4600){level=3;pct=Math.min(72,Math.max(53,pct));title='Nhịp đo khá cân bằng và ổn định.';
-    desc='Độ sẵn sàng ở mức khá ('+pct+'%). Trí nhớ, phản xạ và phán đoán đều ổn.';
-    fore='Bạn giữ nhịp phán đoán đều. Chỉ là ước lượng tham khảo.';
-  }else if(total<5600){level=4;pct=Math.min(88,Math.max(73,pct));title='Tâm trí đang khá tập trung.';
-    desc='Độ sẵn sàng khá cao ('+pct+'%). Lần đo này cho thấy bạn đang vào guồng tập trung tốt.';
-    fore='Trí nhớ, phản xạ và phán đoán đều tốt. Chỉ là ước lượng tham khảo.';
-  }else{level=5;pct=Math.min(100,Math.max(89,pct));title='Hôm nay bạn đo rất tốt.';
-    desc='Độ sẵn sàng ở mức cao nhất của thang đo ('+pct+'%). Tốc độ xử lý và định vị đều nổi bật trong lần đo này.';
-    fore='Bạn đang tập trung rất tốt. Nhớ nghỉ giữa các việc dài nhé.';
-  }
-  var basic=sub.filter(function(s){return isRankBasic(s.rank)});
-  var flawTitle='Chỗ cần luyện thêm: '+basic.length+' trong 6 chỉ số đang ở mức Cơ bản';
-  var flawBody=basic.length?'Các chỉ số có thể luyện thêm: <b>'+basic.map(function(s){return s.name.toLowerCase()}).join(', ')+'</b>.':'Trong lần đo này không có chỉ số nào ở mức Cơ bản.';
-  return{totalScore:total,pct:pct,level:level,title:title,desc:desc,flawTitle:flawTitle,flawBody:flawBody,combatForecast:fore,isAlarmTriggered:alarm,isWaterFailed:wF,isFireFailed:fF,isWindFailed:pF};
+/* Công thức phần trăm hiệu suất nằm ở máy chủ (POST /v1/quick/eval). Máy chỉ gửi điểm 3 bài và hạng 6 chỉ số, nhận lại kết quả. */
+var __qeCache={};
+function computeNewEvaluation(w,f,p,raw){
+  var key=[w,f,p,JSON.stringify(raw)].join('#');
+  if(__qeCache[key])return Promise.resolve(__qeCache[key]);
+  if(!(window.KDSync&&KDSync.api))return Promise.reject(new Error('no_sync'));
+  return KDSync.api('POST','/v1/quick/eval',{w:w,f:f,p:p,raw:raw}).then(function(r){
+    if(r&&r.status===200&&r.json&&r.json.ok&&r.json.ev&&Array.isArray(r.json.rk)){__qeCache[key]={ev:r.json.ev,rk:r.json.rk};return __qeCache[key]}
+    throw new Error('eval_'+(r&&r.status))});
 }
 
 /* ---------- cờ "đã chốt" gắn với phiên hiện tại: phiên mới tự mở lại ---------- */
@@ -660,20 +643,18 @@ function isFinalized(){if(partLaneOn())return !!(KD.workClosed&&KD.workClosed())
 
 function renderReport(){
   var w=parseInt(lsGet('mod1_thuy_luan_score','0'),10)||0,f=parseInt(lsGet('mod1_hoa_luan_score','0'),10)||0,p=parseInt(lsGet('mod1_phong_luan_score','0'),10)||0;
-  var wLong=lsGet('mod1_thuy_luan_longterm','Cơ bản'),wShort=lsGet('mod1_thuy_luan_shortterm','Cơ bản');
+  var th={len:parseFloat(lsGet('mod1_thuy_luan_maxlen','0'))||0,ms:parseFloat(lsGet('mod1_thuy_luan_ms','0'))||0};
   var ms=parseInt(lsGet('mod1_hoa_luan_avg_ms','0'),10)||0,cps=parseFloat(lsGet('mod1_hoa_luan_burst_cps','0'))||0;
-  var fProcRank=reactionRank(ms,f),fBurstRank=burstRank(cps,f);
-  var pSpat=lsGet('mod1_phong_luan_spatial','Cơ bản'),pAtt=lsGet('mod1_phong_luan_attention','Cơ bản'),focus=parseFloat(lsGet('mod1_phong_luan_focus','0'))||0;
-  var fProc=ms?ms+' ms · '+fProcRank:'Cơ bản',fBurst=cps.toFixed(1)+' lần/s · '+fBurstRank,pFocus=focus.toFixed(1)+'s · '+pAtt;
+  var ratio=parseFloat(lsGet('mod1_phong_luan_tracking_ratio','0'))||0,focus=parseFloat(lsGet('mod1_phong_luan_focus','0'))||0;
   var $=function(i){return document.getElementById(i)};
   $('score-water-val').innerText=w+' điểm';$('score-fire-val').innerText=f+' điểm';$('score-wind-val').innerText=p+' điểm';
-  $('sub-water-long').innerText=wLong;$('sub-water-short').innerText=wShort;$('sub-fire-proc').innerText=fProc;$('sub-fire-burst').innerText=fBurst;$('sub-wind-spatial').innerText=pSpat;$('sub-wind-focus').innerText=pFocus;
+  var _showRanks=function(rk){$('sub-water-long').innerText=rk[0];$('sub-water-short').innerText=rk[1];$('sub-fire-proc').innerText=ms?ms+' ms · '+rk[2]:rk[2];$('sub-fire-burst').innerText=cps.toFixed(1)+' lần/s · '+rk[3];$('sub-wind-spatial').innerText=rk[4];$('sub-wind-focus').innerText=focus.toFixed(1)+'s · '+rk[5]};_showRanks(['—','—','—','—','—','—']);
   var fin=isFinalized()||(KD.workClosed&&KD.workClosed());
   updateMiniRetestBtn('btn-retest-water',fin?3:parseInt(lsGet('mod1_thuy_luan_retry_count','0'),10));
   updateMiniRetestBtn('btn-retest-fire',fin?3:parseInt(lsGet('mod1_hoa_luan_retry_count','0'),10));
   updateMiniRetestBtn('btn-retest-wind',fin?3:parseInt(lsGet('mod1_phong_luan_retry_count','0'),10));
-  var sub=[{name:'Trí nhớ dài hạn',rank:wLong},{name:'Trí nhớ ngắn hạn',rank:wShort},{name:'Tốc độ xử lý',rank:fProcRank},{name:'Phản xạ bạo phát',rank:fBurstRank},{name:'Định vị không gian',rank:pSpat},{name:'Duy trì sự chú ý',rank:pAtt}];
-  var ev=computeNewEvaluation(w,f,p,sub);
+  var raw={th:th,ho:{ms:ms,cps:cps},ph:{ratio:ratio,focus:focus}};
+  var _paint=function(ev,rk){if(rk)_showRanks(rk);
   globalEvalData={evalResult:ev,waterScore:w,fireScore:f,windScore:p,fBurst:cps.toFixed(1)+' lần/s',pFocus:focus.toFixed(1)+'s'};
   $('state-highlight-title').innerText='Đạt '+(3-(ev.isWaterFailed?1:0)-(ev.isFireFailed?1:0)-(ev.isWindFailed?1:0))+'/3 việc';$('quick-diagnosis-text').innerText=ev.desc;
   var _J=window.KDWorkJob&&KDWorkJob.job;$('status-summary-label').innerText=_J?('Hôm nay: '+_J.lv[ev.level-1]+' · '+ev.level+'/5'):('Cấp bậc lương hôm nay: Cấp '+ev.level+'/5');var _cl=KD.workClosed&&KD.workClosed(),_nom=KD.sessionPay(ev.level,true),_act=KD.sessionPay(ev.level),_pn=$('pay-note'),_msg='';$('pay-pill').innerText=_cl?(window.__paidNow!=null?'Lương thực nhận: +'+window.__paidNow+' Coin':'Đã nhận lương hôm nay'):'Lương nếu chốt bây giờ: +'+_nom+' Coin';if(!_cl){var _lg={};try{_lg=KD.dayLog()}catch(e){}var _pl=false;try{_pl=window.KD_LANE==='part'||sessionStorage.getItem('kd_lane')==='part'}catch(e){}if(_pl?_lg.part:_lg.session)_msg='Hôm nay bạn đã nhận lương rồi nên không cộng thêm.';else if(_act<_nom)_msg=_act>0?'Hôm nay gần chạm trần Coin nên chỉ cộng thêm được +'+_act+' Coin.':'Hôm nay đã chạm trần Coin nên lương này chưa cộng được.'}else if(window.__paidNow!=null&&window.__paidNow<_nom)_msg='Lương bậc này là +'+_nom+' Coin, nhưng hôm nay đã chạm trần Coin nên chỉ cộng '+window.__paidNow+'.';if(_pn){_pn.textContent=_msg;_pn.hidden=!_msg}
@@ -688,6 +669,14 @@ function renderReport(){
   applyModuleAlertHighlight('card-mod-wind','score-wind-val','icon-badge-wind','btn-retest-wind',ev.isWindFailed);
   $('active-session-nav').style.display=fin?'none':'flex';$('finalized-session-nav').style.display=fin?'flex':'none';
   paintRingMarks(ev.pct);animateRing(ev.pct);
+  };
+  var _tk=renderReport._n=(renderReport._n||0)+1;
+  computeNewEvaluation(w,f,p,raw).then(function(o){if(_tk===renderReport._n){renderReport._try=0;_paint(o.ev,o.rk)}}).catch(function(){
+    if(_tk!==renderReport._n)return;
+    $('state-highlight-title').innerText='Đang chờ kết nối';$('quick-diagnosis-text').innerText='Điểm 3 bài đã được giữ. Cần có mạng để tính phần trăm hiệu suất, máy sẽ tự thử lại.';
+    var pt=$('readiness-pct-txt');if(pt)pt.innerText='--';
+    if((renderReport._try=(renderReport._try||0)+1)<=30)setTimeout(function(){if(_tk===renderReport._n&&!document.hidden)renderReport();else if(_tk===renderReport._n)setTimeout(renderReport,4000)},5000);
+  });
 }
 /* mốc mảnh vảy rồng trên vòng tròn hiệu suất: 70 điểm = 1 mảnh, 75 điểm = 2 mảnh; đạt mốc nào thì mốc đó sáng vàng */
 var RING_MARKS=[{p:70,n:1},{p:75,n:2}];

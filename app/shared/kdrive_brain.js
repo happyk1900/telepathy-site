@@ -39,44 +39,63 @@
         },
         isTeen() { return this.ageGroup() === 'teen'; },
 
-        /* Mốc tham khảo chung (không phải chuẩn y khoa, không thay thế tư vấn chuyên môn) */
-        referenceFatWater(sex, age) {
-            let fat;
-            if (sex === 'female') fat = age < 40 ? 32 : (age < 60 ? 33 : 35);
-            else fat = age < 40 ? 20 : (age < 60 ? 22 : 24);
-            const water = sex === 'female' ? 45 : 50;
-            return { fat, water };
+        /* Mục tiêu cân, mỡ, nước, nhịp tim từ năm sinh, chiều cao, cân nặng: công thức nằm ở máy chủ (POST /v1/profile/targets).
+           Máy chỉ gửi hồ sơ, nhận lại số rồi ghi vào bộ nhớ. Chưa có mạng hoặc chưa đăng nhập thì để chờ, tự thử lại khi có mạng. */
+        applyCoreTargets() {
+            const self = this;
+            let ls;
+            try { ls = { y: parseInt(localStorage.getItem('kdrive_core_year') || '0', 10), h: parseFloat(localStorage.getItem('kdrive_core_height') || '0'), w: parseFloat(localStorage.getItem('kdrive_core_weight_init') || '0'), s: localStorage.getItem('kdrive_core_sex') }; } catch (e) { return Promise.resolve(false); }
+            if (!(ls.y > 0 && ls.h > 0 && ls.w > 0) || !window.KDSync || !KDSync.api) return Promise.resolve(false);
+            return KDSync.api('POST', '/v1/profile/targets', { year: ls.y, height: ls.h, weight: ls.w, sex: ls.s }).then(function (r) {
+                if (!(r && r.status === 200 && r.json && r.json.ok && r.json.t)) return false;
+                const t = r.json.t;
+                try {
+                    localStorage.setItem('kdrive_core_hr', String(t.hr));
+                    if (t.group === 'teen') {
+                        ['kdrive_target_weight', 'kdrive_target_fat', 'kdrive_target_water', 'kdrive_core_weight'].forEach(k => localStorage.removeItem(k));
+                        localStorage.setItem('kdrive_core_agegroup', 'teen');
+                    } else {
+                        localStorage.setItem('kdrive_core_weight', t.weight.toFixed(1));
+                        localStorage.setItem('kdrive_target_weight', t.weight.toFixed(1));
+                        localStorage.setItem('kdrive_target_fat', t.fat.toFixed(1));
+                        localStorage.setItem('kdrive_target_water', t.water.toFixed(1));
+                        localStorage.setItem('kdrive_core_agegroup', 'adult');
+                    }
+                    localStorage.removeItem('kdrive_core_pending');
+                } catch (e) { return false; }
+                try { self.refreshLvTab(true); } catch (e) {}
+                try { self.runEmpatheticAIAnalysis(); self.recalculateScore(); window.dispatchEvent(new Event('kd-level')); } catch (e) {}
+                return true;
+            }).catch(function () { return false; });
         },
+        applyBodyEstimate() {
+            const self = this;
+            let p = null, pr = null;
+            try { p = JSON.parse(localStorage.getItem('kdrive_body_pending') || 'null'); pr = this.getProfile(); } catch (e) {}
+            if (!p || !(p.w > 0) || !pr || !(pr.height > 0) || !(pr.birthYear > 0) || !window.KDSync || !KDSync.api) return Promise.resolve(false);
+            return KDSync.api('POST', '/v1/body/estimate', { year: pr.birthYear, height: pr.height, weight: p.w, sex: pr.sex }).then(function (r) {
+                if (!(r && r.status === 200 && r.json && r.json.ok && r.json.t)) return false;
+                try {
+                    if (localStorage.getItem('kdrive_live_fat_src') !== 'measured') {
+                        localStorage.setItem('kdrive_live_fat', r.json.t.fat.toFixed(1));
+                        localStorage.setItem('kdrive_live_fat_src', 'estimated');
+                        localStorage.setItem('kdrive_live_water', r.json.t.water.toFixed(1));
+                    }
+                    localStorage.removeItem('kdrive_body_pending');
+                } catch (e) { return false; }
+                try { self.recalculateScore(); } catch (e) {}
+                return true;
+            }).catch(function () { return false; });
+        },
+        ensureBodyEstimate() { try { if (localStorage.getItem('kdrive_body_pending')) return this.applyBodyEstimate(); } catch (e) {} return Promise.resolve(false); },
 
-        calculateCoreTargets(birthYear, heightCm, weightKg, sex) {
-            const currentYear = new Date().getFullYear();
-            const age = Math.max(13, Math.min(90, currentYear - birthYear));
-            if (age < 18) {
-                /* nhóm 13-17: chỉ nhịp tim, giấc ngủ, bước chân. Không tạo mục tiêu cân/mỡ/nước. */
-                return { hr: Math.round((208 - 0.7 * age) * 0.75), weight: 0, fat: 0, water: 0, sleep: 8.0, steps: 6000 };
-            }
-            const ref = this.referenceFatWater(sex === 'female' ? 'female' : 'male', age);
-            const hr = Math.round((208 - 0.7 * age) * 0.75);   /* nhịp tim tối đa = 208 trừ 0,7 nhân tuổi */
-            const hMeter = heightCm / 100;
-            /* Thấu cảm: người thừa cân (BMI trên 23) lấy mốc gần nhất là cận trên của vùng bình thường (BMI 23), không lấy mốc giữa 21 quá xa khiến nản. Người nhẹ cân hoặc bình thường lấy BMI 21. */
-            const bmiNow = weightKg > 0 ? weightKg / (hMeter * hMeter) : 0;
-            const idealWeight = parseFloat(((bmiNow > 23 ? 23.0 : 21.0) * hMeter * hMeter).toFixed(1));
-            return {
-                hr,
-                weight: idealWeight,
-                fat: ref.fat,
-                water: ref.water,
-                sleep: 6.0,   /* mốc ngủ tối thiểu của người lớn: 6 giờ; nhóm 13-17 giữ 8 giờ */
-                steps: 6000
-            };
-        },
+        ensureCoreTargets() { try { if (localStorage.getItem('kdrive_core_pending') === '1') return this.applyCoreTargets(); } catch (e) {} return Promise.resolve(false); },
 
         /* Từ 13 tuổi. Trả về { error } nếu không hợp lệ (không lưu gì). */
         saveProfile(birthYear, heightCm, weightKg, sex) {
             const age = new Date().getFullYear() - birthYear;
             if (!(age >= 13)) return { error: 'UNDER_13' };
             if (sex !== 'male' && sex !== 'female') return { error: 'NO_SEX' };
-            const core = this.calculateCoreTargets(birthYear, heightCm, weightKg, sex);
             localStorage.setItem('kdrive_core_sex', sex);
 
             localStorage.setItem('kdrive_core_year', String(birthYear));
@@ -86,26 +105,15 @@
             /* cân nặng vừa khai ở hồ sơ tính luôn là cân nhập tay hôm nay (7 ngày), khỏi hỏi lại ở check-in */
             try { if (!this.getManualWeight(3650) && weightKg >= 30 && weightKg <= 250) localStorage.setItem('kdrive_manual_weight', JSON.stringify({ kg: parseFloat(Number(weightKg).toFixed(1)), ts: Date.now() })); } catch (e) {}
 
-            // Mục tiêu gốc (lõi)
-            localStorage.setItem('kdrive_core_hr', String(core.hr));
-            if (age >= 18) localStorage.setItem('kdrive_core_weight', core.weight.toFixed(1));
-
-            // Mốc cơ thể ban đầu (cân, mỡ, nước). Nhịp tim, giấc ngủ, bước chân lấy từ bảng cố định theo Level (getTargets), A.I không ghi đè.
-            if (age < 18) {
-                ['kdrive_target_weight', 'kdrive_target_fat', 'kdrive_target_water', 'kdrive_core_weight'].forEach(k => localStorage.removeItem(k));
-                localStorage.setItem('kdrive_core_agegroup', 'teen');
-            } else {
-                localStorage.setItem('kdrive_target_weight', core.weight.toFixed(1));
-                localStorage.setItem('kdrive_target_fat', core.fat.toFixed(1));
-                localStorage.setItem('kdrive_target_water', core.water.toFixed(1));
-                localStorage.setItem('kdrive_core_agegroup', 'adult');
-            }
-
-            // Chạy lại A.I Thấu Cảm & tính điểm ngay lập tức
+            /* mục tiêu cơ thể do máy chủ tính (applyCoreTargets). Hồ sơ mới: xoá mục tiêu cũ, đặt cờ chờ, rồi gọi máy chủ ngay. */
+            ['kdrive_target_weight', 'kdrive_target_fat', 'kdrive_target_water', 'kdrive_core_weight', 'kdrive_core_hr'].forEach(k => { try { localStorage.removeItem(k); } catch (e) {} });
+            localStorage.setItem('kdrive_core_agegroup', age < 18 ? 'teen' : 'adult');
+            localStorage.setItem('kdrive_core_pending', '1');
+            const ready = this.applyCoreTargets();
             this.runEmpatheticAIAnalysis();
             this.recalculateScore();
 
-            return this.getTargets();
+            return Object.assign({ ready }, this.getTargets());
         },
 
         /* Mục tiêu: bảng cố định theo Level (bước, nhịp tim) và chuẩn gốc (ngủ 6 giờ, nhóm 13-17 là 8 giờ). A.I KHÔNG đổi mục tiêu, chỉ phân tích và cảnh báo.
@@ -269,13 +277,43 @@
            LV_CUM = số ngày cộng dồn để XONG mỗi Level; nhân vật LV_CHAR[i] đến đúng khi xong Level i+1. Sau Level 9 còn chặng vượt cấp tới LV_HL ngày: tặng Hắc Long Thần và mở Radar vũ trụ.
            Qua Level 9 vẫn cộng dồn ở mục tiêu Level 9. Lỡ ngày không bị trừ. Mục tiêu của ngày CHỐT từ số ngày TRƯỚC hôm nay (lưu trong kdrive_daily.lv), nên đạt Vô Ngã giữa ngày không làm mục tiêu hôm đó tăng.
            Số ngày lấy từ MỘT nguồn: vnDays(). Nơi nào cần số ngày Vô Ngã đều gọi hàm này, không tự đếm lại. */
-        LV_CUM: [3, 7, 13, 20, 29, 39, 50, 62, 75],
-        get LV_NEED() { return this.LV_CUM.map((c, i) => c - (i ? this.LV_CUM[i - 1] : 0)); },   /* 3, 4, 6, 7, 9, 10, 11, 12, 13 */
-        LV_CHAR: ['pig', 'kairos', 'lumina', 'aether', 'cat_mecha', 'kuro', 'fox_quantum', 'lion_zen', 'dragon_gold'],
-        LV_HL: 79,   /* chặng vượt cấp: đủ số ngày này thì tặng Hắc Long Thần và mở Radar vũ trụ */
-        LV_WATER: [4, 4, 5, 5, 6, 6, 7, 7, 8], LV_BREATH: [1, 1, 1, 2, 2, 2, 3, 3, 3], LV_MOVE: [5, 7, 9, 11, 13, 15, 17, 19, 20],
-        STEP_TABLE: [2000, 2750, 3500, 4250, 5000, 5750, 6500, 7250, 8000], HR_PCT: [0.5, 0.525, 0.55, 0.575, 0.6, 0.625, 0.65, 0.675, 0.7], HR_NOAGE: [110, 110, 110, 125, 125, 125, 140, 140, 140],
-        HR_CAP: 0.85, HR_FLOOR_PCT: 0.50, HR_FLOOR_NOAGE: 100, STEP_CEIL: 10000, STEP_CEIL_60: 8000,
+        /* BẢNG LEVEL do máy chủ giữ (POST /v1/level/table): ngày lên cấp (LV_CUM), nhân vật theo Level (LV_CHAR), mốc Hắc Long Thần (LV_HL),
+           mục tiêu theo Level (nước, thở, vận động, bước, nhịp tim) và giới hạn an toàn. Máy nhớ bản gần nhất trong kdrive_lvtab (làm mới 12 giờ một lần hoặc khi đổi năm sinh).
+           Chưa có bảng (máy mới chưa có mạng): số trung tính, KHÔNG có nhân vật nào (LV_CHAR rỗng) và mốc Hắc Long Thần không bao giờ tới, để không tặng hay gỡ nhầm. */
+        _lvRaw: null, _lvObj: null,
+        lvTab() {
+            let raw = null; try { raw = localStorage.getItem('kdrive_lvtab'); } catch (e) {}
+            if (raw !== this._lvRaw) { this._lvRaw = raw; let o = null; try { o = raw ? JSON.parse(raw) : null; } catch (e) { o = null; } this._lvObj = (o && o.t && Array.isArray(o.t.cum) && o.t.cum.length === 9) ? o.t : null; }
+            return this._lvObj;
+        },
+        lvReady() { return !!this.lvTab(); },
+        get LV_CUM() { const t = this.lvTab(); return t ? t.cum : [3, 6, 9, 12, 15, 18, 21, 24, 27]; },
+        get LV_NEED() { return this.LV_CUM.map((c, i) => c - (i ? this.LV_CUM[i - 1] : 0)); },
+        get LV_CHAR() { const t = this.lvTab(); return t ? t.chars : []; },
+        get LV_HL() { const t = this.lvTab(); return t ? t.hl : 9999; },
+        get LV_WATER() { const t = this.lvTab(); return t ? t.water : [4, 4, 4, 4, 4, 4, 4, 4, 4]; },
+        get LV_BREATH() { const t = this.lvTab(); return t ? t.breath : [1, 1, 1, 1, 1, 1, 1, 1, 1]; },
+        get LV_MOVE() { const t = this.lvTab(); return t ? t.move : [5, 5, 5, 5, 5, 5, 5, 5, 5]; },
+        get STEP_TABLE() { const t = this.lvTab(); return t ? t.steps : [2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000, 2000]; },
+        get HR_ROWS() { const t = this.lvTab(); return t ? t.hr : [110, 110, 110, 110, 110, 110, 110, 110, 110]; },
+        get HR_CAP() { const t = this.lvTab(); return t ? t.hrCap : 0.85; },
+        get HR_FLOOR_PCT() { const t = this.lvTab(); return t ? t.hrFloorPct : 0.5; },
+        get HR_FLOOR_NOAGE() { const t = this.lvTab(); return t ? t.hrFloorNoAge : 100; },
+        get STEP_CEIL() { const t = this.lvTab(); return t ? t.stepCeil : 10000; },
+        get STEP_CEIL_60() { const t = this.lvTab(); return t ? t.stepCeil60 : 8000; },
+        refreshLvTab(force) {
+            if (!window.KDSync || !KDSync.api) return Promise.resolve(false);
+            let y = 0; try { y = parseInt(localStorage.getItem('kdrive_core_year') || '0', 10) || 0; } catch (e) {}
+            let o = null; try { o = JSON.parse(localStorage.getItem('kdrive_lvtab') || 'null'); } catch (e) { o = null; }
+            if (!force && o && o.t && o.y === y && Date.now() - (o.at || 0) < 12 * 3600 * 1000) return Promise.resolve(true);
+            return KDSync.api('POST', '/v1/level/table', { year: y }).then(r => {
+                if (!(r && r.status === 200 && r.json && r.json.ok && r.json.t && Array.isArray(r.json.t.cum))) return false;
+                const same = !!(o && o.t) && JSON.stringify(o.t) === JSON.stringify(r.json.t);
+                try { localStorage.setItem('kdrive_lvtab', JSON.stringify({ y, at: Date.now(), t: r.json.t })); } catch (e) { return false; }
+                if (!same) { try { window.dispatchEvent(new Event('kd-level')); } catch (e) {} }
+                return true;
+            }).catch(() => false);
+        },
         lvFromDays(n) { n = Math.max(0, n | 0); let i = 0; while (i < 8 && n >= this.LV_CUM[i]) i++; return i + 1; },   /* 1..9 */
         /* nhân vật nhận được khi xong Level n (1..9), và ngược lại: nhân vật đến ở mốc nào (số ngày cộng dồn), 0 nếu không nằm trong bảng */
         lvChar(n) { return this.LV_CHAR[(n | 0) - 1] || ''; },
@@ -298,6 +336,7 @@
            hl = true khi đã xong Level 9 và đang ở chặng vượt cấp (hlLeft = số ngày còn lại để gặp Hắc Long Thần; 0 khi đã đủ) */
         lvInfo(n) {
             n = n >= 1 && n <= 9 ? n | 0 : this.lvToday();
+            if (!this.lvReady()) return { n, days: this.vnDays(), from: 0, need: 1, done: 0, left: 1, fin: false, cap: false, char: '', hl: false, hlLeft: 0 };   /* chưa có bảng Level từ máy chủ */
             const days = this.vnDays(), from = n > 1 ? this.LV_CUM[n - 2] : 0, need = this.LV_NEED[n - 1], done = Math.max(0, Math.min(need, days - from));
             const fin = days >= this.LV_CUM[n - 1], cap = n === 9;
             return { n, days, from, need, done, left: need - done, fin, cap, char: this.lvChar(n), hl: cap && fin, hlLeft: cap && fin ? Math.max(0, this.LV_HL - days) : 0 };
@@ -329,7 +368,7 @@
         fixedGoals(id) {
             const i = this.lvIdx(id), watch = this.getDevices().watch === true;
             const a = this.ageNow(), mx = this.hrMax();
-            return { steps: this.STEP_TABLE[i], hr: a > 0 ? Math.round(mx * this.HR_PCT[i]) : this.HR_NOAGE[i], water: this.LV_WATER[i], breath: this.LV_BREATH[i], move: this.LV_MOVE[i], lv: i + 1 };
+            return { steps: this.STEP_TABLE[i], hr: this.HR_ROWS[i], water: this.LV_WATER[i], breath: this.LV_BREATH[i], move: this.LV_MOVE[i], lv: i + 1 };
         },
         /* mục tiêu hôm nay: { steps, hr }. Bảng cố định theo mức; A.I không đổi mục tiêu, chỉ phân tích và cảnh báo (aiWarn). */
         levelGoals(id) { const f = this.fixedGoals(id); return { steps: f.steps, hr: f.hr, water: f.water, breath: f.breath, move: f.move, lv: f.lv, ai: false }; },
@@ -1184,14 +1223,9 @@
                 logEntry('weight', parseFloat(w.toFixed(1)));
 
                 if (localStorage.getItem('kdrive_live_fat_src') !== 'measured' && profile && profile.height > 0 && !this.isTeen()) {
-                    const hMeter = profile.height / 100;
-                    const bmi = w / (hMeter * hMeter);
-                    const age = Math.max(18, new Date().getFullYear() - profile.birthYear);
-                    const sexTerm = profile.sex === 'female' ? 0 : 10.8;
-                    const estFat = parseFloat(Math.max(5, Math.min(50, (1.20 * bmi) + (0.23 * age) - (sexTerm) - 5.4)).toFixed(1));   // công thức Deurenberg
-                    localStorage.setItem('kdrive_live_fat', estFat.toFixed(1));
-                    localStorage.setItem('kdrive_live_fat_src', 'estimated');
-                    localStorage.setItem('kdrive_live_water', ((1 - estFat / 100) * 73.2).toFixed(1));
+                    /* mỡ và nước ước tính do máy chủ tính; chưa có mạng thì nhớ lại và gửi sau */
+                    try { localStorage.setItem('kdrive_body_pending', JSON.stringify({ w: parseFloat(w.toFixed(1)) })); } catch (e) {}
+                    this.ensureBodyEstimate();
                 }
             }
             if (ci) {
@@ -1329,28 +1363,40 @@
             return directives;
         },
 
+        /* Điểm sức khỏe hằng ngày do máy chủ tính (POST /v1/health/score): máy chỉ gửi số đo và mục tiêu hôm nay.
+           Hàm vẫn trả ngay số đã lưu (kdrive_sci_score) để các nơi gọi không phải đổi; số mới về sau khoảng 1 giây rồi ghi lại và báo sự kiện 'kd-score'. */
         recalculateScore() {
-            const v = this.getLiveMetrics();
-            const tgt = this.getTargets();
-            let score = 0;
-
-            if (v.steps > 0) score += Math.min(20, (v.steps / tgt.steps) * 20);
-            if (v.sleep > 0) score += Math.min(20, (v.sleep / tgt.sleep) * 20);
-            if (v.hr > 0) score += 10;
-            if (v.weight > 0) score += 5;
-            /* check-in không cho điểm sức khỏe: check-in chỉ là điều kiện để lên Vô Ngã. Điểm chỉ lấy từ số đo thật. */
-            const teen = this.isTeen();
-            if (!teen && localStorage.getItem('kdrive_live_fat_src') === 'measured') {   // mỡ/nước ước tính từ công thức không tính điểm
-                if (v.fat > 0) score += 10;
-                if (v.water > 0) score += 5;
-            }
-            if (teen) score = score * (70 / 55);   // nhóm 13-17 không có điểm mỡ/nước (tối đa 55): quy về cùng thang 70 để không bị thiệt
-
-            if (score > 99.9) score = 99.9;
-            localStorage.setItem('kdrive_sci_score', score.toFixed(1));
-            return score;
+            try { this.scheduleScore(); } catch (e) {}
+            return parseFloat(localStorage.getItem('kdrive_sci_score') || '0') || 0;
+        },
+        scheduleScore() {
+            if (this._scT) return;
+            this._scT = setTimeout(() => { this._scT = 0; this.pushScore(); }, 900);
+        },
+        pushScore() {
+            if (!window.KDSync || !KDSync.api) return Promise.resolve(false);
+            const v = this.getLiveMetrics(), tgt = this.getTargets(), teen = this.isTeen(), fm = localStorage.getItem('kdrive_live_fat_src') === 'measured';
+            const body = { steps: v.steps, sleep: v.sleep, hr: v.hr, weight: v.weight, fat: v.fat, water: v.water, tgtSteps: tgt.steps || 0, tgtSleep: tgt.sleep || 0, teen: !!teen, fatMeasured: fm };
+            const key = JSON.stringify(body);
+            if (key === this._scKey) return Promise.resolve(true);
+            return KDSync.api('POST', '/v1/health/score', body).then(r => {
+                if (!(r && r.status === 200 && r.json && r.json.ok && typeof r.json.score === 'number')) return false;
+                this._scKey = key;
+                try { localStorage.setItem('kdrive_sci_score', r.json.score.toFixed(1)); window.dispatchEvent(new Event('kd-score')); } catch (e) {}
+                return true;
+            }).catch(() => false);
         }
     };
 
     global.KDriveCore = KDriveCore;
+    /* mục tiêu đang chờ máy chủ (mất mạng lúc khai hồ sơ): thử lại khi có mạng, khi quay lại màn hình, và vài giây sau khi mở */
+    try {
+        const kick = () => { try { KDriveCore.ensureCoreTargets(); KDriveCore.ensureBodyEstimate(); } catch (e) {} };
+        window.addEventListener('online', kick);
+        document.addEventListener('visibilitychange', () => { if (!document.hidden) kick(); });
+        setTimeout(kick, 4000); setTimeout(kick, 15000);
+        const kickLv = () => { try { KDriveCore.refreshLvTab(); } catch (e) {} };
+        window.addEventListener('online', kickLv); document.addEventListener('visibilitychange', () => { if (!document.hidden) kickLv(); });
+        setTimeout(kickLv, 2500); setTimeout(kickLv, 9000); setInterval(kickLv, 60000);
+    } catch (e) {}
 })(window);

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
 <script src="../shared/kd_lane.js"></script>
 <script src="../shared/kd_lang.js"></script>
+<script src="../shared/kd_rank.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#FFE6D2">
     <title>K-DRIVE // Dự Án Ngoài</title>
@@ -795,21 +796,9 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             loopRaf = requestAnimationFrame(gameLoop);
         }
 
-        function getSpatialRank(trackingRatio, score) {
-            if (score < 500) return "Cơ bản";
-            if (trackingRatio >= 80) return "Tối thượng";
-            if (trackingRatio >= 65) return "Khá";
-            if (trackingRatio >= 45) return "Trung bình";
-            return "Cơ bản";
-        }
+        function getSpatialRank(trackingRatio, score) { return KDRank.name('sp', trackingRatio, score); }
 
-        function getAttentionRank(maxFocusSec, score) {
-            if (score < 500) return "Cơ bản";
-            if (maxFocusSec >= 15.0) return "Tối thượng";
-            if (maxFocusSec >= 10.0) return "Khá";
-            if (maxFocusSec >= 5.0) return "Trung bình";
-            return "Cơ bản";
-        }
+        function getAttentionRank(maxFocusSec, score) { return KDRank.name('at', maxFocusSec, score); }
 
         function finishGame() {
             KDTrainUI.hide(); playSound('win'); isPlaying = false;
@@ -833,8 +822,6 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             if (_pr > 0 && finalScore < _ps) { window.__keptBest = true; }
             if (!window.__keptBest) {
                 localStorage.setItem('mod1_phong_luan_score', finalScore);
-                localStorage.setItem('mod1_phong_luan_spatial', getSpatialRank(trackingRatio, finalScore));
-                localStorage.setItem('mod1_phong_luan_attention', getAttentionRank(maxFocusSec, finalScore));
                 localStorage.setItem('mod1_phong_luan_tracking_ratio', trackingRatio);
                 localStorage.setItem('mod1_phong_luan_focus', maxFocusSec);
                 localStorage.setItem('phong_luan_score', finalScore);
@@ -850,7 +837,7 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             document.getElementById('freeze-overlay').classList.add('active');
         }
 
-        function showSummaryResults() {
+        function __showSummaryResultsNow() {
             initAudio();
             document.getElementById('freeze-overlay').classList.remove('active');
 
@@ -923,7 +910,10 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             triggerStartGame();
         }
 
-        function lockScreenAndForceNext() {
+        function kdPhongQ() { const sc = parseInt(localStorage.getItem('mod1_phong_luan_score') || '0', 10), tr = parseInt(localStorage.getItem('mod1_phong_luan_tracking_ratio') || '0', 10), fo = parseFloat(localStorage.getItem('mod1_phong_luan_focus') || '0.0'); return [['sp', tr, sc], ['at', fo, sc]]; }
+        function lockScreenAndForceNext() { KDRank.gate(kdPhongQ(), __lockScreenAndForceNextNow); }
+        function showSummaryResults() { KDRank.gate(kdPhongQ(), __showSummaryResultsNow); }
+        function __lockScreenAndForceNextNow() {
             let promptOverlay = document.getElementById('start-prompt-overlay');
             if (promptOverlay) { promptOverlay.classList.add('hidden'); promptOverlay.style.display = 'none'; }
 

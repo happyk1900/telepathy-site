@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
 <script src="../shared/kd_lane.js"></script>
 <script src="../shared/kd_lang.js"></script>
+<script src="../shared/kd_rank.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#FFE6D2">
     <title>K-DRIVE // Công Việc Chính</title>
@@ -888,7 +889,10 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             startArena();
         }
 
-        function lockScreenAndForceNext() {
+        function kdThuyQ() { const sc = parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10) || 0, ln = parseFloat(localStorage.getItem('mod1_thuy_luan_maxlen') || '0') || 0, ms = parseFloat(localStorage.getItem('mod1_thuy_luan_ms') || '0') || 0; return [['lt', ln, ms, sc], ['sh', ln, sc]]; }
+        function lockScreenAndForceNext() { KDRank.gate(kdThuyQ(), __lockScreenAndForceNextNow); }
+        function showSummaryResults() { KDRank.gate(kdThuyQ(), __showSummaryResultsNow); }
+        function __lockScreenAndForceNextNow() {
             let promptOverlay = document.getElementById('start-prompt-overlay');
             if (promptOverlay) {
                 promptOverlay.classList.add('hidden');
@@ -897,10 +901,10 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             document.getElementById('game-container').classList.remove('active');
             
             let finalScore = parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10);
-            let longtermRank = localStorage.getItem('mod1_thuy_luan_longterm') || 'Cơ bản';
-            let shorttermRank = localStorage.getItem('mod1_thuy_luan_shortterm') || 'Cơ bản';
             let savedMs = localStorage.getItem('mod1_thuy_luan_ms') || '0';
             let savedMaxLen = localStorage.getItem('mod1_thuy_luan_maxlen') || '0';
+            let longtermRank = getLongTermMemoryRank(parseFloat(savedMaxLen) || 0, parseFloat(savedMs) || 0, finalScore);
+            let shorttermRank = getShortTermMemoryRank(parseFloat(savedMaxLen) || 0, finalScore);
 
             document.getElementById('sum-score-total').innerText = finalScore;
             document.getElementById('sum-rank-longterm').innerText = longtermRank;
@@ -912,23 +916,9 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             document.getElementById('final-summary-overlay').classList.add('active');
         }
 
-        function getLongTermMemoryRank(maxLen, totalMs, totalScore) {
-            if (totalScore < 500 || maxLen < 4) return "Cơ bản";
-            let avgMsPerSymbol = maxLen > 0 ? (totalMs / maxLen) : 9999;
+        function getLongTermMemoryRank(maxLen, totalMs, totalScore) { return KDRank.name('lt', maxLen, totalMs, totalScore); }
 
-            if (maxLen >= 10 && (avgMsPerSymbol <= 350 || totalScore >= 4000)) return "Tối thượng";
-            if (maxLen >= 8 && (avgMsPerSymbol <= 420 || totalScore >= 2500)) return "Khá";
-            if (maxLen >= 6 && (totalScore >= 1000 || avgMsPerSymbol <= 500)) return "Trung bình";
-            return "Cơ bản";
-        }
-
-        function getShortTermMemoryRank(maxSeq, totalScore) {
-            if (totalScore < 500 || maxSeq < 4) return "Cơ bản";
-            if (maxSeq >= 10) return "Tối thượng";
-            if (maxSeq >= 8)  return "Khá";
-            if (maxSeq >= 6)  return "Trung bình";
-            return "Cơ bản";
-        }
+        function getShortTermMemoryRank(maxSeq, totalScore) { return KDRank.name('sh', maxSeq, totalScore); }
 
         let fxCtx = null;
         let isPlaying = false;
@@ -1241,8 +1231,6 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             if (_pr > 0 && finalScore < _ps) { window.__keptBest = true; }
             if (!window.__keptBest) {
                 localStorage.setItem('mod1_thuy_luan_score', finalScore);
-                localStorage.setItem('mod1_thuy_luan_longterm', getLongTermMemoryRank(bestSequenceLen, bestSequenceTime, finalScore));
-                localStorage.setItem('mod1_thuy_luan_shortterm', getShortTermMemoryRank(bestSequenceLen, finalScore));
                 localStorage.setItem('mod1_thuy_luan_ms', bestSequenceTime);
                 localStorage.setItem('mod1_thuy_luan_maxlen', bestSequenceLen);
 
@@ -1265,14 +1253,14 @@ document.documentElement.setAttribute('data-tod',pick());document.addEventListen
             document.getElementById('freeze-overlay').classList.add('active');
         }
 
-        function showSummaryResults() {
+        function __showSummaryResultsNow() {
             initAudio();
             document.getElementById('freeze-overlay').classList.remove('active');
 
             let finalScore = parseInt(localStorage.getItem('mod1_thuy_luan_score') || '0', 10);
             document.getElementById('sum-score-total').innerText = finalScore;
-            document.getElementById('sum-rank-longterm').innerText = localStorage.getItem('mod1_thuy_luan_longterm') || 'Cơ bản';
-            document.getElementById('sum-rank-shortterm').innerText = localStorage.getItem('mod1_thuy_luan_shortterm') || 'Cơ bản';
+            document.getElementById('sum-rank-longterm').innerText = getLongTermMemoryRank(parseFloat(localStorage.getItem('mod1_thuy_luan_maxlen') || '0') || 0, parseFloat(localStorage.getItem('mod1_thuy_luan_ms') || '0') || 0, finalScore);
+            document.getElementById('sum-rank-shortterm').innerText = getShortTermMemoryRank(parseFloat(localStorage.getItem('mod1_thuy_luan_maxlen') || '0') || 0, finalScore);
             document.getElementById('meta-ms-display').innerText = `${localStorage.getItem('mod1_thuy_luan_ms') || '0'} ms`;
             document.getElementById('meta-maxlen-display').innerText = `${localStorage.getItem('mod1_thuy_luan_maxlen') || '0'} ký hiệu`;
             var _bk = document.getElementById('best-kept-note'); if (_bk) _bk.style.display = window.__keptBest ? 'block' : 'none';

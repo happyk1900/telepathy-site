@@ -202,6 +202,7 @@
     <link rel="stylesheet" href="shared/train_skin.css">
     <script src="shared/kd_icons.js"></script>
     <script src="shared/train_common.js"></script>
+    <script src="shared/kd_rank.js"></script>
     <script src="shared/kd_tier_art.js"></script>
 <script src="shared/kdrive_mascots.js"></script>
     <script src="shared/kd_sfx.js"></script>
@@ -347,14 +348,7 @@
 
     <script>
         
-        function getRankByPhongLuanScore(score) {
-            if (score < 250) return { name: "Kém", feedback: "Chưa đạt 250 điểm." };
-            if (score >= 7000) return { name: "Thần Đồng", feedback: "Rất xuất sắc! Mắt và tay của bạn phối hợp cực kỳ nhịp nhàng." };
-            if (score >= 6000) return { name: "Xuất Sắc", feedback: "Bạn bám và đoán vị trí rất nhạy." };
-            if (score >= 4000) return { name: "Giỏi", feedback: "Tốc độ rất tốt, hãy giữ phong độ này nhé." };
-            if (score >= 2000) return { name: "Trung Bình", feedback: "Cảm giác không gian ổn định, thử đẩy nhanh nhịp hơn một chút." };
-            return { name: "Kém", feedback: "Khởi đầu tốt. Luyện thêm vài lượt để quen tay nhé." };
-        }
+        function getRankByPhongLuanScore(score) { return { name: KDRank.name('ps', score), feedback: KDRank.text('ps', score) }; }
 
         function getRankHTML(rankName) { return trainRankHTML(rankName); }
         /* ===== việc nhà (?c=): không tính theo điểm =====
@@ -365,10 +359,7 @@
             if (!window.__chore) return aScore >= 250;
             return g === 1 ? (maxFocusFrames / 60) >= KD_MIN_FOCUS : reactionTimesG2.length >= KD_MIN_HITS2;
         }
-        function kdPhongRank(v, g) {
-            if (String(g) === '1') return v >= 15 ? 'Thần Đồng' : v >= 10 ? 'Xuất Sắc' : v >= 6 ? 'Giỏi' : v >= 3 ? 'Trung Bình' : 'Kém';
-            return (v <= 0 || v > 1500) ? 'Kém' : v <= 450 ? 'Thần Đồng' : v <= 550 ? 'Xuất Sắc' : v <= 650 ? 'Giỏi' : v <= 800 ? 'Trung Bình' : 'Kém';
-        }
+        function kdPhongRank(v, g) { return KDRank.name('pc', v, String(g) === '1' ? 1 : 2); }
         window.__choreInfo = function () {
             var g1 = (cGame === '1'), v = g1 ? Math.round((maxFocusFrames / 60) * 10) / 10 : (reactionTimesG2.length ? Math.round(reactionTimesG2.reduce(function (a, b) { return a + b; }, 0) / reactionTimesG2.length) : 0);
             var ok = kdPhongOk(g1 ? 1 : 2), rk = kdPhongRank(v, cGame);
@@ -854,7 +845,7 @@
 
             playSound('end'); document.getElementById('freeze-overlay').classList.add('active');
 
-            setTimeout(() => {
+            setTimeout(() => { KDRank.gate((window.__chore ? [['pc', cGame === '1' ? finalMaxFocusSec : finalAvgSlashMs, cGame === '1' ? 1 : 2], ['pc', (cGame === '1' ? Math.round((maxFocusFrames / 60) * 10) / 10 : (reactionTimesG2.length ? Math.round(reactionTimesG2.reduce((a, b) => a + b, 0) / reactionTimesG2.length) : 0)), cGame === '1' ? 1 : 2]] : [['ps', (cGame === '1') ? sessionScoreG1 : sessionScoreG2]]), () => {
                 document.getElementById('freeze-overlay').classList.remove('active');
                 
                 let romanName = (cGame === '1') ? 'Kết quả bài 1' : 'Kết quả bài 2';
@@ -884,13 +875,16 @@
 
                 document.getElementById('result-overlay').classList.add('active');
                 playSound('win');
-            }, 1800);
+            }); }, 1800);
         }
 
         function retryCurrentStage() { playSound('katana'); document.getElementById('result-overlay').classList.remove('active'); openArena(cGame); }
         function proceedNextStage() { playSound('coin'); document.getElementById('result-overlay').classList.remove('active'); openArena('2'); }
 
         function showFinalSummary() {
+            KDRank.gate([['ps', sessionScoreG1 + sessionScoreG2]], __showFinalSummaryNow);
+        }
+        function __showFinalSummaryNow() {
             let vid = document.getElementById('sanctum-video');
             vid.classList.remove('playing-mode');
             setTimeout(() => vid.classList.add('loaded'), 400);
