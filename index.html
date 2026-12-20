@@ -13,13 +13,32 @@
 <link rel="icon" href="assets/img/icon-48.png" sizes="48x48" type="image/png">
 <link rel="icon" href="assets/img/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="assets/img/icon-180.png">
-<link rel="preload" as="image" href="assets/img/kd-banner-s.webp" imagesrcset="assets/img/kd-banner-s.webp 1200w, assets/img/kd-banner.webp 2400w" imagesizes="100vw">
+<link rel="preload" as="image" href="assets/img/kd-banner-s.webp" imagesrcset="assets/img/kd-banner-s.webp 720w, assets/img/kd-banner.webp 1080w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/home.css?v=29">
 <style>
 .needs{display:grid;grid-template-columns:1fr;gap:14px;width:min(100%,860px);margin:0 auto;text-align:left}
 .needs .nb{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:20px 22px}
 .needs .nb h3{margin:0 0 8px;font-size:18px;line-height:1.3;color:var(--gold);text-wrap:balance}
 .needs .nb p{margin:0;line-height:1.55;text-wrap:pretty}
+
+.intro .hl.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.needs{align-items:start}
+.needs summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:start}
+.needs summary::-webkit-details-marker{display:none}
+.needs summary h3,.needs summary p{grid-column:1}
+.needs summary .nbm{grid-column:2;grid-row:1/3;width:30px;height:30px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:var(--gold)}
+.needs details[open]>summary .nbm svg{transform:rotate(180deg)}
+.needs summary:focus-visible{outline:2px solid var(--gold);outline-offset:6px;border-radius:12px}
+.needs .nbd{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.needs .nbd p{margin:0 0 10px}
+.needs .nbd ul,.needs .nbd ol{margin:0 0 6px;padding-left:20px;line-height:1.55}
+.needs .nbd li{margin:0 0 8px;text-wrap:pretty}
+.needs .nbd b{color:#fff}
+.needs .nbd .nbh{margin:16px 0 4px;font-weight:700;color:var(--gold)}
+.needs .q{border-top:1px solid rgba(255,255,255,.1)}
+.needs .q summary{display:block;padding:11px 0;font-weight:600;line-height:1.4;text-wrap:balance}
+.needs .q p{margin:0 0 12px;opacity:.92}
+@media(prefers-reduced-motion:no-preference){.needs .nbm svg{transition:transform .2s}}
 .needs-n{margin:18px auto 0;font-size:13px;opacity:.7;text-align:center;text-wrap:balance}
 @media(min-width:900px){.needs{grid-template-columns:1fr 1fr}}
 #can-gi .tr{grid-template-columns:1fr;gap:34px}
@@ -64,12 +83,11 @@
 <main id="main">
 
 <section class="hero">
-<img src="assets/img/kd-banner.webp" srcset="assets/img/kd-banner-s.webp 1200w, assets/img/kd-banner.webp 2400w" sizes="100vw" width="2400" height="1350" alt="K-DRIVE Telepathy: bé Boo, người bạn ngoài hành tinh, chú gấu phi công và Thần Long bay giữa bầu trời sao" fetchpriority="high">
+<img src="assets/img/kd-banner.webp" srcset="assets/img/kd-banner-s.webp 720w, assets/img/kd-banner.webp 1080w" sizes="100vw" width="1080" height="607" alt="K-DRIVE Telepathy, ứng dụng chăm sóc sức khỏe: cô bé tóc tím, người bạn ngoài hành tinh, chú gấu phi công và cậu bé võ sĩ giữa bầu trời sao" fetchpriority="high">
 </section>
 
 <section class="intro">
-<h1 class="hl">K-DRIVE, ứng dụng chăm sóc sức khỏe</h1>
-<p class="hs">Thân khỏe, trí sáng. Có bạn bè động viên, có AI đồng hành.</p>
+<h1 class="hl sr">K-DRIVE, ứng dụng chăm sóc sức khỏe</h1>
 <div class="row"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dk" href="#can-gi">Bạn cần gì?</a><a class="pbtn dtry" href="app/">Dùng trên web</a></div>
 </section>
 
@@ -80,10 +98,10 @@
 <h2 class="big">Bạn đang cần điều gì?</h2>
 </div>
 <div class="needs">
-<div class="nb"><h3>Bạn muốn vừa khỏe người, vừa sáng đầu óc</h3><p>Mỗi ngày vài việc nhỏ cho cơ thể và vài bài rèn trí não, gom gọn trong một ứng dụng.</p></div>
-<div class="nb"><h3>Bạn muốn có đích đến rõ ràng</h3><p>Nhập chỉ số cơ thể của bạn, AI tính ra mốc mục tiêu phù hợp với bạn. Rồi <span style="white-space:nowrap">K-DRIVE</span> cùng bạn đi từng chút một mỗi ngày để tiến gần mốc đó.</p></div>
-<div class="nb"><h3>Bạn ngại tập một mình</h3><p>Tìm một người bạn cùng nhịp trên Radar. Nhắc nhau uống nước, đi đủ bước, ngủ sớm. Bạn bè chỉ thấy biệt danh của bạn.</p></div>
-<div class="nb"><h3>Bạn lo cho sức khỏe của con</h3><p>Cho con đeo đồng hồ, thỉnh thoảng đứng lên cân. Bạn xem thể chất của con ngay trong <span style="white-space:nowrap">K-DRIVE</span>. Thấy con cầm điện thoại quá lâu? Cho con vào ngay mini game thử trí nhớ, phản xạ và phán đoán không gian.</p></div>
+<details class="nb"><summary><h3>Bạn muốn vừa khỏe người, vừa sáng đầu óc</h3><p>Mỗi ngày một chút, đều đặn, theo tinh thần võ đạo.</p><span class="nbm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></span></summary><div class="nbd"><p>Tinh thần của <span style="white-space:nowrap">K-DRIVE</span> được đúc kết từ võ đạo của Kiếm Thánh Miyamoto Musashi: ngàn ngày là tập, vạn ngày là luyện. Không có đường tắt, chỉ có bước đầu tiên, và một bước nhỏ mỗi ngày.</p><ul><li><b>Thể chất (Địa).</b> Địa là quyển nền tảng. Theo tinh thần rèn luyện của Musashi: mỗi ngày một chút nhưng đều đặn, hơn là một ngày tập quá sức rồi bỏ. Nhẹ trước, tăng dần theo từng cấp.</li><li><b>Trí não (Thủy, Hỏa, Phong).</b> Lấy cảm hứng từ Ngũ Luân Thư của chính ông. Thủy rèn trí nhớ, Hỏa rèn phản xạ, Phong rèn phán đoán và kiểm soát không gian.</li><li><b>Không.</b> Khi nền và ba phần trên được luyện đều, bạn đến gần quyển cuối: tâm vô ngã, tĩnh và không vướng bận.</li></ul><p class="nbh">Hay hỏi</p><details class="q"><summary>Tôi lâu rồi không tập, có theo nổi không?</summary><p>Có. Cấp 1 rất nhẹ, chỉ để bạn bắt đầu.</p></details><details class="q"><summary>Lỡ một ngày thì sao?</summary><p>Không sao, ứng dụng không bắt làm bù. Mai bạn đi tiếp.</p></details><details class="q"><summary>Không có đồng hồ thì sao?</summary><p>Bạn tự khai số phút đi bộ và tập, ứng dụng vẫn tính cho bạn.</p></details><details class="q"><summary>Kết quả có thay thế tư vấn y tế không?</summary><p>Không. Chỉ số mang tính tham khảo và tạo động lực rèn luyện.</p></details></div></details>
+<details class="nb"><summary><h3>Bạn muốn có đích đến rõ ràng</h3><p>Nhập chỉ số, nhận mốc mục tiêu, đi từng chút mỗi ngày.</p><span class="nbm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></span></summary><div class="nbd"><ol><li><b>Nhập chỉ số hiện tại.</b> Của bạn, hoặc của người thân từ 13 tuổi trở lên. Làm một lần, mất vài phút.</li><li><b>Nhận mốc mục tiêu.</b> <span style="white-space:nowrap">K-DRIVE</span> tính mốc phù hợp với riêng bạn, để bạn biết mình đang đi tới đâu.</li><li><b>Mỗi ngày một chút.</b> Bạn nhập tay, hoặc để đồng hồ thông minh và cân thông minh gửi số cho bạn.</li><li><b>Đi dần tới mốc.</b> AI nhìn thói quen của bạn và nhắc nhẹ khi cần. Tiến từng bước nhỏ, không vội.</li></ol><p class="nbh">Hay hỏi</p><details class="q"><summary>Không có đồng hồ hay cân thông minh thì sao?</summary><p>Bạn nhập tay mỗi ngày, ứng dụng vẫn dùng được đầy đủ.</p></details><details class="q"><summary>Đồng hồ và cân nào dùng được?</summary><p><span style="white-space:nowrap">K-DRIVE</span> đọc số liệu qua Health Connect trên Android. Đồng hồ Samsung Galaxy, Garmin, Oura, Whoop, cân CANBODY (ứng dụng Unique Health) và thiết bị nào gửi được dữ liệu vào Health Connect đều dùng được. Bạn nên kiểm tra ứng dụng của thiết bị có chia sẻ sang Health Connect trước khi mua.</p></details><details class="q"><summary>Mốc mục tiêu có chắc chắn đúng với tôi không?</summary><p>Chỉ để tham khảo và tạo động lực, không thay thế tư vấn y tế.</p></details><details class="q"><summary>Dữ liệu của tôi đi đâu?</summary><p>Việc phân tích sức khỏe diễn ra ngay trên điện thoại của bạn.</p></details></div></details>
+<details class="nb"><summary><h3>Bạn ngại tập một mình</h3><p>Tìm một người bạn cùng nhịp trên Radar.</p><span class="nbm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></span></summary><div class="nbd"><p><span style="white-space:nowrap">K-DRIVE</span> không bắt bạn đi một mình. Trên Radar bạn tìm một người bạn cùng nhịp, cùng làm nhiệm vụ mỗi ngày. Bạn bè chỉ thấy biệt danh của bạn.</p><ol><li><b>Kết bạn bằng lời mời.</b> Người kia đồng ý mới thành bạn.</li><li><b>Cùng giữ nhịp.</b> Cùng đạt Vô Ngã mỗi ngày, đủ 7 ngày chung thì mở Gói Tri kỷ và nhận quà.</li><li><b>Chia sẻ thêm khi bạn muốn.</b> Sau khi tích lũy đủ ngày Vô Ngã, bạn mới có quyền chia sẻ thêm (năm sinh, chiều cao, cân nặng, thành phố, Facebook). Mọi thứ mặc định tắt, bạn tự chọn bật gì và với ai.</li></ol><p class="nbh">Hay hỏi</p><details class="q"><summary>Người lạ có thấy tôi ở đâu không?</summary><p>Chấm của bạn chỉ hiện khi bạn mở Radar và đồng ý chia sẻ vị trí, rồi tự xóa sau tối đa 15 phút. Bạn ẩn được bất cứ lúc nào.</p></details><details class="q"><summary>Làm sao ẩn mình?</summary><p>Bấm "Ẩn" trên Radar.</p></details><details class="q"><summary>Bạn bè xem được Facebook của tôi không?</summary><p>Chỉ khi bạn đủ ngày và tự đồng ý với từng người.</p></details><details class="q"><summary>Tôi không muốn dùng Radar thì sao?</summary><p>Bạn vẫn dùng đầy đủ phần tập luyện một mình.</p></details></div></details>
+<details class="nb"><summary><h3>Bạn muốn chăm sóc người thân</h3><p>Mỗi người một tài khoản, bạn xem giúp họ.</p><span class="nbm" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5l4 4 4-4"/></svg></span></summary><div class="nbd"><p>Cha mẹ lớn tuổi, con từ 13 tuổi, hay người thân bạn thương. Mỗi người một tài khoản email riêng trên cùng <span style="white-space:nowrap">K-DRIVE</span>. Cho họ đeo đồng hồ thông minh, mời họ đứng lên cân. Bạn đăng nhập tài khoản đó để xem giấc ngủ, bước chân, cân nặng và tiến bộ qua các bài rèn.</p><p class="nbh">Hay hỏi</p><details class="q"><summary>Tôi quản lý nhiều người được không?</summary><p>Được, mỗi người một tài khoản email riêng.</p></details><details class="q"><summary>Họ có biết mình được theo dõi không?</summary><p>Có. Bạn nên nói chuyện và xin sự đồng ý của họ, vì dữ liệu sức khỏe là của họ.</p></details><details class="q"><summary>K-DRIVE có thay bác sĩ không?</summary><p>Không. Chỉ số mang tính tham khảo, không chẩn đoán bệnh. Có dấu hiệu bất thường, hãy đưa người thân đi khám.</p></details></div></details>
 </div>
 <p class="needs-n">Các mốc trong ứng dụng chỉ để tham khảo, không phải tư vấn y khoa.</p>
 </div>
