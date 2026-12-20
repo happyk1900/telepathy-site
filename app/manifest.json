@@ -3,6 +3,7 @@
   "short_name": "K-DRIVE",
   "start_url": "./index.html",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#e7d6f5",
   "theme_color": "#f1d9ee",
   "icons": [
