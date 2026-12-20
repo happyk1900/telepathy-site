@@ -194,6 +194,7 @@
       '.tk-num{flex:none;width:46px;height:46px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:18px;color:#fff;background:linear-gradient(145deg,#8a6cf0,#5b3fc0);box-shadow:inset 0 -3px 0 rgba(0,0,0,.18),0 2px 6px rgba(91,63,192,.35);position:relative}' +
       '.tk-num.g{background:linear-gradient(145deg,#ffd75e,#f0a800);color:#5a3b00}.tk-num.d{background:#fff;color:#c28d0c;border:2px dashed #e0a92b;box-shadow:none}' +
       '.tk-num .dot{position:absolute;right:-5px;top:-5px;min-width:18px;height:18px;border-radius:9px;background:#ef5b86;color:#fff;font:800 10.5px/18px "Be Vietnam Pro",system-ui,sans-serif;text-align:center;padding:0 4px;border:2px solid #fff}' +
+      '.tk-card.new{border-color:#ef5b86;box-shadow:0 0 0 3px rgba(239,91,134,.18)}.tk-msg{margin:6px 2px 2px;font:800 12.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:#c42b5a;text-wrap:balance}.tk-btn.pink{background:#ef5b86;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15)}' +
       '.tk-card{padding:10px 11px 11px;border-radius:20px;background:#fff;border:1px solid rgba(91,63,192,.14);box-shadow:0 2px 0 rgba(91,63,192,.07);margin-bottom:8px;text-align:left}' +
       '.tk-card.done{background:linear-gradient(160deg,#fffaf0,#fff2cc);border-color:#f0c24b;box-shadow:0 0 0 3px rgba(245,197,66,.18)}' +
       '.tk-r1{display:flex;align-items:center;gap:10px}.tk-r1 .t{flex:1;min-width:0}.tk-r1 b{font-weight:800;font-size:15px;display:block;color:#2a2150}' +
@@ -322,7 +323,7 @@
       var no = f.n || idx + 1, chain = f.chain || 0, full = !!f.soul && chain >= CYCLE ? true : false, k = chain % CYCLE, left = S.left[f.code] != null ? S.left[f.code] : S.limit, un = unreadOf(f.code);
       if (chain >= CYCLE && k === 0) { k = CYCLE; }
       var done = !!f.soul;
-      var card = el('div', 'tk-card' + (done ? ' done' : ''));
+      var card = el('div', 'tk-card' + (done ? ' done' : '') + (un ? ' new' : ''));
       var hearts = ''; for (var h = 0; h < 3; h++) hearts += HEART(left > h);
       var mk = MODEN[f.md] ? f.md : '', bk = BOX[f.box] ? f.box : '';
       card.innerHTML = '<div class="tk-r1"><span class="tk-num' + (done ? ' g' : '') + '">' + pad(no) + mbadge(mk, '') + (un ? '<i class="dot">' + un + '</i>' : '') + '</span><div class="t"><b>Bạn ' + pad(no) + (mk ? '-' + mk : '') + '</b>' + (mk ? '<span class="tk-sb">' + MODEN[mk][1] + '</span>' : '') + '<div class="tk-pips" aria-label="Còn ' + left + ' lượt hôm nay">' + hearts + '</div></div></div>' +
@@ -333,6 +334,7 @@
       if (c.canGreet && !c.canGreet(f.code)) go.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' + go.textContent;
       go.onclick = function () { sfx('tap'); if (c.canGreet && !c.canGreet(f.code)) { c.memberGate(); return; } openChat(f); };
       card.querySelector('.tk-r1').appendChild(go);
+      if (un) { var nw = el('div', 'tk-msg', 'Bạn ' + pad(no) + ' vừa nhắn cho bạn' + (un > 1 ? ' (' + un + ' tin)' : '')); card.insertBefore(nw, card.children[1]); go.textContent = 'Xem tin'; go.classList.add('pink'); }
       if (f.ready > 0) {
         var cl = el('button', 'tk-btn gold tk-claim', outOf ? 'Hết lượt nhận quà' + (nx ? ', mở lại ' + nx : '') : 'Nhận quà Tri kỷ'); cl.type = 'button';
         if (outOf) cl.disabled = true; else cl.onclick = function () { sfx('tap'); cl.disabled = true; claim(f, refresh); };
