@@ -3151,6 +3151,9 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             const mealOpts = x => { let o = ''; const lo = x[0] === 'sang' ? 5 * 60 : x[0] === 'trua' ? 10 * 60 : 17 * 60, hi = x[0] === 'sang' ? 10 * 60 : x[0] === 'trua' ? 15 * 60 : 22 * 60; for (let t = lo; t <= hi; t += 30) { const v = Math.floor(t / 60) + ':' + (t % 60 ? '30' : '00'); o += `<option value="${v}"${v === mt[x[0]] ? ' selected' : ''}>${hm(v)}</option>`; } return o; };
             const sleepRow = (lab, kind, key, we) => `<label class="set-row"><span>${lab}</span>${sel('set-' + key, sleepOpts(kind, KDClock.getSleep(key), we), `setSleepVal('${key}', this.value)`)}</label>`;
             document.getElementById('set-body').innerHTML =
+                '<div class="sum-goals-h">Mã quà tặng</div>' +
+                '<div style="display:flex;gap:8px"><input id="rd-code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="14" placeholder="KD-XXXX-XXXX" aria-label="Mã quà tặng" style="flex:1;min-width:0;box-sizing:border-box;padding:10px 12px;border-radius:12px;border:1.5px solid rgba(124,92,224,.4);background:rgba(255,255,255,.85);color:#2a2150;font:700 16px inherit;letter-spacing:.06em;text-transform:uppercase" onkeydown="if(event.key===\'Enter\')redeemFbCode()"><button type="button" class="care-bf" id="rd-go" style="flex:none" onclick="redeemFbCode()">Nhận</button></div>' +
+                '<p class="modal-note" id="rd-msg" aria-live="polite">Có mã từ phần góp ý trên trang telepathy.id.vn? Gõ vào đây để nhận coin vàng.</p>' +
                 '<div class="sum-goals-h">Thời tiết</div>' +
                 `<button type="button" class="care-bf" onclick="closeModal('modal-settings');openWeather()"><span class="wx-sic" id="set-wx-ic" style="display:inline-grid;vertical-align:-5px;margin-right:6px;width:24px;height:24px">${wxIcon(WeatherState.read().kind)}</span>Chọn tỉnh và hiệu ứng thời tiết: <b id="set-wx-val">${WeatherState.text()}</b></button>` +
                 '<div class="sum-goals-h">Widget màn hình chính</div>' +
@@ -3173,6 +3176,31 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 `<button type="button" class="care-bf${rmOn('meal') ? ' on' : ''}" onclick="setRm('meal')">${rmOn('meal') ? '✓ ' : ''}Nhắc ăn và nhắc ngủ</button> ` +
                 `<button type="button" class="care-bf${rmOn('water') ? ' on' : ''}" onclick="setRm('water')">${rmOn('water') ? '✓ ' : ''}Nhắc uống nước</button>` +
                 '<p class="modal-note">Chạm ô tích hoặc "Để sau".</p>';
+        }
+        function redeemFbCode() {
+            const inp = document.getElementById('rd-code'), msg = document.getElementById('rd-msg'), btn = document.getElementById('rd-go');
+            if (!inp || !msg) return;
+            const say = t => { msg.textContent = t; };
+            const code = String(inp.value || '').trim();
+            if (!code) { say('Bạn gõ mã vào ô trên nhé.'); return; }
+            if (!window.KDSync || !KDSync.enabled || !KDSync.enabled()) { say('Cần kết nối máy chủ để nhận mã.'); return; }
+            if (btn) btn.disabled = true; say('Đang kiểm tra mã...');
+            KDSync.api('POST', '/v1/feedback/redeem', { code: code }).then(r => {
+                if (btn) btn.disabled = false;
+                const e = r && r.json && r.json.error;
+                if (r && r.status === 200 && r.json && r.json.ok) {
+                    inp.value = ''; say('Đã nhận ' + (r.json.added_gold || 50) + ' coin vàng. Cảm ơn bạn đã góp ý!'); playTapSound(900);
+                    try { if (KDSync.bootstrap) KDSync.bootstrap(); } catch (x) { kdErr(x); }
+                    return;
+                }
+                if (!r || r.status === 0) say('Chưa kết nối được máy chủ, bạn thử lại sau nhé.');
+                else if (e === 'bad_code') say('Mã chưa đúng dạng. Mã có dạng KD-XXXX-XXXX.');
+                else if (e === 'code_not_found') say('Không tìm thấy mã này, bạn kiểm tra lại giúp mình nhé.');
+                else if (e === 'code_used') say('Mã này đã được dùng rồi.');
+                else if (e === 'code_expired') say('Mã này đã hết hạn (mã chỉ dùng được trong 7 ngày).');
+                else if (e === 'redeem_limit') say('Hôm nay bạn đã nhận một mã rồi, mai nhập tiếp nhé.');
+                else say('Chưa nhận được mã, bạn thử lại sau nhé.');
+            }).catch(() => { if (btn) btn.disabled = false; say('Chưa kết nối được máy chủ, bạn thử lại sau nhé.'); });
         }
         function setGuide() { if (window.KDGuide) KDGuide.setOn(!KDGuide.isOn()); playTapSound(700); renderSettings(); }
         function setGfx(m) { KDFx.set(m); playTapSound(700); renderSettings(); }
