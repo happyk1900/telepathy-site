@@ -187,6 +187,7 @@
     '@keyframes kdrGone{to{opacity:0;transform:translate(-50%,-50%) scale(.3)}}' +
     '.kdr.hid .kdr-sweep{animation-play-state:paused;opacity:.15}.kdr.hid .kdr-dot{opacity:0;pointer-events:none}.kdr.hid .kdr-core{opacity:.35;animation:none}' +
     '.kdr-status{margin:14px 0 4px;font-size:14px;font-weight:600;text-align:center;color:#fff}' +
+    '.kdr-bgt{display:none;margin:auto 0 8px;min-height:34px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(20,12,52,.55);color:#fff;font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;text-wrap:balance}.kdr-bgt.show{display:inline-flex;align-items:center;gap:8px}.kdr-bgt i{width:8px;height:8px;border-radius:50%;background:#8a84b3}.kdr-bgt.on i{background:#4be3a0;box-shadow:0 0 8px #4be3a0}.kdr-bgt+.kdr-dock{margin-top:0}' +
     '.kdr-note{margin:0;max-width:340px;font-size:11.5px;line-height:1.6;text-align:center;color:rgba(224,214,255,.72)}' +
     '.kdr-hide{display:none;margin-top:auto;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;font:600 13.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
 
@@ -306,6 +307,7 @@
       RINGS.map(function (r) { return '<div class="kdr-ring" style="width:' + (r.f * 100) + '%;height:' + (r.f * 100) + '%"></div>'; }).join('') +
       '<div class="kdr-sweep" id="kdr-sweep"></div><div class="kdr-core"></div><div id="kdr-dots"></div><i class="kdr-ping" id="kdr-ping"></i></div>' +
       '<p class="kdr-sr" id="kdr-status" role="status"></p><p class="kdr-sr" id="kdr-mytrust"></p>' +
+      '<button type="button" class="kdr-bgt" id="kdr-bgt" aria-pressed="false"><i></i><span id="kdr-bgt-t"></span></button>' +
       '<div class="kdr-dock" id="kdr-dock">' +
       '<button type="button" class="kdr-db" id="kdr-team" aria-label="Bạn bè">' + '<img class="kdr-ic" src="assets/ui/radar_dock_team.webp" alt="" draggable="false">' + '<b id="kdr-team-n"></b><span>Bạn bè</span></button>' +
       '<button type="button" class="kdr-db" id="kdr-grp" aria-label="Trạm của bạn"><img class="kdr-ic" src="assets/ui/radar_dock_grp.webp" alt="" draggable="false"><span>Trạm</span></button>' +
@@ -338,6 +340,7 @@
     $('kdr-rk').onclick = function () { sfx('tap'); if (rankOpen) closeRank(); else openRank(); };
     $('kdr-team').onclick = function () { sfx('tap'); if (listOpen) closeList(); else openList(); };
     $('kdr-hide').onclick = toggleHide;
+    $('kdr-bgt').onclick = toggleBg;
     $('kdr-sxp').onclick = sxpClick;
     $('kdr-tkc').onclick = function () { sfx('tap'); try { if (window.KDTriKy) KDTriKy.openCloset(); } catch (e) {} };
     $('kdr-grp').onclick = function () { sfx('tap'); try { if (window.KDTramShop) KDTramShop.open(); else toast('Trạm chưa sẵn sàng'); } catch (e) {} };
@@ -831,7 +834,22 @@
     if (!d) { d = document.createElement('div'); d.id = 'kdr-dbg'; d.style.cssText = 'position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 70px);z-index:25;font:600 10px/1.35 monospace;color:#bfffe6;text-align:center;pointer-events:none;text-shadow:0 1px 2px #000'; root.appendChild(d); }
     d.textContent = (DEMO && real()) ? dbg : '';
   }
+  /* Công tắc "Hiện ở Trạm": chấm của mình có sáng trên Radar cả khi chỉ đứng ở Trạm hay không (kd_presence.js đọc cùng cờ K_BG) */
+  function bgOn() { try { return localStorage.getItem(K_BG) === '1'; } catch (e) { return false; } }
+  function bgPaint() {
+    var b = $('kdr-bgt'); if (!b) return;
+    var show = real() && locOk() && !hidden;
+    b.classList.toggle('show', show);
+    var on = bgOn(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    $('kdr-bgt-t').textContent = on ? 'Hiện ở Trạm: Bật' : 'Hiện ở Trạm: Tắt';
+  }
+  function toggleBg() {
+    sfx('tap'); var on = !bgOn();
+    try { localStorage.setItem(K_BG, on ? '1' : '0'); } catch (e) {}
+    bgPaint(); toast(on ? 'Chấm của bạn sẽ hiện cả khi bạn ở Trạm' : 'Chấm của bạn chỉ hiện khi bạn mở Radar');
+  }
   function status() {
+    bgPaint();
     dbgShow();
     var n = people.filter(function (p) { return !p.gone && !p.off; }).length;
     if (real() && !hidden) { $('kdr-status').textContent = (n ? 'Có ' + n + ' người quanh bạn (trong 10 km)' : (locOk() ? 'Chưa có ai quanh bạn lúc này.' : 'Đồng đội đang chờ bạn đồng ý chia sẻ vị trí.')) + (DEMO && dbg ? '  [' + dbg + ']' : ''); return; }
