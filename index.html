@@ -63,13 +63,14 @@
 
 .intro .hl.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 .needs{align-items:start}
+.intro .cta-note{display:grid;gap:4px;max-width:420px;margin:18px auto 0;padding:0 18px;font:500 14px/1.5 "Be Vietnam Pro",sans-serif;color:#d8d2ff;text-wrap:balance}.intro .cta-note b{color:var(--gold);font-weight:700}
 #vdlg{border:0;padding:40px 10px 16px;background:linear-gradient(160deg,#3a2f6e,#15102f 45%,#2a2150);border-radius:40px;max-width:96vw;overflow:visible;color:#fff;box-shadow:0 0 0 2px rgba(255,201,51,.55),0 0 0 6px #0b0818,0 0 40px 8px rgba(107,77,224,.55),0 30px 60px rgba(0,0,0,.6)}
 #vdlg::backdrop{background:rgba(5,3,20,.86)}
 #vdlg::before{content:"";position:absolute;top:15px;left:50%;width:64px;height:8px;margin-left:-32px;border-radius:8px;background:#05030f;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 #vdlg video{display:block;height:min(74vh,calc((96vw - 20px)*1.9528));aspect-ratio:720/1406;background:#000;border-radius:28px}
 #vdlg .vx{position:absolute;top:2px;right:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:transparent;color:#fff;display:grid;place-items:center;cursor:pointer}
 #vdlg .vx svg{width:16px;height:16px}
-.needs summary .vrow{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.needs summary .vrow{grid-column:1/-1;display:flex;justify-content:flex-start;flex-wrap:wrap;gap:10px;margin-top:14px}
 .vbtn{display:inline-flex;align-items:center;gap:7px;padding:5px 10px 5px 5px;border-radius:14px;border:1px solid rgba(255,201,51,.55);background:rgba(255,201,51,.1);color:#fff;font:700 13px/1.25 "Be Vietnam Pro",sans-serif;cursor:pointer;text-align:left;text-wrap:balance}
 .vbtn img{width:30px;height:58px;object-fit:cover;border-radius:8px;display:block}
 .vbtn svg{width:22px;height:22px;color:var(--gold);flex:none}
@@ -101,20 +102,20 @@
 
 @media(prefers-reduced-motion:no-preference){.needs .nbm svg{transition:transform .2s}}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
-.trust{position:relative;z-index:3;background:linear-gradient(#110b2f,var(--ink));margin-top:-1px;min-height:110px;overflow-x:clip}.intro{clip-path:none;padding-bottom:24px}#can-gi.cut-t{clip-path:none;margin-top:0;padding-top:56px}
-.trust .tape{position:absolute;left:-30px;right:-30px;top:50%;height:38px;margin-top:-19px;overflow:hidden;font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase;line-height:38px;white-space:nowrap}
+.trust{position:relative;z-index:3;background:linear-gradient(#110b2f,var(--ink));margin-top:-1px;min-height:124px;overflow-x:clip}.intro{clip-path:none;padding-bottom:24px}#can-gi.cut-t{clip-path:none;margin-top:0;padding-top:56px}
+.trust .tape{position:absolute;left:-30px;right:-30px;top:50%;height:50px;margin-top:-25px;overflow:hidden;font-weight:800;font-size:17px;letter-spacing:.04em;text-transform:uppercase;line-height:50px;white-space:nowrap}
 .trust .trk{display:flex;width:max-content;height:100%;will-change:transform}
 .trust .grp{display:flex;align-items:center;flex:none}
-.trust .it{display:flex;align-items:center;gap:8px;padding:0 4px}
-.trust .it svg{width:17px;height:17px;flex:none}
+.trust .it{display:flex;align-items:center;gap:10px;padding:0 4px}
+.trust .it svg{width:22px;height:22px;flex:none}
 .trust .it b{font-weight:800}
 .trust .dia{display:block;width:8px;height:8px;margin:0 22px;transform:rotate(45deg);background:currentColor;flex:none}
-.trust .t1{transform:rotate(-2.4deg);color:#111;z-index:2;background:repeating-linear-gradient(135deg,#111 0 8px,#ffc933 8px 16px) top/100% 6px no-repeat,repeating-linear-gradient(135deg,#111 0 8px,#ffc933 8px 16px) bottom/100% 6px no-repeat,#ffc933;box-shadow:0 6px 14px rgba(20,10,60,.28),0 0 16px rgba(255,201,51,.45)}
+.trust .t1{transform:rotate(-2.4deg);color:#000;z-index:2;background:repeating-linear-gradient(135deg,#111 0 8px,#ffc933 8px 16px) top/100% 6px no-repeat,repeating-linear-gradient(135deg,#111 0 8px,#ffc933 8px 16px) bottom/100% 6px no-repeat,#ffc933;box-shadow:0 6px 14px rgba(20,10,60,.28),0 0 16px rgba(255,201,51,.45)}
 .trust .t2{transform:rotate(2.1deg);color:#ffc933;z-index:1;background:#0b0914;box-shadow:0 6px 14px rgba(20,10,60,.3),0 0 14px rgba(107,77,224,.5)}
-.trust .t1::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.7) 50%,transparent 58%) 0 0/260% 100% no-repeat;mix-blend-mode:soft-light;pointer-events:none}
+.trust .t1::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.4) 50%,transparent 58%) 0 0/260% 100% no-repeat;mix-blend-mode:soft-light;pointer-events:none}
 .trust .t2::before{content:"";position:absolute;left:0;right:0;top:3px;height:6px;background:radial-gradient(circle,#ffe38a 0 1.6px,rgba(255,201,51,.0) 2.8px) 0 0/20px 6px repeat-x;pointer-events:none}
 .trust .t2::after{content:"";position:absolute;left:0;right:0;bottom:3px;height:6px;background:radial-gradient(circle,#9fe7ff 0 1.6px,rgba(120,200,255,0) 2.8px) 10px 0/20px 6px repeat-x;pointer-events:none}
-@media(min-width:900px){.trust{min-height:130px}.trust .tape{font-size:15px;height:44px;line-height:44px;margin-top:-22px}.trust .it svg{width:19px;height:19px}.trust .dia{margin:0 30px}}
+@media(min-width:900px){.trust{min-height:150px}.trust .tape{font-size:20px;height:58px;line-height:58px;margin-top:-29px}.trust .it svg{width:25px;height:25px}.trust .dia{margin:0 30px}}
 @keyframes kdTape{to{transform:translateX(calc(var(--dist,0px)*-1))}}
 @keyframes kdTapeR{from{transform:translateX(calc(var(--dist,0px)*-1))}to{transform:none}}
 @keyframes kdShine{from{background-position:130% 0}to{background-position:-30% 0}}
@@ -184,6 +185,7 @@
 <section class="intro">
 <h1 class="hl sr">K-DRIVE, ứng dụng chăm sóc sức khỏe</h1>
 <div class="row"><a class="pbtn" href="tai-app.html">Tải bản Android</a><a class="pbtn dk" href="#can-gi">Bạn cần gì?</a><a class="pbtn dtry" href="app/">Dùng trên web</a></div>
+<p class="cta-note"><span><b>Bản Android:</b> kết nối đồng hồ và cân thông minh.</span><span><b>Bản web:</b> nhập số liệu bằng tay, không kết nối được.</span></p>
 </section>
 
 <section class="trust" aria-label="Cam kết của K-DRIVE">
