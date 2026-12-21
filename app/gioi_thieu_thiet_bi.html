@@ -1252,8 +1252,9 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
       if (sold) { var c2 = document.createElement('div'); c2.textContent = 'Đang có người giữ chỗ, bạn quay lại sau nhé';
       c2.style.cssText = 'flex:0 0 auto;margin-top:12px;font:800 22px/1.25 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a;text-align:center;padding:0 16px;text-wrap:balance';
       o.appendChild(c2); }
-      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tiếp tục';
-      b.style.cssText = 'flex:0 0 auto;margin-top:12px;border:0;border-radius:99px;background:#f6cf6a;color:#1a1450;font:800 20px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:17px 60px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)';
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Đóng');
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+      b.style.cssText = 'position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;z-index:2';
       o.appendChild(b); document.body.appendChild(o);
       var fin = false;
       b.addEventListener('click', function () { if (fin) return; fin = true; o.style.transition = 'opacity .6s ease'; o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 620); });

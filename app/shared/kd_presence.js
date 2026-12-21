@@ -83,9 +83,9 @@
   function stop() { if (pingT) { clearInterval(pingT); pingT = null; } if (pulseT) { clearInterval(pulseT); pulseT = null; } }
 
   document.addEventListener('visibilitychange', function () {
-    if (!visible()) { stop(); leave(); } else { start(); }
+    if (!visible()) { stop(); } else { start(); }   /* chấm radar ở lại tới 0 giờ, thoát app không xóa */
   });
-  window.addEventListener('pagehide', function () { stop(); leave(); });
+  window.addEventListener('pagehide', function () { stop(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 600);
   window.KDPresence = { start: start, stop: stop, ping: ping, leave: leave, pulse: pulse };
 })();
