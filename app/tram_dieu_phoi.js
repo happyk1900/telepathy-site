@@ -3438,7 +3438,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 x.onclick = () => finish();
             }
             function finish() {
-                if (setupActive()) { el.remove(); setupSet('job'); return; }   /* cài đặt lần đầu: xong widget sang chọn việc chính */
+                if (setupActive()) { el.remove(); setupSet('job'); try { if (workChosen()) flowFinish(); } catch (e) { kdErr(e); } return; }   /* cài đặt lần đầu: xong widget sang chọn việc chính */
                 el.remove(); flowSet('level');
                 
                 setTimeout(() => { try { pickLevel(false); guideKick(); } catch (e) { kdErr(e); } }, 350);
