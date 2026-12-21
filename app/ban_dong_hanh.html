@@ -444,7 +444,7 @@
   };
   function renderCare() {
       const m = KD_MASCOTS[getCompanion()], nd = careNeed(), dr = careDrinksToday(), got = Math.min(dr.n, DRINK_GOAL), zz = sleepNow();
-      let ds = []; try { ds = KDCloset.drinks(); } catch (e) { ds = []; }
+      let ds = []; try { ds = KDCloset.drinks().slice(0, 3); } catch (e) { ds = []; }
       let h = '<section class="bd-sec"><h2>Uống cùng bạn ấy<small><span class="bd-dots" aria-hidden="true">' + Array.from({ length: DRINK_GOAL }, (_, i) => '<i class="' + (i < got ? 'on' : '') + '"></i>').join('') + '</span>' + got + '/' + DRINK_GOAL + ' ly</small></h2>' +
           '<div class="care-drinks">' + (ds.length ? ds.map(it => `<button type="button" class="care-drink${zz ? ' zz' : ''}" onclick="careGive('${it.id}')"><svg viewBox="0 0 48 48" aria-hidden="true">${it.svg}</svg>${it.name}</button>`).join('') : '<p class="quest-note">Bạn chưa có đồ uống nào. Ghé Cửa hàng nhé.</p>') + '</div>';
       if (nd && (nd.kind === 'miss' || nd.kind === 'sulk')) h += '<button type="button" class="btn-primary-pill bd-calm" onclick="careCalm()">' + (nd.kind === 'sulk' ? 'Làm lành' : 'Vỗ về') + '</button>';

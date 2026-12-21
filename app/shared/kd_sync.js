@@ -418,7 +418,7 @@
           + '@keyframes kdgGlow{0%,100%{box-shadow:0 0 0 1px var(--rc),0 0 20px var(--rc)}50%{box-shadow:0 0 0 2px var(--rc),0 0 44px var(--rc)}}'
           + '#kd-gift .kdg-card{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border:1px solid rgba(170,150,255,.32);text-align:left;animation:kdgPop .45s both}'
           + '#kd-gift .kdg-card b{display:block;font:800 14px/1.25 ' + F + ';text-wrap:balance}'
-          + '#kd-gift .kdg-card span.s{display:block;margin-top:2px;font:500 12px/1.35 ' + F + ';color:#e7c98a;text-wrap:pretty}'
+          + '#kd-gift .kdg-card span.s{display:block;margin-top:2px;font:600 13px/1.35 ' + F + ';color:#f0d596;text-wrap:pretty}'
           + '#kd-gift .kdg-view{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:128px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}'
           + '#kd-gift .kdg-strip{position:absolute;left:0;top:10px;display:flex;gap:8px;will-change:transform}'
           + '#kd-gift .kdg-t{flex:none;width:92px;height:108px;border-radius:12px;display:flex;align-items:center;justify-content:center;border-bottom:5px solid var(--rc);background:linear-gradient(180deg,rgba(255,255,255,.04),var(--rb));transition:opacity .5s,transform .5s,box-shadow .5s}'
@@ -434,7 +434,7 @@
       }
 
       var o = document.createElement('div'); o.id = 'kd-gift'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'kd-gift-t');
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 35%,rgba(60,44,120,.6),rgba(8,6,22,.95) 72%);font-family:' + F + ';color:#fff';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,#2a2062,#0c0824 78%);font-family:' + F + ';color:#fff';
       var wrap = document.createElement('div'); wrap.style.cssText = 'max-width:330px;width:100%;box-sizing:border-box;text-align:center;position:relative;margin:auto';
       o.appendChild(wrap);
       /* khóa màn hình: chưa nhận quà xong thì không thoát được (nút Back, vuốt kéo, chạm ra ngoài đều vô hiệu) */
@@ -491,7 +491,7 @@
         var s2 = document.createElement('div');
         s2.innerHTML = '<h2 style="margin:0 0 12px;font:800 20px/1.25 ' + F + ';color:#f4cf7a;text-wrap:balance">' + G('Đang quay món bí ẩn', 'Spinning your mystery item') + '</h2>'
           + '<div class="kdg-view" id="kd-gift-view"><div class="kdg-mark"></div><div class="kdg-strip" id="kd-gift-strip"></div></div>'
-          + '<p style="margin:8px 0 0;font:500 11.5px/1.4 ' + F + ';color:#bdb3e6;text-wrap:balance">' + oddsTxt + '</p>'
+          + '<p style="margin:8px 0 0;font:600 14px/1.4 ' + F + ';color:#d8d0f5;text-wrap:balance">' + oddsTxt + '</p>'
           + '<div id="kd-gift-res" style="margin-top:14px"></div>';
         wrap.appendChild(s2);
         var strip = document.getElementById('kd-gift-strip'), view = document.getElementById('kd-gift-view');
@@ -530,7 +530,7 @@
         };
         if (calm || !win) { strip.style.transform = 'translateX(' + finalX + 'px)'; showResult(); return; }
         /* quay 15 giây: đầu rất nhanh, càng về cuối càng chậm; khoảng 4 món cuối trôi qua từng món một trong ~6 giây rồi mới dừng hẳn */
-        var T0 = 15000, K0 = 3.2, from = vw / 2 - 46, dist = from - finalX, tStart = 0, lastTi = -9, lastTick = 0;
+        var T0 = 4800, K0 = 3, from = vw / 2 - 46, dist = from - finalX, tStart = 0, lastTi = -9, lastTick = 0;
         var frame = function (now) {
           if (!tStart) tStart = now;
           var u = Math.min(1, (now - tStart) / T0);

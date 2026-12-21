@@ -1760,7 +1760,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                     b.style.opacity = '0'; b.style.transition = 'opacity 1.4s ease'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.opacity = ''; setTimeout(() => { b.style.transition = ''; }, 1500); }));
                 }
                 mgPlace();
-                try { if (window.KDBoo) KDBoo.tick(T.length === 0 && !hideU && !(typeof quietNow === 'function' && quietNow())); } catch (e6) { kdErr(e6); }
+                try { if (window.KDBoo) KDBoo.tick(T.length === 0 && mgBlueToday() >= MG_CELEBRATE && !hideU && !(typeof quietNow === 'function' && quietNow())); } catch (e6) { kdErr(e6); }
             } catch (e) { kdErr(e); }
         }
         function mgClose() { const o = document.getElementById('mg-ov'); if (o) o.hidden = true; mgCur = null; }

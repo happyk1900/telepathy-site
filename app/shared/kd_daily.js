@@ -10,7 +10,7 @@
   var LV = [1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (n) { return { id: n, name: 'Level ' + n }; });
   /* Phần thưởng nhân vật theo Level: lấy từ bảng duy nhất ở kdrive_brain.js (LV_CHAR) và tên trong kdrive_mascots.js; không giữ bảng riêng.
      Baby Boo, Kairos, Kuro được tặng thẳng bởi kd_charsync.js ("gặp"); các bạn còn lại mở khóa ở cửa hàng khi đủ ngày ("mở khóa"). */
-  function rwId(n) { try { return KDriveCore.lvChar(n) || ''; } catch (e) { return ''; } }
+  function rwId(n) { try { for (var m = n | 0; m >= 1 && m <= 9; m++) { var c = KDriveCore.lvChar(m); if (c) return c; } } catch (e) {} return ''; }
   function rwName(n) { var id = rwId(n), m = id && window.KD_MASCOTS && KD_MASCOTS[id]; return m ? m.name : ''; }
   function rwAuto(n) { var id = rwId(n), m = id && window.KD_MASCOTS && KD_MASCOTS[id]; return !!(m && m.auto); }
   function rwVerb(n) { return 'gặp'; }   /* mọi nhân vật đều "gặp" (bạn tặng thẳng hay bạn mua ở cửa hàng khi đủ ngày) */
@@ -335,6 +335,24 @@
       /* nút dưới cùng: khung nút dài vàng */
       '.kd2 .kd2-next,.kd2 .kd2-next.quiet{height:52px;padding:0;border:0;border-style:solid;border-width:0 42px;border-image:url(' + U + 'nut_dai_vang.webp) 0 35% fill/0 42px/0 stretch;border-radius:0;background:none;box-shadow:none;color:#3a1e00;font:800 18px ' + F + ';letter-spacing:.3px;text-shadow:0 1px 0 rgba(255,255,255,.4);white-space:nowrap;overflow:visible}',
       '.kd2 .kd2-next::after{display:none}.kd2 .kd2-next:active,.kd2 .kd2-next.quiet:active{transform:scale(.97);box-shadow:none}',
+      /* thẻ việc kiểu "Mục tiêu tương lai": chấm màu + tên, số to, đơn vị; không icon */
+      '.kd2 .kd2-c2{text-align:left;align-items:stretch;padding:13px 14px 13px 16px;border-radius:24px;background:rgba(30,24,82,.9);border-width:1.5px;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}',
+      '.kd2 .kd2-c2.c-cy{background:linear-gradient(160deg,rgba(40,86,140,.62),rgba(26,28,74,.94))}',
+      '.kd2 .kd2-c2.c-pu{background:linear-gradient(160deg,rgba(92,62,150,.62),rgba(30,24,74,.94))}',
+      '.kd2 .kd2-c2.c-go{background:linear-gradient(160deg,rgba(130,104,40,.55),rgba(36,28,66,.94))}',
+      '.kd2 .kd2-c2.c-gr{background:linear-gradient(160deg,rgba(150,84,36,.58),rgba(38,26,62,.94))}',
+      '.kd2 .kd2-c2.c-st{background:linear-gradient(160deg,rgba(170,70,86,.58),rgba(38,26,66,.94))}',
+      '.kd2-c2 .kd2-ci{display:none!important}',
+      '.kd2-c2 .kd2-top{justify-content:flex-start;gap:9px;min-height:0}',
+      '.kd2-c2 .kd2-top::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 8px var(--c)}',
+      '.kd2-c2.c-st .kd2-top{justify-content:flex-start}',
+      '.kd2-c2 .kd2-top b{font:700 16px/1.2 ' + F + ';text-align:left;color:#F1EDFF}',
+      '.kd2-c2 .kd2-chev{display:none}',
+      '.kd2-c2 .kd2-num{text-align:left;margin:7px 0 0;font:800 34px/1.05 ' + F + '}',
+      '.kd2-c2 .kd2-num small{display:inline!important;font-size:16px;font-weight:800;margin-left:6px;color:#C9C3EE}',
+      '.kd2-c2 .kd2-num.w{font-size:28px;line-height:1.15}',
+      '.kd2-c2.c-st .kd2-num{font-size:34px}',
+      '.kd2-c2 .kd2-ok,.kd2-c2 .kd2-rd{right:10px;top:10px}',
       '.kd2 .kd2-msg{background:rgba(30,22,72,.8);border-color:rgba(255,212,102,.34);color:#ffe9a8}'
     ].join('\n');
   }
@@ -353,7 +371,21 @@
     if (info.fin) return 'Bạn đã hoàn thành Level ' + info.n + '.' + (rw ? ' ' + rw + ' đã đến.' : '');
     return 'Bạn đang ở Level ' + info.n + '. Hoàn thành nhiệm vụ ' + days + ' ngày' + (rw ? ' để ' + rwVerb(info.n) + ' ' + rw : '') + '.';
   }
-  function lvInfo(n) { try { return KDriveCore.lvInfo(n); } catch (e) { return { n: n || 1, days: 0, from: 0, need: 3, done: 0, left: 3, fin: false, cap: false, hl: false, hlLeft: 0 }; } }
+  /* Level chưa có bạn (ví dụ Level 1) gộp với Level sau thành một chặng tới ngày gặp bạn kế tiếp: vòng đếm 0 trên 7 ngày, không đếm lại ở giữa chặng */
+  function grpInfo(info, n) {
+    try {
+      if (!info || info.hl) return info;
+      var cum = KDriveCore.LV_CUM, s = n | 0, e = n | 0; if (!cum || !cum.length) return info;
+      while (s > 1 && !KDriveCore.lvChar(s - 1)) s--;
+      while (e < 9 && !KDriveCore.lvChar(e)) e++;
+      if (s === n && e === n) return info;
+      var from = s > 1 ? cum[s - 2] : 0, end = cum[e - 1], need = end - from, done = Math.max(0, Math.min(need, info.days - from)), o = {};
+      for (var k in info) o[k] = info[k];
+      o.from = from; o.need = need; o.done = done; o.left = need - done; o.fin = info.days >= end; o.char = KDriveCore.lvChar(e);
+      return o;
+    } catch (x) { return info; }
+  }
+  function lvInfo(n) { try { return grpInfo(KDriveCore.lvInfo(n), n); } catch (e) { return { n: n || 1, days: 0, from: 0, need: 3, done: 0, left: 3, fin: false, cap: false, hl: false, hlLeft: 0 }; } }
   function openLevel(opts) {
     opts = opts || {}; css();
     var old = document.getElementById('kdl'); if (old) old.remove();
@@ -422,7 +454,7 @@
   /* nội dung từng thẻ: { big, unit, d, live } */
   function cardText(k, n) {
     var g = goals(n) || {}, live = '', m = /Hôm nay:.*?(?=\.\s|$)/.exec(k.d || ''); if (m) live = m[0];
-    if (k.id === 'water') return { big: nf(tb(n).water), unit: 'ly / ngày', d: 'Trong cả ngày, uống rải rác', live: '' };
+    if (k.id === 'water') return { big: nf(tb(n).water), unit: 'ly', d: 'Trong cả ngày, uống rải rác', live: '' };
     if (k.id === 'breath') return { big: nf(tb(n).breath), unit: 'phút', d: 'Thở chậm, đều', live: '' };
     if (k.id === 'log') {
       var d = k.d || '', waitHint = k.kind === 'auto' && k.st === 'todo';
@@ -444,7 +476,7 @@
     var sg = 360 / seg, sp = seg > 1 ? Math.min(7, sg * .35) : 0;
     for (var i = 0; i < seg; i++) { var b0 = i * sg + sp / 2, b1 = (i + 1) * sg - sp / 2; if (seg === 1) { b0 = 0; b1 = 359.9; } h += '<path d="' + arc(150, 150, 124, b0, b1) + '" fill="none" stroke="' + (i < done ? '#FF9F1A' : 'rgba(120,100,220,.38)') + '" stroke-width="12" stroke-linecap="round"/>'; }
     var sv = ''; try { sv = window.kdMascot && silId ? kdMascot(silId, 3) : ''; } catch (e) { sv = ''; }
-    if (sv) h += '<foreignObject x="105" y="92" width="90" height="90"><div xmlns="http://www.w3.org/1999/xhtml" class="sil' + (silOn ? ' on' : '') + '" style="width:90px;height:90px;display:grid;place-items:center">' + sv.replace(/<svg /, '<svg style="width:84px;height:84px" ') + '</div></foreignObject>';
+    if (sv) h += '<foreignObject x="105" y="92" width="90" height="90"><div xmlns="http://www.w3.org/1999/xhtml" class="sil' + ((silOn || silId !== 'hac_long') ? ' on' : '') + '" style="width:90px;height:90px;display:grid;place-items:center">' + sv.replace(/<svg /, '<svg style="width:84px;height:84px" ') + '</div></foreignObject>';
     else h += '<text x="150" y="150" text-anchor="middle" dominant-baseline="central" font-size="40" font-weight="800" fill="#6D5BD0">?</text>';
     return h + '<text x="150" y="205" text-anchor="middle" font-size="14" font-weight="600" fill="#DCD6FA">' + done + ' trên ' + seg + ' ngày</text></svg>';
   }
@@ -472,7 +504,7 @@
     /* đĩa giữa: bóng nhân vật sắp gặp (tối, chưa lộ mặt); đã gặp thì hiện rõ */
     h += '<circle cx="' + C0 + '" cy="' + C0 + '" r="52" fill="url(#kd2d)" stroke="rgba(132,186,255,.38)" stroke-width="1.5"/>';
     var sv = ''; try { sv = window.kdMascot && silId ? kdMascot(silId, 3) : ''; } catch (e) { sv = ''; }
-    if (sv) h += '<foreignObject x="82" y="76" width="72" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="sil' + (silOn ? ' on' : '') + '" style="width:72px;height:72px;display:grid;place-items:center">' + sv.replace(/<svg /, '<svg style="width:68px;height:68px" ') + '</div></foreignObject>';
+    if (sv) h += '<foreignObject x="82" y="76" width="72" height="72"><div xmlns="http://www.w3.org/1999/xhtml" class="sil' + ((silOn || silId !== 'hac_long') ? ' on' : '') + '" style="width:72px;height:72px;display:grid;place-items:center">' + sv.replace(/<svg /, '<svg style="width:68px;height:68px" ') + '</div></foreignObject>';
     else h += '<text x="118" y="112" text-anchor="middle" dominant-baseline="central" font-size="34" font-weight="800" fill="#6D5BD0">?</text>';
     var pt = info.hl && info.hlLeft === 0 ? 'Đã cộng dồn ' + info.days + ' ngày' : done + ' trên ' + seg + ' ngày', pw = Math.max(78, pt.length * 6.6 + 22);
     h += '<rect x="' + (118 - pw / 2).toFixed(1) + '" y="161" width="' + pw.toFixed(1) + '" height="19" rx="9.5" fill="#231c47" stroke="rgba(255,255,255,.28)"/><text x="118" y="171" text-anchor="middle" dominant-baseline="central" font-size="11" font-weight="800" fill="#e8e2ff">' + esc(pt) + '</text>';

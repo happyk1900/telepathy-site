@@ -561,10 +561,8 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
 <!-- 7 · Tạo nhân vật của bạn (nhân vật thứ 9) -->
 <main class="step" id="s8" aria-labelledby="h8" hidden>
   <h1 id="h8" tabindex="-1">Mục tiêu tương lai</h1>
-  <p class="sub">Đích bạn hướng tới, tính từ chỉ số của bạn. Việc mỗi ngày thì theo Level.</p>
   <div class="tg-hero" id="tg-hero" aria-hidden="true"></div>
   <div class="tg-grid" id="tg-grid"></div>
-  <p class="fine tg-note">Chạm từng ô để xem vì sao.<br>Mốc tham khảo, không phải chẩn đoán.</p>
   <div class="grow"></div>
   <div class="dots" data-dots></div>
   <button class="btn" type="button" id="tgo">Tiếp tục</button>
@@ -1076,7 +1074,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     try { var uo = K.userTargets() || {}, ch = parseFloat(localStorage.getItem('kdrive_core_hr')) || 0; if (!uo.hr && ch > 0) T.hr = ch; if (!uo.steps) T.steps = 6000; } catch (e) {}
     var teen = false; try { teen = K.isTeen(); } catch (e) {}
     /* cân, mỡ, nước do máy chủ tính: lỡ chưa về kịp (hoặc gọi lần đầu hụt) thì hỏi lại một lần rồi vẽ lại màn này, không để hiện 0 */
-    try { if (!teen) { var tgTry = 0, tgRead = function () { var g = $('tg-grid'); if (!g || !g.isConnected) return true; var T2 = K.getTargets(), ch = parseFloat(localStorage.getItem('kdrive_core_hr')) || 0, got = false; keys.forEach(function (k) { var b = g.querySelector('b[data-k="' + k + '"]'), v = (k === 'hr' && ch > 0 && !(K.userTargets() || {}).hr) ? ch : T2[k]; if (b && (k === 'fat' || k === 'weight' || k === 'water' || k === 'hr') && v > 0 && b.textContent !== tgFmt(k, v)) { b.textContent = tgFmt(k, v); } if ((k === 'fat') && v > 0) got = true; }); return got; }; var tgPoll = function () { if (tgTry++ > 40) return; var done = tgRead(); if (done) return; Promise.resolve(K.applyCoreTargets()).then(function () { tgRead(); setTimeout(tgPoll, 2000); }, function () { setTimeout(tgPoll, 2000); }); }; setTimeout(tgPoll, 1500); window.addEventListener('kd-level', function () { try { tgRead(); } catch (e) {} }); } } catch (e) {}
+    try { if (!teen) { var tgTry = 0, tgDone = false, tgRead = function () { var g = $('tg-grid'); if (!g || !g.isConnected) return true; var T2 = K.getTargets(), ch = parseFloat(localStorage.getItem('kdrive_core_hr')) || 0, got = false; keys.forEach(function (k) { var b = g.querySelector('b[data-k="' + k + '"]'), v = (k === 'hr' && ch > 0 && !(K.userTargets() || {}).hr) ? ch : T2[k]; if ((k === 'fat' || k === 'weight' || k === 'water' || k === 'hr') && v > 0) { T[k] = v; if (b && b.textContent !== tgFmt(k, v) && tgDone) b.textContent = tgFmt(k, v); } if ((k === 'fat') && v > 0) got = true; }); return got; }; var tgDbg = function (m) { try { console.log('[tg] ' + m); } catch (x) {} }; var tgPoll = function () { if (tgTry++ > 40) return; var done = false; try { done = tgRead(); } catch (er) { tgDbg('tgRead loi ' + er); } if (done) { tgDone = true; if (tgTry > 10) return; setTimeout(tgPoll, 600); return; } try { var yy = localStorage.getItem('kdrive_core_year'), hh = localStorage.getItem('kdrive_core_height'), ww = localStorage.getItem('kdrive_core_weight_init'), sx = localStorage.getItem('kdrive_core_sex'); if (window.KDSync && KDSync.api) { KDSync.api('POST', '/v1/profile/targets', { year: parseInt(yy, 10), height: parseFloat(hh), weight: parseFloat(ww), sex: sx }).then(function (r) { tgDbg('n' + tgTry + ' http ' + r.status + ' ' + ((r.json && r.json.error) || '') + ' tok ' + (localStorage.getItem('kd_srv_tok') ? 1 : 0) + ' ses ' + localStorage.getItem('kdrive_session') + ' y' + yy + ' h' + hh + ' w' + ww + ' s' + sx); }); } else { tgDbg('khong co KDSync'); } } catch (x) { tgDbg('loi ' + x); } Promise.resolve(K.applyCoreTargets()).then(function () { tgRead(); setTimeout(tgPoll, 2000); }, function () { setTimeout(tgPoll, 2000); }); }; setTimeout(tgPoll, 1500); window.addEventListener('kd-level', function () { try { tgRead(); } catch (e) {} }); } } catch (e) {}
     var keys = (teen ? ['hr', 'sleep', 'steps'] : ['hr', 'fat', 'weight', 'water', 'sleep', 'steps']).filter(function (k) { return !(window.KD_WEB && k === 'steps'); });
     var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     var n = keys.length, gap = 12, seg = 360 / n - gap, R = 102, C = 130, arcs = '', bds = '', cards = '';
@@ -1244,15 +1242,15 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
       (st.tiers || []).forEach(function (t, i) {
         var c = document.createElement('span'), cur = st.tier === i + 1, past = st.tier != null && i + 1 < st.tier;
         c.textContent = Math.round(t.price / 1000) + 'K';
-        c.style.cssText = 'font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:7px 12px;border-radius:99px;' + (cur ? 'background:#f6cf6a;color:#1a1450' : past ? 'color:rgba(255,255,255,.35);text-decoration:line-through;border:1px solid rgba(255,255,255,.15)' : 'color:rgba(255,255,255,.8);border:1px solid rgba(246,207,106,.45)');
-        row.appendChild(c); if (i < st.tiers.length - 1) { var ar = document.createElement('span'); ar.textContent = '›'; ar.style.cssText = 'color:rgba(255,255,255,.4);font:700 14px/1 "Be Vietnam Pro",system-ui,sans-serif'; row.appendChild(ar); }
+        c.style.cssText = 'font:800 18px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:9px 15px;border-radius:99px;' + (cur ? 'background:#f6cf6a;color:#1a1450' : past ? 'color:rgba(255,255,255,.35);text-decoration:line-through;border:1px solid rgba(255,255,255,.15)' : 'color:rgba(255,255,255,.8);border:1px solid rgba(246,207,106,.45)');
+        row.appendChild(c); if (i < st.tiers.length - 1) { var ar = document.createElement('span'); ar.textContent = '›'; ar.style.cssText = 'color:rgba(255,255,255,.4);font:700 18px/1 "Be Vietnam Pro",system-ui,sans-serif'; row.appendChild(ar); }
       });
       o.appendChild(row);
       var c2 = document.createElement('div'); c2.textContent = sold ? 'Đang có người giữ chỗ, bạn quay lại sau nhé' : 'Còn ' + st.left + '/' + st.max + ' suất';
-      c2.style.cssText = 'flex:0 0 auto;margin-top:10px;font:700 18px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a;letter-spacing:.01em;text-align:center;padding:0 16px;text-wrap:balance';
+      c2.style.cssText = 'flex:0 0 auto;margin-top:12px;font:800 26px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a;letter-spacing:.01em;text-align:center;padding:0 16px;text-wrap:balance';
       o.appendChild(c2);
       var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tiếp tục';
-      b.style.cssText = 'flex:0 0 auto;margin-top:12px;border:0;border-radius:99px;background:#f6cf6a;color:#1a1450;font:700 17px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:15px 52px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)';
+      b.style.cssText = 'flex:0 0 auto;margin-top:12px;border:0;border-radius:99px;background:#f6cf6a;color:#1a1450;font:800 20px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:17px 60px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)';
       o.appendChild(b); document.body.appendChild(o);
       var fin = false;
       b.addEventListener('click', function () { if (fin) return; fin = true; o.style.transition = 'opacity .6s ease'; o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 620); });
@@ -1260,24 +1258,18 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
         var x = cv.getContext('2d'); x.drawImage(img, 0, 0, 1080, 1350); x.save(); x.scale(K, K);
         var F = '"Be Vietnam Pro",system-ui,sans-serif', L = 200;
         x.textBaseline = 'alphabetic'; x.textAlign = 'left';
+        x.textAlign = 'center';
         if (sold) {
-          x.fillStyle = '#f6cf6a'; x.font = '800 56px ' + F; x.fillText('Tạm hết', L, 1884);
-          x.fillStyle = '#fff'; x.font = '500 27px ' + F; x.fillText('Đang có người giữ chỗ', L, 1938);
+          x.fillStyle = '#f6cf6a'; x.font = '800 150px ' + F; x.fillText('Tạm hết', 895, 2030);
         } else {
-          if (st.list_price > st.price) {
-            x.fillStyle = 'rgba(255,255,255,.55)'; x.font = '500 27px ' + F; var t = vn(st.list_price); x.fillText(t, L, 1820);
-            var w = x.measureText(t).width; x.fillRect(L - 2, 1810, w + 4, 2.5);
-          }
-          x.fillStyle = '#f6cf6a'; x.font = '800 74px ' + F; x.fillText(vn(st.price), L, 1894);
-          x.fillStyle = '#fff'; x.font = '500 27px ' + F;
-          x.fillText((st.list_price > st.price ? 'Đợt ' + st.tier + ' · ' : 'Giá gốc · ') + 'còn ' + st.tier_left + '/' + st.tier_size + ' suất', L, 1940);
+          x.fillStyle = '#f6cf6a'; x.font = '800 190px ' + F; x.fillText(vn(st.price), 895, 2040);
         }
         x.restore(); void o.offsetWidth; o.style.opacity = '1';
       }
       var im = new Image();
       im.onload = function () {
         var go3 = function () { draw(im); };
-        try { Promise.all([document.fonts.load('800 74px "Be Vietnam Pro"'), document.fonts.load('500 27px "Be Vietnam Pro"')]).then(go3, go3); } catch (e) { go3(); }
+        try { Promise.all([document.fonts.load('800 74px "Be Vietnam Pro"'), document.fonts.load('800 150px "Be Vietnam Pro"')]).then(go3, go3); } catch (e) { go3(); }
       };
       im.onerror = function () { fin = true; try { o.remove(); } catch (e) {} if (alt) alt(); };   /* thiếu ảnh thì dùng ảnh giới thiệu cũ */
       im.src = src;
