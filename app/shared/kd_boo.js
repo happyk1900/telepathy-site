@@ -13,14 +13,14 @@
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function vnd(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
-  function unlocked() { return lsGet(KEY_OK) === '1' || !!(ST && ST.order); }
+  function unlocked() { return lsGet(KEY_OK) === '1'; }   /* chỉ mở khi đã xong hết việc đĩa bay, đơn cũ không tự mở khóa */
 
   function css() {
     if (document.getElementById('boo-css')) return;
     var s = document.createElement('style'); s.id = 'boo-css';
     s.textContent =
-      '#boo-btn{position:fixed;right:10px;top:96px;z-index:6;width:92px;height:92px;overflow:hidden;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 38%,#3a2a86,#150e3a 75%);box-shadow:0 4px 12px rgba(20,10,60,.45),inset 0 0 0 2px rgba(142,230,240,.7);-webkit-tap-highlight-color:transparent;transition:transform .15s}' +
-      '#boo-btn:active{transform:scale(.92)}#boo-btn img{position:absolute;left:50%;bottom:-12px;width:104px;height:104px;transform:translateX(-50%);object-fit:contain;pointer-events:none;-webkit-user-drag:none}' +
+      '#boo-btn{position:fixed;right:10px;top:96px;z-index:6;width:76px;height:76px;overflow:hidden;border:0;padding:0;border-radius:50%;cursor:pointer;background:radial-gradient(circle at 50% 38%,#3a2a86,#150e3a 75%);box-shadow:0 4px 12px rgba(20,10,60,.45),inset 0 0 0 2px rgba(142,230,240,.7);-webkit-tap-highlight-color:transparent;transition:transform .15s}' +
+      '#boo-btn:active{transform:scale(.92)}#boo-btn img{position:absolute;left:50%;bottom:-8px;width:84px;height:84px;transform:translateX(-50%);object-fit:contain;pointer-events:none;-webkit-user-drag:none}' +
       '#boo-btn.lk img{filter:grayscale(1) brightness(.7)}#boo-btn.lk{box-shadow:0 4px 12px rgba(20,10,60,.45),inset 0 0 0 2px rgba(255,255,255,.28)}' +
       '#boo-btn .lkb{position:absolute;right:4px;bottom:4px;width:28px;height:28px;border-radius:50%;background:#2b1a5e;border:2px solid #fff;display:none;align-items:center;justify-content:center}#boo-btn.lk .lkb{display:flex}' +
       '#boo-ov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:99990;background:rgba(6,4,24,.72);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}#boo-ov[hidden]{display:none}' +
