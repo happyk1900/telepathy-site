@@ -1645,18 +1645,18 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             let gate = false; try { gate = !!workGate(); } catch (e) { kdErr(e); }
             try {
                 if (window.KDDaily && KDDaily.hasLevel()) {
-                    const base = { move: 28, water: 31, breath: 34 };
+                    const base = { move: 28, water: 31, breath: 9 };   /* người mới: thở sâu và ghi giấc ngủ lên đầu, việc chính xuống cuối */
                     KDDaily.list(dailyAuto).filter(k => k.st === 'todo' && k.id !== 'log').forEach(k => add('daily:' + k.id, k.t, k.d, gate ? 12 + (base[k.id] || 30) / 100 : (base[k.id] || 32), () => openTasksPopup(MG_NOEV)));
                 }
             } catch (e) { kdErr(e); }
             /* 3. việc chính: càng gần hết ca càng gấp */
             try {
-                if (!workChosen()) add('work:pick', 'Chọn nơi làm việc', 'Việc chính mỗi ngày của bạn', 14, () => openWorkPicker(MG_NOEV));
+                if (!workChosen()) add('work:pick', 'Chọn nơi làm việc', 'Việc chính mỗi ngày của bạn', 48, () => openWorkPicker(MG_NOEV));
                 else if (!weekendOff() && workState() === 'open') {
                     const d = luanDone(); if (!d.every(Boolean)) {
                         const k = d.indexOf(false) + 1, sc = shiftNow(), left = sc.work[1] - sc.m, urgent = left > 0 && left < 120;
                         let sub = 'Chốt ngày 24:00'; try { sub = 'Còn ' + (3 - d.filter(Boolean).length) + ' bài hôm nay'; } catch (e) { kdErr(e); }
-                        add('work', 'Việc chính: bài ' + k + '/3', sub + (urgent ? ' · sắp hết ca' : ''), urgent ? 5 : 20, () => goToModule('Test nhanh/test_thuy_luan.html'));
+                        add('work', 'Việc chính: bài ' + k + '/3', 'Test độ nhạy trí não: Trí nhớ, Phản xạ, Phán đoán. ' + sub, 50,   /* việc chính mở tự do, không có giờ hết ca: luôn xếp sau các việc thể lực */ () => goToModule('Test nhanh/test_thuy_luan.html'));
                     }
                 }
             } catch (e) { kdErr(e); }
@@ -1697,10 +1697,18 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 '#mg-card .go{display:block;width:100%;height:50px;border:0;border-radius:25px;cursor:pointer;font:800 16px "Be Vietnam Pro",system-ui,sans-serif;color:#2a1600;background:linear-gradient(90deg,#ff9a00,#ffd000);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 6px 16px rgba(255,170,0,.4)}#mg-card .go:active,#mg-card .sk:active{transform:scale(.97)}' +
                 '#mg-card .sk{display:block;width:100%;margin-top:8px;height:42px;border:0;border-radius:21px;background:rgba(255,255,255,.1);color:#e4dcff;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
                 '#mg-card .nx{margin-top:12px;font:500 12px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#b9b1dc}' +
-                '#mg-card .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}#mg-card .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;position:relative}#mg-card .dots i::after{content:"";position:absolute;inset:-8px}#mg-card .dots i.on{background:#ffd45e;box-shadow:0 0 8px rgba(255,212,94,.9)}#mg-card .ico.art{background:none;box-shadow:0 8px 22px rgba(10,5,40,.55),0 0 0 1.5px rgba(255,214,120,.35);width:168px;height:212px;border-radius:26px;margin:2px auto 14px;display:block}#mg-card .ico.art img{width:100%;height:100%;display:block;border-radius:26px}#mg-card .gem svg{width:100%;height:100%;display:block}#mg-card .pg{touch-action:pan-y}@keyframes mgR{from{opacity:0;transform:translateX(26px)}}@keyframes mgL{from{opacity:0;transform:translateX(-26px)}}';
+                '#mg-card .dots{display:flex;gap:6px;justify-content:center;margin-top:12px}#mg-card .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.28);cursor:pointer;position:relative}#mg-card .dots i::after{content:"";position:absolute;inset:-8px}#mg-card .dots i.on{background:#ffd45e;box-shadow:0 0 8px rgba(255,212,94,.9)}#mg-card .ico.art{background:none;box-shadow:0 8px 22px rgba(10,5,40,.55),0 0 0 1.5px rgba(255,214,120,.35);width:168px;height:212px;border-radius:26px;margin:2px auto 14px;display:block}#mg-card .ico.art img{width:100%;height:100%;display:block;border-radius:26px}#mg-card .gem svg{width:100%;height:100%;display:block}#mg-card .pg{touch-action:pan-y}@keyframes mgR{from{opacity:0;transform:translateX(26px)}}@keyframes mgL{from{opacity:0;transform:translateX(-26px)}}' +
+                '#mg-card .ar{position:absolute;top:30%;z-index:2;width:36px;height:36px;margin-top:-18px;border-radius:50%;border:2px solid #ffd45a;background:#fff;color:#4c3688;display:grid;place-items:center;padding:0;cursor:pointer;box-shadow:0 3px 10px rgba(10,5,40,.5);-webkit-tap-highlight-color:transparent}#mg-card .ar svg{width:18px;height:18px}#mg-card .ar.l{left:-12px}#mg-card .ar.r{right:-12px}#mg-card .ar.off{opacity:.35;pointer-events:none}' +
+                '#mg-card .dots{gap:8px}#mg-card .dots i{width:9px;height:9px}#mg-card .dots i.on{width:20px;border-radius:5px}' +
+                '#mg-card .hnt{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:10px;font:600 12px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:#ffe9a8;text-wrap:balance}#mg-card .hnt svg{width:16px;height:16px;flex:none}@media(prefers-reduced-motion:no-preference){#mg-card .hnt svg{animation:mgNudge 1.6s ease-in-out infinite}}@keyframes mgNudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}';
             document.head.appendChild(s);
         }
         let mgCur = null;
+        /* mũi tên hai bên thẻ, dòng gợi ý vuốt (chỉ hiện tới khi người dùng chuyển việc lần đầu); biểu tượng SVG, không dùng emoji */
+        const MGAR_L = '<button type="button" class="ar l" aria-label="Việc trước"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
+        const MGAR_R = '<button type="button" class="ar r" aria-label="Việc sau"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
+        const MGHAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M15 7l5 5-5 5"/></svg>';
+        function mgSeen() { try { return localStorage.getItem('kd_mg_swipe_seen') === '1'; } catch (e) { return false; } }
         function mgPlace() { const b = document.getElementById('mg-btn'); if (!b) return; try { const m = document.getElementById('kdm'), r = m && !m.hidden ? m.getBoundingClientRect() : null; let bt = r ? r.bottom : 0; if (r) m.querySelectorAll('*').forEach(c => { const q = c.getBoundingClientRect(); if (q.height > 0 && q.bottom > bt && q.bottom < 200) bt = q.bottom; }); b.style.top = Math.round((r && bt > 40 && bt < 200 ? bt : 84) + 8) + 'px'; b.style.left = Math.round(r && r.left > 0 ? Math.max(12, r.left + 6) : 16) + 'px'; } catch (e) { kdErr(e); } }
         function mgSpinLoop(b) {
             try {
@@ -1825,16 +1833,17 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 const dots = N > 1 ? '<div class="dots">' + T.slice(0, N).map((_, k) => '<i' + (k === i ? ' class="on"' : '') + ' data-k="' + k + '"></i>').join('') + '</div>' : '';
                 const head = i === 0 ? 'Việc tiếp theo' : 'Việc thứ ' + (i + 1);
                 const card = document.getElementById('mg-card');
-                card.innerHTML = '<div class="gem" data-svg="' + gemSvg(i + 1).replace(/"/g, '&quot;') + '">' + gemHtml(i + 1) + '</div><div class="pg"><div class="k">' + head + ' · còn ' + T.length + ' việc hôm nay</div><div class="ico" data-k="' + ik + '"><img src="assets/art/mg_' + ik + '.png" alt="" onerror="var c=this.parentNode;c.classList.remove(\'art\');c.innerHTML=c.dataset.svg" onload="this.parentNode.classList.add(\'art\')"></div><h3></h3><p></p><button type="button" class="go">Làm ngay</button><button type="button" class="sk">Bỏ qua, làm sau</button>' + (nx ? '<div class="nx">Sau đó: ' + nx.replace(/</g, '&lt;') + '</div>' : '') + '</div>' + dots;
+                card.innerHTML = '<div class="gem" data-svg="' + gemSvg(i + 1).replace(/"/g, '&quot;') + '">' + gemHtml(i + 1) + '</div><div class="pg"><div class="k">' + head + ' · còn ' + T.length + ' việc hôm nay</div><div class="ico" data-k="' + ik + '"><img src="assets/art/mg_' + ik + '.png" alt="" onerror="var c=this.parentNode;c.classList.remove(\'art\');c.innerHTML=c.dataset.svg" onload="this.parentNode.classList.add(\'art\')"></div><h3></h3><p></p><button type="button" class="go">Làm ngay</button><button type="button" class="sk">Bỏ qua, làm sau</button>' + (nx ? '<div class="nx">Sau đó: ' + nx.replace(/</g, '&lt;') + '</div>' : '') + '</div>' + dots + (N > 1 ? MGAR_L + MGAR_R + (mgSeen() ? '' : '<div class="hnt">' + MGHAND + 'Vuốt sang để xem việc khác</div>') : '');
                 card.querySelector('.ico').dataset.svg = '<svg viewBox="0 0 24 24" fill="none" stroke="#4a2600" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + gl + '</svg>';
                 const pg = card.querySelector('.pg'); if (dir) pg.style.animation = (dir > 0 ? 'mgR' : 'mgL') + ' .22s ease-out';
                 card.querySelector('h3').textContent = t.t; card.querySelector('p').textContent = t.s;
                 { const g = card.querySelector('.gem'); let n = 0, tm = 0; g.addEventListener('click', e => { e.stopPropagation(); n++; clearTimeout(tm); tm = setTimeout(() => { n = 0; }, 3000); if (n >= 5) { n = 0; if (window.kdTestToggle) { const on = window.kdTestToggle(); mgClose(); try { hubToast(on ? 'Đã mở nút test' : 'Đã ẩn nút test'); } catch (x) {} } } }); }
                 card.querySelector('.go').onclick = () => { mgClose(); playTapSound(800); try { t.go(); } catch (e) { kdErr(e); } setTimeout(paintMagic, 600); };
                 card.querySelector('.sk').onclick = () => { playTapSound(640); mgSkip(t.id); mgClose(); paintMagic(); };
-                card.querySelectorAll('.dots i').forEach(d => { d.onclick = e => { e.stopPropagation(); const k = +d.dataset.k; if (k !== idx) { playTapSound(700); render(k, k > idx ? 1 : -1); } }; });
+                { const al = card.querySelector('.ar.l'), ar = card.querySelector('.ar.r'); if (al) { al.classList.toggle('off', i <= 0); al.onclick = e => { e.stopPropagation(); window.__mgGo && window.__mgGo(-1); }; } if (ar) { ar.classList.toggle('off', i >= N - 1); ar.onclick = e => { e.stopPropagation(); window.__mgGo && window.__mgGo(1); }; } }
+                card.querySelectorAll('.dots i').forEach(d => { d.onclick = e => { e.stopPropagation(); const k = +d.dataset.k; if (k !== idx) { playTapSound(700); try { localStorage.setItem('kd_mg_swipe_seen', '1'); } catch (e2) {} render(k, k > idx ? 1 : -1); } }; });
             };
-            window.__mgGo = d => { const k = idx + d; if (k >= 0 && k < N) { playTapSound(700); render(k, d); } };
+            window.__mgGo = d => { const k = idx + d; if (k >= 0 && k < N) { playTapSound(700); try { localStorage.setItem('kd_mg_swipe_seen', '1'); } catch (e) {} render(k, d); } };
             render(0, 0);
             o.hidden = false;
         }
