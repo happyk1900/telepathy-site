@@ -1066,12 +1066,14 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         function KDWorkChar_ok(w) { return !!(window.KDWorkChar && KDWorkChar.has(w.id)); }
         function workArt(w) { try { const x = window.KDWorkChar && KDWorkChar.svg(w.id); if (x) return x; } catch (e) { kdErr(e); } return w.art(); }
         /* học sinh (dưới 18 tuổi) chỉ vào Trường học; từ 18 tuổi vào được mọi việc, trong đó có Giảng đường cho sinh viên. Người đã chọn việc cũ thì giữ nguyên. */
-        function jobAllowed(id) { try { return KDriveCore.isTeen() ? id === 'school' : id !== 'school'; } catch (e) { return id !== 'school'; } }
+        function jobAllowed(id) { return true; }   /* đã bỏ chọn nghề: mọi lứa tuổi dùng việc chính của bạn đồng hành */
         function workList() { const cur0 = (function () { try { return localStorage.getItem('kdrive_workplace'); } catch (e) { return null; } })(); return workList0().filter(w => jobAllowed(w.id) || w.id === cur0); }
         function workList0() { const cur = (function () { try { return localStorage.getItem('kdrive_workplace'); } catch (e) { return null; } })(); return WORKS.filter(w => !w.hide || w.id === cur); }
         function workById(id) { return WORKS.filter(w => w.id === id)[0] || null; }
         function workId() { try { return localStorage.getItem('kdrive_workplace') || 'office'; } catch (e) { return 'office'; } }
         function workChosen() { try { return !!localStorage.getItem('kdrive_workplace'); } catch (e) { return false; } }
+        /* đã bỏ chọn nghề và lời chào "Sẵn sàng chưa?": ai cũng có sẵn một nơi làm việc nền (việc chính thật là của bạn đồng hành), người mới vào thẳng luồng cài đặt */
+        (function () { try { if (!localStorage.getItem('kdrive_workplace')) { localStorage.setItem('kdrive_workplace', 'office'); jobLockStamp(); } localStorage.setItem('kdrive_setup_welcome', '1'); } catch (e) {} })();
         /* Việc đang chọn dở (chưa bấm Đồng ý): chưa tính là đã nhận việc, chưa khóa gì */
         function pendJob() { try { return localStorage.getItem('kd_job_pending') || ''; } catch (e) { return ''; } }
         function pendSet(id) { try { if (id) localStorage.setItem('kd_job_pending', id); else localStorage.removeItem('kd_job_pending'); } catch (e) { kdErr(e); } }
