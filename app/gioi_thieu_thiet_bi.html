@@ -1076,7 +1076,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     try { var uo = K.userTargets() || {}, ch = parseFloat(localStorage.getItem('kdrive_core_hr')) || 0; if (!uo.hr && ch > 0) T.hr = ch; if (!uo.steps) T.steps = 6000; } catch (e) {}
     var teen = false; try { teen = K.isTeen(); } catch (e) {}
     /* cân, mỡ, nước do máy chủ tính: lỡ chưa về kịp (hoặc gọi lần đầu hụt) thì hỏi lại một lần rồi vẽ lại màn này, không để hiện 0 */
-    try { if (!teen && !(parseFloat(localStorage.getItem('kdrive_target_fat')) > 0) && !initTargets.retried) { initTargets.retried = 1; K.applyCoreTargets().then(function (ok) { if (ok && $('h8') && $('h8').offsetParent !== null) initTargets(); }); } } catch (e) {}
+    try { if (!teen && !(parseFloat(localStorage.getItem('kdrive_target_fat')) > 0)) { var tgTry = 0, tgPoll = function () { if (!$('tg-grid') || !$('tg-grid').isConnected || tgTry++ > 30) return; K.applyCoreTargets().then(function (ok) { if (ok) { var T2 = K.getTargets(); keys.forEach(function (k) { var b = $('tg-grid').querySelector('b[data-k="' + k + '"]'); if (b) b.textContent = tgFmt(k, k === 'hr' && parseFloat(localStorage.getItem('kdrive_core_hr')) > 0 ? parseFloat(localStorage.getItem('kdrive_core_hr')) : T2[k]); }); } else setTimeout(tgPoll, 2500); }); }; setTimeout(tgPoll, 1800); } } catch (e) {}
     var keys = (teen ? ['hr', 'sleep', 'steps'] : ['hr', 'fat', 'weight', 'water', 'sleep', 'steps']).filter(function (k) { return !(window.KD_WEB && k === 'steps'); });
     var reduce = false; try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
     var n = keys.length, gap = 12, seg = 360 / n - gap, R = 102, C = 130, arcs = '', bds = '', cards = '';
