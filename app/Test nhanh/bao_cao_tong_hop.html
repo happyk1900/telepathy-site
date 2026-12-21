@@ -1161,7 +1161,7 @@ function D0(){return kdriveUserData}
 function daiHtml(){daiSync();var D=D0(),n=Math.min(9,nineCount()),m=Math.min(9,daiCount()),own=daiOwn('hac_long'),st=strictStreak(),h='',strip='',vs='';
   function vsI(id,o,fb){return '<i class="'+(o?'':'off')+'" style="cursor:pointer" onclick="vayTip(\''+id+'\')">'+((window.KDBadges&&KDBadges.has(id))?KDBadges.html(id,64):fb)+'</i>'}
   daiAll().forEach(function(v){vs+=vsI(v.id,daiOwn(v.id),'◆')});
-  ['hero','pig','kairos','lumina','aether','cat_mecha','fox_quantum','lion_zen','dragon_gold'].forEach(function(id){var o=D.owned_mascots.indexOf(id)>=0;strip+='<i class="'+(o?'':'off')+'" style="cursor:pointer" onclick="banTip(\''+id+'\')">'+kdMascot(id,3,id==='hero'?{ring:1}:undefined)+'</i>'});
+  ['pig','kairos','lumina','aether','cat_mecha','fox_quantum','lion_zen','dragon_gold'].forEach(function(id){var o=D.owned_mascots.indexOf(id)>=0;strip+='<i class="'+(o?'':'off')+'" style="cursor:pointer" onclick="banTip(\''+id+'\')">'+kdMascot(id,3,id==='hero'?{ring:1}:undefined)+'</i>'});
   var tr=(window.kdCharTier&&kdCharTier('hac_long'))||'basic',bd=D.dragon_border||'',rows=[['Hạng D','hop_thuong','basic'],['Hạng B','hop_hiem','plat'],['Hạng C','hop_su_thi','gold'],['Hạng A','hop_huyen_thoai','quant']],bx=function(f){return '<img src="../assets/hopqua/'+f+'.png" alt="" style="width:34px;height:auto;vertical-align:middle;margin-right:8px">'};
   h+='<div class="dt-card"><div class="dt-av'+(own?'':' off')+'">'+kdMascot('hac_long',5)+'</div><h3>Hắc Long Thần <small style="font-weight:600;opacity:.85">(bản đầy đủ)</small></h3><div class="dt-st">'+strip+'</div><p>'+n+' / 9 bạn</p><div class="dt-st dt-vs">'+vs+'</div><p>'+m+' / 9 mảnh vảy</p>'+
    '<span class="vbar"><i style="width:'+Math.round((n+m)/18*100)+'%"></i></span>'+
@@ -1297,9 +1297,9 @@ function tryCommit(){
 var TRIP_TABS=['today','road','dien','draw'];
 var TRIP_DEF=[{id:'today',n:'Hôm nay'},{id:'road',n:'Con đường'},{id:'dien',n:'Danh dự',gold:1},{id:'draw',n:'Cửu Giới',gold:1}];
 /* Con đường: dựng từ bảng duy nhất ở kdrive_brain.js (LV_CHAR, LV_CUM, LV_HL). Chỉ nối "k" (mốc Danh Dự) khi Danh Dự cùng số ngày với nhân vật. */
-var ROAD_PINS=(function(){var K=KDriveCore,pins=[{k:'',n:'Ngày 0 · Bạn',s:'Bạn bắt đầu ở đây',prog:vnDays,need:0,m:['hero']}],hon={};
+var ROAD_PINS=(function(){var K=KDriveCore,pins=[{k:'',n:'Ngày 0 · Baby Boo',s:'Bạn bắt đầu ở đây',prog:vnDays,need:0,m:['pig']}],hon={};
   DIEN.forEach(function(x){if(x.kind==='vn')hon[x.need]=x.id});DIEN_BIG.forEach(function(x){hon[x.d]=x.id});
-  K.LV_CHAR.forEach(function(id,i){var m=KD_MASCOTS[id],d=K.LV_CUM[i],s=m.price>0?'Mua '+fmtN(m.price)+' Coin':(id==='kuro'?'Miễn phí':'');
+  K.LV_CHAR.forEach(function(id,i){var m=KD_MASCOTS[id],d=K.LV_CUM[i];if(!id||!m){pins.push({k:hon[d]||'',n:'Ngày '+d+' · Món bí mật',s:'Chưa tiết lộ',prog:vnDays,need:d,m:[]});return}var s=m.price>0?'Mua '+fmtN(m.price)+' Coin':(id==='kuro'?'Miễn phí':'');
     pins.push({k:hon[d]||'',n:'Ngày '+d+' · '+m.name,s:s,prog:vnDays,need:d,m:[id]})});
   pins.push({k:'ti_79',n:'Ngày '+K.LV_HL+' · Hắc Long Thần',s:'Quà Danh Dự',prog:vnDays,need:K.LV_HL,m:['hac_long']});
   return pins})();
@@ -1384,7 +1384,7 @@ function doBuyMascot(id){initAudio();var m=KD_MASCOTS[id];if(!m)return;
   var prevMasc=getEq('mascot');
   kdriveUserData.owned_mascots.push(id);setCoins(c-m.price);setEq('mascot',id);
   if(window.KDSync&&KDSync.buyItem)KDSync.buyItem(id,function(why){   /* máy chủ không xác nhận lần mua: hoàn lại Coin và gỡ bạn */
-    try{var o=kdriveUserData.owned_mascots,i=o.indexOf(id);if(i>=0)o.splice(i,1);setCoins(getCoins()+m.price);setEq('mascot',(prevMasc&&prevMasc!==id)?prevMasc:'hero');renderShop();applyStudioVariants();refreshRingMascot()}catch(e){}
+    try{var o=kdriveUserData.owned_mascots,i=o.indexOf(id);if(i>=0)o.splice(i,1);setCoins(getCoins()+m.price);setEq('mascot',(prevMasc&&prevMasc!==id)?prevMasc:'pig');renderShop();applyStudioVariants();refreshRingMascot()}catch(e){}
     toast(why==='net'?'Cần có mạng để rước bạn. Đã hoàn lại Coin.':'Máy chủ chưa xác nhận lần mua "'+m.name+'". Đã hoàn lại Coin.')});
   KD.sfx.keng();renderShop();applyStudioVariants();refreshRingMascot();toast('Đã rước "'+m.name+'" về. Còn '+getCoins()+' Coin.');refreshItemDetail();boughtInfo('mascot',m);checkDragonReady()}
 /* ---------- tab Radar: mở khóa, nút, khung chi tiết ---------- */

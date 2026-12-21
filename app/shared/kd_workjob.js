@@ -1,7 +1,7 @@
 /* K-DRIVE: nơi làm việc đã chọn (kdrive_workplace) quyết định nền, tên 3 bài, chức danh và lời chốt trong 3 trang Test nhanh.
    Văn phòng giữ nguyên nền cũ. Xưởng, giao vận, bán lẻ: một cảnh gốc, đổi sắc theo sáng/trưa/chiều (không có cảnh đêm). */
 (function () {
-  var id = 'office', partLane = false; try { id = localStorage.getItem('kdrive_workplace') || 'office'; if ((window.KD_LANE === 'part' || sessionStorage.getItem('kd_lane') === 'part') && localStorage.getItem('p2_kdrive_workplace')) { id = localStorage.getItem('p2_kdrive_workplace'); partLane = true; } } catch (e) {}
+  var id = 'office', partLane = false; try { /* đã bỏ nghề: ai cũng dùng một bộ chữ chung, nơi làm việc theo bạn đồng hành */ if ((window.KD_LANE === 'part' || sessionStorage.getItem('kd_lane') === 'part') && localStorage.getItem('p2_kdrive_workplace')) { id = localStorage.getItem('p2_kdrive_workplace'); partLane = true; } } catch (e) {}
   var m = /test_(thuy|hoa|phong)_luan/.exec(location.pathname), rep = /bao_cao_tong_hop/.test(location.pathname); if (!m && !rep) return;
   var T = m ? { thuy: 0, hoa: 1, phong: 2 }[m[1]] : 0;
   var JOBS = {
@@ -64,6 +64,8 @@
   var JOBS_CO = {
     boo: J5(['Nhớ thứ tự tiết mục', 'Bắt bóng tung hứng', 'Giữ thăng bằng'], ['Phụ sân khấu', 'Diễn viên tập sự', 'Nghệ sĩ xiếc', 'Đội trưởng đoàn', 'Bầu gánh'],
       [['Nhớ tiết mục', 'Tốc độ nhớ'], ['Bắt bóng chuẩn', 'Phản xạ tung hứng'], ['Độ thăng bằng', 'Thời gian giữ']], [['cnt:tiết mục', 'ms'], ['ms', 'hits:bóng'], ['pct', 'sec']], 'Khán đài vỗ tay không dứt, màn diễn trọn vẹn, quầy vé đêm nay kín chỗ!'),
+    chrono_boo: J5(['Nhớ nhịp kim', 'Bắt tích tắc', 'Giữ cót đều'], ['Thợ tập sự', 'Thợ đồng hồ', 'Thợ lành nghề', 'Trưởng xưởng', 'Chủ xưởng Chrono'],
+      [['Nhớ nhịp', 'Tốc độ nhớ'], ['Bắt đúng nhịp', 'Phản xạ'], ['Độ đều cót', 'Thời gian giữ']], [['cnt:nhịp', 'ms'], ['ms', 'hits:lần'], ['pct', 'sec']], 'Kim chạy đều, từng hạt cát về đúng chỗ, xưởng đồng hồ êm nhịp cả ngày!'),
     kairos: J5(['Ghi nhớ tuyến giao', 'Né kẹt đường cao tốc', 'Quét mã giao đơn'], ['Lái thử', 'Tài xế Cyber', 'Tài xế 5 sao', 'Đội trưởng tuyến', 'Giám đốc vận hành'],
       [['Nhớ tuyến', 'Tốc độ nhớ'], ['Phản xạ né', 'Lách điểm kẹt'], ['Giao đúng hạn', 'Tốc độ quét']], [['cnt:tuyến', 'ms'], ['ms', 'hits:lần'], ['pct', 'sec']], 'Mọi chuyến xe về đích đúng giờ, đơn nào cũng được khách chấm 5 sao!'),
     lumina: J5(['Ghi nhớ tọa độ', 'Né thiên thạch', 'Dò tín hiệu'], ['Học viên bay', 'Phi công phụ', 'Phi công tiên phong', 'Đội trưởng phi đội', 'Chuẩn đô đốc'],
@@ -83,8 +85,8 @@
     hac_long: J5(['Nhớ vết rạn vách đá', 'Né sấm sét', 'Giữ nhịp hơi thở'], ['Tro tàn', 'Vảy đen', 'Hắc diện', 'Hộ vực', 'Hắc Long Thần'],
       [['Nhớ vết rạn', 'Tốc độ nhớ'], ['Né chuẩn', 'Phản xạ'], ['Độ vững nhịp', 'Thời gian giữ']], [['cnt:vết', 'ms'], ['ms', 'hits:lần'], ['pct', 'sec']], 'Vực sâu lặng đi, sấm đã tắt, hơi thở Hắc Long Thần vững như đá!')
   };
-  var CO_KEY = { pig: 'boo', heo: 'boo', boo: 'boo', baby_boo: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', meo_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', cao_luong_tu: 'fox_quantum', lion_zen: 'lion_zen', su_tu_hoa_sen: 'lion_zen', dragon_gold: 'dragon_gold', hoang_kim: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long', bach_kim: 'hac_long' };
-  var co = ''; try { var cid = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || ((JSON.parse(localStorage.getItem('kdrive_user_data') || 'null') || {}).active_mascot) || 'hero'; co = CO_KEY[cid] || ''; } catch (e) {}
+  var CO_KEY = { chrono_boo: 'chrono_boo', pig: 'boo', hero: 'boo', heo: 'boo', boo: 'boo', baby_boo: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', meo_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', cao_luong_tu: 'fox_quantum', lion_zen: 'lion_zen', su_tu_hoa_sen: 'lion_zen', dragon_gold: 'dragon_gold', hoang_kim: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long', bach_kim: 'hac_long' };
+  var co = ''; try { var cid = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || ((JSON.parse(localStorage.getItem('kdrive_user_data') || 'null') || {}).active_mascot) || 'pig'; co = CO_KEY[cid] || ''; } catch (e) {}
   if (partLane) co = '';   /* đang làm việc thêm (làn phụ): dùng đúng việc thêm, không để việc riêng của bạn đồng hành đè lên */
   if (co && JOBS_CO[co]) id = co;   /* id không có trong JOBS nên nền cảnh của việc chung không bị phủ: trang giữ nền công viên của thế giới bạn đó */
   var J = JOBS_CO[id] || JOBS[id] || JOBS.office;

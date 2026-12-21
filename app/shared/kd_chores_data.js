@@ -3,8 +3,8 @@
 (function(){
   var WORKPLACE_BY_COMPANION={
   "ha_vy": "Văn Phòng Ngã Năm",
-  "player": "Văn Phòng Ngã Năm",
-  "default": "Văn Phòng Ngã Năm",
+  "player": "Đoàn Xiếc Hội Chợ",
+  "default": "Đoàn Xiếc Hội Chợ",
   "baby_boo": "Đoàn Xiếc Hội Chợ",
   "kairos": "Hãng Xe Cyber",
   "lumina": "Hạm Đội Thám Hiểm",
@@ -584,7 +584,7 @@
   }
 };
   /* tên trong code -> tên trong bảng */
-  var ALIAS={hero:'ha_vy',player:'ha_vy',default:'ha_vy',pig:'baby_boo',heo:'baby_boo',cat_mecha:'meo_mecha',fox_quantum:'cao_luong_tu',lion_zen:'su_tu_hoa_sen',dragon_gold:'hoang_kim',bach_long:'bach_kim'};
+  var ALIAS={hero:'baby_boo',player:'baby_boo',default:'baby_boo',pig:'baby_boo',heo:'baby_boo',cat_mecha:'meo_mecha',fox_quantum:'cao_luong_tu',lion_zen:'su_tu_hoa_sen',dragon_gold:'hoang_kim',bach_long:'bach_kim'};
   function norm(id){id=String(id||'');if(EVENING_CHORES_BY_COMPANION[id])return id;return ALIAS[id]||'ha_vy'}
   window.KDChoreData={WORKPLACE:WORKPLACE_BY_COMPANION,CHORES:EVENING_CHORES_BY_COMPANION,norm:norm,
     workplace:function(id){return WORKPLACE_BY_COMPANION[norm(id)]||WORKPLACE_BY_COMPANION.default},

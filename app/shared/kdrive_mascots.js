@@ -449,8 +449,8 @@ function drawKuro(n,opts){opts=opts||{};
   var spark=(n>=2?'<path d="M158 30 l3 -9 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3z" fill="#ffe27a" opacity=".9"/><path d="M34 34 l2 -6 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2z" fill="#ffe27a" opacity=".75"/>':'');
   return '<svg viewBox="0 0 200 200" role="img" aria-label="Kuro Thần Tài cấp '+n+'"><defs>'+defs+'</defs><ellipse cx="100" cy="193" rx="54" ry="6" fill="#000" opacity=".25"/>'+robe+'<g transform="translate(10 16) scale(.9)">'+ears+head+face+'</g>'+pot+paws+spark+(opts.acc||'')+'</svg>'}
 var KD_MASCOTS={
-  hero:{id:'hero',name:'Bạn',price:0,starter:true,desc:'Chính là bạn: người thứ 9 trong hành trình đánh thức Hắc Long Thần',draw:drawHero},
-  pig:{id:'pig',name:'Baby Boo',price:0,auto:true,desc:'Tinh nghịch và tràn đầy năng lượng, kéo bạn dậy khỏi những phút lười biếng',draw:drawHeo},
+  hero:{id:'hero',name:'Bạn',price:0,desc:'Chính là bạn: người thứ 9 trong hành trình đánh thức Hắc Long Thần',draw:drawHero},
+  pig:{id:'pig',name:'Baby Boo',price:0,starter:true,auto:true,desc:'Tinh nghịch và tràn đầy năng lượng, kéo bạn dậy khỏi những phút lười biếng',draw:drawHeo},
   kairos:{id:'kairos',name:'Kairos',price:0,auto:true,desc:'Chiến binh kỷ luật thép, giữ vững nhịp độ và cảnh giác cao độ trước mọi xao nhãng.',draw:drawKairos},
   lumina:{id:'lumina',name:'Lumina',price:500,desc:'Ngọn hải đăng tĩnh lặng, soi sáng tâm trí và định hướng mục tiêu mỗi ngày.',draw:drawLumina},
   aether:{id:'aether',name:'Aether',price:1000,desc:'Tần số kết nối vũ trụ, đưa bạn vào trạng thái thư thái và tĩnh tâm sâu sắc.',draw:drawAether},
@@ -466,6 +466,7 @@ var KD_MASCOTS={
   chrono_boo:{id:'chrono_boo',name:'Chrono Boo',price:null,gift:true,paid:true,desc:'Tinh Linh Cát của thế giới Chrono Loft, giữ từng hạt cát thời gian để bạn đi đúng nhịp mỗi ngày.',draw:function(n,o){return draw3D('chrono_boo',n,o)}},
   hac_long:{id:'hac_long',name:'Hắc Long Thần',price:null,gift:true,desc:'Bạn thứ 10, thức tỉnh khi bạn đủ 79 ngày Vô Ngã. Không bán, chỉ dành cho người đi hết hành trình',draw:drawHacLong}
 };
+try { Object.defineProperty(KD_MASCOTS, 'hero', { enumerable: false }); } catch (e) {}   /* bạn "Bạn" đã bỏ: danh sách không còn thấy, chỉ để tra tên cũ */
 Object.defineProperty(KD_MASCOTS.hero,'name',{get:function(){return kdHero().name},enumerable:true});
 /* Giá bạn đồng hành (Coin). Đã gồm phông nền thế giới đi kèm: mua bạn là mở luôn nền Trạm điều phối của bạn ấy. */
 /* NEO GIÁ: 1 bạn đồng hành = 10.000 Coin (1 Coin ~ 100đ). 3 bạn khởi đầu miễn phí, 6 bạn còn lại cùng giá. */
