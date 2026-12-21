@@ -62,7 +62,8 @@ var KD_3D_NAME={pig:'Baby Boo',lumina:'Lumina',aether:'Aether',cat_mecha:'Mèo M
 var KD_3D_BASE=(function(){try{var s=document.currentScript&&document.currentScript.src;if(s&&/shared\/[^\/]*$/.test(s))return s.replace(/shared\/[^\/]*$/,'assets/mascots/')}catch(e){}return 'assets/mascots/'})();
 function kd3dUrl(id,f){return KD_3D_BASE+id+'_'+f+'.webp'}
 /* Chớp mắt: luôn vẽ ảnh mở mắt làm nền, lớp .kd-eyes chỉ chứa vùng hai mắt (ảnh nhắm) nằm đè lên, mặc định ẩn. Chớp = bật lớp này vài trăm mili giây, không thay ảnh nên viền và vòng sáng đứng yên. */
-function kd3dImgs(id,closed){var o=kd3dUrl(id,'open'),e=kd3dUrl(id,'eyes'),sl=!!window.kdSlNow&&!closed;return '<image href="'+o+'" xlink:href="'+o+'" x="0" y="0" width="200" height="200"/><image class="kd-eyes"'+(sl?' data-sl="1"':'')+' href="'+e+'" xlink:href="'+e+'" x="0" y="0" width="200" height="200" opacity="'+((closed||sl)?1:0)+'"/>'}
+var KD_3D_FIT={chrono_boo:'translate(-8 -11.3) scale(1.08)'};   /* Chrono Boo vẽ nhỏ hơn trong khung: phóng ra cho cao bằng Baby Boo */
+function kd3dImgs(id,closed){var o=kd3dUrl(id,'open'),e=kd3dUrl(id,'eyes'),sl=!!window.kdSlNow&&!closed,im='<image href="'+o+'" xlink:href="'+o+'" x="0" y="0" width="200" height="200"/><image class="kd-eyes"'+(sl?' data-sl="1"':'')+' href="'+e+'" xlink:href="'+e+'" x="0" y="0" width="200" height="200" opacity="'+((closed||sl)?1:0)+'"/>',f=KD_3D_FIT[id];return f?'<g transform="'+f+'">'+im+'</g>':im}
 window.kdBlinkEyes=function(svg,ms){try{if(window.kdSleepingNow&&kdSleepingNow())return true;var e=svg&&svg.querySelector&&svg.querySelector('.kd-eyes');if(!e)return false;e.setAttribute('opacity','1');setTimeout(function(){e.setAttribute('opacity','0')},ms||150);return true}catch(x){return false}};
 function draw3D(id,n,opts){opts=opts||{};
   var f=(typeof kdBlinkNow!=='undefined'&&kdBlinkNow)?'blink':'open';

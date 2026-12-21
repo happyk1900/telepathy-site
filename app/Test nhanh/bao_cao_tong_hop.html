@@ -1299,7 +1299,7 @@ var TRIP_DEF=[{id:'today',n:'Hôm nay'},{id:'road',n:'Con đường'},{id:'dien'
 /* Con đường: dựng từ bảng duy nhất ở kdrive_brain.js (LV_CHAR, LV_CUM, LV_HL). Chỉ nối "k" (mốc Danh Dự) khi Danh Dự cùng số ngày với nhân vật. */
 var ROAD_PINS=(function(){var K=KDriveCore,pins=[{k:'',n:'Ngày 0 · Baby Boo',s:'Bạn bắt đầu ở đây',prog:vnDays,need:0,m:['pig']}],hon={};
   DIEN.forEach(function(x){if(x.kind==='vn')hon[x.need]=x.id});DIEN_BIG.forEach(function(x){hon[x.d]=x.id});
-  K.LV_CHAR.forEach(function(id,i){var m=KD_MASCOTS[id],d=K.LV_CUM[i];if(!id||!m){pins.push({k:hon[d]||'',n:'Ngày '+d+' · Món bí mật',s:'Chưa tiết lộ',prog:vnDays,need:d,m:[]});return}var s=m.price>0?'Mua '+fmtN(m.price)+' Coin':(id==='kuro'?'Miễn phí':'');
+  K.LV_CHAR.forEach(function(id,i){var m=KD_MASCOTS[id],d=K.LV_CUM[i];if(!id||!m)return;   /* mốc chưa có bạn: không vẽ trên con đường */var s=m.price>0?'Mua '+fmtN(m.price)+' Coin':(id==='kuro'?'Miễn phí':'');
     pins.push({k:hon[d]||'',n:'Ngày '+d+' · '+m.name,s:s,prog:vnDays,need:d,m:[id]})});
   pins.push({k:'ti_79',n:'Ngày '+K.LV_HL+' · Hắc Long Thần',s:'Quà Danh Dự',prog:vnDays,need:K.LV_HL,m:['hac_long']});
   return pins})();

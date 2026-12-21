@@ -689,6 +689,7 @@ function sfHtml(st, tap, own, worn, gd) {
   function mcChoices() {
     var d = D(), out = [], seen = {}; if (!d) return out;
     (d.owned_mascots || []).concat(['pig', d.active_mascot || '']).forEach(function (m) {
+      if (m === 'hero') m = 'pig';   /* bạn "Bạn" đã bỏ: thành Baby Boo */
       if (!m || seen[m] || !invHave('m', m)) return; seen[m] = 1; var th = ''; try { th = window.kdMascot ? kdMascot(m, 3) : ''; } catch (e) {}
       out.push({ id: m, name: (window.KD_MASCOTS && KD_MASCOTS[m] && (KD_MASCOTS[m].name || KD_MASCOTS[m].label)) || 'Nhân vật', thumb: th });
     });
