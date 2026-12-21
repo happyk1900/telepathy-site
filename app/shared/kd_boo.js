@@ -1,12 +1,12 @@
 /* ===== kd_boo.js: nhân vật Chrono Boo, mua bằng chuyển khoản (anh chủ duyệt tay) =====
-   Máy chủ quyết định ai được mua (số thành viên từ 1 đến 100) và giữ thông tin nhận tiền.
+   Máy chủ quyết định giá (tăng dần theo số người đã mua), số bản còn lại (tổng 100) và giữ thông tin nhận tiền.
    App chỉ: hiện nút nhỏ bên phải Trạm, khóa tới khi xong hết việc của đĩa bay, mở bảng thông tin chuyển khoản, gửi "Tôi đã chuyển".
-   Không hiện chấm đỏ, không nhắc, không tự bật gì. Người chưa đủ điều kiện hoặc đã sở hữu thì không thấy nút. */
+   Không hiện chấm đỏ, không nhắc, không tự bật gì. Hết bản hoặc đã sở hữu thì không thấy nút. */
 (function () {
   'use strict';
   if (window.KDBoo) return;
   var KEY_OK = 'kd_boo_ok';
-  var ST = null, loading = false, lastAt = 0, btn = null, ov = null, ticking = false;
+  var ST = null, reserving = false, loading = false, lastAt = 0, btn = null, ov = null, ticking = false;
   var BANKS = { '970416': 'ACB' };
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -27,6 +27,7 @@
       '.boo-card{width:100%;max-width:380px;max-height:100%;overflow:auto;border-radius:24px;padding:18px 18px 16px;box-sizing:border-box;color:#fff;font-family:"Be Vietnam Pro",system-ui,sans-serif;background:linear-gradient(180deg,#2a1f70,#120c33);box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 0 0 1.5px rgba(142,230,240,.45)}' +
       '.boo-top{display:flex;align-items:center;gap:12px}.boo-top img{width:84px;height:84px;object-fit:contain;flex:none}' +
       '.boo-n{font:800 24px/1.1 "Be Vietnam Pro",system-ui,sans-serif;margin:0}.boo-s{font:600 13px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:#8ee6f0;margin:4px 0 0;text-wrap:balance}.boo-p{font:800 22px/1.1 "Be Vietnam Pro",system-ui,sans-serif;color:#f5c76b;margin:6px 0 0}' +
+      '.boo-was{font:500 14px/1 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(255,255,255,.5);text-decoration:line-through;margin-left:4px}' +
       '.boo-note{font:500 13px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:#e8e2ff;margin:12px 0 0;text-wrap:pretty}' +
       '.boo-rows{margin:12px 0 0;border-radius:16px;background:rgba(255,255,255,.07);overflow:hidden}' +
       '.boo-r{display:flex;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid rgba(255,255,255,.08)}.boo-r:first-child{border-top:0}' +
@@ -91,32 +92,42 @@
   function openSheet() {
     css();
     if (!ov) { ov = document.createElement('div'); ov.id = 'boo-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); document.body.appendChild(ov); ov.addEventListener('click', function (e) { if (e.target === ov) closeSheet(); }); }
-    render(); ov.hidden = false;
-    fetchStatus(true).then(function () { if (ov && !ov.hidden) render(); });
+    reserving = true; render(); ov.hidden = false;
+    var done = function () { reserving = false; if (ov && !ov.hidden) render(); paint(); };
+    KDSync.api('POST', '/v1/boo/reserve').then(function (r) {
+      if (r && r.status === 200 && r.json) { ST = r.json; lastAt = Date.now(); done(); return; }
+      var er = r && r.json && r.json.error;
+      if (er === 'sold_out' || er === 'already_owned' || er === 'payment_not_configured') { reserving = false; return fetchStatus(true).then(function () { reserving = false; if (ov && !ov.hidden) render(); }); }
+      reserving = false;
+      if (ov) { ov.innerHTML = '<div class="boo-card"><p class="boo-note">' + (er === 'rate_limited' ? 'Bạn bấm nhiều quá, đợi một lúc rồi thử lại.' : 'Chưa kết nối được. Kiểm tra mạng rồi thử lại.') + '</p><button type="button" class="boo-btn" data-x="1">Đóng</button></div>'; var x = ov.querySelector('[data-x]'); if (x) x.addEventListener('click', closeSheet); }
+    }).catch(function () { reserving = false; if (ov && !ov.hidden) { ov.innerHTML = '<div class="boo-card"><p class="boo-note">Chưa kết nối được. Kiểm tra mạng rồi thử lại.</p><button type="button" class="boo-btn" data-x="1">Đóng</button></div>'; var x = ov.querySelector('[data-x]'); if (x) x.addEventListener('click', closeSheet); } });
   }
   function closeSheet() { if (ov) ov.hidden = true; }
 
   function render() {
     if (!ov || !ST) return;
-    var head = '<div class="boo-top"><img src="assets/mascots/chrono_boo_open.webp" alt=""><div><h2 class="boo-n">Chrono Boo</h2><p class="boo-s">Tinh Linh Cát · thế giới Chrono Loft</p><p class="boo-p">' + vnd(ST.price_vnd || 19000) + '</p></div></div>';
+    var head = '<div class="boo-top"><img src="assets/mascots/chrono_boo_open.webp" alt=""><div><h2 class="boo-n">Chrono Boo</h2><p class="boo-s">Tinh Linh Cát · thế giới Chrono Loft</p><p class="boo-p">' + (ST.price_vnd ? vnd(ST.price_vnd) : '') + (ST.list_price && ST.price_vnd && ST.list_price > ST.price_vnd ? ' <span class="boo-was">' + vnd(ST.list_price) + '</span>' : '') + '</p>' + (typeof ST.left === 'number' ? '<p class="boo-s">Còn ' + ST.left + '/' + (ST.max || 100) + ' suất</p>' : '') + '</div></div>';
     var body = '';
     var o = ST.order;
-    if (ST.owned) {
+    if (reserving) {
+      body = '<p class="boo-note">Đang chuẩn bị thông tin chuyển khoản...</p>';
+    } else if (ST.owned) {
       body = '<p class="boo-note">Chrono Boo đã ở trong kho nhân vật của bạn.</p><button type="button" class="boo-btn" data-x="1">Đóng</button>';
-    } else if (o && o.status === 'pending') {
+    } else if (o && o.status === 'claimed') {
       body = '<p class="boo-note">Đơn của bạn đang chờ xác nhận. Khi tiền về tài khoản, Chrono Boo sẽ mở trong kho nhân vật. Bạn không cần làm gì thêm.</p>' +
         (ST.pay ? '<div class="boo-rows">' + row('Nội dung', ST.pay.content, ST.pay.content) + '</div>' : '') +
         '<button type="button" class="boo-btn" data-x="1">Đóng</button>';
-    } else if (!ST.pay) {
+    } else if (!ST.eligible && ST.left <= 0) {
+      body = '<p class="boo-note">Đã hết suất. Cảm ơn bạn đã quan tâm.</p><button type="button" class="boo-btn" data-x="1">Đóng</button>';
+    } else if (!ST.pay || !(o && o.status === 'pending' && o.live)) {
       body = '<p class="boo-note">Chưa mở bán lúc này. Bạn quay lại sau nhé.</p><button type="button" class="boo-btn" data-x="1">Đóng</button>';
     } else {
       var p = ST.pay, bank = BANKS[p.bin] || ('Mã ngân hàng ' + p.bin);
       var qr = ''; try { if (window.KDQR) qr = KDQR.svg(KDQR.vietqr(p)); } catch (e) {}
-      body = '<p class="boo-note">Chuyển khoản đúng số tiền và đúng nội dung, rồi bấm "Tôi đã chuyển".</p>' +
+      body = '<p class="boo-note">Giá này được giữ cho bạn trong ' + (ST.hold_min || 30) + ' phút. Chuyển khoản đúng số tiền và đúng nội dung, rồi bấm "Tôi đã chuyển".</p>' +
         (qr ? '<div class="boo-qr">' + qr + '</div><p class="boo-qrn">Quét bằng app ngân hàng trên điện thoại khác. Dùng chính điện thoại này thì sao chép thông tin bên dưới.</p>' : '') +
         '<div class="boo-rows">' + row('Ngân hàng', bank) + row('Chủ tài khoản', p.name) + row('Số tài khoản', p.acc, p.acc) + row('Số tiền', vnd(p.amount), String(p.amount)) + row('Nội dung', p.content, p.content) + '</div>' +
         '<p class="boo-warn">Nội dung chuyển khoản dùng để biết khoản này của ai. Ghi sai thì phải chờ lâu hơn.</p>' +
-        (o && o.status === 'rejected' ? '<p class="boo-warn">Đơn trước chưa được xác nhận. Bạn có thể chuyển lại rồi bấm gửi.</p>' : '') +
         '<button type="button" class="boo-btn" data-go="1">Tôi đã chuyển</button><button type="button" class="boo-btn sec" data-x="1">Để sau</button>';
     }
     ov.innerHTML = '<div class="boo-card">' + head + body + '</div>';
@@ -129,7 +140,7 @@
       go.disabled = true; go.textContent = 'Đang gửi...';
       KDSync.api('POST', '/v1/boo/order').then(function (r) {
         if (r && r.status === 200 && r.json) { ST = r.json; lastAt = Date.now(); render(); paint(); }
-        else { go.disabled = false; go.textContent = 'Tôi đã chuyển'; var w = document.createElement('p'); w.className = 'boo-warn'; w.textContent = r && r.json && r.json.error === 'rate_limited' ? 'Bạn bấm nhiều quá, đợi một lúc rồi thử lại.' : 'Chưa gửi được. Kiểm tra mạng rồi thử lại.'; go.parentNode.insertBefore(w, go); }
+        else { go.disabled = false; go.textContent = 'Tôi đã chuyển'; var w = document.createElement('p'); w.className = 'boo-warn'; var er2 = r && r.json && r.json.error; w.textContent = er2 === 'rate_limited' ? 'Bạn bấm nhiều quá, đợi một lúc rồi thử lại.' : er2 === 'sold_out' ? 'Đã hết suất. Nếu bạn đã chuyển tiền, hãy liên hệ telepathy.vn@gmail.com để được hỗ trợ.' : er2 === 'no_reservation' ? 'Phiên giữ chỗ không còn. Đóng bảng này rồi mở lại.' : 'Chưa gửi được. Kiểm tra mạng rồi thử lại.'; go.parentNode.insertBefore(w, go); }
       }).catch(function () { go.disabled = false; go.textContent = 'Tôi đã chuyển'; });
     });
   }
