@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Quản lý đơn Chrono Boo</title>
+<style>
+@font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(BeVietnamPro-Medium.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(BeVietnamPro-Bold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";font-weight:800;src:url(BeVietnamPro-ExtraBold.ttf) format("truetype");font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#110d30;color:#fff;font:500 15px/1.45 "Be Vietnam Pro",system-ui,sans-serif;padding:18px 14px 60px}
+.w{max-width:520px;margin:0 auto}
+h1{font:800 22px/1.2 "Be Vietnam Pro",system-ui,sans-serif;margin:4px 0 4px;text-wrap:balance}
+.sub{color:rgba(255,255,255,.65);margin:0 0 16px;font-size:13px;text-wrap:balance}
+.card{background:rgba(255,255,255,.07);border-radius:18px;padding:14px;margin-top:12px}
+label{display:block;font-weight:700;font-size:13px;margin-bottom:6px;color:#8ee6f0}
+input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.2);background:rgba(0,0,0,.25);color:#fff;font:500 16px "Be Vietnam Pro",system-ui,sans-serif}
+button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-radius:99px;padding:13px 20px;cursor:pointer}
+.go{width:100%;margin-top:10px;background:#f6cf6a;color:#1a1450}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tabs button{padding:9px 13px;font-size:13px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.25)}
+.tabs button.on{background:#f6cf6a;color:#1a1450;border-color:#f6cf6a}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sum div{flex:1 1 100px;background:rgba(255,255,255,.07);border-radius:14px;padding:10px 12px}
+.sum b{display:block;font:800 19px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a}
+.sum span{font-size:12px;color:rgba(255,255,255,.65)}
+.o{background:rgba(255,255,255,.07);border-radius:16px;padding:13px 14px;margin-top:10px}
+.o .top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.o .code{font:800 20px/1.1 "Be Vietnam Pro",system-ui,sans-serif}
+.o .pr{font:800 18px/1.1 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a}
+.o .meta{color:rgba(255,255,255,.65);font-size:13px;margin-top:4px}
+.o .act{display:flex;gap:8px;margin-top:12px}
+.o .act button{flex:1}
+.ok{background:#f6cf6a;color:#1a1450}.no{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.35)!important}
+.armed{background:#ff8a5c!important;color:#2a0f00!important}
+.msg{margin-top:12px;font-weight:700;color:#ffd9a0;text-wrap:balance}.msg.g{color:#8ee6f0}
+.empty{color:rgba(255,255,255,.6);text-align:center;padding:22px 6px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Quản lý đơn Chrono Boo</h1>
+<p class="sub">Chỉ dành cho chủ ứng dụng. Cần khóa admin; khóa chỉ nằm trên màn hình này, không được lưu lại.</p>
+<div class="card" id="kcard">
+<label for="k">Khóa admin</label>
+<input id="k" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Dán khóa vào đây">
+<button class="go" id="load" type="button">Xem đơn</button>
+<div class="msg" id="msg" role="status"></div>
+</div>
+<div id="main" hidden>
+<div class="sum" id="sum"></div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+</div>
+</div>
+<script>
+(function () {
+  var API = 'https://kdrive-server.telepathy-vn.workers.dev';
+  var KEY = '', TAB = 'claimed', armed = null, armT = 0;
+  var TABS = [['claimed', 'Chờ duyệt'], ['pending', 'Giữ chỗ'], ['approved', 'Đã duyệt'], ['rejected', 'Từ chối']];
+  var $ = function (i) { return document.getElementById(i); };
+  function vn(n) { return n == null ? '?' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
+  function when(s) { try { var d = new Date(s); return d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }); } catch (e) { return s || ''; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function say(t, good) { var m = $('msg'); m.textContent = t || ''; m.className = 'msg' + (good ? ' g' : ''); }
+  function call(method, path, body) {
+    return fetch(API + path, { method: method, headers: { 'X-Admin-Key': KEY, 'Content-Type': 'application/json' }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
+  }
+  function summary() {
+    Promise.all([call('GET', '/admin/boo/orders?status=approved'), call('GET', '/admin/boo/orders?status=claimed'), fetch(API + '/v1/boo/stock', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (x) {
+      var ap = (x[0].json.orders || []), cl = (x[1].json.orders || []), st = x[2];
+      var tot = ap.reduce(function (a, o) { return a + (Number(o.price) || 0); }, 0);
+      $('sum').innerHTML = '<div><b>' + ap.length + '/100</b><span>đã duyệt</span></div><div><b>' + cl.length + '</b><span>chờ duyệt</span></div><div><b>' + vn(tot) + '</b><span>đã thu (theo giá đơn)</span></div>' + (st ? '<div><b>' + st.left + '</b><span>suất còn</span></div>' : '');
+    });
+  }
+  function tabs() {
+    $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === TAB ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+    Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { TAB = b.getAttribute('data-t'); armed = null; show(); }); });
+  }
+  function show(keep) {
+    tabs(); $('list').innerHTML = '<div class="empty">Đang tải...</div>';
+    call('GET', '/admin/boo/orders?status=' + TAB).then(function (r) {
+      if (r.status === 401 || r.status === 403) { $('main').hidden = true; say('Khóa admin chưa đúng.'); return; }
+      if (r.status !== 200) { $('list').innerHTML = '<div class="empty">Chưa tải được. Thử lại sau.</div>'; return; }
+      $('main').hidden = false; if (!keep) say('');
+      var L = r.json.orders || [];
+      if (!L.length) { $('list').innerHTML = '<div class="empty">Chưa có đơn ở mục này.</div>'; return; }
+      $('list').innerHTML = L.map(function (o) {
+        var act = (TAB === 'claimed' || TAB === 'pending') ? '<div class="act"><button type="button" class="ok" data-a="approve" data-c="' + esc(o.code) + '">Duyệt</button><button type="button" class="no" data-a="reject" data-c="' + esc(o.code) + '">Từ chối</button></div>' : '';
+        return '<div class="o"><div class="top"><span class="code">' + esc(o.code) + '</span><span class="pr">' + vn(o.price) + '</span></div><div class="meta">Thành viên số ' + esc(o.member_no) + ' · tạo ' + esc(when(o.created_at)) + (o.decided_at ? ' · xử lý ' + esc(when(o.decided_at)) : '') + '</div>' + act + '</div>';
+      }).join('');
+      Array.prototype.forEach.call($('list').querySelectorAll('[data-a]'), function (b) { b.addEventListener('click', function () { act(b); }); });
+    }).catch(function () { $('list').innerHTML = '<div class="empty">Chưa kết nối được. Kiểm tra mạng.</div>'; });
+    summary();
+  }
+  /* bấm lần một: nút đổi màu hỏi lại; bấm lần hai trong 4 giây mới thực hiện (tránh duyệt nhầm) */
+  function act(b) {
+    var key = b.getAttribute('data-a') + b.getAttribute('data-c');
+    if (armed !== key) {
+      armed = key; clearTimeout(armT); armT = setTimeout(function () { armed = null; show(); }, 4000);
+      Array.prototype.forEach.call($('list').querySelectorAll('.armed'), function (x) { x.classList.remove('armed'); });
+      b.classList.add('armed'); b.textContent = b.getAttribute('data-a') === 'approve' ? 'Chắc chắn duyệt?' : 'Chắc chắn từ chối?'; return;
+    }
+    clearTimeout(armT); armed = null; b.disabled = true; b.textContent = 'Đang gửi...';
+    call('POST', '/admin/boo/' + b.getAttribute('data-a'), { code: b.getAttribute('data-c') }).then(function (r) {
+      if (r.status === 200) { say((b.getAttribute('data-a') === 'approve' ? 'Đã duyệt ' : 'Đã từ chối ') + b.getAttribute('data-c') + '.', true); }
+      else { var e = r.json && r.json.error; say(e === 'sold_out' ? 'Đã đủ 100 người, không duyệt thêm được.' : e === 'order_not_pending' ? 'Đơn này đã được xử lý rồi.' : 'Chưa xử lý được (' + (e || r.status) + ').'); }
+      show(true);
+    }).catch(function () { say('Chưa kết nối được. Kiểm tra mạng rồi thử lại.'); show(true); });
+  }
+  $('load').addEventListener('click', function () { KEY = $('k').value.trim(); if (!KEY) { say('Dán khóa admin trước.'); return; } say('Đang kiểm tra...', true); TAB = 'claimed'; show(); });
+  $('k').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('load').click(); });
+})();
+</script>
+</body>
+</html>
