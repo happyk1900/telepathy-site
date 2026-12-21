@@ -216,11 +216,12 @@
 (function(){
   var sec=document.getElementById('chrono-boo'); if(!sec) return;
   function vn(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ';}
-  function close(){ sec.classList.remove('on'); document.documentElement.style.overflow=''; setTimeout(function(){sec.hidden=true;},520); }
+  function gift(){ var f=function(){ try{ window.dispatchEvent(new Event('kd-gift')); }catch(e){} }; if(document.readyState==='complete') f(); else window.addEventListener('load',f); }
+  function close(){ sec.classList.remove('on'); document.documentElement.style.overflow=''; setTimeout(function(){sec.hidden=true; gift();},520); }
   document.getElementById('booclose').addEventListener('click',close);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!sec.hidden) close(); });
   fetch('https://kdrive-server.telepathy-vn.workers.dev/v1/boo/stock',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(st){
-    if(!st||typeof st.left!=='number'||typeof st.max!=='number') return;   /* không hỏi được máy chủ: không hiện gì */
+    if(!st||typeof st.left!=='number'||typeof st.max!=='number'){ gift(); return; }   /* không hỏi được máy chủ: không hiện poster, mở quà luôn */
     var img=new Image();
     img.onload=function(){
       var cv=document.getElementById('booc'); cv.getContext('2d').drawImage(img,0,0,1080,1350);
@@ -238,8 +239,8 @@
       sec.hidden=false; document.documentElement.style.overflow='hidden';
       requestAnimationFrame(function(){requestAnimationFrame(function(){sec.classList.add('on');});});
     };
-    img.src='assets/img/kd-boo-poster.webp';
-  }).catch(function(){});
+    img.onerror=gift; img.src='assets/img/kd-boo-poster.webp';
+  }).catch(function(){ gift(); });
 })();
 </script>
 </div>
@@ -484,26 +485,26 @@ fill();var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=se
 .qfab span{display:block;margin:-6px auto 0;width:84px;box-sizing:border-box;padding:5px 6px;text-align:center;text-wrap:balance;border-radius:99px;background:#ffc933;color:#1d1352;font:800 16px/1.1 "Be Vietnam Pro",sans-serif;box-shadow:0 3px 10px rgba(0,0,0,.45)}
 .qfab:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:16px}
 @keyframes qfl{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
-#qdlg{border:0;padding:20px 16px 16px;width:min(94vw,440px);max-height:92vh;overflow:auto;border-radius:24px;background:linear-gradient(160deg,#2a2150,#13102e 50%);color:#fff;font-family:"Be Vietnam Pro",sans-serif;box-shadow:0 0 0 2px rgba(255,201,51,.55),0 0 40px 6px rgba(107,77,224,.5)}
+#qdlg{border:0;padding:18px 14px 14px;width:min(94vw,440px);max-height:92vh;overflow:auto;border-radius:24px;background:linear-gradient(160deg,#2a2150,#13102e 50%);color:#fff;font-family:"Be Vietnam Pro",sans-serif;box-shadow:0 0 0 2px rgba(255,201,51,.55),0 0 40px 6px rgba(107,77,224,.5)}
 #qdlg::backdrop{background:rgba(5,3,20,.82)}
-#qdlg h3{margin:0 44px 6px 0;font-size:22px;line-height:1.3;color:#ffc933;text-wrap:balance}
+#qdlg h3{margin:0 52px 12px 0;font-size:22px;line-height:1.3;color:#ffc933;text-wrap:balance}
 #qdlg .qs{margin:0 0 14px;font-size:16px;line-height:1.5;color:#d8d2ff;text-wrap:pretty}
 #qdlg .qx{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#241a55;color:#fff;font-size:26px;line-height:1;cursor:pointer}
 #qdlg .qx:focus-visible,#qdlg .qo:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.ql{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.ql li{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
-.ql .qi{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center}
-.ql .qi img{max-width:52px;max-height:52px;object-fit:contain}
+.ql{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.ql li{display:flex;align-items:center;gap:12px;padding:6px 12px 6px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.14)}
+.ql .qi{flex:none;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+.ql .qi img{max-width:44px;max-height:44px;object-fit:contain}
 .ql b{display:block;font-size:16px;line-height:1.3;text-wrap:balance}
 .ql span.d{display:block;margin-top:2px;font-size:16px;line-height:1.4;color:#e7c98a;text-wrap:pretty}
 .ql li.qbig{border-color:rgba(255,201,51,.7);box-shadow:0 0 18px rgba(255,201,51,.18)}
-.qm{position:relative;width:52px;height:52px}.qm i{position:absolute;display:block;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);overflow:hidden}
+.qm{position:relative;width:44px;height:44px;transform:scale(.85)}.qm i{position:absolute;display:block;clip-path:polygon(50% 0,62% 36%,100% 38%,70% 60%,80% 100%,50% 76%,20% 100%,30% 60%,0 38%,38% 36%);overflow:hidden}
 .qm i:before{content:"";position:absolute;inset:-70%;background:conic-gradient(#ff5b5b,#ffb84a,#ffe84a,#5bf08a,#5bd8ff,#5b7bff,#c15bff,#ff5b5b);animation:qrot 3.2s linear infinite}
 .qm i:nth-child(1){left:6px;top:8px;width:26px;height:26px}.qm i:nth-child(2){right:4px;top:4px;width:15px;height:15px}.qm i:nth-child(3){right:10px;bottom:6px;width:17px;height:17px}
 @keyframes qrot{to{transform:rotate(360deg)}}
 .qr{display:flex;gap:6px;margin-top:6px}.qr img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:rgba(255,255,255,.07)}
 .qn{margin:12px 2px 0;font-size:16px;line-height:1.5;color:#b9b2e6;text-wrap:pretty}
-#qdlg .qo{display:block;margin-top:10px;width:100%;min-height:48px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff9900,#ffd000);color:#1d1000;font:800 16px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:center;line-height:48px;text-decoration:none}
+#qdlg .qb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}#qdlg .qo{display:block;margin-top:0;width:100%;min-height:48px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff9900,#ffd000);color:#1d1000;font:800 16px/1.2 "Be Vietnam Pro",sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;text-align:center;line-height:48px;text-decoration:none}
 #qdlg .qo.qw{background:#241a55;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.28)}
 @media (prefers-reduced-motion:reduce){.qfab,.qm i:before{animation:none}}
 .fbfab:focus-visible,.fbd button:focus-visible,.fbd textarea:focus-visible,.fbd input:focus-visible{outline:2px solid #fff;outline-offset:3px}
@@ -594,19 +595,17 @@ fill();var rz;window.addEventListener('resize',function(){clearTimeout(rz);rz=se
 <button type="button" class="qfab" id="qfab" aria-haspopup="dialog" aria-label="Xem quà tặng 1.000 người chơi đầu tiên"><img src="assets/img/qua/chest.webp?v=1" alt="" width="78" height="78"><span>Quà tặng<br>1.000 người</span></button>
 <dialog id="qdlg" aria-labelledby="qt">
 <button type="button" class="qx" id="qx" aria-label="Đóng">&times;</button>
-<h3 id="qt">Quà tặng 1.000 người chơi đầu tiên</h3>
-<p class="qs">Mỗi tài khoản nhận một hộp quà khi mở app lần đầu. Hết 1.000 suất thì dừng.</p>
+<h3 id="qt">Quà tặng 1.000 người đầu tiên</h3>
 <ul class="ql">
-<li class="qbig"><span class="qi"><img src="assets/img/qua/tamlong.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>Gói Tầm Long 30 ngày</b><span class="d">Gói hội viên, trị giá 79.000đ.</span></div></li>
-<li><span class="qi"><img src="assets/img/qua/coin.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>1.000 Coin</b><span class="d">Vào ví ngay khi nhận.</span></div></li>
-<li><span class="qi"><img src="assets/img/qua/duck.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>Đĩa Vịt Vàng</b><span class="d">Phi thuyền riêng, dùng được ngay.</span></div></li>
-<li><span class="qi"><img src="assets/img/qua/cocktail.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>Ly Cocktail Cyberpunk Tầng Sắc</b><span class="d">Vật phẩm trong cửa hàng.</span></div></li>
-<li><span class="qi"><span class="qm" aria-hidden="true"><i></i><i></i><i></i></span></span><div><b>Hiệu ứng mini Sao Thất Sắc</b><span class="d">Ba ngôi sao bảy sắc quanh avatar.</span></div></li>
-<li class="qbig"><span class="qi"><img src="assets/img/qua/tk3.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>1 món bí ẩn, quay từ Tủ Tri kỷ</b><span class="d">Có đồ Thường, Hiếm, Cực hiếm, Huyền thoại và cả Nhân vật hiếm.</span><div class="qr" aria-hidden="true"><img src="assets/img/qua/tk1.webp?v=1" alt="" loading="lazy"><img src="assets/img/qua/tk2.webp?v=1" alt="" loading="lazy"><img src="assets/img/qua/tk3.webp?v=1" alt="" loading="lazy"><img src="assets/img/qua/tk4.webp?v=1" alt="" loading="lazy"></div></div></li>
+<li class="qbig"><span class="qi"><img src="assets/img/qua/tamlong.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>Gói Tầm Long 30 ngày</b></div></li>
+<li><span class="qi"><img src="assets/img/qua/coin.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>1.000 Coin</b></div></li>
+<li><span class="qi"><img src="assets/img/qua/duck.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>Đĩa Vịt Vàng</b></div></li>
+<li><span class="qi"><img src="assets/img/qua/cocktail.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>Ly Cocktail Cyberpunk Tầng Sắc</b></div></li>
+<li><span class="qi"><span class="qm" aria-hidden="true"><i></i><i></i><i></i></span></span><div><b>Hiệu ứng mini Sao Thất Sắc</b></div></li>
+<li class="qbig"><span class="qi"><img src="assets/img/qua/tk3.webp?v=1" alt="" width="52" height="52" loading="lazy"></span><div><b>1 món bí ẩn từ Tủ Tri kỷ</b></div></li>
 </ul>
-<p class="qn">Quà tính theo tài khoản, mỗi tài khoản nhận một lần. Món quay ngẫu nhiên nên mỗi người một khác.</p>
-<a class="qo" href="tai-app.html">Tải bản Android</a>
-<a class="qo qw" href="app/">Dùng trên web</a>
+<div class="qb"><a class="qo" href="tai-app.html">Tải Android</a>
+<a class="qo qw" href="app/">Dùng web</a></div>
 </dialog>
 <dialog id="fbdlg" class="fbd" aria-labelledby="fbt">
 <button type="button" class="x" id="fbx" aria-label="Đóng"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
@@ -678,7 +677,8 @@ d.addEventListener('click',function(e){if(e.target===d)d.close()})})();</script>
 <script>(function(){var d=document.getElementById('qdlg'),f=document.getElementById('qfab'),x=document.getElementById('qx');if(!d||!f)return;
 f.addEventListener('click',function(){if(d.showModal)d.showModal();else d.setAttribute('open','')});
 x.addEventListener('click',function(){d.close?d.close():d.removeAttribute('open')});
-d.addEventListener('click',function(e){if(e.target===d&&d.close)d.close()});})();</script>
+d.addEventListener('click',function(e){if(e.target===d&&d.close)d.close()});
+window.addEventListener('kd-gift',function(){if(d.open)return;if(d.showModal)d.showModal();else d.setAttribute('open','')});})();</script>
 <script src="assets/js/kd_star_web.js?v=1" defer></script>
 </body>
 </html>
