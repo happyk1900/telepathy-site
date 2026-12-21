@@ -1213,6 +1213,22 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     im.onerror = function () { fin = true; try { o.remove(); } catch (e) {} if (cb) cb(); };   /* thiếu ảnh thì bỏ qua màn này */
     im.src = src;
   }
+  /* Poster nhân vật Chrono Boo: chỉ người mới, sau ảnh kd_intro. Không chạm để bỏ qua, không tự chuyển: chỉ nút "Tiếp tục" mới sang bước chọn thiết bị. */
+  function poster(cb) {
+    var src = 'assets/splash/kd_boo.webp';
+    var o = document.createElement('div'); o.id = 'kd-poster'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Chrono Boo, nhân vật mới');
+    o.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99998;background:#110d30;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;padding:max(8px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom)) 0;box-sizing:border-box';
+    var img = document.createElement('img'); img.alt = 'Chrono Boo, Tinh Linh Cát: giá 19.000đ, dành cho 100 thành viên đầu tiên của K-DRIVE'; img.draggable = false;
+    img.style.cssText = 'display:block;width:100%;flex:0 1 auto;min-height:0;object-fit:contain;max-width:560px;user-select:none;-webkit-user-select:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%)';
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Tiếp tục';
+    b.style.cssText = 'flex:0 0 auto;margin-top:14px;border:0;border-radius:99px;background:#f6cf6a;color:#1a1450;font:700 17px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:15px 52px;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.35)';
+    o.appendChild(img); o.appendChild(b); document.body.appendChild(o);
+    var fin = false;
+    b.addEventListener('click', function () { if (fin) return; fin = true; o.style.transition = 'opacity .6s ease'; o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 620); });
+    img.onload = function () { void o.offsetWidth; o.style.opacity = '1'; };
+    img.onerror = function () { fin = true; try { o.remove(); } catch (e) {} if (cb) cb(); };   /* thiếu ảnh thì bỏ qua màn này */
+    img.src = src;
+  }
   var cameoDone = false;
   function cameo(cb) {
     /* đã bỏ các cảnh giới thiệu nhân vật: đi thẳng bước kế tiếp */
@@ -1326,7 +1342,8 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   $('tc').setAttribute('content', '#04030c');
   (function () {
     var run = function () {
-      story(function () { cameo(function () { show(2, false); var m = $('s2'); m.classList.remove('stin'); void m.offsetWidth; m.classList.add('stin'); }); }, restoredAcct ? 'kd_return' : undefined);
+      var next = function () { cameo(function () { show(2, false); var m = $('s2'); m.classList.remove('stin'); void m.offsetWidth; m.classList.add('stin'); }); };
+      story(function () { if (restoredAcct) next(); else poster(next); }, restoredAcct ? 'kd_return' : undefined);
     };
     try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); }
   })();

@@ -41,7 +41,7 @@
   /* ---------- dữ liệu ---------- */
   function D() { return (window.KD && KD.data) || null; }
   function save() { try { KD.save(); } catch (e) {} }
-  var M2W = { hero: 'hero', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'tam_long', thu_ho: 'thu_ho', long_vuong: 'long_vuong', bach_long: 'hac_long' };
+  var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'tam_long', thu_ho: 'thu_ho', long_vuong: 'long_vuong', bach_long: 'hac_long' };
   function curWorld() { try { return M2W[mascotId()] || 'hero'; } catch (e) { return 'hero'; } }
   /* đồ uống riêng (only) chỉ hiện với đúng bạn; 3 món mặc định cũ nhường chỗ cho đồ uống riêng của thế giới */
   function items(slot) { var w = curWorld(), hasWd = !!(window.KDWorldArt && KD_SHOP && KD_SHOP.__wdr); return (window.KD_SHOP ? KD_SHOP.items : []).filter(function (x) { return x.slot === slot && (!x.only || x.only === w) && !(hasWd && x.oldDefault) && !(x.notGod && /^(tam_long|thu_ho|long_vuong)$/.test(w)); }); }

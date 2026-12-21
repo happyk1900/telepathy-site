@@ -35,7 +35,7 @@
       /* Nền ngoài Trạm theo bạn đồng hành đang dùng (mua bạn là có nền). Công tắc "Dùng nền của bạn này" tắt (equipped.wd_off = 1) thì dùng nền đã chọn riêng. */
       /* bạn đồng hành vừa chọn nhưng lõi ví chưa kịp áp dụng (kdrive_companion_pick) hoặc bản sao hiển thị (kdrive_companion): ưu tiên để nền đổi ngay, không phải vào lại */
       function pickedMascot(d) { var ok = function (x) { return x === 'hero' || x === 'pig' || x === 'kairos' || ((d && d.owned_mascots) || []).indexOf(x) >= 0; }, A = { heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum' }, k, v; for (k of ['kdrive_companion_pick', 'kdrive_companion']) { v = localStorage.getItem(k); v = A[v] || v; if (v && ok(v)) return v; } return (d && d.active_mascot) || 'hero'; }
-      var M2W = { hero: 'hero', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+      var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
       if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long';   /* Thế Giới Thần Linh (ngày 99): tông Hắc Long Thần, nền riêng */
       if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'hero'; }
       if (!id || !WORLDS[id]) return 'hero';
@@ -117,7 +117,7 @@
      Từ dưới lên: .sk-sky (gradient nội suy từng phút) < .sk-ce (mặt trời, mặt trăng, sao) < .sk-cl (mây) < .sk-ci (công trình) < .sk-ct (lớp nhuộm màu theo giờ, mask theo chính ảnh) < .sk-cn (đèn ấm).
      Nhẹ: chỉ animate transform và opacity, màu cập nhật mỗi 60 giây, tạm dừng khi app ẩn, kdrive_fx_low = 1 thì mây đứng yên và sao không nhấp nháy.
      Ảnh: assets/scene/tram_<thế giới>.webp (+ tram_<thế giới>_l.webp là lớp đèn ấm nếu có). Thử giờ: thêm ?time=21:30 vào địa chỉ trang. */
-  var SKYW = { hero: 1, boo: 1, kairos: 1, cat_mecha: 1, lumina: 1, kuro: 1, hac_long: 1, fox_quantum: 1, aether: 1, lion_zen: 1, dragon_gold: 1, tam_long: 1, thu_ho: 1, long_vuong: 1, luongtu: 1, huyettoc: 1, dj: 1, bongtoi: 1, anhsang: 1, tinhyeu: 1 };
+  var SKYW = { chrono_boo: 1, hero: 1, boo: 1, kairos: 1, cat_mecha: 1, lumina: 1, kuro: 1, hac_long: 1, fox_quantum: 1, aether: 1, lion_zen: 1, dragon_gold: 1, tam_long: 1, thu_ho: 1, long_vuong: 1, luongtu: 1, huyettoc: 1, dj: 1, bongtoi: 1, anhsang: 1, tinhyeu: 1 };
   var HAS_L = { hero: 1, boo: 1, kairos: 1, kuro: 1, hac_long: 1, tam_long: 1, dragon_gold: 1, lumina: 1, lion_zen: 1, long_vuong: 1, fox_quantum: 1, thu_ho: 1, cat_mecha: 1, dj: 1, bongtoi: 1, huyettoc: 1, anhsang: 1, tinhyeu: 1, luongtu: 1 };
   /* mốc theo phút trong ngày: [phút, trời trên, trời giữa, chân trời, lớp nhuộm r,g,b,a, màu mây r,g,b,a] */
   var SK = [

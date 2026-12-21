@@ -32,7 +32,7 @@
       /* bạn đồng hành vừa chọn nhưng lõi ví chưa kịp áp dụng (kdrive_companion_pick) hoặc bản sao hiển thị (kdrive_companion): ưu tiên để nền đổi ngay, không phải vào lại */
       if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long';   /* Thế Giới Thần Linh */
       function pickedMascot(d) { var ok = function (x) { return x === 'hero' || x === 'pig' || x === 'kairos' || ((d && d.owned_mascots) || []).indexOf(x) >= 0; }, A = { heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum' }, k, v; for (k of ['kdrive_companion_pick', 'kdrive_companion']) { v = localStorage.getItem(k); v = A[v] || v; if (v && ok(v)) return v; } return (d && d.active_mascot) || 'hero'; }
-      var M2W = { hero: 'hero', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+      var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
       if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'hero'; }
       if (!id || !WORLDS[id]) return 'hero';
       if (id === 'wd_hac_long') return (d.owned_items || []).indexOf('hac_long') >= 0 ? 'hac_long' : 'hero';   /* nền Hư Không: quà sau khi Hắc Long Thần thức tỉnh */
@@ -44,7 +44,7 @@
   /* 3 tầng: Trạm = cảnh thế giới, Test nhanh = công viên của thế giới đó, Tập luyện = phòng riêng của bạn đồng hành */
   var park = /Test(%20| )nhanh/i.test(location.pathname), kind = park ? 'park' : 'room';
   /* Phòng tập là phòng riêng của bạn đồng hành đang dùng (cả 9 bạn đều có phòng); công viên và Trạm theo thế giới đang chọn */
-  var M2W = { hero: 'hero', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+  var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
   if (kind === 'room' && !/[?&]world=/.test(location.search) && !godOn()) {
     try { var dm = JSON.parse(localStorage.getItem('kdrive_user_data') || 'null'), am = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || (dm && dm.active_mascot) || 'hero'; if (M2W[am]) w = M2W[am]; } catch (e) {}
   }
@@ -52,7 +52,7 @@
   /* Phòng riêng (việc nhà) bản mới: một ảnh WebP trong suốt cho mỗi bạn (assets/scene/room_<bạn>.webp), phần trời để trống,
      phía sau là đúng lớp trời của Trạm (mặt trời, mặt trăng, sao, mây, đổi màu theo giờ thật). Hộp [trái, trên, phải, dưới] là vùng trời nhìn thấy, mặt trời/mặt trăng chạy trong hộp đó.
      Phòng kín không có trời (Cáo Lượng Tử, Hắc Long Thần) chỉ là một ảnh. Sứ Giả chưa có ảnh mới nên còn dùng ảnh cũ theo buổi. */
-  var ROOMNEW = { boo: [0, 0, 1, .55], aether: [0, 0, 1, .58], cat_mecha: [0, 0, 1, .22], dragon_gold: [0, 0, 1, .5], hero: [.18, .27, .82, .48], kairos: [0, 0, 1, .57], kuro: [.2, .14, .8, .41], lion_zen: [0, 0, 1, .49], lumina: [.25, .39, .75, .68], fox_quantum: 0, hac_long: 0 };
+  var ROOMNEW = { chrono_boo: [.37, .29, .63, .52], boo: [0, 0, 1, .55], aether: [0, 0, 1, .58], cat_mecha: [0, 0, 1, .22], dragon_gold: [0, 0, 1, .5], hero: [.18, .27, .82, .48], kairos: [0, 0, 1, .57], kuro: [.2, .14, .8, .41], lion_zen: [0, 0, 1, .49], lumina: [.25, .39, .75, .68], fox_quantum: 0, hac_long: 0 };
   var newRoom = kind === 'room' && !bdPage && !godOn() && ROOMNEW.hasOwnProperty(w);
   if (newRoom) { url = base + 'assets/scene/room_' + w + '.webp'; dark = false; }
   /* Một lớp nền cố định riêng (giống cách Trạm điều phối làm), nằm dưới mọi nội dung; không phụ thuộc vào class của <html>. */

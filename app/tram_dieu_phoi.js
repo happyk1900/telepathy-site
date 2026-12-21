@@ -963,7 +963,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         const CO_WORLD = { pig: 'boo', heo: 'boo', boo: 'boo', baby_boo: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', meo_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', cao_luong_tu: 'fox_quantum', lion_zen: 'lion_zen', su_tu_hoa_sen: 'lion_zen', dragon_gold: 'dragon_gold', hoang_kim: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long', bach_kim: 'hac_long' };
         function compWork() { try { const id = currentCompanionId(), wd = CO_WORLD[id]; if (!wd || !window.KDChoreData) return null; return { id: id, world: wd, name: KDChoreData.workplace(id) }; } catch (e) { return null; } }
         /* ảnh bìa các thẻ: ảnh mới (phòng riêng / Trạm) + trời thật như nền Trạm; bạn chưa có ảnh mới thì dùng ảnh cũ */
-        const CARD_ROOM = { boo: [0, 0, 1, .55], aether: [0, 0, 1, .58], cat_mecha: [0, 0, 1, .22], dragon_gold: [0, 0, 1, .5], hero: [.18, .27, .82, .48], kairos: [0, 0, 1, .57], kuro: [.2, .14, .8, .41], lion_zen: [0, 0, 1, .49], lumina: [.25, .39, .75, .68], fox_quantum: 0, hac_long: 0 };
+        const CARD_ROOM = { chrono_boo: [.37, .29, .63, .52], boo: [0, 0, 1, .55], aether: [0, 0, 1, .58], cat_mecha: [0, 0, 1, .22], dragon_gold: [0, 0, 1, .5], hero: [.18, .27, .82, .48], kairos: [0, 0, 1, .57], kuro: [.2, .14, .8, .41], lion_zen: [0, 0, 1, .49], lumina: [.25, .39, .75, .68], fox_quantum: 0, hac_long: 0 };
         function cardSkyHtml(kind, w) { return '<div class="kdcs" data-kind="' + kind + '" data-w="' + w + '"></div>'; }
         let cardSkyTimer = 0, cardSkyTry = 0;
         function cardSkyTick(first) {
@@ -1757,6 +1757,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                     b.style.opacity = '0'; b.style.transition = 'opacity 1.4s ease'; requestAnimationFrame(() => requestAnimationFrame(() => { b.style.opacity = ''; setTimeout(() => { b.style.transition = ''; }, 1500); }));
                 }
                 mgPlace();
+                try { if (window.KDBoo) KDBoo.tick(T.length === 0 && !hideU && !(typeof quietNow === 'function' && quietNow())); } catch (e6) { kdErr(e6); }
             } catch (e) { kdErr(e); }
         }
         function mgClose() { const o = document.getElementById('mg-ov'); if (o) o.hidden = true; mgCur = null; }

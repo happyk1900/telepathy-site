@@ -58,7 +58,7 @@ function drawHeo3D(n,opts){opts=opts||{};
 
 /* 3D mới: ảnh WebP trong suốt đặt ở assets/mascots/<id>_open|blink.webp, trình duyệt tự tải khi vẽ (không nhúng vào code).
    Nháy mắt: nhắm hai mắt; 3 lần trong 10 nháy một bên. Kairos chỉ có một mắt lộ ra nên luôn dùng ảnh nhắm. Tắt bằng KD_3D_ON=false để về hình vector cũ. */
-var KD_3D_NAME={pig:'Baby Boo',lumina:'Lumina',aether:'Aether',cat_mecha:'Mèo Mecha Cyber',kuro:'Kuro Thần Tài',fox_quantum:'Cáo Lượng Tử',lion_zen:'Sư Tử Hoa Sen',dragon_gold:'Thần Long Hoàng Kim',kairos:'Kairos'};
+var KD_3D_NAME={pig:'Baby Boo',lumina:'Lumina',aether:'Aether',cat_mecha:'Mèo Mecha Cyber',kuro:'Kuro Thần Tài',fox_quantum:'Cáo Lượng Tử',lion_zen:'Sư Tử Hoa Sen',dragon_gold:'Thần Long Hoàng Kim',kairos:'Kairos',chrono_boo:'Chrono Boo'};
 var KD_3D_BASE=(function(){try{var s=document.currentScript&&document.currentScript.src;if(s&&/shared\/[^\/]*$/.test(s))return s.replace(/shared\/[^\/]*$/,'assets/mascots/')}catch(e){}return 'assets/mascots/'})();
 function kd3dUrl(id,f){return KD_3D_BASE+id+'_'+f+'.webp'}
 /* Chớp mắt: luôn vẽ ảnh mở mắt làm nền, lớp .kd-eyes chỉ chứa vùng hai mắt (ảnh nhắm) nằm đè lên, mặc định ẩn. Chớp = bật lớp này vài trăm mili giây, không thay ảnh nên viền và vòng sáng đứng yên. */
@@ -463,6 +463,7 @@ var KD_MASCOTS={
   thu_ho:{id:'thu_ho',name:'Thủ Hộ',price:null,gift:true,god:true,desc:'Thần linh Hộ Vệ mốc 99 ngày của người chỉ có cân',draw:function(n,o){return kdGodDraw('thu_ho',n,o)}},
   long_vuong:{id:'long_vuong',name:'Long Vương',price:null,gift:true,god:true,desc:'Thần linh Hộ Vệ mốc 99 ngày của người chỉ có đồng hồ',draw:function(n,o){return kdGodDraw('long_vuong',n,o)}},
   bach_long:{id:'bach_long',name:'Bạch Kim Long Thần',price:null,gift:true,god:true,desc:'Vua Thần Giới: 99 ngày liên tiếp, đủ đồng hồ và cân',draw:function(n,o){return kdGodDraw('bach_long',n,o)}},
+  chrono_boo:{id:'chrono_boo',name:'Chrono Boo',price:null,gift:true,paid:true,desc:'Tinh Linh Cát của thế giới Chrono Loft, giữ từng hạt cát thời gian để bạn đi đúng nhịp mỗi ngày.',draw:function(n,o){return draw3D('chrono_boo',n,o)}},
   hac_long:{id:'hac_long',name:'Hắc Long Thần',price:null,gift:true,desc:'Bạn thứ 10, thức tỉnh khi bạn đủ 79 ngày Vô Ngã. Không bán, chỉ dành cho người đi hết hành trình',draw:drawHacLong}
 };
 Object.defineProperty(KD_MASCOTS.hero,'name',{get:function(){return kdHero().name},enumerable:true});
