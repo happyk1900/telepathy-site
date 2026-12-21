@@ -344,10 +344,52 @@
   /* QUÀ RA MẮT (1000 người đầu): máy chủ báo đúng một lần. Lưu lại, hiện ở Trạm điều phối khi người chơi vào tới đó. */
   var K_GIFT = 'kd_gift_pending';
   function noteGift(g) {
-    try { if (g && g.gold && g.tier && g.end) ls(K_GIFT, JSON.stringify({ gold: g.gold, tier: g.tier, end: g.end })); } catch (e) {}
+    try { if (g && g.gold) ls(K_GIFT, JSON.stringify({ gold: g.gold, items: g.items || [], bonus: g.bonus || null, odds: g.odds || null, tier: g.tier || '', end: g.end || '' })); } catch (e) {}
     showGift();
   }
   var giftWait = 0;
+  /* Màn mở hộp quà kiểu băng chuyền: chạm hộp Tri kỷ, hộp mở, dải món đồ lướt nhanh rồi chậm dần và dừng đúng món máy chủ đã bốc. */
+  var GIFT_META = {
+    ga_s_duck: { vn: 'Đĩa Vịt Vàng', en: 'Golden Duck Saucer', img: 'duck' },
+    prop_phin: { vn: 'Cà Phê Phin Khói Bay Trái Tim', en: 'Phin Coffee, Heart Steam', t3d: 1 },
+    prop_cocktail: { vn: 'Ly Cocktail Cyberpunk Tầng Sắc', en: 'Cyberpunk Layered Cocktail', t3d: 1 },
+    mn_rainbow: { vn: 'Hiệu ứng Sao Thất Sắc', en: 'Rainbow Stars effect', rg: 1 }
+  };
+  var GIFT_SVG = {
+    glass: '<path d="M5 17h32a3 3 0 013 3v6a5 5 0 01-5 5h-6a5 5 0 01-4-2l-1-1.5a2 2 0 00-3 0L20 31a5 5 0 01-4 2h-6a5 5 0 01-5-5v-6a3 3 0 013-3z" fill="#7be0ff"/><path d="M9 21h8M25 21h8" stroke="#0b2b4a" stroke-width="2.4" stroke-linecap="round"/>',
+    cup: '<path d="M10 16h20v10a8 8 0 01-8 8h-4a8 8 0 01-8-8z" fill="#f4cf7a"/><path d="M30 19h3a4 4 0 010 8h-3" fill="none" stroke="#f4cf7a" stroke-width="3"/><path d="M16 12c-2-2 2-4 0-6M23 12c-2-2 2-4 0-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".8"/>'
+  };
+  /* Tủ Tri kỷ: tk_01..tk_36 (hạng c r e l theo số) và 6 nhân vật hiếm tk_37..tk_42. Phải khớp shared/kd_tri_ky.js và máy chủ. */
+  var TK_NAMES = ['Gấu Bông Nâu', 'Tai Nghe DJ Neon', 'Micro Vàng Ngôi Sao', 'Gấu Bông Phi Hành Gia', 'Thỏ Bông Sao', 'Cánh Hoa Bay Quanh', 'Cáo Bông Lửa', 'Rồng Xanh Bông', 'Vệ Tinh Mini', 'Hành Tinh Nhỏ', 'Sao Băng Nhỏ', 'Trái Tim Bay Quanh', 'Đom Đóm Ánh Sáng', 'Bướm Thiên Đàng', 'Tàn Lửa Địa Ngục', 'Nốt Nhạc Bay Quanh', 'Áo Choàng Huyết Tộc', 'Kiếm Gỗ Sao',
+    'Vòng Song Nguyệt', 'Quả Cầu Disco', 'Vòng Nguyệt Quế Vàng', 'Thánh Giá Ánh Sáng', 'Cánh Bướm Pha Lê', 'Vương Miện Hoa Hồng', 'Cánh Dơi Đỏ', 'Bó Hoa Cầu Vồng', 'Hạt Lượng Tử', 'Vòng Hào Quang Thiên Đàng',
+    'Gấu Bông Thiên Thần', 'Kiếm Quang', 'Kiếm Bóng Tối', 'Cung Tên Tình Yêu', 'Súng Laser Điện Tử', 'Tia Sét Lượng Tử', 'Đôi Cánh Thiên Thần Ánh Sáng', 'Đôi Cánh Huyết Tộc'];
+  var TK_CH = [['anhsang', 'Thiên Thần Ánh Sáng'], ['bongtoi', 'Thiên Thần Bóng Tối'], ['huyettoc', 'Bá Tước Huyết Tộc'], ['luongtu', 'Phi Hành Gia Lượng Tử'], ['dj', 'DJ Neon Thiên Hà'], ['tinhyeu', 'Thần Tình Yêu']];
+  var GIFT_RAR = {
+    c: { vn: 'Thường', en: 'Common', c: '#8da3cf' },
+    r: { vn: 'Hiếm', en: 'Rare', c: '#3b8be8' },
+    e: { vn: 'Cực hiếm', en: 'Epic', c: '#9b5cf0' },
+    l: { vn: 'Huyền thoại', en: 'Legendary', c: '#f0a800' },
+    x: { vn: 'Nhân vật hiếm', en: 'Rare character', c: '#ee4d87' }
+  };
+  function tkInfo(id) {
+    var m = /^tk_(\d\d)$/.exec(id || ''); if (!m) return null; var n = +m[1], p = m[1];
+    if (n >= 37 && n <= 42) { var ch = TK_CH[n - 37]; return { id: id, name: ch[1], img: 'assets/tk/c_' + ch[0] + '_o.webp', r: 'x', ch: true }; }
+    if (n < 1 || n > 36) return null;
+    return { id: id, name: TK_NAMES[n - 1], img: 'assets/tk/i' + p + '.webp', r: n <= 18 ? 'c' : n <= 28 ? 'r' : n <= 34 ? 'e' : 'l' };
+  }
+  var TK_BY_R = { c: [], r: [], e: [], l: [], x: [] };
+  (function () { for (var n = 1; n <= 42; n++) { var t = tkInfo('tk_' + (n < 10 ? '0' : '') + n); if (t) TK_BY_R[t.r].push(t); } })();
+  function giftIcon(id, sz) { sz = sz || 46; return '<span style="flex:none;width:' + Math.round(sz * 1.35) + 'px;display:flex;justify-content:center">' + giftIcon0(id, sz) + '</span>'; }
+  function giftIcon0(id, sz) {
+    sz = sz || 46; var m = GIFT_META[id] || {};
+    /* đồ uống trong cửa hàng: ảnh 3D thật ở assets/tram_items/<mã>.webp (cùng ảnh Cửa hàng và Tủ đồ đang dùng) */
+    /* hiệu ứng mini: vẽ đúng hiệu ứng động của app (lớp .kdr-mini quanh một viên avatar nhỏ), không dùng hình vẽ tạm */
+    if (m.rg) { try { var ri = window.KD_RADAR_ITEMS && KD_RADAR_ITEMS.find(id); if (ri && ri.cls) { KD_RADAR_ITEMS.injectCss(); return '<span style="position:relative;flex:none;display:block;width:' + sz + 'px;height:' + sz + 'px"><span style="position:absolute;inset:6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b8b0f0,#4a3d95)"></span><i class="kdr-mini ' + ri.cls + '"><b></b><b></b><b></b></i></span>'; } } catch (e) {} }
+    if (m.t3d) return '<img src="assets/tram_items/' + id + '.webp" alt="" width="' + sz + '" height="' + sz + '" style="flex:none;width:' + sz + 'px;height:' + sz + 'px;object-fit:contain">';
+    if (m.img) return '<img src="assets/art/ship2/th_' + m.img + '.webp" alt="" width="' + sz + '" height="' + sz + '" style="flex:none;width:' + sz + 'px;height:' + sz + 'px;object-fit:contain">';
+    return '<svg width="' + sz + '" height="' + sz + '" viewBox="0 0 42 42" aria-hidden="true" style="flex:none">' + (GIFT_SVG[m.ic] || GIFT_SVG.glass) + '</svg>';
+  }
+  function gsfx(n, a) { try { if (window.KDSfx && KDSfx.play) KDSfx.play(n, a); } catch (e) {} }
   function showGift() {
     try {
       var raw = ls(K_GIFT); if (!raw) return;
@@ -356,26 +398,150 @@
       if (document.getElementById('kd-snd-choice') || document.getElementById('kd-open')) { if ((giftWait = (giftWait || 0) + 1) < 900) setTimeout(showGift, 800); return; }
       var g = jparse(raw); if (!g) { ls(K_GIFT, null); return; }
       var en = !!(window.KDLang && KDLang.lang && KDLang.lang() === 'en');
-      var end = String(g.end || '').split('-').reverse().join('/');
-      var nm = { tam_long: en ? 'Dragon Seeker' : 'Tầm Long' }[g.tier] || g.tier;
-      var o = document.createElement('div'); o.id = 'kd-gift'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'kd-gift-t');
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,rgba(60,44,120,.55),rgba(8,6,22,.9) 70%);font-family:"Be Vietnam Pro",system-ui,sans-serif';
       var G = function (v, e) { return en ? e : v; };
       var F = '\'Be Vietnam Pro\',system-ui,sans-serif';
-      var row = function (ic, t, sub) { return '<div style="display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border:1px solid rgba(170,150,255,.32);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)"><img src="assets/gift/' + ic + '.webp" alt="" width="42" height="42" style="flex:none;width:42px;height:42px;object-fit:contain"><span style="min-width:0"><b style="display:block;font:800 15px/1.25 ' + F + '">' + t + '</b><span style="display:block;margin-top:2px;font:500 12.5px/1.35 ' + F + ';color:#e7c98a">' + sub + '</span></span></div>'; };
-      o.innerHTML = '<div style="max-width:310px;width:100%;box-sizing:border-box;text-align:center;color:#fff">'
-        + '<img src="assets/gift/box.webp" alt="" width="150" style="display:block;width:min(150px,44vw);height:auto;margin:0 auto -46px;position:relative;z-index:1;pointer-events:none;filter:drop-shadow(0 10px 24px rgba(255,190,70,.25))">'
-        + '<div style="padding:54px 16px 16px;border-radius:24px;background:linear-gradient(180deg,#2d2459,#171233 78%);border:1.5px solid rgba(255,215,120,.5);box-shadow:0 0 0 1px rgba(255,215,120,.12),0 20px 60px rgba(0,0,0,.6),0 0 46px rgba(255,190,70,.12)">'
-        + '<h2 id="kd-gift-t" style="margin:0 0 10px;font:800 21px/1.25 ' + F + ';color:#f4cf7a;text-shadow:0 2px 14px rgba(255,190,70,.35);text-wrap:balance">' + G('Quà dành cho 1000 người đầu tiên', 'A gift for the first 1,000 players') + '</h2>'
-        + '<p style="margin:0 0 14px;font:500 13.5px/1.5 ' + F + ';color:#f2eeff;text-wrap:pretty">' + G('Bạn là một trong những người đầu tiên bước vào K-DRIVE. Cảm ơn bạn đã đồng hành từ những ngày đầu.', 'You are one of the very first people to walk into K-DRIVE. Thank you for being here from day one.') + '</p>'
-        + '<div style="display:grid;gap:8px;margin:0 0 14px;text-align:left">'
-        + row('qt_tamlong', G('Gói ', 'Pack: ') + nm, G('Dùng đến hết ngày ' + end, 'Active until ' + end))
-        + row('qt_coin', '+' + g.gold + ' Coin', G('Đã vào ví của bạn', 'Already in your wallet')) + '</div>'
-        + '<button type="button" id="kd-gift-ok" style="width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Bắt đầu thôi', 'Let\'s go') + '</button></div></div>';
+      var calm = false; try { calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+      var win = g.bonus && tkInfo(g.bonus.id);
+      var fixed = (Array.isArray(g.items) ? g.items : []).filter(function (x) { return GIFT_META[x]; });
+      var end = String(g.end || '').split('-').reverse().join('/');
+      var od = g.odds || { c: 70, r: 22, e: 6.5, l: 1, x: 0.5 };
+      var pc = function (v) { var t = String(Math.round(v * 10) / 10); return (en ? t : t.replace('.', ',')) + '%'; };
+      var oddsTxt = G('Tỉ lệ: ', 'Odds: ') + ['c', 'r', 'e', 'l', 'x'].map(function (k) { return (en ? GIFT_RAR[k].en : GIFT_RAR[k].vn) + ' ' + pc(od[k] || 0); }).join(', ');
+      var RN = function (k) { var r = GIFT_RAR[k] || GIFT_RAR.c; return en ? r.en : r.vn; };
+
+      if (!document.getElementById('kd-gift-css')) {
+        var st = document.createElement('style'); st.id = 'kd-gift-css';
+        st.textContent = '@keyframes kdgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}'
+          + '@keyframes kdgShake{0%,100%{transform:rotate(0)}15%{transform:rotate(-8deg) scale(1.04)}30%{transform:rotate(7deg) scale(1.07)}45%{transform:rotate(-6deg) scale(1.1)}60%{transform:rotate(5deg) scale(1.12)}80%{transform:rotate(-3deg) scale(1.14)}}'
+          + '@keyframes kdgBurst{0%{transform:translate(0,0) scale(.3);opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1);opacity:0}}'
+          + '@keyframes kdgPop{0%{transform:translateY(14px) scale(.94);opacity:0}100%{transform:none;opacity:1}}'
+          + '@keyframes kdgGlow{0%,100%{box-shadow:0 0 0 1px var(--rc),0 0 20px var(--rc)}50%{box-shadow:0 0 0 2px var(--rc),0 0 44px var(--rc)}}'
+          + '#kd-gift .kdg-card{display:flex;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.05));border:1px solid rgba(170,150,255,.32);text-align:left;animation:kdgPop .45s both}'
+          + '#kd-gift .kdg-card b{display:block;font:800 14px/1.25 ' + F + ';text-wrap:balance}'
+          + '#kd-gift .kdg-card span.s{display:block;margin-top:2px;font:500 12px/1.35 ' + F + ';color:#e7c98a;text-wrap:pretty}'
+          + '#kd-gift .kdg-view{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:128px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);background:rgba(255,255,255,.04);border-top:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12)}'
+          + '#kd-gift .kdg-strip{position:absolute;left:0;top:10px;display:flex;gap:8px;will-change:transform}'
+          + '#kd-gift .kdg-t{flex:none;width:92px;height:108px;border-radius:12px;display:flex;align-items:center;justify-content:center;border-bottom:5px solid var(--rc);background:linear-gradient(180deg,rgba(255,255,255,.04),var(--rb));transition:opacity .5s,transform .5s,box-shadow .5s}'
+          + '#kd-gift .kdg-t img{width:74px;height:74px;object-fit:contain;pointer-events:none}'
+          + '#kd-gift .kdg-t.dim{opacity:.3}'
+          + '#kd-gift .kdg-t.win{transform:scale(1.1);box-shadow:0 0 0 2px var(--rc),0 0 34px var(--rc);z-index:2}'
+          + '#kd-gift .kdg-mark{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#ffe596;box-shadow:0 0 12px #ffcf5a;z-index:3}'
+          + '#kd-gift .kdg-mark:before,#kd-gift .kdg-mark:after{content:"";position:absolute;left:-6px;border:7.5px solid transparent}'
+          + '#kd-gift .kdg-mark:before{top:0;border-top-color:#ffe596;border-bottom:0}'
+          + '#kd-gift .kdg-mark:after{bottom:0;border-bottom-color:#ffe596;border-top:0}'
+          + '@media (prefers-reduced-motion:reduce){#kd-gift *{animation:none!important;transition:none!important}}';
+        document.head.appendChild(st);
+      }
+
+      var o = document.createElement('div'); o.id = 'kd-gift'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'kd-gift-t');
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 35%,rgba(60,44,120,.6),rgba(8,6,22,.95) 72%);font-family:' + F + ';color:#fff';
+      var wrap = document.createElement('div'); wrap.style.cssText = 'max-width:330px;width:100%;box-sizing:border-box;text-align:center;position:relative;margin:auto';
+      o.appendChild(wrap);
+      /* khóa màn hình: chưa nhận quà xong thì không thoát được (nút Back, vuốt kéo, chạm ra ngoài đều vô hiệu) */
+      var locked = true;
+      function backTrap() { if (locked) { try { history.pushState({ kdg: 1 }, '', location.href); } catch (e) {} } }
+      try { history.pushState({ kdg: 1 }, '', location.href); } catch (e) {}
+      window.addEventListener('popstate', backTrap);
+      document.addEventListener('backbutton', function (ev) { if (locked) { try { ev.preventDefault(); ev.stopPropagation(); } catch (e) {} } }, true);
+      o.addEventListener('touchmove', function (ev) { if (locked && !ev.target.closest('#kd-gift-res')) ev.preventDefault(); }, { passive: false });
+      o.addEventListener('click', function (ev) { if (ev.target === o) ev.stopPropagation(); });
+      function unlock() { locked = false; window.removeEventListener('popstate', backTrap); }
+
+      /* ---- bước 1: hộp Tri kỷ, chạm để mở ---- */
+      var s1 = document.createElement('div');
+      s1.innerHTML = '<h2 id="kd-gift-t" style="margin:0 0 6px;font:800 22px/1.25 ' + F + ';color:#f4cf7a;text-shadow:0 2px 14px rgba(255,190,70,.35);text-wrap:balance">' + G('Quà dành cho 1000 người đầu tiên', 'A gift for the first 1,000 players') + '</h2>'
+        + '<p style="margin:0 0 6px;font:500 13.5px/1.5 ' + F + ';color:#f2eeff;text-wrap:pretty">' + G('Cảm ơn bạn đã đồng hành từ những ngày đầu. Trong hộp có một món bí ẩn từ Tủ Tri kỷ.', 'Thank you for being here from day one. There is a mystery item from the Soulmate closet inside.') + '</p>'
+        + '<button type="button" id="kd-gift-box" aria-label="' + G('Mở hộp quà', 'Open the gift box') + '" style="position:relative;display:block;margin:0 auto;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;width:min(250px,66vw)">'
+        + '<img id="kd-gift-boximg" src="assets/tk/rg_A.webp" alt="" width="250" style="display:block;width:100%;height:auto;filter:drop-shadow(0 14px 30px rgba(255,190,70,.35));animation:kdgFloat 2.6s ease-in-out infinite">'
+        + '<img id="kd-gift-boxopen" src="assets/tk/rg_A_mo.webp" alt="" width="250" style="position:absolute;left:0;top:0;width:100%;height:auto;opacity:0;filter:drop-shadow(0 14px 30px rgba(255,190,70,.5));pointer-events:none"></button>'
+        + '<p style="margin:6px 0 0;font:700 14px ' + F + ';color:#ffe596">' + G('Chạm vào hộp để mở', 'Tap the box to open it') + '</p>';
+      wrap.appendChild(s1);
       document.body.appendChild(o);
-      var b = document.getElementById('kd-gift-ok');
-      b.onclick = function () { ls(K_GIFT, null); try { o.parentNode.removeChild(o); } catch (e) {} };
-      try { b.focus(); } catch (e) {}
+
+      var burstAt = function (el, n, col) {
+        var r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
+        var cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+        for (var i = 0; i < n; i++) {
+          var p = document.createElement('i'); var a = Math.random() * 6.283, d = 70 + Math.random() * 160, sz = 7 + Math.random() * 10;
+          p.style.cssText = 'position:fixed;left:' + cx + 'px;top:' + cy + 'px;width:' + sz + 'px;height:' + sz + 'px;margin:-' + sz / 2 + 'px;pointer-events:none;z-index:2147482100;background:' + (col || ['#ffe596', '#ff9bd0', '#8fe3ff', '#c9a8ff'][i % 4]) + ';clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);--x:' + Math.cos(a) * d + 'px;--y:' + Math.sin(a) * d + 'px;animation:kdgBurst ' + (0.9 + Math.random() * 0.6) + 's ease-out forwards';
+          document.body.appendChild(p); (function (q) { setTimeout(function () { try { q.parentNode.removeChild(q); } catch (e) {} }, 1700); })(p);
+        }
+      };
+
+      var done = false;
+      var openBox = function () {
+        if (done) return; done = true;
+        var img = document.getElementById('kd-gift-boximg'), op = document.getElementById('kd-gift-boxopen');
+        gsfx('tap');
+        if (img && !calm) img.style.animation = 'kdgShake .5s ease-in-out';
+        setTimeout(function () {
+          if (op) { op.style.transition = 'opacity .15s'; op.style.opacity = '1'; } if (img) img.style.opacity = '0';
+          gsfx('sparkle'); if (!calm) burstAt(op, 26);
+          setTimeout(function () {
+            s1.style.transition = 'opacity .3s'; s1.style.opacity = '0';
+            setTimeout(function () { try { wrap.removeChild(s1); } catch (e) {} spin(); }, calm ? 0 : 240);
+          }, calm ? 0 : 450);
+        }, calm ? 0 : 520);
+      };
+      document.getElementById('kd-gift-box').onclick = openBox;
+
+      /* ---- bước 2: dải món đồ lướt qua, dừng ở món đã bốc ---- */
+      var spin = function () {
+        o.style.alignItems = 'flex-start'; wrap.style.marginTop = '9vh';
+        var s2 = document.createElement('div');
+        s2.innerHTML = '<h2 style="margin:0 0 12px;font:800 20px/1.25 ' + F + ';color:#f4cf7a;text-wrap:balance">' + G('Đang quay món bí ẩn', 'Spinning your mystery item') + '</h2>'
+          + '<div class="kdg-view" id="kd-gift-view"><div class="kdg-mark"></div><div class="kdg-strip" id="kd-gift-strip"></div></div>'
+          + '<p style="margin:8px 0 0;font:500 11.5px/1.4 ' + F + ';color:#bdb3e6;text-wrap:balance">' + oddsTxt + '</p>'
+          + '<div id="kd-gift-res" style="margin-top:14px"></div>';
+        wrap.appendChild(s2);
+        var strip = document.getElementById('kd-gift-strip'), view = document.getElementById('kd-gift-view');
+        var wt = [['c', 52], ['r', 28], ['e', 13], ['l', 5], ['x', 2]];
+        var rnd = function (n) { return Math.floor(Math.random() * n); };
+        var pickFill = function () { var t = Math.random() * 100.5, k = 'c'; for (var i = 0; i < wt.length; i++) { if (t < wt[i][1]) { k = wt[i][0]; break; } t -= wt[i][1]; } var a = TK_BY_R[k]; return a[rnd(a.length)]; };
+        var WIN_I = 100, N = 112, tiles = [];
+        for (var i = 0; i < N; i++) tiles.push(i === WIN_I && win ? win : pickFill());
+        var html = '';
+        tiles.forEach(function (t, i) { var R = GIFT_RAR[t.r]; html += '<div class="kdg-t" data-i="' + i + '" style="--rc:' + R.c + ';--rb:' + R.c + '33"><img src="' + t.img + '" alt="" draggable="false"></div>'; });
+        strip.innerHTML = html;
+        var vw = view.clientWidth, STEP = 100, jitter = (Math.random() - 0.5) * 56;
+        var finalX = vw / 2 - (WIN_I * STEP + 46 + jitter);
+        strip.style.transform = 'translateX(' + (vw / 2 - 46) + 'px)';
+        var showResult = function () {
+          var wtile = strip.querySelector('[data-i="' + WIN_I + '"]');
+          if (win) {
+            var R = GIFT_RAR[win.r];
+            Array.prototype.forEach.call(strip.children, function (c) { if (c !== wtile) c.classList.add('dim'); });
+            if (wtile) { wtile.style.setProperty('--rc', R.c); wtile.classList.add('win'); if (!calm) burstAt(wtile, win.r === 'x' ? 64 : win.r === 'l' ? 46 : win.r === 'e' ? 32 : win.r === 'r' ? 22 : 10, win.r === 'c' ? null : R.c); }
+            document.querySelector('#kd-gift .kdg-view').previousSibling.textContent = G('Bạn nhận được', 'You received');
+          }
+          if (win) { if (win.r === 'x' || win.r === 'l') { gsfx('victory'); setTimeout(function () { gsfx('unlock'); }, 350); } else if (win.r === 'e' || win.r === 'r') gsfx('unlock'); else gsfx('coin'); } else gsfx('coin');
+          var res = document.getElementById('kd-gift-res'), h = '';
+          var cardHtml = function (ic, ttl, sub, st2) { if (ic.indexOf('<img') === 0) ic = '<span style="flex:none;width:49px;display:flex;justify-content:center">' + ic + '</span>'; return '<div class="kdg-card" style="' + (st2 || '') + '">' + ic + '<span style="min-width:0"><b>' + ttl + '</b><span class="s">' + sub + '</span></span></div>'; };
+          if (win) { var R2 = GIFT_RAR[win.r]; h += '<div class="kdg-card" style="--rc:' + R2.c + ';border:1.5px solid ' + R2.c + ';background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));animation:kdgPop .45s both,kdgGlow 1.8s ease-in-out infinite .45s"><img src="' + win.img + '" alt="" width="64" height="64" style="flex:none;width:64px;height:64px;object-fit:contain"><span style="min-width:0"><span style="display:inline-block;margin-bottom:3px;padding:1px 9px;border-radius:99px;background:' + R2.c + ';color:#fff;font:800 11.5px ' + F + '">' + RN(win.r) + '</span><b style="font-size:15.5px">' + win.name + '</b><span class="s">' + G('Đã vào Tủ Tri kỷ của bạn', 'Added to your Soulmate closet') + '</span></span></div>'; }
+          h += '<p style="margin:12px 0 6px;font:700 12.5px ' + F + ';color:#ffe596;text-align:left">' + G('Bạn cũng nhận được', 'You also get') + '</p><div style="display:grid;gap:6px">';
+          if (g.tier) h += cardHtml('<img src="assets/gift/qt_tamlong.webp" alt="" width="36" height="36" style="flex:none;width:36px;height:36px;object-fit:contain">', G('Gói ', 'Pack: ') + (en ? 'Dragon Seeker' : 'Tầm Long'), G('Gói hội viên, trị giá 79.000đ. Dùng đến hết ngày ' + end, 'Membership pack, worth 79,000 VND. Active until ' + end), 'padding:5px 10px 5px 6px');
+          fixed.forEach(function (id) { var m = GIFT_META[id]; h += cardHtml(giftIcon(id, 36), en ? m.en : m.vn, m.img ? G('Phi thuyền, mở Tủ đồ để dùng', 'A ship, open Closet to use it') : m.rg ? G('Hiệu ứng mini quanh avatar, mở Tủ đồ để dùng', 'Mini effect around your avatar, open Closet to use it') : G('Mở Tủ đồ để dùng', 'Open Closet to use it'), 'padding:5px 10px 5px 6px'); });
+          h += cardHtml('<img src="assets/gift/qt_coin.webp" alt="" width="36" height="36" style="flex:none;width:36px;height:36px;object-fit:contain">', '+' + g.gold + ' Coin', G('Đã vào ví của bạn', 'Already in your wallet'), 'padding:5px 10px 5px 6px') + '</div>';
+          h += '<button type="button" id="kd-gift-ok" style="margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Bắt đầu thôi', 'Let\'s go') + '</button>';
+          res.innerHTML = h;
+          var ok = document.getElementById('kd-gift-ok');
+          ok.onclick = function () { unlock(); ls(K_GIFT, null); try { o.parentNode.removeChild(o); } catch (e) {} };
+          try { ok.focus(); } catch (e) {}
+        };
+        if (calm || !win) { strip.style.transform = 'translateX(' + finalX + 'px)'; showResult(); return; }
+        /* quay 15 giây: đầu rất nhanh, càng về cuối càng chậm; khoảng 4 món cuối trôi qua từng món một trong ~6 giây rồi mới dừng hẳn */
+        var T0 = 15000, K0 = 3.2, from = vw / 2 - 46, dist = from - finalX, tStart = 0, lastTi = -9, lastTick = 0;
+        var frame = function (now) {
+          if (!tStart) tStart = now;
+          var u = Math.min(1, (now - tStart) / T0);
+          var cx = from - dist * (1 - Math.pow(1 - u, K0));
+          strip.style.transform = 'translateX(' + cx + 'px)';
+          var ti = Math.floor((vw / 2 - cx) / STEP);   /* mỗi lần một ô đi qua vạch vàng: một tiếng tích (tối đa ~14 tiếng mỗi giây) */
+          if (ti !== lastTi) { lastTi = ti; if (now - lastTick > 70) { lastTick = now; gsfx('tap'); } }
+          if (u < 1) requestAnimationFrame(frame); else showResult();
+        };
+        setTimeout(function () { requestAnimationFrame(frame); }, 300);
+      };
     } catch (e) {}
   }
   try { setTimeout(showGift, 1600); } catch (e) {}
