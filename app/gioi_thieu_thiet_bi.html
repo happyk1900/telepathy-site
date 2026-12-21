@@ -1248,6 +1248,9 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
         var a2 = document.createElement('span'); a2.textContent = gone ? 'Hết' : 'Còn ' + left + ' suất';
         c.appendChild(a1); c.appendChild(a2); row.appendChild(c);
       });
+      var hd = document.createElement('div'); hd.textContent = 'Đã bán ' + taken + ' trên ' + (st.max || 100) + ' suất';
+      hd.style.cssText = 'flex:0 0 auto;margin-top:10px;font:800 26px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;text-align:center';
+      o.insertBefore(hd, row);
       o.appendChild(row);
       if (sold) { var c2 = document.createElement('div'); c2.textContent = 'Đang có người giữ chỗ, bạn quay lại sau nhé';
       c2.style.cssText = 'flex:0 0 auto;margin-top:12px;font:800 22px/1.25 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a;text-align:center;padding:0 16px;text-wrap:balance';
