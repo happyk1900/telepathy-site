@@ -96,7 +96,7 @@
      Hộp [trái, trên, phải, dưới] = vùng trời nhìn thấy theo tỉ lệ ảnh gốc; null = cảnh kín. Sứ Giả và Bán lẻ chưa có ảnh mới nên còn dùng cảnh cũ. */
   var VC = { office: [.1, .13, .9, .3], factory: [.08, .14, .27, .27], driver: [0, 0, 1, .3], realestate: [0, 0, 1, .26], security: [0, 0, 1, .3], community: [0, 0, 1, .5], construction: [0, 0, 1, .5],
     school: [.064, .098, .254, .304], uni: [.04, .08, .96, .3], homemaker: [.617, .122, .882, .303], tea: null, livestream: null,
-    boo: null, kairos: [.05, .07, .95, .42], lumina: null, aether: null, cat_mecha: null, fox_quantum: null, lion_zen: [0, 0, 1, .32], dragon_gold: null, kuro: [0, 0, 1, .42], hac_long: null,
+    boo: null, chrono_boo: null, kairos: [.05, .07, .95, .42], lumina: null, aether: null, cat_mecha: null, fox_quantum: null, lion_zen: [0, 0, 1, .32], dragon_gold: null, kuro: [0, 0, 1, .42], hac_long: null,
     tam_long: [0, 0, 1, .42], thu_ho: null, long_vuong: [0, 0, 1, .3] };
   var sk = '';
   if (co && VC.hasOwnProperty(/^(tam_long|thu_ho|long_vuong)$/.test(cid) ? cid : co)) sk = /^(tam_long|thu_ho|long_vuong)$/.test(cid) ? cid : co;
