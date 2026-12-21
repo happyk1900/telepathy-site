@@ -59,7 +59,7 @@
     if (!btn) {
       btn = document.createElement('button'); btn.type = 'button'; btn.id = 'boo-btn';
       btn.setAttribute('aria-label', 'Chrono Boo, nhân vật mới');
-      btn.innerHTML = '<img src="assets/mascots/chrono_boo_open.webp" alt="" draggable="false"><span class="lkb"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
+      btn.innerHTML = '<img src="assets/mascots/chrono_boo_open.webp" alt="" draggable="false"><img class="bl" src="assets/mascots/chrono_boo_blink.webp" alt="" draggable="false" style="opacity:0"><span class="lkb"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>';
       btn.addEventListener('click', onTap);
       document.body.appendChild(btn);
     }
@@ -157,5 +157,14 @@
     } catch (e) {}
   }
 
+  /* nút chỉ hiện ở Trạm: sang màn khác (Mục tiêu, Tủ đồ...) thì ẩn ngay, không chờ nhịp vẽ kế tiếp */
+  setInterval(function () { try { if (ST) paint(); } catch (e) {} }, 500);
+  /* chớp mắt: kể cả khi nút đang khóa */
+  (function blinkLoop() {
+    setTimeout(function () {
+      try { var bl = btn && btn.querySelector('img.bl'); if (bl && btn.style.display !== 'none') { bl.style.opacity = '1'; setTimeout(function () { bl.style.opacity = '0'; }, 160); } } catch (e) {}
+      blinkLoop();
+    }, 2600 + Math.random() * 2600);
+  })();
   window.KDBoo = { tick: tick, refresh: function () { return fetchStatus(true); }, open: openSheet };
 })();
