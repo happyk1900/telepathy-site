@@ -28,9 +28,9 @@
       if (d.char_tier) delete d.char_tier[id];
     });
     if (!removed.length) return false;
-    if (removed.indexOf(d.active_mascot) >= 0) d.active_mascot = 'hero';
-    if (d.equipped && removed.indexOf(d.equipped.mascot) >= 0) d.equipped.mascot = 'hero';
-    try { ['kdrive_companion', 'kdrive_companion_pick'].forEach(function (k) { if (removed.indexOf(localStorage.getItem(k)) >= 0) localStorage.setItem(k, 'hero'); }); } catch (e) {}
+    if (removed.indexOf(d.active_mascot) >= 0) d.active_mascot = 'pig';
+    if (d.equipped && removed.indexOf(d.equipped.mascot) >= 0) d.equipped.mascot = 'pig';
+    try { ['kdrive_companion', 'kdrive_companion_pick'].forEach(function (k) { if (removed.indexOf(localStorage.getItem(k)) >= 0) localStorage.setItem(k, 'pig'); }); } catch (e) {}
     try { KD.save(); } catch (e) {}
     try { window.dispatchEvent(new Event('kd:roster')); } catch (e) {}
     return true;

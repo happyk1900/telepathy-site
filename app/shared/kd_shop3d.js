@@ -177,7 +177,7 @@
   CSS += CSSC;
 
   var WORLD = { pig: 'boo', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
-  function mid() { try { if (window.getEq) { var e = getEq('mascot'); if (e) return e; } } catch (x) {} try { return KDCompanion.current(); } catch (x) {} return 'hero'; }
+  function mid() { try { if (window.getEq) { var e = getEq('mascot'); if (e) return e; } } catch (x) {} try { return KDCompanion.current(); } catch (x) {} return 'pig'; }
   function nm() { try { return KD_MASCOTS[mid()].name; } catch (x) { return ''; } }
   function worldUrl() {
     var h = new Date().getHours() + new Date().getMinutes() / 60, pr = h >= 5 && h < 10 ? 'sang' : h >= 10 && h < 15 ? 'trua' : h >= 15 && h < 18.5 ? 'chieu' : 'toi', id = mid();

@@ -93,7 +93,7 @@
   function invHave(kind, id) {
     var d = D(); if (!d) return false;
     if (kind === 'p') { var it = propOf(id); return !!(it && (((d.owned_items || []).indexOf(id) >= 0) || (!it.price && /^prop_/.test(id))));   /* cốc miễn phí cơ bản, hoặc đã mua/mở */ }
-    var om = d.owned_mascots || []; return mascotOk(id) && (om.indexOf(id) >= 0 || id === 'hero' || id === (d.active_mascot || ''));
+    var om = d.owned_mascots || []; return mascotOk(id) && (om.indexOf(id) >= 0 || id === 'pig' || id === (d.active_mascot || ''));
   }
   function invAny(kind, id) { return kind === 'p' ? !!propOf(id) : (typeof id === 'string' && /^[a-z0-9_]{1,24}$/.test(id) && mascotOk(id)); }
   function clean(st, keep, inv) {
@@ -207,7 +207,7 @@ function sayDone() { try { return localStorage.getItem('kd_mc_say') === '1'; } c
       var st = mine(); if (!st) return null;
       if (st.mc) { localStorage.setItem('kd_station_mc_auto', '1'); return null; }
       var l = mcChoices(); if (!l.length) return null;
-      var pick = l[0]; l.forEach(function (x) { if (x.id === 'hero') pick = x; });
+      var pick = l[0]; l.forEach(function (x) { if (x.id === 'pig') pick = x; });
       st.mc = pick.id; save(st); localStorage.setItem('kd_station_mc_auto', '1'); return st;
     } catch (e) { return null; }
   }
@@ -688,7 +688,7 @@ function sfHtml(st, tap, own, worn, gd) {
   /* nhân vật người chơi đang có, để chọn đứng sau bàn */
   function mcChoices() {
     var d = D(), out = [], seen = {}; if (!d) return out;
-    (d.owned_mascots || []).concat(['hero', d.active_mascot || '']).forEach(function (m) {
+    (d.owned_mascots || []).concat(['pig', d.active_mascot || '']).forEach(function (m) {
       if (!m || seen[m] || !invHave('m', m)) return; seen[m] = 1; var th = ''; try { th = window.kdMascot ? kdMascot(m, 3) : ''; } catch (e) {}
       out.push({ id: m, name: (window.KD_MASCOTS && KD_MASCOTS[m] && (KD_MASCOTS[m].name || KD_MASCOTS[m].label)) || 'Nhân vật', thumb: th });
     });

@@ -35,7 +35,7 @@
       /* Nền ngoài Trạm theo bạn đồng hành đang dùng (mua bạn là có nền). Công tắc "Dùng nền của bạn này" tắt (equipped.wd_off = 1) thì dùng nền đã chọn riêng. */
       /* bạn đồng hành vừa chọn nhưng lõi ví chưa kịp áp dụng (kdrive_companion_pick) hoặc bản sao hiển thị (kdrive_companion): ưu tiên để nền đổi ngay, không phải vào lại */
       function pickedMascot(d) { var ok = function (x) { return x === 'pig' || x === 'kairos' || ((d && d.owned_mascots) || []).indexOf(x) >= 0; }, A = { hero: 'pig', heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum' }, k, v; for (k of ['kdrive_companion_pick', 'kdrive_companion']) { v = localStorage.getItem(k); v = A[v] || v; if (v && ok(v)) return v; } return (d && d.active_mascot) || 'pig'; }
-      var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+      var M2W = { hero: 'boo', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
       if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long';   /* Thế Giới Thần Linh (ngày 99): tông Hắc Long Thần, nền riêng */
       if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'boo'; }
       if (!id || !WORLDS[id]) return 'boo';

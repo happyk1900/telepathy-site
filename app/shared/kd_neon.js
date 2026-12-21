@@ -8,7 +8,7 @@
 (function () {
   if (window.KDNeon) return;
   var COL = { hero: '#ff5fa2', pig: '#ff8ac2', kairos: '#4cc9ff', lumina: '#b58cff', aether: '#7fe9ff', cat_mecha: '#3dff9a', kuro: '#ffc233', fox_quantum: '#c07bff', lion_zen: '#ffd27a', dragon_gold: '#ffb020', tam_long: '#5fe6c8', thu_ho: '#9a7bff', long_vuong: '#4aa8ff', bach_long: '#fff0b0', hac_long: '#b36bff' };
-  var AL = { ha_vy: 'hero', player: 'hero', 'default': 'hero', baby_boo: 'pig', heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum', su_tu_hoa_sen: 'lion_zen', hoang_kim: 'dragon_gold', bach_kim: 'bach_long' };
+  var AL = { ha_vy: 'pig', player: 'pig', 'default': 'pig', baby_boo: 'pig', heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum', su_tu_hoa_sen: 'lion_zen', hoang_kim: 'dragon_gold', bach_kim: 'bach_long' };
   var HOME = '#ffb347', BASE = { work: 22, home: 20 }, MIN = 11;
   var HOUSE = '<svg class="kdn-ic" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5V20H3z"/><path d="M9.5 20v-6h5v6"/></svg>';
   var CSS = '' +
@@ -33,7 +33,7 @@
   }
   function colorOf(id, kind) {
     if (kind === 'home') return HOME;
-    var k = String(id || 'hero'); k = AL[k] || k;
+    var k = String(id || 'pig'); k = AL[k] || k;
     return COL[k] || COL.hero;
   }
   function esc(x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }

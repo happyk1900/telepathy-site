@@ -613,7 +613,7 @@
     try { pk = KDriveCore.inLearning && KDriveCore.inLearning() ? '<p>Sau ' + KDriveCore.LEARN_DAYS + ' ngày AI hiểu nhịp sống của bạn.</p>' : ''; } catch (e) { pk = ''; }
     var pop = qOpen ? '<div class="kd2-pbk" data-a="qx"></div><div class="kd2-pop" role="dialog" aria-label="Giải thích"><b class="t">Địa Luân · Thể chất</b><p>Làm đủ ' + items.length + ' việc là được 1 ngày.</p><p>Chạm từng ô để xem chi tiết.</p><p>Lỡ một ngày cũng không sao, không bị trừ gì, các ngày được cộng dồn.</p><p class="s">Các mốc chỉ mang tính tham khảo, không phải chẩn đoán hay tư vấn y khoa.</p>' + pk + '' + '</div>' : '';
     var rows = Math.max(1, Math.ceil(cards.length / 2)), cmp = '';
-    try { var cid = (window.KDCompanion && KDCompanion.current && KDCompanion.current()) || 'hero'; cmp = window.kdMascot ? kdMascot(cid, 3, { noCrown: true }) : ''; } catch (e) { cmp = ''; }   /* nút Mục tiêu: nhân vật người chơi đang dùng */
+    try { var cid = (window.KDCompanion && KDCompanion.current && KDCompanion.current()) || 'pig'; cmp = window.kdMascot ? kdMascot(cid, 3, { noCrown: true }) : ''; } catch (e) { cmp = ''; }   /* nút Mục tiêu: nhân vật người chơi đang dùng */
     box.innerHTML = '<div class="kdd kd2" data-fit="0">' +
       (opts.tip ? '<p class="kd2-tip"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 3.2 22 20.5H2z" fill="#ffc42e" stroke="#e39a00" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#5a3a00" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.4" r="1.2" fill="#5a3a00"/></svg><span>' + esc(opts.tip) + '</span></p>' : '') +
       '<h4 class="kd2-h">Việc hôm nay</h4>' +

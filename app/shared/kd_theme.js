@@ -37,8 +37,8 @@ function godForm() { try { var d = JSON.parse(localStorage.getItem('kdrive_user_
   function godFixed() { var f = godForm(); return f !== '' && f !== 'bach_long'; }
   var GC = { tam_long: '#4aa3ff', thu_ho: '#d05cff', long_vuong: '#ffd54a' };
   function fromUser() {
-    try { var d = JSON.parse(localStorage.getItem('kdrive_user_data') || 'null'); if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long'; if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || d.active_mascot; return M2W[am] || 'hero'; } } catch (e) {}
-    return 'hero';
+    try { var d = JSON.parse(localStorage.getItem('kdrive_user_data') || 'null'); if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long'; if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || d.active_mascot; return M2W[am] || 'boo'; } } catch (e) {}
+    return 'boo';
   }
   function apply() {
     var w = root.getAttribute('data-world') || root.getAttribute('data-kd-world') || fromUser();

@@ -8,7 +8,7 @@
   var HUE = {kairos:'hue-rotate(245deg) saturate(1.15) brightness(.62) contrast(1.2)',hero:'hue-rotate(212deg) saturate(.8)',boo:'hue-rotate(305deg) saturate(.9)',lumina:'hue-rotate(268deg) saturate(.85)',aether:'hue-rotate(168deg) saturate(.75) brightness(1.04)',cat_mecha:'hue-rotate(195deg) saturate(.85)',fox_quantum:'hue-rotate(285deg) saturate(.9)',lion_zen:'saturate(.45) brightness(1.04)',dragon_gold:'hue-rotate(42deg) saturate(1.1)',kuro:'hue-rotate(28deg) saturate(.9) brightness(.82)',hac_long:'hue-rotate(268deg) saturate(.8) brightness(.55)',tam_long:'hue-rotate(268deg) saturate(.8) brightness(.55)',thu_ho:'hue-rotate(268deg) saturate(.8) brightness(.55)',long_vuong:'hue-rotate(268deg) saturate(.8) brightness(.55)'};
   var WORLD = { pig: 'boo', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
   var BASE = (document.currentScript && document.currentScript.src || '').replace(/shared\/kd_bdscene\.js.*$/, '');
-  function mid() { try { return KDCompanion.current(); } catch (e) { return 'hero'; } }
+  function mid() { try { return KDCompanion.current(); } catch (e) { return 'pig'; } }
 
   /* ===== Phòng sinh hoạt chung (ảnh dọc 1376x2981). Mọi toạ độ tính theo điểm ảnh của ảnh gốc, đổi ra màn hình bằng --u.
      Lớp dưới cùng là trời thật (KDSky) nhìn xuyên qua cửa sổ trong suốt; lớp phủ màu nhân vật chỉ phủ lên phần màu trắng (mặt nạ),

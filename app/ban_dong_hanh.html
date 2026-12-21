@@ -257,7 +257,7 @@
   /* bệ đứng riêng của từng thế giới thay cho đĩa than (Nhân Giới giữ đĩa than) */
   function applyPedestal() {
     const W = { pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'tam_long', thu_ho: 'thu_ho', long_vuong: 'long_vuong', bach_long: 'hac_long' };
-    let svg = ''; try { svg = window.KDWorldArt ? KDWorldArt.pedestal(W[getCompanion()] || 'hero') : ''; } catch (e) {}
+    let svg = ''; try { svg = window.KDWorldArt ? KDWorldArt.pedestal(W[getCompanion()] || 'boo') : ''; } catch (e) {}
     document.querySelectorAll('.bd-disc').forEach(d => { d.classList.toggle('themed', !!svg); const i = d.querySelector('i'); if (i && i.getAttribute('data-ped') !== svg.length + '') { i.innerHTML = svg; i.setAttribute('data-ped', svg.length + ''); } });
   }
   function refreshCompanion() {

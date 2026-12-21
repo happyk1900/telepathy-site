@@ -8,7 +8,7 @@
 (function () {
   var script = document.currentScript;
   var base = script && script.src ? script.src.replace(/shared\/kd_worldbg\.js.*$/, '') : '';
-  var WORLDS = { wd_auto: 'hero', wd_hero: 'hero', wd_pig: 'boo', wd_kairos: 'kairos', wd_lumina: 'lumina', wd_aether: 'aether', wd_cat_mecha: 'cat_mecha', wd_fox_quantum: 'fox_quantum', wd_lion_zen: 'lion_zen', wd_dragon_gold: 'dragon_gold', wd_kuro: 'kuro', wd_hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+  var WORLDS = { wd_auto: 'boo', wd_hero: 'boo', wd_pig: 'boo', wd_kairos: 'kairos', wd_lumina: 'lumina', wd_aether: 'aether', wd_cat_mecha: 'cat_mecha', wd_fox_quantum: 'fox_quantum', wd_lion_zen: 'lion_zen', wd_dragon_gold: 'dragon_gold', wd_kuro: 'kuro', wd_hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
   /* ảnh nào tối (chữ nằm thẳng trên nền phải là chữ sáng); tính sẵn từ màu trời của từng ảnh */
   var DARK = {park_kuro_chieu:1,park_kuro_toi:1,room_kuro_chieu:1,room_kuro_toi:1,park_aether_toi:1,park_boo_toi:1,park_cat_mecha_chieu:1,park_cat_mecha_toi:1,park_cat_mecha_trua:1,park_dragon_gold_chieu:1,park_dragon_gold_sang:1,park_dragon_gold_toi:1,park_dragon_gold_trua:1,park_fox_quantum_toi:1,park_hero_toi:1,park_kairos_chieu:1,park_kairos_toi:1,park_lion_zen_toi:1,park_lumina_chieu:1,park_lumina_sang:1,park_lumina_toi:1,park_lumina_trua:1,room_aether_chieu:1,room_aether_toi:1,room_boo_chieu:1,room_boo_toi:1,room_cat_mecha_chieu:1,room_cat_mecha_sang:1,room_cat_mecha_toi:1,room_cat_mecha_trua:1,room_dragon_gold_chieu:1,room_dragon_gold_toi:1,room_fox_quantum_chieu:1,room_fox_quantum_sang:1,room_fox_quantum_toi:1,room_hero_chieu:1,room_hero_toi:1,room_kairos_chieu:1,room_kairos_toi:1,room_lion_zen_toi:1,room_lumina_chieu:1,room_lumina_sang:1,room_lumina_toi:1,room_lumina_trua:1};
   function period() {
@@ -32,21 +32,21 @@
       /* bạn đồng hành vừa chọn nhưng lõi ví chưa kịp áp dụng (kdrive_companion_pick) hoặc bản sao hiển thị (kdrive_companion): ưu tiên để nền đổi ngay, không phải vào lại */
       if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long';   /* Thế Giới Thần Linh */
       function pickedMascot(d) { var ok = function (x) { return x === 'hero' || x === 'pig' || x === 'kairos' || ((d && d.owned_mascots) || []).indexOf(x) >= 0; }, A = { heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum' }, k, v; for (k of ['kdrive_companion_pick', 'kdrive_companion']) { v = localStorage.getItem(k); v = A[v] || v; if (v && ok(v)) return v; } return (d && d.active_mascot) || 'hero'; }
-      var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
-      if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'hero'; }
-      if (!id || !WORLDS[id]) return 'hero';
-      if (id === 'wd_hac_long') return (d.owned_items || []).indexOf('hac_long') >= 0 ? 'hac_long' : 'hero';   /* nền Hư Không: quà sau khi Hắc Long Thần thức tỉnh */
+      var M2W = { hero: 'boo', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+      if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'boo'; }
+      if (!id || !WORLDS[id]) return 'boo';
+      if (id === 'wd_hac_long') return (d.owned_items || []).indexOf('hac_long') >= 0 ? 'hac_long' : 'boo';   /* nền Hư Không: quà sau khi Hắc Long Thần thức tỉnh */
       if (id === 'wd_auto' || id === 'wd_pig' || id === 'wd_kairos' || (d.owned_items || []).indexOf(id) >= 0 || (d.owned_mascots || []).indexOf(WORLDS[id]) >= 0) return WORLDS[id];   /* nền thế giới đi kèm bạn đồng hành */   /* wd_auto, Baby Boo và Kairos miễn phí nên không cần nằm trong owned_items */
     } catch (e) {}
-    return 'hero';   /* chưa chọn thế giới nào: thế giới của người chơi */
+    return 'boo';   /* chưa chọn thế giới nào: thế giới của người chơi */
   }
   var w = world(); if (!w) return;
   /* 3 tầng: Trạm = cảnh thế giới, Test nhanh = công viên của thế giới đó, Tập luyện = phòng riêng của bạn đồng hành */
   var park = /Test(%20| )nhanh/i.test(location.pathname), kind = park ? 'park' : 'room';
   /* Phòng tập là phòng riêng của bạn đồng hành đang dùng (cả 9 bạn đều có phòng); công viên và Trạm theo thế giới đang chọn */
-  var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+  var M2W = { hero: 'boo', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
   if (kind === 'room' && !/[?&]world=/.test(location.search) && !godOn()) {
-    try { var dm = JSON.parse(localStorage.getItem('kdrive_user_data') || 'null'), am = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || (dm && dm.active_mascot) || 'hero'; if (M2W[am]) w = M2W[am]; } catch (e) {}
+    try { var dm = JSON.parse(localStorage.getItem('kdrive_user_data') || 'null'), am = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || (dm && dm.active_mascot) || 'pig'; if (M2W[am]) w = M2W[am]; } catch (e) {}
   }
   var bdPage = /ban_dong_hanh/i.test(location.pathname), per = period(), key = (bdPage ? 'world' : kind) + '_' + w + '_' + per, url = godOn() ? base + 'assets/bg/' + godFile(park ? 'test' : 'phong', per) : base + 'assets/bg/' + key + '.svg', dark = !!DARK[bdPage ? 'park_' + w + '_' + per : key] || w === 'hac_long';
   /* Phòng riêng (việc nhà) bản mới: một ảnh WebP trong suốt cho mỗi bạn (assets/scene/room_<bạn>.webp), phần trời để trống,
