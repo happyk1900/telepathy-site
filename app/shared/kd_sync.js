@@ -657,7 +657,7 @@
       var D = kdData(); if (!D) return false;
       ['owned_items', 'owned_mascots'].forEach(function (key) { if (Array.isArray(D[key])) { var i = D[key].indexOf(id); if (i >= 0) D[key].splice(i, 1); } });
       if (D.equipped && typeof D.equipped === 'object') Object.keys(D.equipped).forEach(function (k) { if (D.equipped[k] === id) D.equipped[k] = ''; });
-      if (D.active_mascot === id) D.active_mascot = 'hero';
+      if (D.active_mascot === id) D.active_mascot = 'pig';
       KD.save();
       return true;
     } catch (e) { return false; }

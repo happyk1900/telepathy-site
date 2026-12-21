@@ -639,10 +639,10 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
 
   /* ---------- các bước và chấm tiến độ ---------- */
   var bodyStep = true; try { bodyStep = !K.isInitialized(); } catch (e) {}   /* đã có hồ sơ từ trước thì bỏ qua bước này; quyết một lần lúc mở trang */
-  var heroStep = true; try { heroStep = !kdHero().done; } catch (e) {}
+  var heroStep = false;   /* không còn bước chọn 6 gương mặt đời thường: ai cũng vào thẳng với Baby Boo (bước 7 giữ trong file nhưng không hiện) */
   /* Bấm nút Đăng xuất trong app = muốn cài đặt lại từ đầu: hiện lại đủ các bước (dữ liệu cũ vẫn được giữ làm giá trị gợi ý) */
   var redo = false; try { redo = localStorage.getItem('kdrive_redo_setup') === '1'; } catch (e) {}
-  if (redo) { bodyStep = true; heroStep = true; }
+  if (redo) { bodyStep = true; }
   /* Người đã chơi (đã chọn thiết bị, có hồ sơ cơ thể, đã tạo nhân vật) đăng nhập lại: bỏ hết các bước cài đặt, vào màn mở đầu Hắc Long Thần,
      rồi một người bạn ngẫu nhiên tự giới thiệu (cameo) trước khi vào Trạm Điều Phối */
   var returning = false;
@@ -1348,6 +1348,13 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   }
   /* hoàn tất: lưu rồi giới thiệu một người bạn, sau đó vào Trạm Điều Phối (mọi thứ ở Trạm đóng sẵn, không có bảng nào tự mở) */
   function finish() {
+    try {   /* chưa có nhân vật của bạn: tạo gương mặt chung "Bạn" và chọn sẵn Baby Boo làm bạn chính (không đè lựa chọn cũ) */
+      if (!kdHero().done) {
+        kdHeroSave({ name: 'Bạn', done: true });
+        localStorage.setItem('kdrive_companion', 'pig');
+        if (localStorage.getItem('kdrive_companion_chosen') !== '1') localStorage.setItem('kdrive_companion_pick', 'pig');
+      }
+    } catch (e) {}
     try {
       localStorage.setItem('kdrive_guide', '1');
       localStorage.removeItem('kdrive_guide_off'); localStorage.removeItem('kdrive_guide_skip');

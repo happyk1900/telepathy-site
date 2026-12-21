@@ -896,7 +896,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             let rel = null; try { if (window.KDSync && KDSync.release) rel = KDSync.release(); } catch (e) { kdErr(e); }   /* nhả tài khoản trước khi xóa phiên */
             try {
                 const D = window.KD && KD.data;
-                if (D) { D.active_mascot = 'hero'; D.equipped = D.equipped || {}; D.equipped.mascot = 'hero'; delete D.equipped.world; delete D.equipped.wd_off; KD.save(); }
+                if (D) { D.active_mascot = 'pig'; D.equipped = D.equipped || {}; D.equipped.mascot = 'pig'; delete D.equipped.world; delete D.equipped.wd_off; KD.save(); }
             } catch (e) { kdErr(e); }
             window.__kdFrozen = true;   /* chặn ví và nhạc tự ghi lại cài đặt cũ trong lúc chuyển trang */
             const RESET = ['kdrive_session', 'kdrive_intro_done', 'kdrive_guest', 'kdrive_redo_setup',
@@ -955,12 +955,12 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         /* Nơi công tác theo bạn đồng hành đang dùng (mã bạn đồng hành trong app; kèm tên gọi khác cho dễ đối chiếu) */
         function currentCompanionId() {
             try {
-                let id = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || (window.KD && KD.data && KD.data.active_mascot) || 'hero';
+                let id = localStorage.getItem('kdrive_companion_pick') || localStorage.getItem('kdrive_companion') || (window.KD && KD.data && KD.data.active_mascot) || 'pig';
                 return id;
-            } catch (e) { return 'hero'; }
+            } catch (e) { return 'pig'; }
         }
         /* Nơi làm việc theo bạn đồng hành đang chọn (dữ liệu KDChoreData): mỗi bạn một nơi làm riêng. Nhân Giới (hero) giữ 10 việc chung để người chơi tự chọn. */
-        const CO_WORLD = { pig: 'boo', heo: 'boo', boo: 'boo', baby_boo: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', meo_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', cao_luong_tu: 'fox_quantum', lion_zen: 'lion_zen', su_tu_hoa_sen: 'lion_zen', dragon_gold: 'dragon_gold', hoang_kim: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long', bach_kim: 'hac_long' };
+        const CO_WORLD = { chrono_boo: 'chrono_boo', pig: 'boo', heo: 'boo', boo: 'boo', baby_boo: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', meo_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', cao_luong_tu: 'fox_quantum', lion_zen: 'lion_zen', su_tu_hoa_sen: 'lion_zen', dragon_gold: 'dragon_gold', hoang_kim: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long', bach_kim: 'hac_long' };
         function compWork() { try { const id = currentCompanionId(), wd = CO_WORLD[id]; if (!wd || !window.KDChoreData) return null; return { id: id, world: wd, name: KDChoreData.workplace(id) }; } catch (e) { return null; } }
         /* ảnh bìa các thẻ: ảnh mới (phòng riêng / Trạm) + trời thật như nền Trạm; bạn chưa có ảnh mới thì dùng ảnh cũ */
         const CARD_ROOM = { chrono_boo: [.37, .29, .63, .52], boo: [0, 0, 1, .55], aether: [0, 0, 1, .58], cat_mecha: [0, 0, 1, .22], dragon_gold: [0, 0, 1, .5], hero: [.18, .27, .82, .48], kairos: [0, 0, 1, .57], kuro: [.2, .14, .8, .41], lion_zen: [0, 0, 1, .49], lumina: [.25, .39, .75, .68], fox_quantum: 0, hac_long: 0 };
@@ -2548,6 +2548,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         const PART_JOBS = ['tea', 'driver', 'livestream', 'security', 'community'], PART_WIN_OLD = null;
         /* Việc thêm cho mọi nghề (trừ học sinh): sinh viên chọn 1 trong 4; người làm việc chính Cộng đồng chọn trà sữa, livestream, shipper, bảo vệ; mọi việc chính còn lại chỉ có Cộng đồng. */
         function partOptions() {
+            return [];   /* đã bỏ việc phụ: chỉ còn việc chính và việc nhà */
             try {
                 if (!workChosen()) return []; const id = workId();
                 if (id === 'school') return [];
@@ -3254,7 +3255,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             companionFirst = !!first;
             KDSfx.play('companion', getCompanion());
             const own = ownedCompanions(), cur = getCompanion();
-            compPick = own.includes(cur) ? cur : 'hero';
+            compPick = own.includes(cur) ? cur : 'pig';
             document.getElementById('comp-close').style.display = first ? 'none' : '';
             document.getElementById('comp-title').textContent = first ? 'Cài đặt bản sao của bạn' : 'Đổi bạn đồng hành';
             { const sb = document.getElementById('comp-sub'); sb.style.display = first ? '' : 'none'; if (first) sb.textContent = 'Bản sao nhắc bạn tập mỗi ngày.'; }

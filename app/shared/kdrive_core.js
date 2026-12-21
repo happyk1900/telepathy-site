@@ -22,7 +22,7 @@ var reduce=false;try{reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-m
 var KEY='kdrive_user_data',D=null,badge=null,numEl=null,redBadge=null,redEl=null;
 /* Bản v1: KHÔNG bán Coin bằng tiền thật. Đổi thành true (hoặc đặt window.KD_TOPUP_ENABLED=true trước khi nạp file này) khi đã có máy chủ ví và xác minh biên lai. */
 var TOPUP_ENABLED=(window.KD_TOPUP_ENABLED===true);
-var STARTERS=['hero'];   /* 3 bạn miễn phí: nhân vật của bạn (Tiểu Long), Baby Boo, Kairos */
+var STARTERS=['pig'];   /* có sẵn từ đầu: nhân vật của bạn và Baby Boo (Kairos tới ngày 3, Lumina ngày 7 theo bảng máy chủ) */
 function dayStr(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 
 /* ---------- dữ liệu người dùng ---------- */
@@ -51,7 +51,7 @@ function load(){
     d={coins:parseInt(ls('kdrive_coin_balance','100'),10),owned_items:lo,equipped:le,last_active_date:ls('kdrive_last_active_date',''),
        last_reward_date:ls('kdrive_last_reward_date',''),streak_days:parseInt(ls('kdrive_streak','0'),10)}
   }
-  var idMap={theme_cyber:'bg_cyber',stamp_seal:'stamp_old'},mAlias={heo:'pig',meo_mecha:'cat_mecha',cao_luong_tu:'fox_quantum'};
+  var idMap={theme_cyber:'bg_cyber',stamp_seal:'stamp_old'},mAlias={hero:'pig',heo:'pig',meo_mecha:'cat_mecha',cao_luong_tu:'fox_quantum'};
   var o=(Array.isArray(d.owned_items)?d.owned_items:[]).map(function(x){return idMap[x]||x}).filter(function(x,i,a){return typeof x==='string'&&x!=='prop_boba'&&a.indexOf(x)===i});
   var known=function(x){return typeof KD_MASCOTS==='undefined'||!!KD_MASCOTS[x]};   /* trang bài đo chưa nạp kho linh vật: giữ nguyên */
   var om=(Array.isArray(d.owned_mascots)?d.owned_mascots:[]).map(function(x){return mAlias[x]||x}).concat(STARTERS).concat(o.indexOf('hac_long')>=0?['hac_long']:[]).filter(function(x,i,a){return known(x)&&a.indexOf(x)===i});
@@ -63,7 +63,7 @@ function load(){
   (function(){var MV={st_vr:'glass',st_headband:'hat',st_crown_ice:'hat',st_aura:'aura'};if(eq.sticker&&MV[eq.sticker]){if(!eq[MV[eq.sticker]])eq[MV[eq.sticker]]=eq.sticker;eq.sticker=''}})();
   var c=parseInt(d.coins,10);
   return {schema_version:1,user_id:d.user_id||'local_guest',coins:isNaN(c)?100:Math.max(0,c),coins_red:Math.max(0,parseInt(d.coins_red,10)||0),wal:(d.wal&&typeof d.wal==='object'&&!Array.isArray(d.wal))?d.wal:{},owned_items:o,owned_mascots:om,
-    active_mascot:om.indexOf(am)>=0?am:'hero',equipped:eq,last_active_date:d.last_active_date||'',last_reward_date:d.last_reward_date||'',
+    active_mascot:om.indexOf(am)>=0?am:'pig',equipped:eq,last_active_date:d.last_active_date||'',last_reward_date:d.last_reward_date||'',
     streak_days:parseInt(d.streak_days,10)||0,
     sweat:Math.max(0,parseInt(d.sweat,10)||0),act_days:Math.max(0,parseInt(d.act_days,10)||0),honor:(Array.isArray(d.honor)?d.honor:[]).filter(function(x,i,r){return /^hv\d{1,2}$/.test(x)&&r.indexOf(x)===i}),honor_eq:(Array.isArray(d.honor_eq)?d.honor_eq:[]).filter(function(x,i,r){return /^hv\d{1,2}$/.test(x)&&r.indexOf(x)===i}),warden:d.warden===1?1:0,warden_vip:d.warden_vip===1?1:0,warden_pend:d.warden_pend===1?1:0,spent:Math.max(0,Math.round(Number(d.spent)||0)),work_closed:(typeof d.work_closed==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d.work_closed))?d.work_closed:'',
     clock_last_seen:Math.max(0,Number(d.clock_last_seen)||0),earned_date:d.earned_date||'',earn_log:(d.earn_log&&typeof d.earn_log==='object'&&!Array.isArray(d.earn_log))?d.earn_log:{},earned_today:Math.max(0,parseInt(d.earned_today,10)||0),self_today:Math.max(0,parseInt(d.self_today,10)||0),once:(d.once&&typeof d.once==='object'&&!Array.isArray(d.once))?d.once:{},sub:(d.sub&&typeof d.sub==='object'&&/^t[1-4]$/.test(d.sub.tier)&&/^\d{4}-\d\d-\d\d$/.test(d.sub.end||'')&&/^\d{4}-\d\d-\d\d$/.test(d.sub.start||''))?{tier:d.sub.tier,start:d.sub.start,end:d.sub.end,auto:d.sub.auto===true,renewed:Math.max(0,parseInt(d.sub.renewed,10)||0)}:null,dien_tier:(function(o){var r={};if(o&&typeof o==='object'&&!Array.isArray(o))['ti_39','ti_79','ti_99'].forEach(function(k){if(/^(gold|plat|basic)$/.test(o[k]))r[k]=o[k]});return r})(d.dien_tier),dragon_border:/^(NORMAL|SILVER|GOLD|QUANTUM_SUPREME)$/.test(d.dragon_border)?d.dragon_border:'',god_realm:d.god_realm===1?1:0,god_form:/^(tam_long|thu_ho|long_vuong|bach_long)$/.test(d.god_form)?d.god_form:'',god_chose:d.god_chose===1?1:0,hl_src:/^(dai|dien)$/.test(d.hl_src)?d.hl_src:'',god_forms:(Array.isArray(d.god_forms)?d.god_forms:[]).filter(function(x,i,r){return /^(tam_long|thu_ho|long_vuong|bach_long)$/.test(x)&&r.indexOf(x)===i}),perk_haptic:d.perk_haptic===1?1:0,perk_theme_sumie:d.perk_theme_sumie===1?1:0,offer:d.offer===true,dai:(function(o){var r={};if(o&&typeof o==='object'&&!Array.isArray(o))['hk1','hk2','hk3','hk4','hk5'].forEach(function(k){var n=parseInt(o[k],10);if(n>0)r[k]=n});return r})(d.dai),extra:(d.extra&&typeof d.extra==='object'&&/^\d{4}-\d\d$/.test(d.extra.m||''))?{m:d.extra.m,c:Math.max(0,parseInt(d.extra.c,10)||0),pm:/^\d{4}-\d\d$/.test(d.extra.pm||'')?d.extra.pm:'',pc:Math.max(0,parseInt(d.extra.pc,10)||0)}:null,prev:(d.prev&&typeof d.prev==='object'&&typeof d.prev.date==='string'&&d.prev.earn_log&&typeof d.prev.earn_log==='object'&&!Array.isArray(d.prev.earn_log))?{date:d.prev.date,earned_today:Math.max(0,parseInt(d.prev.earned_today,10)||0),earn_log:d.prev.earn_log}:null};
@@ -127,12 +127,12 @@ function resetTestData(){
   try{Object.keys(localStorage).filter(function(k){return k.indexOf('p2_')===0||k==='kd_part_done'||k==='kdrive_graduated'||k==='kd_ht_open'||k==='kd_mushin_fx_day'}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}
   try{localStorage.removeItem('kd_test_unlock_all')}catch(e){}
   D.coins=0;D.coins_red=0;D.wal={};
-  var keep=['hero','pig','kairos'];
+  var keep=['pig','kairos'];
   D.owned_mascots=(D.owned_mascots||[]).filter(function(x){return keep.indexOf(x)>=0});
   keep.forEach(function(x){if(D.owned_mascots.indexOf(x)<0)D.owned_mascots.push(x)});
   D.owned_items=(D.owned_items||[]).filter(function(x){return !/^(hac_long|ti_|vay_|hk\d|dai|god_|tam_long|thu_ho|long_vuong|bach_long|lumina|aether|cat_mecha|fox_quantum|lion_zen|dragon_gold)/.test(String(x))});
   D.hl_src='';D.god_forms=[];D.char_tier={};
-  if(D.equipped&&D.equipped.mascot&&keep.indexOf(D.equipped.mascot)<0)D.equipped.mascot='hero';if(D.active_mascot&&keep.indexOf(D.active_mascot)<0)D.active_mascot='hero';
+  if(D.equipped&&D.equipped.mascot&&keep.indexOf(D.equipped.mascot)<0)D.equipped.mascot='pig';if(D.active_mascot&&keep.indexOf(D.active_mascot)<0)D.active_mascot='pig';
   try{var lg=JSON.parse(localStorage.getItem('kdrive_mushin_log')||'[]');if(Array.isArray(lg))localStorage.setItem('kdrive_mushin_log',JSON.stringify(lg.filter(function(e){return !(e&&e.sd)})))}catch(e){}
   try{localStorage.setItem('kd_boss_seed','1')}catch(e){}
   save();paintRed();try{if(badge)badge.querySelector('b,span')}catch(e){}
@@ -225,7 +225,7 @@ function checkClock(){var now=Date.now(),gap=(D.clock_last_seen||0)-now;
   if(gap>CLOCK_MAX){D.clock_last_seen=now;clockLocked=false}else clockLocked=gap>CLOCK_TOL;return clockLocked}
 function save(){if(window.__kdFrozen)return;checkClock();var now=Date.now();if(!clockLocked&&now>(D.clock_last_seen||0))D.clock_last_seen=now;
   var raw=JSON.stringify(D),sg=sign(raw);lsw(KEY,raw);lsw(SIGKEY,sg);lsw(BAKKEY,JSON.stringify({raw:raw,sig:sg}));
-  lsw('kdrive_companion',D.active_mascot||'hero')}   /* bản sao chỉ-đọc cho trạm điều phối hiển thị */
+  lsw('kdrive_companion',D.active_mascot||'pig')}   /* bản sao chỉ-đọc cho trạm điều phối hiển thị */
 save();
 try{document.cookie='kd_alive=1; max-age=31536000; path=/'}catch(e){}   /* dấu còn-sống để hộp đen biết nếu bộ nhớ bị hệ thống xóa */
 
@@ -357,7 +357,7 @@ function tierOf(id){for(var i=0;i<TIERS.length;i++)if(TIERS[i].id===id)return TI
 function subActive(){var u=D&&D.sub;return !!(u&&dayStr((window.kdDayDate?kdDayDate():new Date()))<=u.end&&!(u.start>dayStr((window.kdDayDate?kdDayDate():new Date()))))}
 function curTier(){autoRenew();return subActive()?tierOf(D.sub.tier):TIERS[0]}
 /* Hắc Long Thần Bản Full (đủ 9 vảy + đủ 9 nhân vật): nội tại Cộng Hưởng Cửu Giới nhân 1,5 cho thưởng và cả mức tối đa mỗi ngày (miễn phí 25 → 37) */
-var FULL9=['hero','pig','kairos','lumina','aether','cat_mecha','fox_quantum','lion_zen','dragon_gold'];   /* 9 bạn: Kuro là bạn tặng, không tính */
+var FULL9=['pig','kairos','lumina','aether','cat_mecha','fox_quantum','lion_zen','dragon_gold'];   /* 8 bạn (đã bỏ nhân vật người chơi): Kuro là bạn tặng, không tính */
 function hacFull(){if(!D||!Array.isArray(D.owned_mascots))return false;var o=D.owned_mascots;if(o.indexOf('hac_long')<0)return false;for(var i=0;i<FULL9.length;i++)if(o.indexOf(FULL9[i])<0)return false;return !!D.owned_items&&D.owned_items.indexOf('hac_long')>=0&&D.hl_src==='dai'}   /* Bản Full: thức tỉnh qua Cửu Giới (đủ 9 vảy + 9 bạn). Bản Thường (nhận ở ngày Vô Ngã 79) không có nội tại */
 function fullMul(){return hacFull()?1.5:1}
 function subMul(){return curTier().coin/25}           /* phần nhân do gói tháng: chỉ phần cộng thêm này là Coin vàng */

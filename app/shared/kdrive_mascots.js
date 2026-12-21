@@ -334,8 +334,8 @@ var KD_HERO_OUTFITS=['Hoodie','Bomber','Áo dài','Váy xòe','Sơ mi vest'];
 var KD_HERO_ACCS=['Tai nghe DJ','Kính','Nơ','Hoa tai','Khăn quàng','Mũ lưỡi trai'];
 
 /* Biệt danh chỉ chọn trong danh sách có sẵn (không cho gõ tự do) */
-var KD_HERO_NAMES=['Mây','Gió','Nắng','Sao Mai','Bình Minh','Tiểu Long','Hạ Vy','Mai Anh','Quang Huy','Đom Đóm','Cầu Vồng','Vảy Nhỏ','Long Nhi'];
-var KD_HERO_NAMES_OLD=['Sói Nhỏ','Lửa Nhỏ','Hạt Dẻ'];   /* tên cũ của người đã tạo trước đây vẫn dùng được */
+var KD_HERO_NAMES=[];   /* đã bỏ các gương mặt đời thường (Hạ Vy, Tiểu Long...): mọi người chơi, kể cả người cũ, dùng gương mặt chung "Bạn" */
+var KD_HERO_NAMES_OLD=[];   /* tên cũ của người đã tạo trước đây vẫn dùng được */
 function kdHeroNameOk(n){return KD_HERO_NAMES.indexOf(n)>=0||KD_HERO_NAMES_OLD.indexOf(n)>=0}
 function kdHeroFix(h){h=h||{};var a=Array.isArray(h.acc)?h.acc.filter(function(x){return x>=0&&x<6}).slice(0,2):[];
   return {name:kdHeroNameOk(h.name)?h.name:'Bạn',shape:(h.shape|0)%4,color:(h.color|0)%6,mark:(h.mark|0)%5,

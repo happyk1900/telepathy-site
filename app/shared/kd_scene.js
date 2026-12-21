@@ -18,7 +18,7 @@
     return period(d.getHours() + d.getMinutes() / 60);
   }
   /* Nền thế giới riêng của từng bạn (mua ở Cửa hàng > Thế giới). Baby Boo và Kairos miễn phí. Thử nhanh: thêm ?world=boo|kairos|lumina|aether|cat_mecha|fox_quantum|lion_zen|dragon_gold */
-  var WORLDS = { wd_auto: 'hero', wd_hero: 'hero', wd_pig: 'boo', wd_kairos: 'kairos', wd_lumina: 'lumina', wd_aether: 'aether', wd_cat_mecha: 'cat_mecha', wd_fox_quantum: 'fox_quantum', wd_lion_zen: 'lion_zen', wd_dragon_gold: 'dragon_gold', wd_kuro: 'kuro', wd_hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
+  var WORLDS = { wd_auto: 'boo', wd_hero: 'boo', wd_pig: 'boo', wd_kairos: 'kairos', wd_lumina: 'lumina', wd_aether: 'aether', wd_cat_mecha: 'cat_mecha', wd_fox_quantum: 'fox_quantum', wd_lion_zen: 'lion_zen', wd_dragon_gold: 'dragon_gold', wd_kuro: 'kuro', wd_hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
   /* Mỗi thế giới có đủ 4 ảnh world_<bạn>_<sang|trua|chieu|toi>.svg. Ảnh nào tối thì chữ nằm trực tiếp trên nền là chữ sáng (tính từ độ sáng thật của ảnh). */
   var DARK = {world_kuro_chieu:1,world_kuro_toi:1,world_aether_toi:1,world_boo_toi:1,world_cat_mecha_chieu:1,world_cat_mecha_toi:1,world_dragon_gold_chieu:1,world_dragon_gold_toi:1,world_fox_quantum_toi:1,world_hero_chieu:1,world_hero_toi:1,world_kairos_chieu:1,world_kairos_toi:1,world_lion_zen_toi:1,world_lumina_chieu:1,world_lumina_sang:1,world_lumina_toi:1,world_lumina_trua:1};
   /* Đăng ký cấu hình thế giới (không gian 3 tầng x 4 buổi). Ảnh nền: world_<bạn>_<buổi>.svg (Trạm), park_ (Luân Xa, cổng tam quan), room_ (Phòng riêng). */
@@ -34,15 +34,15 @@
       var d = JSON.parse(localStorage.getItem('kdrive_user_data') || 'null'), id = d && d.equipped && d.equipped.world;
       /* Nền ngoài Trạm theo bạn đồng hành đang dùng (mua bạn là có nền). Công tắc "Dùng nền của bạn này" tắt (equipped.wd_off = 1) thì dùng nền đã chọn riêng. */
       /* bạn đồng hành vừa chọn nhưng lõi ví chưa kịp áp dụng (kdrive_companion_pick) hoặc bản sao hiển thị (kdrive_companion): ưu tiên để nền đổi ngay, không phải vào lại */
-      function pickedMascot(d) { var ok = function (x) { return x === 'hero' || x === 'pig' || x === 'kairos' || ((d && d.owned_mascots) || []).indexOf(x) >= 0; }, A = { heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum' }, k, v; for (k of ['kdrive_companion_pick', 'kdrive_companion']) { v = localStorage.getItem(k); v = A[v] || v; if (v && ok(v)) return v; } return (d && d.active_mascot) || 'hero'; }
+      function pickedMascot(d) { var ok = function (x) { return x === 'pig' || x === 'kairos' || ((d && d.owned_mascots) || []).indexOf(x) >= 0; }, A = { hero: 'pig', heo: 'pig', meo_mecha: 'cat_mecha', cao_luong_tu: 'fox_quantum' }, k, v; for (k of ['kdrive_companion_pick', 'kdrive_companion']) { v = localStorage.getItem(k); v = A[v] || v; if (v && ok(v)) return v; } return (d && d.active_mascot) || 'pig'; }
       var M2W = { hero: 'hero', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'hac_long', thu_ho: 'hac_long', long_vuong: 'hac_long', bach_long: 'hac_long' };
       if (d && dragonPick() && !(d.equipped && d.equipped.wd_off === 1)) return 'hac_long';   /* Thế Giới Thần Linh (ngày 99): tông Hắc Long Thần, nền riêng */
-      if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'hero'; }
-      if (!id || !WORLDS[id]) return 'hero';
-      if (id === 'wd_hac_long') return (d.owned_items || []).indexOf('hac_long') >= 0 ? 'hac_long' : 'hero';   /* nền Hư Không: quà sau khi Hắc Long Thần thức tỉnh */
+      if (d && !(d.equipped && d.equipped.wd_off === 1)) { var am0 = pickedMascot(d); return M2W[am0] || 'boo'; }
+      if (!id || !WORLDS[id]) return 'boo';
+      if (id === 'wd_hac_long') return (d.owned_items || []).indexOf('hac_long') >= 0 ? 'hac_long' : 'boo';   /* nền Hư Không: quà sau khi Hắc Long Thần thức tỉnh */
       if (id === 'wd_auto' || id === 'wd_pig' || id === 'wd_kairos' || (d.owned_items || []).indexOf(id) >= 0 || (d.owned_mascots || []).indexOf(WORLDS[id]) >= 0) return WORLDS[id];   /* wd_auto, Baby Boo và Kairos miễn phí nên không cần nằm trong owned_items */
     } catch (e) {}
-    return 'hero';   /* chưa chọn thế giới nào: thế giới của chính người chơi (Nhân Giới) */
+    return 'boo';   /* chưa chọn thế giới nào: thế giới của Baby Boo */
   }
   var CLOUD = '<svg viewBox="0 0 200 80" xmlns="http://www.w3.org/2000/svg"><g fill="currentColor">' +
     '<ellipse cx="100" cy="60" rx="92" ry="17"/><circle cx="62" cy="46" r="23"/><circle cx="100" cy="33" r="30"/><circle cx="140" cy="46" r="22"/></g></svg>';
@@ -232,7 +232,7 @@
   }
   var host, shown = '';
   function apply(p) {
-    var w = world() || 'hero', gf = godOn() ? godForm() : '', skyKey = gf ? (gf === 'bach_long' ? '' : gf) : (SKYW[w] ? w : ''), own = !!skyKey, bach = gf === 'bach_long';
+    var w = world() || 'boo', gf = godOn() ? godForm() : '', skyKey = gf ? (gf === 'bach_long' ? '' : gf) : (SKYW[w] ? w : ''), own = !!skyKey, bach = gf === 'bach_long';
     var key = (own ? 'sky|' + skyKey : p) + '|' + w + (godOn() ? '|god' : '');   /* nền có trời riêng không dựng lại theo buổi: trời tự nội suy từng phút */
     document.documentElement.setAttribute('data-period', p);
     if (key === shown) return;

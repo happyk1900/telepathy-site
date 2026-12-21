@@ -18,7 +18,8 @@
   "thu_ho": "Trạm Đo Thể Trọng",
   "long_vuong": "Tháp Chuông Thủy Tộc",
   "bach_kim": "Điện Nghị Sự Thần Giới",
-  "hac_long": "Vực Sâu Tinh Vân"
+  "hac_long": "Vực Sâu Tinh Vân",
+  "chrono_boo": "Xưởng Đồng Hồ Chrono"
 };
   var EVENING_CHORES_BY_COMPANION={
   "ha_vy": {
@@ -543,6 +544,41 @@
         "id": 6,
         "type": "judgment",
         "name": "Thu mình khóa vực"
+      }
+    ]
+  },
+  "chrono_boo": {
+    "room": "Gác Xép Chrono",
+    "tasks": [
+      {
+        "id": 1,
+        "type": "memory",
+        "name": "Rửa mặt lau bụi giờ"
+      },
+      {
+        "id": 2,
+        "type": "memory",
+        "name": "Uống ngụm nước mát"
+      },
+      {
+        "id": 3,
+        "type": "reflex",
+        "name": "Hâm nóng bữa tối"
+      },
+      {
+        "id": 4,
+        "type": "reflex",
+        "name": "Tắt bớt đèn đồng hồ"
+      },
+      {
+        "id": 5,
+        "type": "judgment",
+        "name": "Ngắm kim giây chạy"
+      },
+      {
+        "id": 6,
+        "type": "judgment",
+        "name": "Lên dây cót giường"
       }
     ]
   }
