@@ -990,9 +990,9 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             if (!cardSkyTimer) cardSkyTimer = setInterval(function () { if (!document.hidden) cardSkyTick(false); }, 60000);
         }
         (function () { const w = document.getElementById('wcar'); if (w && window.MutationObserver) new MutationObserver(function () { cardSkyMount(); }).observe(w, { childList: true, subtree: true }); setTimeout(cardSkyMount, 50); })();
-        function compWorkArt(cw) { return ''; /* thẻ kính: không còn ảnh bìa */ if (CARD_ROOM.hasOwnProperty(cw.world)) return cardSkyHtml('tram', cw.world); const h = new Date().getHours(), per = h < 11 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi', b = 'assets/bg/park_' + cw.world + '_'; return '<img alt="" src="' + b + per + '.svg" onerror="this.onerror=null;this.src=\'' + b + 'sang.svg\'" style="width:100%;height:100%;object-fit:cover;display:block">'; }
+        function compWorkArt(cw) { return ''; /* thẻ kính: không còn ảnh bìa */ }
         /* ảnh nền thẻ Phòng ngủ: đúng ảnh Phòng Nhìn Ra Ngã Tư của bạn đồng hành đang chọn, theo buổi trong ngày */
-        function compBedArt() { return ''; try { const cw = compWork(), w = cw ? cw.world : 'hero', h = new Date().getHours(), per = h < 11 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi', b = 'assets/bg/room_' + w + '_'; if (CARD_ROOM.hasOwnProperty(w)) return cardSkyHtml('room', w); return '<img alt="" src="' + b + per + '.svg" onerror="this.onerror=null;this.src=\'assets/bg/room_hero_' + per + '.svg\'" style="width:100%;height:100%;object-fit:cover;display:block">'; } catch (e) { return BED_ART_F(); } }
+        function compBedArt() { return ''; /* thẻ kính: không còn ảnh bìa */ }
         function workplaceName() { try { const cw = compWork(); if (cw) return cw.name; const w = workById(workId()); if (w) return w.name; } catch (e) { kdErr(e); } return (window.KDChoreData ? KDChoreData.workplace(currentCompanionId()) : 'Tòa Nhà Văn Phòng - Ngã Năm'); }
         /* Thẻ Việc chính: khóa giờ là khóa THẬT (thẻ báo đóng thì bấm vào cũng không làm được). Chỉ còn 3 công tắc thử cố ý bỏ qua: 30 phút đánh thức, khóa kd_work_hours = off, chế độ KDSandbox. Thử việc không bỏ qua giờ. */
         function workHoursBypassWork() {
