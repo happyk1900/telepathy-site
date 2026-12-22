@@ -29,9 +29,22 @@
 
   var TABS = [
     { id: 'char', name: 'Đồ cá nhân', slots: ['glass', 'hat', 'aura', 'sticker', 'mini', 'fx'] },
+    { id: 'the', name: 'Kho thẻ', slots: ['_cards'], cards: true },
     { id: 'ufo', name: 'Phi thuyền', slots: [] },
     { id: 'radar', name: 'Radar', slots: ['frame', 'sweep', 'core', 'wave', 'greet', 'pcard', 'title'] }
   ];
+  /* Kho thẻ: thẻ đã sưu tập, số phát hành lấy thật từ máy chủ qua KDCards */
+  function cardTile(c, m) {
+    var art = m && m.draw ? m.draw(2, {}) : '';
+    return '<button type="button" class="kdc-tl" data-card="' + c.char_id + '"><div class="kdc-pv" style="border-radius:50%">' + art + '</div><span>' + esc(m ? m.name : c.char_id) + '</span><em>No. ' + String(c.edition_no).padStart(6, '0') + '</em></button>';
+  }
+  function renderCardsTab() {
+    var cached = window.KDCards ? KDCards.cached() : null;
+    var cards = (cached && cached.cards) || [];
+    if (!cards.length) return '<div class="kdc-empty">Chưa có thẻ nào. Mở khóa hoặc mua nhân vật để nhận thẻ sưu tập nhé.</div>';
+    return '<div class="kdc-sec">Đã sưu tập ' + cards.length + ' thẻ</div><div class="kdc-grid">' +
+      cards.map(function (c) { return cardTile(c, window.KD_MASCOTS && KD_MASCOTS[c.char_id]); }).join('') + '</div>';
+  }
   var SEC = { prop: 'Đồ uống', glass: 'Kính', hat: 'Mũ và băng đô', aura: 'Hào quang', sticker: 'Sticker', bg: 'Phông nền', quote: 'Lời nói của bạn ấy', stamp: 'Con dấu', greet: 'Gói tin nhắn', frame: 'Khung quanh avatar', mini: 'Hiệu ứng mini', fx: 'Hiệu ứng nhân vật', sweep: 'Tia quét', orb: 'Quả cầu', title: 'Danh hiệu', core: 'Tọa độ trung tâm (Tâm Radar)', wave: 'Hiệu ứng khi gửi sóng kết nối', pcard: 'Thẻ hồ sơ' };
   var REMOVABLE = { prop: 1, sticker: 1, glass: 1, hat: 1, aura: 1, frame: 1, mini: 1, fx: 1, sweep: 1, orb: 1, title: 1 };
   var SHOP_TAB = { char: 'sticker', radar: 'radar' };
@@ -431,6 +444,11 @@
     var t = TABS.filter(function (x) { return x.id === tab; })[0], h = '', n = 0, st = L.scrollTop;
     $('kdc-tabs').innerHTML = TABS.map(function (x) { return '<button type="button" class="kdc-tab' + (x.id === tab ? ' on' : '') + '" role="tab" aria-selected="' + (x.id === tab) + '" data-tab="' + x.id + '">' + x.name + '</button>'; }).join('');
     if (!t) { L.className = 'kdc-list'; L.innerHTML = ''; renderTable(); return; }
+    if (t.cards) {
+      L.className = 'kdc-list open'; L.innerHTML = renderCardsTab(); L.scrollTop = st;
+      if (window.KDCards) KDCards.refresh(function () { if (tab === 'the') { var L2 = $('kdc-list'); if (L2) { var st2 = L2.scrollTop; L2.innerHTML = renderCardsTab(); L2.scrollTop = st2; } } });
+      return;
+    }
     t.slots.forEach(function (slot) {
       var list = ownedIn(slot).filter(function (x) { return !(slot === 'stamp' && x.id === 'stamp_none'); });
       if (slot === 'greet') items('greet').forEach(function (x) { if (list.indexOf(x) < 0 && typeof x.price === 'number' && x.price > 0) list.push(x); });
@@ -477,6 +495,7 @@
   }
   function onList(e) {
     var t = e.target.closest ? e.target.closest('button') : null; if (!t) return;
+    if (t.dataset.card) { if (window.KDCardView) KDCardView.open(t.dataset.card); return; }
     if (t.dataset.sel) { select(t.dataset.sel); return; }
     if (t.dataset.tab) {
       if (t.dataset.tab === 'honor') { if (window.KDHonor) KDHonor.open(); return; } if (t.dataset.tab === 'ufo') { if (window.KDGarage) KDGarage.open(); return; }

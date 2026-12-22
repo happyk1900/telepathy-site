@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xác thực thẻ sưu tập | K-DRIVE</title>
+<meta name="description" content="Quét mã trên thẻ sưu tập K-DRIVE để kiểm tra thẻ thật.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://telepathy.id.vn/xac-thuc-the.html">
+<meta name="theme-color" content="#4B2FC0">
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+<style>
+.xt-wrap{max-width:420px;margin:48px auto;padding:0 18px}
+.xt-card{border-radius:22px;padding:28px 22px;text-align:center;background:linear-gradient(160deg,#4a3a86,#2a1f55 55%,#1a1438);color:#fff;box-shadow:0 18px 40px rgba(40,20,80,.25)}
+.xt-card.bad{background:linear-gradient(160deg,#6a2b2b,#3a1818)}
+.xt-pv{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:rgba(255,255,255,.08);border:2px solid rgba(255,214,120,.7)}
+.xt-pv img{width:100%;height:100%;object-fit:cover}
+.xt-name{font:800 22px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#ffe9a8;margin:0 0 4px}
+.xt-ok{display:inline-block;font:700 12px/1 "Be Vietnam Pro";letter-spacing:.5px;background:rgba(120,255,170,.16);border:1px solid rgba(120,255,170,.55);color:#9dffc4;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.xt-bad-lbl{display:inline-block;font:700 12px/1 "Be Vietnam Pro";letter-spacing:.5px;background:rgba(255,120,120,.16);border:1px solid rgba(255,120,120,.55);color:#ffb3b3;padding:5px 12px;border-radius:999px;margin-bottom:14px}
+.xt-row{display:flex;justify-content:space-between;font:600 13px/1.6 "Be Vietnam Pro";border-top:1px solid rgba(255,255,255,.12);padding:8px 2px;text-align:left}
+.xt-row b{font-weight:800;color:#ffe9a8}
+.xt-note{margin-top:16px;font:600 12px/1.5 "Be Vietnam Pro";color:rgba(255,255,255,.6)}
+.xt-load{color:rgba(255,255,255,.7);font:600 14px "Be Vietnam Pro"}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Bỏ qua điều hướng</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="index.html"><img src="assets/img/icon.svg" alt="" width="34" height="34"><span>K-DRIVE</span></a>
+<input type="checkbox" id="mn" class="mn-t" aria-label="Mở menu"><label for="mn" class="mn-b"><i></i><i></i><i></i></label>
+<nav class="nav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="dieu-khoan.html">Điều khoản</a><a href="xoa-du-lieu.html">Xóa dữ liệu</a><a href="lien-he.html">Liên hệ</a></nav>
+</div></header>
+<main id="main">
+<section class="pg"><div class="xt-wrap">
+<h1 style="text-align:center">Xác thực thẻ sưu tập</h1>
+<div id="xt-box" class="xt-load" style="text-align:center;padding:40px 0">Đang kiểm tra…</div>
+</div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<p class="fbrand"><img src="assets/img/logo-telepathy-icon.png" alt="" width="46" height="46">TELEPATHY</p>
+<div class="fcols">
+<div><b>K-DRIVE</b><p>Ứng dụng rèn luyện thói quen, thể lực và trí não.</p></div>
+<div><b>Thông tin</b><a href="gioi-thieu.html">Giới thiệu</a><a href="quyen-rieng-tu.html">Chính sách quyền riêng tư</a><a href="dieu-khoan.html">Điều khoản dịch vụ</a><a href="xoa-du-lieu.html">Xóa tài khoản và dữ liệu</a></div>
+<div><b>Nhà phát triển</b><p>Công ty TNHH Telepathy</p><p>Mã số doanh nghiệp: 0111283956</p><p>Email: telepathy.vn@gmail.com</p></div>
+</div>
+<p class="copy co">CÔNG TY TNHH TELEPATHY<br>Mã số doanh nghiệp: 0111283956<br>Trụ sở: Kiot 12, Tòa No 10, Số 1 Đường Mai Chí Thọ, Phường Việt Hưng, Thành phố Hà Nội, Việt Nam<br>Người đại diện theo pháp luật: Đỗ Đức Anh, Giám đốc<br>Email: telepathy.vn@gmail.com</p>
+<p class="copy">&copy; 2026 Công ty TNHH Telepathy. K-DRIVE không phải thiết bị y tế và không thay thế lời khuyên của bác sĩ.</p>
+</div></footer>
+<script>
+(function () {
+  var API = 'https://kdrive-server.telepathy-vn.workers.dev';
+  var NAMES = {hero:'Bạn',pig:'Baby Boo',kairos:'Kairos',lumina:'Lumina',aether:'Aether',cat_mecha:'Mèo Mecha Cyber',kuro:'Kuro Thần Tài',fox_quantum:'Cáo Lượng Tử',lion_zen:'Sư Tử Hoa Sen',dragon_gold:'Thần Long Hoàng Kim',tam_long:'Tầm Long',thu_ho:'Thủ Hộ',long_vuong:'Long Vương',bach_long:'Bạch Kim Long Thần',chrono_boo:'Chrono Boo',hac_long:'Hắc Long Thần'};
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
+  function box(html) { document.getElementById('xt-box').outerHTML = html; }
+  var token = new URLSearchParams(location.search).get('ma') || '';
+  if (!/^[0-9a-f]{20,40}$/i.test(token)) {
+    box('<div id="xt-box" class="xt-card bad"><span class="xt-bad-lbl">Không hợp lệ</span><p>Đường dẫn thiếu mã xác thực. Hãy quét lại mã QR in trên thẻ.</p></div>');
+    return;
+  }
+  fetch(API + '/v1/cards/verify?token=' + encodeURIComponent(token))
+    .then(function (r) { return r.json().then(function (j) { return { status: r.status, json: j }; }); })
+    .then(function (r) {
+      if (r.status === 200 && r.json && r.json.ok) {
+        var d = r.json, name = NAMES[d.char_id] || d.char_id;
+        box('<div id="xt-box" class="xt-card">' +
+          '<div class="xt-pv"><img src="app/assets/mascots/' + esc(d.char_id) + '_open.webp" alt=""></div>' +
+          '<span class="xt-ok">Thẻ thật</span>' +
+          '<div class="xt-name">' + esc(name) + '</div>' +
+          '<div class="xt-row"><span>Số phát hành</span><b>No. ' + String(d.edition_no).padStart(6, '0') + '</b></div>' +
+          '<div class="xt-row"><span>Mã tài khoản</span><b>#' + esc(d.player_id_last6) + '</b></div>' +
+          '<div class="xt-note">So 2 số này với màn hình trong app của người cầm thẻ — khớp đúng cả 2 thì thẻ chắc chắn thật.</div>' +
+          '</div>');
+      } else {
+        box('<div id="xt-box" class="xt-card bad"><span class="xt-bad-lbl">Không tìm thấy</span><p>Mã này không khớp với thẻ nào trong hệ thống K-DRIVE.</p></div>');
+      }
+    })
+    .catch(function () {
+      box('<div id="xt-box" class="xt-card bad"><span class="xt-bad-lbl">Lỗi mạng</span><p>Không kết nối được máy chủ. Thử lại sau nhé.</p></div>');
+    });
+})();
+</script>
+</body>
+</html>
