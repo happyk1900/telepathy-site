@@ -50,6 +50,10 @@
     + '#kdch .p::after{content:"";position:absolute;top:-20%;bottom:-20%;width:24%;left:-40%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:kdchsw 3.6s ease-in-out infinite;pointer-events:none}@keyframes kdchsw{0%,58%{left:-40%}88%,100%{left:130%}}'
     + '#kdch .s{color:#fff;text-shadow:0 1px 3px rgba(20,10,60,.6);border:0!important;background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.12) 50%,rgba(255,255,255,.2));box-shadow:0 0 0 1.5px rgba(255,255,255,.7) inset,0 5px 0 rgba(30,15,80,.55),0 12px 20px rgba(10,5,40,.35)}#kdch .s::before{opacity:.45}'
     + '#kdch .p:active{transform:translateY(5px);box-shadow:0 0 0 2px #fff1a0 inset,0 1px 0 #c4570a,0 2px 0 #7a3000,0 4px 8px rgba(255,160,20,.4)}#kdch .s:active{transform:translateY(4px);box-shadow:0 0 0 1.5px rgba(255,255,255,.6) inset,0 1px 0 rgba(30,15,80,.55)}'
+    /* nền phía sau để nét, không mờ: chữ nằm trong khung tối như màn Kết quả */
+    + '#kdch .h,#kdch .n,#kdch .stars,#kdch .say{align-self:center;max-width:100%;box-sizing:border-box;background:linear-gradient(180deg,rgba(92,74,190,.92),rgba(30,22,98,.96));border-radius:24px;box-shadow:0 0 0 1.5px rgba(205,190,255,.75) inset,0 5px 0 #160d52,0 12px 22px rgba(10,6,40,.45);text-wrap:balance}'
+    + '#kdch .h{padding:12px 22px;font-size:18px;margin-bottom:2px}#kdch .n{padding:8px 20px;font-size:17px;opacity:1;margin-top:0}'
+    + '#kdch .stars{padding:8px 22px 10px;margin:0}#kdch .stars small{font-size:16px;opacity:1}#kdch .say{padding:10px 20px;font-size:17px}#kdch .bn{font-size:16px}#kdch .r{font-size:16px}'
     + '@media (prefers-reduced-motion:reduce){#kdch .p::after{display:none}}';
   document.head.appendChild(st);
   var t0 = 0;

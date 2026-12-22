@@ -222,7 +222,7 @@ html:root:root body[data-luan="phong"] .pause-btn.resume{color:#0d4a3c!important
 html:root:root body[data-luan="thuy"] .pause-btn.resume{color:#0d2f6a!important;background:linear-gradient(180deg,#d8f0ff,#7cc4ff 55%,#3b8ee8)!important;box-shadow:0 5px 0 #1f5fb8,0 10px 16px rgba(10,30,90,.3),inset 0 2px 0 rgba(255,255,255,.85)!important}
 html:root:root .pause-btn.exit{color:#7a1f3d!important;background:linear-gradient(180deg,#fff2f5,#ffc7d4 60%,#f79db2)!important;box-shadow:0 5px 0 #c46a80,0 10px 16px rgba(90,20,50,.28),inset 0 2px 0 rgba(255,255,255,.85)!important}
 html:root:root .pause-btn:active{transform:translateY(4px)!important;box-shadow:0 1px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.7)!important}
-html:root:root #result-overlay.active{background:radial-gradient(ellipse at 50% 46%,rgba(24,12,64,.66),rgba(24,12,64,.4) 75%)!important;-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+html:root:root #result-overlay.active{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* ===== Lưới Ghi nhớ (dịu mắt): khay xanh vừa, ô tắt = xanh tím nhạt dịu, ô sáng = xanh lơ đặc, không viền trắng chói, quầng sáng nhẹ ===== */
 html:root:root #grid-1.dynamic-grid{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 38%),linear-gradient(180deg,rgba(44,66,150,.88),rgba(28,44,112,.92))!important;border-color:rgba(190,215,255,.55)!important;backdrop-filter:blur(8px)!important;box-shadow:0 12px 28px rgba(8,16,60,.45),inset 0 1px 0 rgba(255,255,255,.25)!important}
