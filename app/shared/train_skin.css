@@ -153,7 +153,7 @@ html:root:root #grid-1 .grid-cell.wrong{transform:translateY(4px);animation:kdSh
  background:linear-gradient(180deg,#ffe0e0 0%,#ff9a9a 60%,#f06a6a 100%)!important;
  box-shadow:0 1px 0 #b83a3a,0 0 18px 4px rgba(240,106,106,.6),inset 0 2px 0 rgba(255,255,255,.85)!important}
 @keyframes kdShk{20%{margin-left:-4px}40%{margin-left:4px}60%{margin-left:-3px}80%{margin-left:3px}}
-html:root:root #grid-1 .grid-cell.reveal-hint{background:linear-gradient(180deg,#fff6c9,#ffd75e 60%,#f6b72a 100%)!important;box-shadow:0 5px 0 #c08710,0 0 22px 6px rgba(255,208,70,.75),inset 0 2px 0 #fff!important}
+html:root:root #grid-1 .grid-cell.reveal-hint{background:linear-gradient(180deg,#ffe3f2,#ff8fc8 60%,#f0509e 100%)!important;box-shadow:0 5px 0 #a82a69,0 0 22px 6px rgba(255,120,190,.75),inset 0 2px 0 #fff!important}
 
 @media (prefers-reduced-motion:reduce){html:root:root #grid-1 .grid-cell.wrong{animation:none}}
 html:root:root .sequence-display{border-radius:22px!important;border:1.5px solid rgba(255,255,255,.55)!important;
@@ -226,6 +226,6 @@ html:root:root #result-overlay.active{background:radial-gradient(ellipse at 50% 
 
 /* ===== Lưới Ghi nhớ (dịu mắt): khay xanh vừa, ô tắt = xanh tím nhạt dịu, ô sáng = xanh lơ đặc, không viền trắng chói, quầng sáng nhẹ ===== */
 html:root:root #grid-1.dynamic-grid{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,0) 38%),linear-gradient(180deg,rgba(44,66,150,.88),rgba(28,44,112,.92))!important;border-color:rgba(190,215,255,.55)!important;backdrop-filter:blur(8px)!important;box-shadow:0 12px 28px rgba(8,16,60,.45),inset 0 1px 0 rgba(255,255,255,.25)!important}
-html:root:root #grid-1 .grid-cell{background:linear-gradient(180deg,#b9c6ec 0%,#98a9dd 60%,#8294cc 100%)!important;border-color:rgba(255,255,255,.55)!important;box-shadow:0 5px 0 #53669f,0 8px 12px rgba(8,16,60,.4),inset 0 2px 0 rgba(255,255,255,.55),inset 0 -7px 10px rgba(60,80,160,.28)!important}
-html:root:root #grid-1 .grid-cell::before{opacity:.4}
-html:root:root #grid-1 .grid-cell.active-glow{transform:translateY(-1px);background:linear-gradient(180deg,#5fd3f7 0%,#27a9ee 55%,#1585d6 100%)!important;border-color:rgba(255,255,255,.7)!important;box-shadow:0 5px 0 #0c5f9e,0 0 14px 3px rgba(60,185,245,.5),inset 0 2px 0 rgba(255,255,255,.6),inset 0 -7px 10px rgba(0,80,170,.3)!important}
+html:root:root #grid-1 .grid-cell{background:linear-gradient(180deg,#2e3d86 0%,#24316f 60%,#1c275a 100%)!important;border-color:rgba(255,255,255,.5)!important;box-shadow:0 5px 0 #0f1740,0 8px 12px rgba(5,8,40,.5),inset 0 2px 0 rgba(255,255,255,.22),inset 0 -7px 10px rgba(5,8,40,.35)!important}
+html:root:root #grid-1 .grid-cell::before{opacity:.5}
+html:root:root #grid-1 .grid-cell.active-glow{transform:translateY(-1px);background:linear-gradient(180deg,#fffbd0 0%,#ffe14a 50%,#ffb703 100%)!important;border-color:#fff!important;box-shadow:0 5px 0 #b86e00,0 0 0 3px rgba(255,255,255,.9),0 0 22px 6px rgba(255,214,64,.85),inset 0 2px 0 rgba(255,255,255,.95),inset 0 -7px 10px rgba(200,120,0,.3)!important}

@@ -618,6 +618,13 @@
                     gTargetClicked = true;
                     let rt = Date.now() - targetAppearTime;
                     reactionTimesG2.push(rt);
+                    try {   /* hiện số mili giây ngay chỗ vừa bấm trúng */
+                        let fx = document.createElement('div'); fx.textContent = rt + ' ms';
+                        fx.style.cssText = 'position:absolute;left:' + tEl.style.left + ';top:' + tEl.style.top + ';transform:translate(-50%,-50%);z-index:30;pointer-events:none;font:800 26px/1.1 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;padding:6px 14px;border-radius:14px;background:rgba(20,16,60,.82);border:2px solid #ffe14a;box-shadow:0 0 18px rgba(255,214,64,.7);transition:transform .7s ease-out,opacity .7s ease-out;opacity:1;white-space:nowrap';
+                        playArea.appendChild(fx);
+                        requestAnimationFrame(function () { requestAnimationFrame(function () { fx.style.transform = 'translate(-50%,-150%)'; fx.style.opacity = '0'; }); });
+                        setTimeout(function () { if (fx.parentNode) fx.parentNode.removeChild(fx); }, 800);
+                    } catch (e) { }
 
                     let pointsToAdd = HIT_POINTS[curTier()];
 

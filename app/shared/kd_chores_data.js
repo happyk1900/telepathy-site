@@ -553,7 +553,7 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Rửa mặt lau bụi giờ"
+        "name": "Rửa mặt sương đêm"
       },
       {
         "id": 2,
@@ -568,17 +568,17 @@
       {
         "id": 4,
         "type": "reflex",
-        "name": "Tắt bớt đèn đồng hồ"
+        "name": "Hạ bớt đèn cát"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Ngắm kim giây chạy"
+        "name": "Mở hé gió đêm"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Lên dây cót giường"
+        "name": "Trải chiếu nghỉ ngơi"
       }
     ]
   }
