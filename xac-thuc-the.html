@@ -70,7 +70,8 @@
           '<div class="xt-name">' + esc(name) + '</div>' +
           '<div class="xt-row"><span>Số phát hành</span><b>No. ' + String(d.edition_no).padStart(6, '0') + '</b></div>' +
           '<div class="xt-row"><span>Mã tài khoản</span><b>#' + esc(d.player_id_last6) + '</b></div>' +
-          '<div class="xt-note">So 2 số này với màn hình trong app của người cầm thẻ — khớp đúng cả 2 thì thẻ chắc chắn thật.</div>' +
+          '<div class="xt-row"><span>Số thành viên</span><b>#' + esc(d.member_no) + '</b></div>' +
+          '<div class="xt-note">So 3 số này với màn hình trong app của người cầm thẻ, và so mã rada ở mặt sau — khớp đúng cả thì thẻ chắc chắn thật.</div>' +
           '</div>');
       } else {
         box('<div id="xt-box" class="xt-card bad"><span class="xt-bad-lbl">Không tìm thấy</span><p>Mã này không khớp với thẻ nào trong hệ thống K-DRIVE.</p></div>');

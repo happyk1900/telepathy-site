@@ -35,10 +35,13 @@
     /* mặt sau: logo + mã rada, không gì khác */
     '#kcv .cvb{width:100%;height:100%;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#4a3a86 0%,#2a1f55 42%,#1a1438 100%);box-shadow:inset 0 0 0 2px rgba(255,214,120,.9),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(255,214,120,.55)}' +
     '#kcv .cvb-logo{width:62%;max-width:190px}' +
-    '#kcv .cvb-badge{display:flex;align-items:center;gap:10px;background:rgba(10,8,28,.5);border:1px solid rgba(130,230,255,.3);border-radius:13px;padding:9px 14px}' +
-    '#kcv .cvb-badge img{width:34px;height:34px}' +
+    '#kcv .cvb-badge{display:flex;align-items:center;gap:10px;background:rgba(10,8,28,.5);border:1px solid rgba(130,230,255,.3);border-radius:13px;padding:9px 14px;width:72%;max-width:220px;box-sizing:border-box}' +
+    '#kcv .cvb-badge img{width:34px;height:34px;flex:none}' +
     '#kcv .cvb-badge .l{font:700 9px/1.5 "Be Vietnam Pro";color:#9f93d9;letter-spacing:1px;text-transform:uppercase}' +
     '#kcv .cvb-badge .v{font:800 13px/1.5 "Be Vietnam Pro";color:#fff2cf}' +
+    '#kcv .cvb-mn{position:relative;width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}' +
+    '#kcv .cvb-mn img{position:absolute;inset:0;width:100%;height:100%}' +
+    '#kcv .cvb-mn b{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);color:#fff;font:800 11px/1 "Be Vietnam Pro",system-ui,sans-serif;text-shadow:0 0 5px rgba(124,243,255,.95),0 1px 2px rgba(0,0,0,.7)}' +
     '#kcv .cvb-foot{font:700 8.5px/1.3 "Be Vietnam Pro";color:#7a6fae;text-align:center}';
 
   function $(id) { return document.getElementById(id); }
@@ -76,8 +79,10 @@
   }
 
   function backHtml(mine) {
+    var mn = mine.member_no ? String(mine.member_no) : '-';
     return '<img class="cvb-logo" src="assets/login/logo.webp" alt="K-DRIVE">' +
-      '<div class="cvb-badge"><img src="assets/ui/radar_chip.webp"><div><div class="l">Mã radar</div><div class="v">' + esc(mine.radar_code || 'Chưa có') + '</div></div></div>' +
+      '<div class="cvb-badge"><img src="assets_radar/radar_chip.webp"><div><div class="l">Mã rada</div><div class="v">' + esc(mine.radar_code || 'Chưa có') + '</div></div></div>' +
+      '<div class="cvb-badge"><div class="cvb-mn"><img src="assets_radar/huy_hieu_thanh_vien.webp"><b>' + esc(mn) + '</b></div><div><div class="l">Số thành viên</div><div class="v">#' + esc(mn) + '</div></div></div>' +
       '<div class="cvb-foot">Công ty TNHH Telepathy · telepathy.id.vn</div>';
   }
 
@@ -86,7 +91,7 @@
     var m = (window.KD_MASCOTS && KD_MASCOTS[charId]) || null;
     var card = (window.KDCards ? KDCards.byChar() : {})[charId] || null;
     var mine = window.KDCards ? KDCards.mine() : {};
-    var card0 = Object.assign({ player_id_last6: (mine.player_id || '').slice(-6), edition_no: 0 }, card || {});
+    var card0 = Object.assign({ player_id_last6: mine.player_id_last6 || '', edition_no: 0 }, card || {});
     $('kcv-front').innerHTML = frontHtml(charId, m, card0);
     $('kcv-front').className = 'kcv-face cvf';
     $('kcv-back').innerHTML = backHtml(mine);
@@ -96,7 +101,7 @@
     if (window.KDCards) KDCards.refresh(function () {
       if (!$('kcv').classList.contains('on')) return;
       var freshMine = KDCards.mine();
-      var freshCard = Object.assign({ player_id_last6: (freshMine.player_id || '').slice(-6), edition_no: 0 }, KDCards.byChar()[charId] || card || {});
+      var freshCard = Object.assign({ player_id_last6: freshMine.player_id_last6 || '', edition_no: 0 }, KDCards.byChar()[charId] || card || {});
       $('kcv-front').innerHTML = frontHtml(charId, m, freshCard);
       $('kcv-back').innerHTML = backHtml(freshMine);
     });

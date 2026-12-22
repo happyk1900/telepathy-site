@@ -59,6 +59,6 @@
     byChar: byChar,
     onChange: function (f) { listeners.push(f); },
     /* số thẻ đã sưu tập / radar+tài khoản hiện tại, tiện cho UI */
-    mine: function () { var d = readCache(); return { radar_code: d && d.radar_code || null, player_id: d && d.player_id || null, count: d && Array.isArray(d.cards) ? d.cards.length : 0 }; }
+    mine: function () { var d = readCache(); return { radar_code: d && d.radar_code || null, player_id_last6: d && d.player_id_last6 || null, member_no: d && d.member_no || null, count: d && Array.isArray(d.cards) ? d.cards.length : 0 }; }
   };
 })();
