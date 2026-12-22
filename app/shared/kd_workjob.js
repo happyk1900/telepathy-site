@@ -62,8 +62,8 @@
   function J5(n, lv, st, kd, end) { return { n: n, lv: lv, st: st, kd: kd, end: end }; }
   var KD_MEM = ['rank', 'ms'];
   var JOBS_CO = {
-    boo: J5(['Nhớ thứ tự tiết mục', 'Bắt bóng tung hứng', 'Giữ thăng bằng'], ['Phụ sân khấu', 'Diễn viên tập sự', 'Nghệ sĩ xiếc', 'Đội trưởng đoàn', 'Bầu gánh'],
-      [['Nhớ tiết mục', 'Tốc độ nhớ'], ['Bắt bóng chuẩn', 'Phản xạ tung hứng'], ['Độ thăng bằng', 'Thời gian giữ']], [['cnt:tiết mục', 'ms'], ['ms', 'hits:bóng'], ['pct', 'sec']], 'Khán đài vỗ tay không dứt, màn diễn trọn vẹn, quầy vé đêm nay kín chỗ!'),
+    boo: J5(['Nhớ thoại biểu diễn', 'Bắt bóng tung hứng', 'Giữ thăng bằng'], ['Phụ sân khấu', 'Diễn viên tập sự', 'Nghệ sĩ xiếc', 'Đội trưởng đoàn', 'Bầu gánh'],
+      [['Nhớ thoại', 'Tốc độ nhớ'], ['Bắt bóng chuẩn', 'Phản xạ tung hứng'], ['Độ thăng bằng', 'Thời gian giữ']], [['cnt:câu thoại', 'ms'], ['ms', 'hits:bóng'], ['pct', 'sec']], 'Khán đài vỗ tay không dứt, màn diễn trọn vẹn, quầy vé đêm nay kín chỗ!'),
     chrono_boo: J5(['Soạn đồ nghề', 'Bắt chớp kim', 'Đo chiều cót'], ['Thợ tập sự', 'Thợ đồng hồ', 'Thợ lành nghề', 'Trưởng xưởng', 'Chủ xưởng Chrono'],
       [['Nhớ nhịp', 'Tốc độ nhớ'], ['Bắt đúng nhịp', 'Phản xạ'], ['Độ đều cót', 'Thời gian giữ']], [['cnt:nhịp', 'ms'], ['ms', 'hits:lần'], ['pct', 'sec']], 'Kim chạy đều, từng hạt cát về đúng chỗ, xưởng đồng hồ êm nhịp cả ngày!'),
     kairos: J5(['Ghi nhớ tuyến giao', 'Né kẹt đường cao tốc', 'Quét mã giao đơn'], ['Lái thử', 'Tài xế Cyber', 'Tài xế 5 sao', 'Đội trưởng tuyến', 'Giám đốc vận hành'],
