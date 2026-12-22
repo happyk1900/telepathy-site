@@ -59,11 +59,13 @@
     /* phần 1: đồ uống */
     P + '.bd-sec:nth-child(1){top:0;height:0}' +
     P + '.bd-sec:nth-child(1) h2{left:' + U(120) + ';top:' + U(1672) + '}' +
-    P + '.bd-sec:nth-child(1) .care-drinks{position:absolute;left:' + U(120) + ';width:' + U(1136) + ';top:' + U(1752) + ';display:grid;grid-template-columns:repeat(3,1fr);gap:' + U(40) + ';margin:0}' +
-    P + '.bd-sec .care-drink{width:auto;height:' + U(226) + ';min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:2px;padding:4px 3px 5px;border-radius:14px!important;font-size:max(10px,' + U(30) + ');line-height:1.12;text-align:center;overflow:hidden;background:rgba(255,255,255,.78)!important;border:0.5px solid #fff!important;color:#2a1d45!important;box-shadow:0 5px 0 rgba(120,110,100,.35),0 8px 12px rgba(60,40,90,.22)!important;clip-path:none!important}' +
+    P + '.bd-sec:nth-child(1) .care-cap{position:absolute;left:' + U(120) + ';right:' + U(120) + ';top:' + U(1706) + ';margin:0;text-align:center;font:700 max(11px,' + U(32) + ')/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#fff!important;text-shadow:0 1px 3px rgba(0,0,0,.45)}' +
+    P + '.bd-sec:nth-child(1) .care-drinks{position:absolute;left:' + U(120) + ';right:' + U(120) + ';width:auto;top:' + U(1752) + ';display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;margin:0;padding:4px 2px}' +
+    P + '.bd-sec .care-drink{flex:0 0 auto;width:64px;height:64px;min-height:0;padding:0;border-radius:16px!important;overflow:hidden;background:rgba(255,255,255,.78)!important;border:0.5px solid #fff!important;color:#2a1d45!important;box-shadow:0 5px 0 rgba(120,110,100,.35),0 8px 12px rgba(60,40,90,.22)!important;clip-path:none!important}' +
+    P + '.bd-sec .care-drink.on{border-color:#7c5ce0!important}' +
     P + '.bd-sec .care-drink::before{display:none}' +
-    P + '.bd-sec .care-drink svg{width:max(34px,' + U(124) + ');height:max(34px,' + U(124) + ');flex:none;filter:none}' +
-    P + '.bd-sec .quest-note{grid-column:1/-1;margin:0;text-align:center;color:#3a2a62!important;font:700 max(11px,' + U(34) + ')/1.3 "Be Vietnam Pro",system-ui,sans-serif}' +
+    P + '.bd-sec .care-drink svg{width:42px;height:42px;flex:none;filter:none}' +
+    P + '.bd-sec .quest-note{margin:0;text-align:center;color:#3a2a62!important;font:700 max(11px,' + U(34) + ')/1.3 "Be Vietnam Pro",system-ui,sans-serif}' +
     P + '.bd-sec .bd-calm{position:absolute;left:' + U(920) + ';top:' + U(1668) + ';width:' + U(340) + ';margin:0;padding:0;min-height:0;height:' + U(70) + ';font-size:max(11px,' + U(32) + ')}' +
     /* phần 2: chơi trong hốc */
     P + '.bd-sec:nth-child(2){top:0;height:0}' +

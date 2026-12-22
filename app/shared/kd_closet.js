@@ -28,7 +28,7 @@
   var IDLE_LINE = 'Chạm một mục để mở danh sách.';
 
   var TABS = [
-    { id: 'char', name: 'Đồ cá nhân', slots: ['glass', 'hat', 'aura', 'sticker', 'mini', 'fx', 'prop'] },
+    { id: 'char', name: 'Đồ cá nhân', slots: ['glass', 'hat', 'aura', 'sticker', 'mini', 'fx'] },
     { id: 'ufo', name: 'Phi thuyền', slots: [] },
     { id: 'radar', name: 'Radar', slots: ['frame', 'sweep', 'core', 'wave', 'greet', 'pcard', 'title'] }
   ];
