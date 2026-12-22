@@ -7,7 +7,7 @@
   /* Mốc tặng nhân vật đọc từ MỘT bảng duy nhất ở kdrive_brain.js (LV_CHAR, LV_CUM, LV_HL), không giữ bảng riêng.
      Hắc Long Thần đến ở LV_HL ngày (sau Level 9), cùng cách ghi với mốc Danh Dự ngày 79 ở cửa hàng (bản "dien", ánh sáng nhẹ hơn bản qua Cửu Giới). Tắt bằng false. */
   var LV9_HL = true;
-  function gate() { var K = window.KDriveCore; return (K && K.LV_CHAR) ? K.LV_CHAR.map(function (id, i) { return [id, K.LV_CUM[i]]; }) : []; }
+  function gate() { var K = window.KDriveCore; return (K && K.LV_CHAR) ? K.LV_CHAR.map(function (id, i) { return [id, K.LV_CUM[i]]; }).filter(function (g) { return !!g[0]; }) : []; }
   var FRAME = { gold: 'fr_dn_gold', plat: 'fr_dn_plat', basic: 'fr_dn_jade' };
   var CLS = { gold: 'border-gold', plat: 'border-silver', basic: 'border-jade' };
   var NAME = { gold: 'Viền Vàng (chế độ A)', plat: 'Viền Bạc (chế độ B/C)', basic: 'Viền Ngọc Bích (chế độ D/nhập tay)' };
@@ -73,7 +73,7 @@
     var d = D(), tr = (window.kdCharTier ? window.kdCharTier(active()) : ''), want = (tr === 'quant' || tr === 'gold' || tr === 'plat' || tr === 'basic') ? 'kd-ct kd-ct-' + tr : '';
     var els = document.querySelectorAll('.comp-avatar > svg, .kdc-av > svg, .comp-avatar > .comp-face > svg'), i;
     for (i = 0; i < els.length; i++) {
-      var cur = els[i].getAttribute('class') || '', base = cur.replace(/\bkd-ct(-gold|-plat|-basic)?\b/g, '').replace(/\s+/g, ' ').trim(), nx = (base + ' ' + want).trim();
+      var cur = els[i].getAttribute('class') || '', base = cur.replace(/\bkd-ct(-gold|-plat|-basic|-quant)?\b/g, '').replace(/\s+/g, ' ').trim(), nx = (base + ' ' + want).trim();
       if (nx !== cur) els[i].setAttribute('class', nx);
     }
   }

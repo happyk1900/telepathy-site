@@ -563,11 +563,16 @@
         /* Hạng thưởng: 'quant' = chế độ A (đồng bộ cả đồng hồ lẫn cân, Lượng Tử); 'gold' = chế độ C (đồng bộ cân, Vàng); 'plat' = chế độ B (đồng bộ đồng hồ, Bạc); còn lại (D, nhập tay) = 'basic'. */
         dienTier(e) { if (!e) return 'basic'; if (e.s === 1 && e.v !== true) return 'basic'; if (e.m === 'A' && e.v === true) return 'quant'; if (e.m === 'C' && e.v === true) return 'gold'; if (e.m === 'B' && e.v === true) return 'plat'; return 'basic'; },
 
-        /* Kiểu đo hôm nay: 'device' nếu mọi phần đều từ thiết bị thật, ngược lại 'manual' (Tự ghi: Coin vẫn như nhau, chỉ không vào xếp hạng) */
+        /* Kiểu đo hôm nay: 'device' nếu các thiết bị CÓ của chế độ đang chọn đều là thiết bị thật, ngược lại 'manual' (Tự ghi: Coin vẫn như nhau, chỉ không vào xếp hạng).
+           Chế độ B (không cân) chỉ cần đồng hồ thật; chế độ C (không đồng hồ) chỉ cần cân thật; chưa rõ chế độ thì đòi đủ cả hai như chế độ A (an toàn). */
         measureKind() {
+            const m = this.modeKind();
+            if (m === 'D') return 'manual';   /* không thiết bị nào thì không có gì để máy đo thật, luôn Tự ghi */
             const s = this.getSources();
+            const needWatch = m !== 'C', needScale = m !== 'B';
             const typed = localStorage.getItem('kdrive_src_hr') === 'manual' || localStorage.getItem('kdrive_src_steps') === 'manual' || localStorage.getItem('kdrive_sleep_src') === 'manual';   // nhịp tim, bước chân hoặc giấc ngủ do bạn nhập: cả ngày là Tự ghi
-            return (s.watch === 'device' && s.weight === 'device' && !typed) ? 'device' : 'manual';
+            const watchOk = !needWatch || s.watch === 'device', scaleOk = !needScale || s.weight === 'device';
+            return (watchOk && scaleOk && !typed) ? 'device' : 'manual';
         },
 
         /* Độ tin cậy dữ liệu hôm nay: 'device' (máy đo: cả đồng hồ lẫn cân là số thật từ thiết bị) hoặc 'self' (tự ghi: có phần nhập tay).

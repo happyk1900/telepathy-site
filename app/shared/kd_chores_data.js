@@ -558,7 +558,7 @@
       {
         "id": 2,
         "type": "memory",
-        "name": "Uống ngụm nước mát"
+        "name": "Nhấp ngụm trà đêm"
       },
       {
         "id": 3,
