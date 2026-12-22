@@ -344,7 +344,7 @@
   /* QUÀ RA MẮT (1000 người đầu): máy chủ báo đúng một lần. Lưu lại, hiện ở Trạm điều phối khi người chơi vào tới đó. */
   var K_GIFT = 'kd_gift_pending';
   function noteGift(g) {
-    try { if (g && g.gold) ls(K_GIFT, JSON.stringify({ gold: g.gold, items: g.items || [], bonus: g.bonus || null, odds: g.odds || null, tier: g.tier || '', end: g.end || '' })); } catch (e) {}
+    try { if (g && (g.gold || g.bonus)) ls(K_GIFT, JSON.stringify({ gold: g.gold || 0, items: g.items || [], bonus: g.bonus || null, odds: g.odds || null, tier: g.tier || '', end: g.end || '', bonusOnly: g.bonusOnly ? 1 : 0 })); } catch (e) {}
     showGift();
   }
   var giftWait = 0;
@@ -480,8 +480,8 @@
           setTimeout(function () {
             s1.style.transition = 'opacity .3s'; s1.style.opacity = '0';
             setTimeout(function () { try { wrap.removeChild(s1); } catch (e) {} spin(); }, calm ? 0 : 240);
-          }, calm ? 0 : 450);
-        }, calm ? 0 : 520);
+          }, calm ? 0 : 300);
+        }, calm ? 0 : 320);
       };
       document.getElementById('kd-gift-box').onclick = openBox;
 
@@ -518,17 +518,22 @@
           var res = document.getElementById('kd-gift-res'), h = '';
           var cardHtml = function (ic, ttl, sub, st2) { if (ic.indexOf('<img') === 0) ic = '<span style="flex:none;width:49px;display:flex;justify-content:center">' + ic + '</span>'; return '<div class="kdg-card" style="' + (st2 || '') + '">' + ic + '<span style="min-width:0"><b>' + ttl + '</b><span class="s">' + sub + '</span></span></div>'; };
           if (win) { var R2 = GIFT_RAR[win.r]; h += '<div class="kdg-card" style="--rc:' + R2.c + ';border:1.5px solid ' + R2.c + ';background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));animation:kdgPop .45s both,kdgGlow 1.8s ease-in-out infinite .45s"><img src="' + win.img + '" alt="" width="64" height="64" style="flex:none;width:64px;height:64px;object-fit:contain"><span style="min-width:0"><span style="display:inline-block;margin-bottom:3px;padding:1px 9px;border-radius:99px;background:' + R2.c + ';color:#fff;font:800 11.5px ' + F + '">' + RN(win.r) + '</span><b style="font-size:15.5px">' + win.name + '</b><span class="s">' + G('Đã vào Tủ Tri kỷ của bạn', 'Added to your Soulmate closet') + '</span></span></div>'; }
+          if (g.bonusOnly) {
+            h += '<button type="button" id="kd-gift-ok" style="margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Xong', 'Done') + '</button>';
+          } else {
           h += '<p style="margin:12px 0 6px;font:700 12.5px ' + F + ';color:#ffe596;text-align:left">' + G('Bạn cũng nhận được', 'You also get') + '</p><div style="display:grid;gap:6px">';
           if (g.tier) h += cardHtml('<img src="assets/gift/qt_tamlong.webp" alt="" width="36" height="36" style="flex:none;width:36px;height:36px;object-fit:contain">', G('Gói ', 'Pack: ') + (en ? 'Dragon Seeker' : 'Tầm Long'), G('Gói hội viên, trị giá 79.000đ. Dùng đến hết ngày ' + end, 'Membership pack, worth 79,000 VND. Active until ' + end), 'padding:5px 10px 5px 6px');
           fixed.forEach(function (id) { var m = GIFT_META[id]; h += cardHtml(giftIcon(id, 36), en ? m.en : m.vn, m.img ? G('Phi thuyền, sẽ gắn sẵn cho bạn', 'A ship, set up for you') : m.rg ? G('Hiệu ứng quanh avatar, sẽ gắn sẵn cho bạn', 'Effect around your avatar, set up for you') : G('Uống trong Tủ đồ', 'Drink it from the Closet'), 'padding:5px 10px 5px 6px'); });
           h += cardHtml('<img src="assets/gift/qt_coin.webp" alt="" width="36" height="36" style="flex:none;width:36px;height:36px;object-fit:contain">', '+' + g.gold + ' Coin', G('Đã vào ví của bạn', 'Already in your wallet'), 'padding:5px 10px 5px 6px') + '</div>';
           h += '<button type="button" id="kd-gift-ok" style="margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Gắn hết và bắt đầu', 'Set up all and start') + '</button>'
             + '<button type="button" id="kd-gift-later" style="margin-top:8px;width:100%;min-height:44px;border:0;background:none;color:#d8d0f5;font:700 15px ' + F + ';cursor:pointer">' + G('Để sau', 'Later') + '</button>';
+          }
           res.innerHTML = h;
           var ok = document.getElementById('kd-gift-ok');
           var closeGift = function () { unlock(); ls(K_GIFT, null); try { o.parentNode.removeChild(o); } catch (e) {} };
           /* Gắn hết: phi thuyền vào chỗ phi thuyền, hiệu ứng mini vào chỗ hiệu ứng. Ly nước không "gắn", người chơi uống trong Tủ đồ. */
           ok.onclick = function () {
+            if (g.bonusOnly) { closeGift(); return; }
             try {
               var dd = window.KD && KD.data;
               if (dd) {
@@ -548,7 +553,7 @@
         };
         if (calm || !win) { strip.style.transform = 'translateX(' + finalX + 'px)'; showResult(); return; }
         /* quay 15 giây: đầu rất nhanh, càng về cuối càng chậm; khoảng 4 món cuối trôi qua từng món một trong ~6 giây rồi mới dừng hẳn */
-        var T0 = 4800, K0 = 3, from = vw / 2 - 46, dist = from - finalX, tStart = 0, lastTi = -9, lastTick = 0;
+        var T0 = 3000, K0 = 3, from = vw / 2 - 46, dist = from - finalX, tStart = 0, lastTi = -9, lastTick = 0;
         var frame = function (now) {
           if (!tStart) tStart = now;
           var u = Math.min(1, (now - tStart) / T0);
@@ -577,6 +582,20 @@
   }
   /* tải trạng thái chính thức từ máy chủ: coin, đồ, gói, chuỗi ngày, mốc Vô Ngã */
   var giftTried = false;
+  /* QUAY BÙ HỘP TRI KỶ: tài khoản đã nhận quà bản cũ (chưa có hộp) được bốc 1 món, máy chủ chỉ cho đúng một lần mỗi tài khoản. */
+  var bonusTried = false;
+  function tryBonus(mno) {
+    try {
+      var key = 'kd_lgb_' + (mno > 0 ? mno : 'x');
+      if (bonusTried || ls(key) === '1') return;
+      bonusTried = true;
+      api('POST', '/v1/gift/bonus', {}).then(function (g) {
+        if (!g || g.status !== 200 || !g.json) return;
+        ls(key, '1');
+        if (g.json.bonus) { noteGift({ gold: 0, items: [], bonus: g.json.bonus, odds: g.json.odds || null, tier: '', end: '', bonusOnly: 1 }); try { bootstrap(); } catch (e) {} }
+      });
+    } catch (e) {}
+  }
   function bootstrap() {
     return api('POST', '/v1/bootstrap', {}).then(function (r) {
       if (r.status === 200 && r.json) {
@@ -585,7 +604,7 @@
         { var mno = Math.floor(Number(r.json.member_no)); if (mno > 0) ls('kd_member_no', String(mno)); }   /* số thành viên cố định: nhớ trên máy để trang đăng nhập hiện lại */
         if (r.json.subscription && r.json.subscription.tier) ls('kd_plan_tier', r.json.subscription.tier);
         applySub(r.json.subscription);
-        if (r.json.launch_gift) noteGift(r.json.launch_gift);
+        if (r.json.launch_gift) noteGift(r.json.launch_gift); else tryBonus(Math.floor(Number(r.json.member_no)));
         mirror(r.json.coins, invItems(r.json));
         restoreDays(r.json.vonga);
         if (ls(K_GRS) !== '1') restoreGameKeys(r.json.progress && r.json.progress.game);
