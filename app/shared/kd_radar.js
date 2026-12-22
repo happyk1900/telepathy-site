@@ -436,7 +436,7 @@
     ov.style.cssText = 'position:absolute;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:"Be Vietnam Pro",system-ui,sans-serif';
     ov.innerHTML = '<div style="width:min(100%,360px);max-height:92vh;overflow-y:auto;background:#140f33;border:1px solid rgba(150,255,214,.35);border-radius:22px;padding:18px 16px 14px;color:#fff;box-shadow:0 20px 60px rgba(0,0,0,.6)">' +
       '<div style="text-align:center;font-size:18px;font-weight:800;line-height:1.3;text-wrap:balance">Chia sẻ vị trí?</div>' +
-      '<div style="margin:10px 0 14px;font-size:13px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Chấm của bạn hiện trên Radar khi bạn đang dùng app, và biến mất khi bạn thoát. Máy chủ làm tròn vị trí khoảng 2 km và tự xóa sau tối đa 15 phút. Người khác chỉ thấy biệt danh, linh vật và khoảng cách theo km. Nút Ẩn để dừng bất cứ lúc nào.</div>' +
+      '<div style="margin:10px 0 14px;font-size:13px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Vị trí được làm tròn ~2km, tự xóa sau 15 phút. Người khác chỉ thấy biệt danh, linh vật và khoảng cách. Tắt lúc nào cũng được.</div>' +
       '<button type="button" id="kdr-loc-y" style="display:block;width:100%;border:0;border-radius:14px;background:#FFC83A;color:#3a2200;font:800 15px \'Be Vietnam Pro\',system-ui,sans-serif;padding:12px;cursor:pointer">Đồng ý chia sẻ</button>' +
       '<button type="button" id="kdr-loc-n" style="display:block;width:100%;margin-top:6px;border:0;background:none;color:#cfc8f5;font:600 13px \'Be Vietnam Pro\',system-ui,sans-serif;padding:10px;cursor:pointer">Để sau</button></div>';
     root.appendChild(ov);
