@@ -36,6 +36,8 @@
     + '@keyframes kdchpop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}'
     + '#kdch .stars{text-align:center;color:#ffd45e;font-size:26px;letter-spacing:4px;margin:-2px 0 2px}#kdch .stars small{display:block;color:#fff;font-size:12px;letter-spacing:0;opacity:.85}#kdch .bn{text-align:center;color:#ffd45e;font-size:13px;margin-top:6px}'
     + '#kdch .say{text-align:center;font-size:16px;font-weight:700;padding:4px 8px}'
+    + '#kdch .vg{text-align:center;margin:0 0 2px;padding:10px 14px;border-radius:16px;background:linear-gradient(180deg,rgba(255,216,74,.22),rgba(255,216,74,.06));border:1px solid rgba(255,216,74,.55);color:#ffe9a8;font-size:14px;font-weight:700;animation:kdchpop .7s cubic-bezier(.2,1.6,.4,1) both}'
+    + '#kdch .vg b{display:block;color:#ffd84a;font-size:17px;margin-top:2px;text-shadow:0 0 10px rgba(255,210,60,.7)}'
     + '#kdch button{border:0;border-radius:999px;padding:15px;font-size:16px;font-weight:800;font-family:inherit;cursor:pointer}'
     + '#kdch .p{background:linear-gradient(#ffe29a,#f2b840);color:#2a1c00}#kdch .s{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)!important}'
     /* bảng điểm + nút kẹo (nổi khối, có vệt bóng, gờ dày, vầng sáng) */
@@ -88,8 +90,13 @@
     /* việc nhà không tính theo điểm: mỗi bài tự khai báo hoàn thành chưa, hạng và chỉ số đo được (window.__choreInfo) */
     var info = null; try { if (window.__choreInfo) info = window.__choreInfo(); } catch (e) { info = null; }
     if (info) { if (typeof info.ok === 'boolean') ok = info.ok; if (info.stars) stars = Math.max(1, Math.min(5, info.stars)); }
-    if (ok && stars >= 3) { try { localStorage.setItem('kd_chore3', '1'); } catch (e) {} }   /* mảnh Hư Không 5: 1 việc nhà đạt 3 sao */
-    if (ok && stars >= 4) { try { localStorage.setItem('kd_chore4_' + KEY, '1'); } catch (e) {} }   /* mảnh Hư Không 6: 1 việc nhà đạt 4 sao */
+    var vayNew = [];   /* mảnh Vảy Rồng vừa sáng lần đầu ở việc này, để chúc mừng ngay tại màn kết quả */
+    try {
+      if (ok && stars >= 3 && localStorage.getItem('kd_chore3') !== '1') { localStorage.setItem('kd_chore3', '1'); vayNew.push('Hư Không 5'); }   /* mảnh Hư Không 5: 1 việc nhà đạt 3 sao */
+    } catch (e) {}
+    try {
+      if (ok && stars >= 4 && localStorage.getItem('kd_chore4_' + KEY) !== '1') { localStorage.setItem('kd_chore4_' + KEY, '1'); vayNew.push('Hư Không 6'); }   /* mảnh Hư Không 6: 1 việc nhà đạt 4 sao */
+    } catch (e) {}
     var tn = 0;
     if (ok) {
       try { if (window.TrainStore && TrainStore.choreTry) tn = TrainStore.choreTry(KEY, BAI); } catch (e) {}
@@ -114,12 +121,13 @@
     if (r && r.extra > 0) extras += '<div class="bn">+' + r.extra + ico('g') + ' thưởng ' + (r.all3 ? 'xong cả 6 việc' : 'nhiệm vụ ngày') + '</div>';
     if (r && r.bonus > 0) extras += '<div class="bn">+' + r.bonus + ico('g') + ' thưởng chuỗi ngày</div>';
     var starTxt = ''; for (var q = 0; q < 5; q++) starTxt += q < stars ? '★' : '☆';
+    var vayHTML = ''; if (vayNew.length) { vayHTML = '<div class="vg">✦ Chúc mừng, mảnh Vảy Rồng vừa sáng lên!<b>' + vayNew.map(esc).join(' · ') + '</b></div>'; try { if (window.KDSfx) KDSfx.play('unlock'); } catch (e) {} }
     ov.classList.add('kdch-on');
     for (var i = 0; i < ov.children.length; i++) ov.children[i].style.display = 'none';
     var last = N >= 6, w = document.createElement('div'); w.id = 'kdch';
     w.innerHTML = '<div class="h">' + (ok ? 'ĐÃ HOÀN THÀNH VIỆC ' : 'CHƯA XONG VIỆC ') + N + '/6</div>'
       + (NAME ? '<div class="n">' + esc(NAME) + '</div>' : '')
-      + (ok ? '<div class="stars">' + starTxt + '<small>Mức ' + stars + '/5 sao</small></div><div class="box">' + (r ? '<div class="r rw"><span>Thưởng việc này</span><b class="cn">' + coinTxt + '</b></div>' : '')
+      + (ok ? vayHTML + '<div class="stars">' + starTxt + '<small>Mức ' + stars + '/5 sao</small></div><div class="box">' + (r ? '<div class="r rw"><span>Thưởng việc này</span><b class="cn">' + coinTxt + '</b></div>' : '')
         + ((info && info.rows) ? info.rows.map(function (q) { return '<div class="r"><span>' + esc(q[0]) + '</span><b>' + esc(q[1]) + '</b></div>'; }).join('') : '')
         + '<div class="r"><span>Thời gian</span><b>' + sec + 's</b></div>' + (tn ? '<div class="r"><span>Lượt hôm nay</span><b>' + tn + '/' + ((window.TrainStore && TrainStore.choreMax) || 3) + '</b></div>' : '') + '</div>' + extras
         + '<div class="say">' + PRAISE[Math.floor(Math.random() * PRAISE.length)] + '</div>'
