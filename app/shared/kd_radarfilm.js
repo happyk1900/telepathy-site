@@ -324,6 +324,11 @@
   function mk(tag, css, id) { var e = document.createElement(tag); if (id) e.id = id; e.style.cssText = css; return e; }
   function play(done, opts) {
     opts = opts || {};
+    /* Phim giới thiệu đã bỏ theo yêu cầu: giữ nguyên các việc phim lẽ ra làm khi xong (mở Radar, báo xong), chỉ không chiếu nữa. */
+    try { if (!opts.replay && window.KDRadarChip && KDRadarChip.reveal) KDRadarChip.reveal(); } catch (e) {}
+    try { if (!opts.replay) window.dispatchEvent(new Event('kd:radarchip')); } catch (e) {}
+    try { if (done) done(); } catch (e) {}
+    return;
     if (document.getElementById('kdrf')) return;
     function fin() { try { if (!opts.replay && window.KDRadarChip && KDRadarChip.reveal) KDRadarChip.reveal(); } catch (e) {} try { if (!opts.replay) window.dispatchEvent(new Event('kd:radarchip')); } catch (e) {} try { if (done) done(); } catch (e) {} }
     if (calm()) { fin(); return; }

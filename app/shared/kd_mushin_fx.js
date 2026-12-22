@@ -93,9 +93,6 @@
       try { if (window.KDRadarFilm) { KDRadarFilm.play(function () { release(); }); return; } } catch (e) {}
       try { localStorage.setItem('kd_radarfilm_seen', '1'); } catch (e) {} release();
     }
-    try {
-      if (window.KDConfirm && KDConfirm.info) { KDConfirm.info({ title: 'Ngày tiếp theo', body: 'Duy trì thói quen mỗi ngày để AI hiểu rõ bạn hơn.', ok: 'OK', onOk: film }); return; }
-    } catch (e) {}
     film();
   }
   /* chờ Trạm rảnh (không hộp nào đang mở, đang ở màn chính) rồi mới hiện bảng; thoát app giữa chừng thì lần mở sau làm tiếp */

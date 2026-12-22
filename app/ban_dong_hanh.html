@@ -116,8 +116,11 @@
   .bd-sec h2 small { font: 700 12px/1 'Be Vietnam Pro', system-ui, sans-serif; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; }
   .bd-dots { display: inline-flex; gap: 4px; }
   .bd-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(76,54,136,.16); } .bd-dots i.on { background: var(--bd-amber); box-shadow: 0 0 0 2px rgba(246,199,107,.35); }
-  .bd-sec .care-drinks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
-  .bd-sec .care-drink { width: auto; padding: 12px 4px 10px; border-radius: 16px; font-size: 11.5px; }
+  .bd-sec .care-cap { min-height: 18px; margin: 2px 0 8px; font-size: 12.5px; font-weight: 700; color: #5a3fb0; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+  .bd-sec .care-cap.show { opacity: 1; transform: none; }
+  .bd-sec .care-drinks { display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 4px; margin: 0; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
+  .bd-sec .care-drink { flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 16px; scroll-snap-align: start; }
+  .bd-sec .care-drink.on { border-color: #7c5ce0; }
   .bd-sec .care-drink svg { width: 42px; height: 42px; }
   .bd-plays { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .bd-flow { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: #5a3fa8; font-weight: 600; }
@@ -444,9 +447,10 @@
   };
   function renderCare() {
       const m = KD_MASCOTS[getCompanion()], nd = careNeed(), dr = careDrinksToday(), got = Math.min(dr.n, DRINK_GOAL), zz = sleepNow();
-      let ds = []; try { ds = KDCloset.drinks().slice(0, 3); } catch (e) { ds = []; }
+      let ds = []; try { ds = KDCloset.drinks(); } catch (e) { ds = []; }
       let h = '<section class="bd-sec"><h2>Uống cùng bạn ấy<small><span class="bd-dots" aria-hidden="true">' + Array.from({ length: DRINK_GOAL }, (_, i) => '<i class="' + (i < got ? 'on' : '') + '"></i>').join('') + '</span>' + got + '/' + DRINK_GOAL + ' ly</small></h2>' +
-          '<div class="care-drinks">' + (ds.length ? ds.map(it => `<button type="button" class="care-drink${zz ? ' zz' : ''}" onclick="careGive('${it.id}')"><svg viewBox="0 0 48 48" aria-hidden="true">${it.svg}</svg>${it.name}</button>`).join('') : '<p class="quest-note">Bạn chưa có đồ uống nào. Ghé Cửa hàng nhé.</p>') + '</div>';
+          '<div class="care-cap" id="care-cap"></div>' +
+          '<div class="care-drinks">' + (ds.length ? ds.map(it => `<button type="button" class="care-drink${zz ? ' zz' : ''}" data-name="${it.name}" onclick="careGive('${it.id}', this)"><svg viewBox="0 0 48 48" aria-hidden="true">${it.svg}</svg></button>`).join('') : '<p class="quest-note">Bạn chưa có đồ uống nào. Ghé Cửa hàng nhé.</p>') + '</div>';
       if (nd && (nd.kind === 'miss' || nd.kind === 'sulk')) h += '<button type="button" class="btn-primary-pill bd-calm" onclick="careCalm()">' + (nd.kind === 'sulk' ? 'Làm lành' : 'Vỗ về') + '</button>';
       h += '</section>';
       h += '<section class="bd-sec"><h2>Chơi cùng bạn ấy<button type="button" class="bd-switch mini" role="switch" aria-checked="' + stageFxOn() + '" onclick="stageFxToggle()"' + (fxLow() ? ' disabled' : '') + '><span>' + (fxLow() ? 'Hiệu ứng (Máy yếu)' : 'Hiệu ứng sân khấu') + '</span><i class="sw" aria-hidden="true"></i></button></h2>' + (FLOWSONG() ? '<p class="bd-flow">Chạm <b>Hát</b> để nghe ' + m.name + ' hát bài của bạn ấy.</p>' : '') + '<div class="bd-plays">' + (window.KDActions ? KDActions.list.map(a => {
@@ -461,13 +465,22 @@
       document.getElementById('care-body').innerHTML = h;
   }
   
-  function careGive(id) {
+  function careGive(id, btn) {
+    const nm = btn ? btn.getAttribute('data-name') : '';
     const before = careDrinksToday().n, r = KDCloset.use(id);
     if (!r.ok) { if (r.why === 'night') { hubToast('Bạn ấy đang ngủ, chưa uống được đâu nhé.'); return; } if (r.why === 'wait') { const s = Math.ceil(r.wait / 1000); hubToast('Món này đang nghỉ, thử lại sau ' + Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') + ' nhé.'); } return; }
     const av = document.getElementById('comp-avatar'), bb = document.getElementById('comp-bubble'); if (!av || !bb) return;
     av.innerHTML = kdMascot(getCompanion(), 5, wornOpts()) + cornerBadge();
     window.__sayHold = Date.now() + 14000; KDCloset.sip(av, id, refreshCompanion); bb.querySelector('span').textContent = r.line;
     renderCare();
+    if (nm) {
+      const cap = document.getElementById('care-cap');
+      const newBtn = Array.from(document.querySelectorAll('.care-drink')).find(b => b.getAttribute('data-name') === nm);
+      if (cap) { cap.textContent = nm; cap.classList.add('show'); }
+      if (newBtn) newBtn.classList.add('on');
+      clearTimeout(window.__careCapT);
+      window.__careCapT = setTimeout(() => { if (cap) cap.classList.remove('show'); if (newBtn) newBtn.classList.remove('on'); }, 1800);
+    }
   }
 
   window.addEventListener('DOMContentLoaded', () => {

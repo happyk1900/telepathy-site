@@ -990,9 +990,9 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             if (!cardSkyTimer) cardSkyTimer = setInterval(function () { if (!document.hidden) cardSkyTick(false); }, 60000);
         }
         (function () { const w = document.getElementById('wcar'); if (w && window.MutationObserver) new MutationObserver(function () { cardSkyMount(); }).observe(w, { childList: true, subtree: true }); setTimeout(cardSkyMount, 50); })();
-        function compWorkArt(cw) { return ''; /* thẻ kính: không còn ảnh bìa */ }
+        function compWorkArt(cw) { return ''; /* thẻ kính: không còn ảnh bìa */ if (CARD_ROOM.hasOwnProperty(cw.world)) return cardSkyHtml('tram', cw.world); const h = new Date().getHours(), per = h < 11 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi', b = 'assets/bg/park_' + cw.world + '_'; return '<img alt="" src="' + b + per + '.svg" onerror="this.onerror=null;this.src=\'' + b + 'sang.svg\'" style="width:100%;height:100%;object-fit:cover;display:block">'; }
         /* ảnh nền thẻ Phòng ngủ: đúng ảnh Phòng Nhìn Ra Ngã Tư của bạn đồng hành đang chọn, theo buổi trong ngày */
-        function compBedArt() { return ''; /* thẻ kính: không còn ảnh bìa */ }
+        function compBedArt() { return ''; try { const cw = compWork(), w = cw ? cw.world : 'hero', h = new Date().getHours(), per = h < 11 ? 'sang' : h < 14 ? 'trua' : h < 18 ? 'chieu' : 'toi', b = 'assets/bg/room_' + w + '_'; if (CARD_ROOM.hasOwnProperty(w)) return cardSkyHtml('room', w); return '<img alt="" src="' + b + per + '.svg" onerror="this.onerror=null;this.src=\'assets/bg/room_hero_' + per + '.svg\'" style="width:100%;height:100%;object-fit:cover;display:block">'; } catch (e) { return BED_ART_F(); } }
         function workplaceName() { try { const cw = compWork(); if (cw) return cw.name; const w = workById(workId()); if (w) return w.name; } catch (e) { kdErr(e); } return (window.KDChoreData ? KDChoreData.workplace(currentCompanionId()) : 'Tòa Nhà Văn Phòng - Ngã Năm'); }
         /* Thẻ Việc chính: khóa giờ là khóa THẬT (thẻ báo đóng thì bấm vào cũng không làm được). Chỉ còn 3 công tắc thử cố ý bỏ qua: 30 phút đánh thức, khóa kd_work_hours = off, chế độ KDSandbox. Thử việc không bỏ qua giờ. */
         function workHoursBypassWork() {
@@ -1885,12 +1885,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             try {
                 const h = document.getElementById('view-hub'); if (!h || !h.classList.contains('active') || flowOn() || quietNow() || (window.KDClock && KDClock.asleep())) return;
                 if (document.querySelector('#sh-ov, #fd, .pastel-modal.active, .kdcf-ov.on, .kdp-ov.on, .kdc-ov.on, .kdr.on, .gp-ov.on') || !window.KDConfirm || !KDDaily.hasLevel()) return;
-                const L = localStorage, td = dayStr(), ud = usedDays();
-                if (ud === 1 && !L.getItem('kd_rule_note2')) {
-                    L.setItem('kd_rule_note2', td);
-                    KDConfirm.ask({ title: '7 ngày đầu của bạn', body: jw('Nhập chỉ số và làm việc chính để đạt Vô Ngã.'), icon: 'flag', tone: 'violet', ok: 'Đã hiểu', hideNo: true });
-                    return;
-                }
+                const L = localStorage, td = dayStr();
                 if (missedYesterday() && L.getItem('kd_pen_note') !== td) {
                     L.setItem('kd_pen_note', td);
                     KDConfirm.ask({ title: 'Hôm qua chưa đạt Vô Ngã', body: jw('Hôm qua chưa đủ việc.'), icon: 'check', tone: 'violet', ok: 'Xem việc hôm nay', cancel: 'Để sau', onOk: () => { try { openTasksPopup(); } catch (e) { kdErr(e); } } });
