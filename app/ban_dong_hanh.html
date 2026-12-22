@@ -116,12 +116,12 @@
   .bd-sec h2 small { font: 700 12px/1 'Be Vietnam Pro', system-ui, sans-serif; color: var(--ink-soft); display: inline-flex; align-items: center; gap: 5px; }
   .bd-dots { display: inline-flex; gap: 4px; }
   .bd-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(76,54,136,.16); } .bd-dots i.on { background: var(--bd-amber); box-shadow: 0 0 0 2px rgba(246,199,107,.35); }
-  .bd-sec .care-cap { min-height: 18px; margin: 2px 0 8px; font-size: 12.5px; font-weight: 700; color: #5a3fb0; opacity: 0; transform: translateY(4px); transition: opacity .18s, transform .18s; }
+  .bd-sec .care-cap { min-height: 24px; margin: 4px 0 10px; font-size: 16.5px; font-weight: 800; color: #5a3fb0; text-align: center; opacity: 0; transform: translateY(4px) scale(.94); transition: opacity .22s, transform .22s; }
   .bd-sec .care-cap.show { opacity: 1; transform: none; }
   .bd-sec .care-drinks { display: flex; flex-wrap: nowrap; gap: 10px; overflow-x: auto; overflow-y: hidden; padding: 2px 2px 4px; margin: 0; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
-  .bd-sec .care-drink { flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 16px; scroll-snap-align: start; }
+  .bd-sec .care-drink { flex: 0 0 auto; width: 64px; height: 64px; padding: 0; border-radius: 16px; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; }
   .bd-sec .care-drink.on { border-color: #7c5ce0; }
-  .bd-sec .care-drink svg { width: 42px; height: 42px; }
+  .bd-sec .care-drink svg { width: 50px; height: 50px; }
   .bd-plays { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .bd-flow { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; color: #5a3fa8; font-weight: 600; }
   .bd-play.flow { box-shadow: 0 0 0 3px #ffe6a8, 0 0 22px 4px rgba(255, 210, 120, .6); animation: bdFlow 1.6s ease-in-out infinite; }
@@ -479,7 +479,7 @@
       if (cap) { cap.textContent = nm; cap.classList.add('show'); }
       if (newBtn) newBtn.classList.add('on');
       clearTimeout(window.__careCapT);
-      window.__careCapT = setTimeout(() => { if (cap) cap.classList.remove('show'); if (newBtn) newBtn.classList.remove('on'); }, 1800);
+      window.__careCapT = setTimeout(() => { if (cap) cap.classList.remove('show'); if (newBtn) newBtn.classList.remove('on'); }, 3200);
     }
   }
 
