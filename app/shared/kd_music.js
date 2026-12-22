@@ -220,6 +220,7 @@
     'playlist_dem/04_midnight_contemplation.mp3'
   ];
   var END_FADE = 2.2;                  /* số giây nhạc mờ ra ở cuối bài */
+  var LYRICS_ON = false;               /* false = tắt 4 bài có lời (sáng, trưa, chiều, tối); bài đêm midnight_zen không lời nên vẫn phát 23h-5h; đổi true để bật lại */
   var COOLDOWN = 45 * 60 * 1000;       /* cùng một bài có lời không phát lại trong 45 phút */
   var PREFADE = 20;                    /* số giây nhạc nhỏ dần trước giờ chẵn */
   /* ===== BẢNG KIỂM TRA ÂM THANH (Sound Check Modal) =====
@@ -262,7 +263,7 @@
   function bgOK() { var P = nat(); return !!(P && P.musicStart); }
   function hourKey(d) { return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate() + '-' + d.getHours(); }
   function lastLyric() { try { return JSON.parse(ls('kd_bgm_lyric', '')) || null; } catch (e) { return null; } }
-  function lyricAllowed(t) { var l = lastLyric(), d = l ? Date.now() - l.at : -1; return !(l && l.track === t && d >= 0 && d < COOLDOWN); }
+  function lyricAllowed(t) { if (!LYRICS_ON && t !== NIGHT) return false; var l = lastLyric(), d = l ? Date.now() - l.at : -1; return !(l && l.track === t && d >= 0 && d < COOLDOWN); }
   function recordLyric() { if (curKind === 'lyric') lsw('kd_bgm_lyric', JSON.stringify({ track: cur, at: Date.now() })); }
   function isNight(d) {
     d = d || new Date();
@@ -304,7 +305,7 @@
     endFading = false; au.src = DIR + name;
   }
   function selectList() {
-    if (!listUsable()) { load('lyric', slotTrack(new Date().getHours(), new Date())); return; }
+    if (!listUsable()) { if (!LYRICS_ON) { state = 'missing'; notify(); return; } load('lyric', slotTrack(new Date().getHours(), new Date())); return; }
     load('list', nextTrack());
   }
   function startList() { selectList(); play(); }
@@ -486,7 +487,7 @@
         if (!introDone && s && s.kind === 'intro' && s.track === INTRO && Date.now() - s.at < 600000) restoring = true;
         load('intro', INTRO);
         if (introDone) state = 'ended';   /* nhạc mở màn chỉ phát MỘT lần khi mở app: đăng xuất hay thoát video cốt truyện quay lại màn đăng nhập thì không phát lại */
-      } else if (s && s.track && s.kind && s.kind !== 'intro' && Date.now() - s.at < 600000 && (s.kind !== 'list' || inAnyList(s.track))) {
+      } else if (s && s.track && s.kind && s.kind !== 'intro' && (LYRICS_ON || s.kind !== 'lyric' || s.track === NIGHT) && Date.now() - s.at < 600000 && (s.kind !== 'list' || inAnyList(s.track))) {
         restoring = true; load(s.kind, s.track);   /* trang trước vừa phát dưới 10 phút: phát tiếp đúng bài, đúng giây */
       } else {
         var t = slotTrack(now.getHours(), now);
