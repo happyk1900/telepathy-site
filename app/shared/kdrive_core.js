@@ -402,8 +402,15 @@ var EARN={measure:6,measure_manual:6,luan:4,chore:1,all3:8,session:8,part:12,rec
     STREAK_MS={3:10,7:30,14:50,30:150,100:500};
 /* Biểu tượng Coin: đúng icon "coin" của bộ KDIcons (vòng đôi, chữ K nhấn màu), tự chứa, không cần CSS ngoài.
    k='g' chữ K vàng, k='r' chữ K đỏ; viền theo màu chữ xung quanh; size mặc định 1,25em theo cỡ chữ chỗ đặt */
-function coinIco(k,size){var r=(k==='r'),b=(k==='b'),ac=r?'#e5393a':(b?'#3a9bff':'#f5b82e');size=size||'1.25em';
-  return '<span role="img" aria-label="'+(r?'Coin đỏ':(b?'Coin xanh':'Coin vàng'))+'" style="display:inline-block;width:'+size+';height:'+size+';vertical-align:-.3em;margin:0 .1em;flex:none"><svg viewBox="0 0 24 24" style="width:100%;height:100%;display:block;overflow:visible" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.6" fill="currentColor" fill-opacity=".16" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="1.8" opacity=".45"/><path d="M9.9 8.8v6.4M9.9 12.2l3.9-3.4M11.7 11l2.5 4.2" fill="none" stroke="'+ac+'" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'}
+function coinIco(k,size){var r=(k==='r'),b=(k==='b'),size=size||'1.25em',P=r?{a:'#ffc9bd',z:'#a82a2a',f:'#ff6f5e',g:'#c42f2f',kf:'#ffe4dc',ks:'#7d1414',rg:'#8f2020',dc:'#ffd2c8'}:(b?{a:'#e0f4ff',z:'#2f6fc0',f:'#6cc8ff',g:'#2c80de',kf:'#e8f8ff',ks:'#144a8f',rg:'#245fa8',dc:'#e8f8ff'}:{a:'#fff0a8',z:'#c88a12',f:'#ffe27a',g:'#f0a416',kf:'#fff7cf',ks:'#a8650a',rg:'#b87a10',dc:'#b87a10'}),
+  id='kdcn'+(window.__kdcn=(window.__kdcn||0)+1),dec='',i,an,x,y;
+  for(i=0;i<10;i++){an=i/10*Math.PI*2;x=(32+27.6*Math.cos(an)).toFixed(1);y=(32+27.6*Math.sin(an)).toFixed(1);
+    dec+=(r||b)?'<path transform="translate('+x+' '+y+') rotate('+(i*36+90)+')" d="M0-2L1 0 0 2-1 0Z" fill="'+P.dc+'" opacity=".85"/>':'<circle cx="'+x+'" cy="'+y+'" r="1.3" fill="'+P.dc+'" opacity=".8"/>'}
+  return '<span role="img" aria-label="'+(r?'Coin đỏ':(b?'Coin xanh':'Coin vàng'))+'" style="display:inline-block;width:'+size+';height:'+size+';vertical-align:-.3em;margin:0 .1em;flex:none"><svg viewBox="0 0 64 64" style="width:100%;height:100%;display:block;overflow:visible" aria-hidden="true" focusable="false"><defs><linearGradient id="'+id+'r" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+P.a+'"/><stop offset="1" stop-color="'+P.z+'"/></linearGradient><linearGradient id="'+id+'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+P.f+'"/><stop offset="1" stop-color="'+P.g+'"/></linearGradient></defs>'
+  +'<circle cx="32" cy="32" r="30" fill="url(#'+id+'r)"/><circle cx="32" cy="32" r="26.5" fill="none" stroke="'+P.rg+'" stroke-width="1.4" opacity=".55"/>'+dec
+  +'<circle cx="32" cy="32" r="22.5" fill="url(#'+id+'f)" stroke="'+P.rg+'" stroke-width="1.4"/>'
+  +'<path d="M13.5 25A19.5 19.5 0 0 1 29 12.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>'
+  +'<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20V44M25 33L39 20M29.5 31L40 44" stroke="'+P.ks+'" stroke-width="10"/><path d="M24 20V44M25 33L39 20M29.5 31L40 44" stroke="'+P.kf+'" stroke-width="6"/></g></svg></span>'}
 function redMaxDay(){return EARN.measure+Math.max.apply(null,SESSION_LV)+EARN.luan*3+EARN.rec*3+5*6+EARN.care+SELF_CAP}   /* trần lý thuyết Coin đỏ mỗi ngày: đo + lương Test nhanh cấp 5 + 3 bài + 3 kỷ lục + 6 việc nhà đủ 5 sao + chăm sóc + tự chăm sóc */
 function streakBonus(n){return STREAK_MS[n]||((n>30&&n%30===0)?STREAK_MS[30]:0)}
 function streakNext(n){var ks=[3,7,14,30,100],i;for(i=0;i<ks.length;i++)if(ks[i]>n)return {day:ks[i],bonus:STREAK_MS[ks[i]]};
@@ -552,7 +559,7 @@ var winAcc=0,winRed=0,winGold=0,winLabels=[],winTimer=null,winCss=false;
 function winStyle(){if(winCss)return;winCss=true;var st=document.createElement('style');st.id='kd-win-css';
   st.textContent='#kd-win{position:fixed;left:0;right:0;top:0;bottom:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;pointer-events:none}'
   +'.kd-win-in{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;animation:kdWin 2.7s cubic-bezier(.2,.9,.25,1) forwards}'
-  +'.kd-win-coin{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8,#F6C76B 55%,#C98A1E);border:5px solid #8A5A12;box-shadow:inset 0 -5px 0 rgba(138,90,18,.35),0 0 34px 8px rgba(255,200,60,.65);display:flex;align-items:center;justify-content:center;font:800 48px/1 system-ui,sans-serif;color:#8A5A12;animation:kdSpin .9s ease-out}'
+  +'.kd-win-coin{width:96px;height:96px;border-radius:50%;filter:drop-shadow(0 0 18px rgba(255,200,60,.8));display:flex;align-items:center;justify-content:center;animation:kdSpin .9s ease-out}.kd-win-coin>span{margin:0!important;vertical-align:0!important}'
   +'.kd-win-amt{font:800 44px/1 system-ui,"Be Vietnam Pro",sans-serif;color:#FFE45E;text-shadow:0 0 10px #FFD84D,0 0 24px #F6A81E,0 3px 0 rgba(0,0,0,.45);text-align:center}.kd-win-amt.two{font-size:32px;line-height:1.15}.kd-win-amt .rd{display:block;color:#FF8A8A;text-shadow:0 0 10px #FF4D4D,0 0 22px #D62828,0 3px 0 rgba(0,0,0,.45)}'
   +'.kd-win-lb{font:700 14px/1.3 system-ui,"Be Vietnam Pro",sans-serif;color:#fff;padding:5px 14px;border-radius:999px;background:rgba(20,14,40,.62);border:1px solid rgba(255,255,255,.3);text-shadow:0 1px 2px rgba(0,0,0,.5);text-align:center;max-width:86vw}'
   +'.kd-spark{position:absolute;left:50%;top:48px;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8,#F6C76B 60%,#C98A1E);animation:kdSpark 1.15s ease-out forwards}'
@@ -566,7 +573,7 @@ function winShow(){
   winStyle();
   var old=document.getElementById('kd-win');if(old&&old.parentNode)old.parentNode.removeChild(old);
   var el=document.createElement('div');el.id='kd-win';el.setAttribute('role','status');
-  var h='<div class="kd-win-in"><div class="kd-win-coin" aria-hidden="true">K</div><div class="kd-win-amt'+(wr>0&&wg>0?' two':'')+'">'+(wg>0?'+'+wg+coinIco('g','1em'):'')+(wr>0?'<span class="'+(wg>0?'rd':'')+'">+'+wr+coinIco('r')+'</span>':'')+'</div>',i,n=14;
+  var h='<div class="kd-win-in"><div class="kd-win-coin" aria-hidden="true">'+coinIco('g','96px')+'</div><div class="kd-win-amt'+(wr>0&&wg>0?' two':'')+'">'+(wg>0?'+'+wg+coinIco('g','1em'):'')+(wr>0?'<span class="'+(wg>0?'rd':'')+'">+'+wr+coinIco('r')+'</span>':'')+'</div>',i,n=14;
   for(i=0;i<labels.length;i++)h+='<div class="kd-win-lb"></div>';
   for(i=0;i<n;i++){var ang=(i/n)*Math.PI*2+(i%2?.18:0),r=110+(i%3)*34;
     h+='<i class="kd-spark" style="--dx:'+Math.round(Math.cos(ang)*r)+'px;--dy:'+Math.round(Math.sin(ang)*r)+'px;animation-delay:'+(i%4)*40+'ms"></i>'}
