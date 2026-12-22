@@ -48,6 +48,7 @@ h1{font-weight:800;font-size:clamp(28px,5vw,46px)}h2{font-weight:800;font-size:c
 .foot b{color:#fff;display:block;margin-bottom:6px}.foot p{margin:.3em 0}
 .fbrand{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-weight:800;font-size:16px;color:#fff;letter-spacing:.02em}
 .fbrand img{display:block;border-radius:8px}
+.flogo{text-align:center;padding:24px 0 8px}.flogo img{display:inline-block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 .copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#a9a4cc}
 .foot .todo{background:#fff3b0}
