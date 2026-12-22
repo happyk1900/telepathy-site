@@ -46,6 +46,7 @@ h1{font-weight:800;font-size:clamp(28px,5vw,46px)}h2{font-weight:800;font-size:c
 .todo{background:#fff3b0;color:#6a4b00;padding:1px 6px;border-radius:6px;font-weight:600;font-size:.92em}
 .foot{background:#1d1a33;color:#d9d5f2;padding:40px 0 24px}.foot a{display:block;color:#d9d5f2;text-decoration:none;padding:3px 0}.foot a:hover{text-decoration:underline}
 .foot b{color:#fff;display:block;margin-bottom:6px}.foot p{margin:.3em 0}
+.flogo{text-align:center;padding:4px 0 32px}.flogo img{display:inline-block;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
 .fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px}
 .copy{margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;color:#a9a4cc}
 .foot .todo{background:#fff3b0}
