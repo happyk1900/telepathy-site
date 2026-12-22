@@ -4,7 +4,7 @@
 (function () {
   'use strict';
   if (window.KDArt3D) return;
-  var IDS = {}; 'dr_aether_1 dr_aether_2 dr_aether_3 dr_boo_1 dr_boo_2 dr_boo_3 dr_cat_1 dr_cat_2 dr_cat_3 dr_dragon_1 dr_dragon_2 dr_dragon_3 dr_fox_1 dr_fox_2 dr_fox_3 dr_hac_1 dr_hac_2 dr_hac_3 dr_hero_1 dr_hero_2 dr_hero_3 dr_kairos_1 dr_kairos_2 dr_kairos_3 dr_kuro_1 dr_kuro_2 dr_kuro_3 dr_lion_1 dr_lion_2 dr_lion_3 dr_long_1 dr_long_2 dr_long_3 dr_lumina_1 dr_lumina_2 dr_lumina_3 dr_tam_1 dr_tam_2 dr_tam_3 dr_thu_1 dr_thu_2 dr_thu_3 prop_boba prop_cocktail prop_coffee prop_gourd prop_phin prop_water'.split(' ').forEach(function (k) { IDS[k] = 1; });
+  var IDS = {}; 'dr_aether_1 dr_aether_2 dr_aether_3 dr_boo_1 dr_boo_2 dr_boo_3 dr_cat_1 dr_cat_2 dr_cat_3 dr_chrono_1 dr_chrono_2 dr_chrono_3 dr_dragon_1 dr_dragon_2 dr_dragon_3 dr_fox_1 dr_fox_2 dr_fox_3 dr_hac_1 dr_hac_2 dr_hac_3 dr_hero_1 dr_hero_2 dr_hero_3 dr_kairos_1 dr_kairos_2 dr_kairos_3 dr_kuro_1 dr_kuro_2 dr_kuro_3 dr_lion_1 dr_lion_2 dr_lion_3 dr_long_1 dr_long_2 dr_long_3 dr_lumina_1 dr_lumina_2 dr_lumina_3 dr_tam_1 dr_tam_2 dr_tam_3 dr_thu_1 dr_thu_2 dr_thu_3 prop_boba prop_cocktail prop_coffee prop_gourd prop_phin prop_water'.split(' ').forEach(function (k) { IDS[k] = 1; });
   var s = document.currentScript, base = s && s.src ? s.src.replace(/shared\/kd_art3d\.js.*$/, '') : '';
   function patch() {
     var K = window.KD_SHOP; if (!K || !K.items) return 0; var n = 0;

@@ -191,7 +191,12 @@
     ['dr_kuro_2', 'Trà Kim Nguyên Bảo', tea('#e8b230', '#fff8dc', '<circle cx="23" cy="29" r="3" fill="#fff0a8" opacity=".85"/>' + steam), ['Vàng óng như thỏi nguyên bảo vừa rã băng.', 'Ngọt hậu, hợp lúc bạn vừa hoàn thành bài tập.']],
     ['dr_kuro_3', 'Rượu Chu Sa Tài Lộc', gourd('#9B2C2C', '<path d="M18 28q6 6 12 0" fill="none" stroke="#ffd36b" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="21" r="3" fill="#ffd36b"/>'), ['Men đỏ chu sa, say vừa đủ để mỉm cười.', 'Kuro nói: tài lộc thật nằm ở kỷ luật của bạn.']]
   ];
-  var NAME = { hero: 'Nhân Giới', boo: 'Baby Boo', kairos: 'Kairos', lumina: 'Lumina', aether: 'Aether', cat_mecha: 'Mèo Mecha', fox_quantum: 'Cáo Lượng Tử', lion_zen: 'Sư Tử Hoa Sen', dragon_gold: 'Thần Long', kuro: 'Kim Bảo Cổ Điện', hac_long: 'Hắc Long Thần', tam_long: 'Tầm Long', thu_ho: 'Thủ Hộ', long_vuong: 'Long Vương' };
+  DR.chrono_boo = [
+    ['dr_chrono_1', 'Nước Suối Cát Chảy', flask('#2fd9c7', '#ffe9a0', sp(31, 36, '#fff') + '<rect x="19" y="36" width="7" height="6" rx="1.4" fill="#eafffb" opacity=".8"/>'), ['Cát vẫn chảy đều trong ly, như thời gian không bao giờ ngừng.', 'Mát lạnh như suối ngầm dưới đồng hồ cát khổng lồ.', 'Một ngụm thôi, nghe cả sa mạc thì thầm.']],
+    ['dr_chrono_2', 'Cà Phê Bụi Giờ', tea('#5a3a1a', '#fff3dc', '<path d="M11 22q6-3 12 0t12 0" fill="none" stroke="#c98a14" stroke-width="1.6" opacity=".8"/>' + steam), ['Thơm mùi bụi thời gian rang chín, tỉnh táo liền tay.', 'Mỗi vòng khuấy là một vòng kim đồng hồ quay.', 'Đắng nhẹ, thơm lâu, như phút giây đọng lại.']],
+    ['dr_chrono_3', 'Sữa Ánh Trăng Cồn Cát', cup('#fff8ec', '#1b2a4a', '<path d="M15 20a5 5 0 1 0 6-6 6 6 0 1 1-6 6z" fill="#ffd36b"/>' + sp(29, 17, '#fff') + sp(33, 24, '#ffe9a0')), ['Trăng tan vào sữa, cát lấp lánh đáy ly.', 'Uống một ngụm, thấy cả bầu trời đêm sa mạc.', 'Ngọt dịu như ánh trăng rơi xuống cồn cát.']]
+  ];
+  var NAME = { hero: 'Nhân Giới', boo: 'Baby Boo', kairos: 'Kairos', lumina: 'Lumina', aether: 'Aether', cat_mecha: 'Mèo Mecha', fox_quantum: 'Cáo Lượng Tử', lion_zen: 'Sư Tử Hoa Sen', dragon_gold: 'Thần Long', kuro: 'Kim Bảo Cổ Điện', hac_long: 'Hắc Long Thần', tam_long: 'Tầm Long', thu_ho: 'Thủ Hộ', long_vuong: 'Long Vương', chrono_boo: 'Chrono Boo' };
   /* Đồ đeo riêng của 3 vị Hộ Vệ: chỉ là biểu tượng nhỏ ở góc, không có mũ/kính/áo, không bán bằng Coin */
   var GST = {
     tam_long: [['gst_tl_drop', 'Giọt Nước Thanh Tịnh', 'Giọt nước xanh trong vắt', '<path d="M24 5C16 16 11 23 11 30a13 13 0 0 0 26 0C37 23 32 16 24 5z" fill="#9fd8ff" stroke="#3b82c4" stroke-width="2.4" stroke-linejoin="round"/><ellipse cx="19" cy="29" rx="3" ry="5" fill="#fff" opacity=".6"/>'],
@@ -213,7 +218,7 @@
   }
   register(); document.addEventListener('DOMContentLoaded', register); window.addEventListener('load', register);
   window.KDWorldArt = { register: register,
-    worlds: ['hero', 'boo', 'kairos', 'lumina', 'aether', 'cat_mecha', 'fox_quantum', 'lion_zen', 'dragon_gold', 'kuro', 'hac_long'],
+    worlds: ['hero', 'boo', 'kairos', 'lumina', 'aether', 'cat_mecha', 'fox_quantum', 'lion_zen', 'dragon_gold', 'kuro', 'hac_long', 'tam_long', 'thu_ho', 'long_vuong', 'chrono_boo'],
     pedestal: function (w) { return PED[w] ? PED[w]() : ''; },
     orb: function (w) { return ORB[w] ? ORB[w]() : ''; },
     drinks: function (w) { return (DR[w] || []).map(function (d) { return { id: d[0], name: d[1], svg: d[2], lines: d[3], world: w }; }); },
