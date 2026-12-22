@@ -2453,8 +2453,8 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         function wakeNight() { try { return !(window.kdSetupOn && kdSetupOn()) && nightNow() && !!(window.KDClock && KDClock.awakeLeft() > 0); } catch (e) { return false; } }
         function wakeOpen() { try { if (window.kdSetupOn && kdSetupOn()) return true; return !!(window.KDClock && KDClock.awakeLeft() > 0); } catch (e) { return false; } }   // đang trong 30 phút đánh thức: mọi tính năng mở như ban ngày
         function shiftKindNow() { try { return window.KDShift ? KDShift.ctx().kind : 'day'; } catch (e) { return 'day'; } }   // ca đang tính cho lúc này: day | eve | night
-        function quietNow() { if (wakeOpen()) return false; try { if (window.KDClock) return !!KDClock.isNight(); } catch (e) { kdErr(e); }   /* im lặng theo giờ ngủ, giờ dậy người chơi chọn (mọi ca) */
-            const h = new Date().getHours(); return h >= 0 && h < 5; }   // 0:00-5:00 và các khoảng ngủ của ca tối/ca đêm (KDShift)   // 0:00-5:00: không báo gì cả, sổ ngày mới sẽ bắt đầu nhắc từ 5:00
+        /* Ban đêm mở cửa tự do: chấm đỏ, nhắc việc, hướng dẫn vẫn hoạt động như ban ngày. Chỉ im lặng khi bạn đồng hành đang ngủ thật (giờ ngủ người chơi đặt, chưa đánh thức). */
+        function quietNow() { if (wakeOpen()) return false; try { return sleepNow(); } catch (e) { kdErr(e); return false; } }
         function minsToMidnight() { const n = new Date(), m = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1); return Math.ceil((m - n) / 60000); }
         function dayEndBucket() { const t = minsToMidnight(); return t <= 15 ? 2 : t <= 60 ? 1 : 0; }
         function dayEndLine() {     // giờ cuối trước 24:00 mà còn việc: nói nhẹ cho người nhớ ra muộn biết còn bao lâu, không giục
@@ -3630,4 +3630,77 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 openBodyInputScreen(false);
             }
         });
-    
+
+/* ===== QUÀ MỚI CHƯA GẮN: chấm đỏ trên bạn đồng hành + thẻ "Gắn hết" ngay tại Trạm =====
+   Món cần gắn: Đĩa Vịt Vàng (phi thuyền) và Sao Thất Sắc (hiệu ứng). Ly Cocktail là đồ uống nên không cần gắn.
+   Coi là "đã xem" khi người chơi bấm Gắn hết, hoặc tự gắn món đó, hoặc đã bấm Gắn hết ở màn nhận quà (d.gift_seen).
+   Chỉ im lặng khi bạn ấy đang ngủ (ban đêm vẫn hiện bình thường), không hiện khi đang chạy hướng dẫn, đang có bảng mở hoặc bạn ấy đang ngủ. */
+(function () {
+    var NAMES = { ga_s_duck: 'Đĩa Vịt Vàng', mn_rainbow: 'Sao Thất Sắc' };
+    var KDAY = 'kd_qg_day';
+    function D() { return (window.KD && KD.data) || null; }
+    function today() { var t = new Date(); return t.getFullYear() + '-' + (t.getMonth() + 1) + '-' + t.getDate(); }
+    function worn(d, id) { var e = d.equipped || {}; return id === 'ga_s_duck' ? !!(e.ufo && e.ufo.hull === id) : e.mini === id; }
+    function pending() {
+        var d = D(); if (!d || !Array.isArray(d.owned_items)) return [];
+        var seen = Array.isArray(d.gift_seen) ? d.gift_seen : [], out = [];
+        Object.keys(NAMES).forEach(function (id) { if (d.owned_items.indexOf(id) >= 0 && seen.indexOf(id) < 0 && !worn(d, id)) out.push(id); });
+        return out;
+    }
+    function quiet() { try { return !!(window.KDClock && KDClock.asleep && KDClock.asleep()); } catch (e) { return false; } }   /* chỉ im lặng khi bạn ấy đang ngủ; ban đêm vẫn hiện bình thường */
+    function hubOn() { var h = document.getElementById('view-hub'); return !!(h && h.classList.contains('active')); }
+    function busy() { try { return (typeof flowOn === 'function' && flowOn()) || !!document.querySelector('.pastel-modal.active, #kd-gift, #kd-snd-choice, #kd-open'); } catch (e) { return false; } }
+    function equipAll() {
+        var d = D(); if (!d) return;
+        var list = pending();
+        d.equipped = d.equipped || {}; d.gift_seen = Array.isArray(d.gift_seen) ? d.gift_seen : [];
+        list.forEach(function (id) {
+            if (id === 'ga_s_duck') { var u = {}, old = d.equipped.ufo || {}; Object.keys(old).forEach(function (k) { u[k] = old[k]; }); u.hull = id; d.equipped.ufo = u; }
+            else d.equipped.mini = id;
+            if (d.gift_seen.indexOf(id) < 0) d.gift_seen.push(id);
+        });
+        try { KD.save(); } catch (e) {}
+        try { if (typeof refreshCompanion === 'function') refreshCompanion(); } catch (e) {}
+        try { if (typeof hubToast === 'function') hubToast('Đã gắn xong.'); } catch (e) {}
+    }
+    function closeCard() { var c = document.getElementById('kd-qg'); if (c) c.remove(); }
+    function showCard() {
+        if (document.getElementById('kd-qg')) return;
+        var list = pending(); if (!list.length) return;
+        if (!document.getElementById('kd-qg-css')) {
+            var st = document.createElement('style'); st.id = 'kd-qg-css';
+            st.textContent = '#kd-qg{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9000;max-width:420px;margin:0 auto;padding:14px 16px;border-radius:22px;background:linear-gradient(180deg,#3a2a7a,#241752);border:2px solid #f4cf7a;box-shadow:0 14px 34px rgba(8,4,30,.55);color:#fff;font-family:"Be Vietnam Pro",system-ui,sans-serif;animation:kdqgIn .35s both}'
+                + '#kd-qg b{display:block;font-weight:800;font-size:18px;line-height:1.3;color:#ffe596;text-wrap:balance}'
+                + '#kd-qg p{margin:4px 0 12px;font-weight:600;font-size:16px;line-height:1.4;text-wrap:pretty}'
+                + '#kd-qg .r{display:flex;gap:10px}#kd-qg button{flex:1;min-height:48px;border:0;border-radius:999px;font:800 16px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}'
+                + '#kd-qg .y{background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a}#kd-qg .n{background:rgba(255,255,255,.14);color:#fff}'
+                + '.kd-newdot{position:absolute;top:-4px;right:-4px;width:20px;height:20px;border-radius:50%;background:#ff3b4e;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35);z-index:6;cursor:pointer}'
+                + '@keyframes kdqgIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){#kd-qg{animation:none}}';
+            document.head.appendChild(st);
+        }
+        var c = document.createElement('div'); c.id = 'kd-qg'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Quà mới');
+        c.innerHTML = '<b>Quà mới của bạn</b><p>' + list.map(function (id) { return NAMES[id]; }).join(' và ') + '</p><div class="r"><button type="button" class="y" id="kd-qg-y">Gắn hết</button><button type="button" class="n" id="kd-qg-n">Để sau</button></div>';
+        document.body.appendChild(c);
+        document.getElementById('kd-qg-y').onclick = function () { equipAll(); closeCard(); paintDot(); };
+        document.getElementById('kd-qg-n').onclick = function () { try { localStorage.setItem(KDAY, today()); } catch (e) {} closeCard(); };
+    }
+    function paintDot() {
+        var av = document.getElementById('comp-avatar'); if (!av) return;
+        var d = av.querySelector('.kd-newdot'), on = pending().length > 0 && !quiet() && hubOn();
+        if (!on) { if (d) d.remove(); return; }
+        if (d) return;
+        d = document.createElement('span'); d.className = 'kd-newdot'; d.setAttribute('role', 'button'); d.setAttribute('aria-label', 'Có quà mới chưa gắn');
+        d.addEventListener('click', function (e) { e.stopPropagation(); e.preventDefault(); showCard(); }, true);
+        av.appendChild(d);
+    }
+    function tick() {
+        try {
+            paintDot();
+            if (!pending().length) { closeCard(); return; }
+            var doneToday = false; try { doneToday = localStorage.getItem(KDAY) === today(); } catch (e) {}
+            if (!doneToday && hubOn() && !quiet() && !busy()) { showCard(); try { localStorage.setItem(KDAY, today()); } catch (e) {} }
+        } catch (e) {}
+    }
+    setTimeout(tick, 4500);
+    setInterval(function () { try { paintDot(); } catch (e) {} }, 2500);
+})();
