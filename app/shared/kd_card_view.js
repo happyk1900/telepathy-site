@@ -79,7 +79,10 @@
     '#kcv .kst .cond.todo .st{color:#ffd678}' +
     '#kcv .kst .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:15px;border:0;background:url(assets/ui2/nut_dai_vang.webp) center/100% 100% no-repeat;color:#3b2410;font:800 14.5px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.2px;cursor:pointer;filter:drop-shadow(0 10px 20px rgba(255,170,60,.28))}' +
     '#kcv .kst .go[disabled]{filter:grayscale(1) opacity(.45);color:rgba(60,50,30,.7);cursor:default}' +
-    '#kcv .kst .skip{display:block;width:100%;margin-top:9px;padding:8px;background:0;border:0;color:rgba(255,255,255,.48);font:700 11.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}';
+    '#kcv .kst .skip{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;padding:10px;background:0;border:0;color:#ffe9a8;font:800 12.5px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.2px;cursor:pointer;animation:kcv-pulse 1.7s ease-in-out infinite}' +
+    '#kcv .kst .skip svg{width:13px;height:13px;animation:kcv-bounce 1.7s ease-in-out infinite}' +
+    '@keyframes kcv-pulse{0%,100%{opacity:.62}50%{opacity:1;text-shadow:0 0 10px rgba(255,214,120,.55)}}' +
+    '@keyframes kcv-bounce{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -141,7 +144,7 @@
       '<div class="cond ' + (dayOk ? 'ok' : 'todo') + '"><div class="ic"><img src="assets/ui2/dong_ho_bam.webp" alt="">' + (dayOk ? OK_DOT : '') + '</div><div class="tx"><div class="nm">9 ngày vô ngã</div><div class="sub">' + have + '/' + need + ' ngày tích lũy</div><div class="bar"><i style="width:' + Math.round(have / need * 100) + '%"></i></div></div><div class="st">' + (dayOk ? 'Đủ' : have + '/' + need) + '</div></div>' +
       '<div class="cond ' + (subOk ? 'ok' : 'todo') + '"><div class="ic"><img src="assets_radar/huy_hieu_thanh_vien.webp" alt="">' + (subOk ? OK_DOT : '') + '</div><div class="tx"><div class="nm">Gói hội viên</div><div class="sub">' + (subOk ? 'Đang hoạt động' : 'Chưa có gói') + '</div></div><div class="st">' + (subOk ? 'Đủ' : 'Thiếu') + '</div></div>' +
       '<button type="button" class="go" data-act="issue"' + (bothOk ? '' : ' disabled') + '>Phát hành thẻ</button>' +
-      '<button type="button" class="skip" data-act="skip">Xem thẻ trước đã</button>' +
+      '<button type="button" class="skip" data-act="skip">Xem thẻ trước đã <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>' +
       '</div>';
   }
 
