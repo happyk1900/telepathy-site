@@ -14,6 +14,9 @@
 .xt-wrap{max-width:420px;margin:48px auto;padding:0 18px}
 .xt-card{border-radius:22px;padding:28px 22px;text-align:center;background:linear-gradient(160deg,#4a3a86,#2a1f55 55%,#1a1438);color:#fff;box-shadow:0 18px 40px rgba(40,20,80,.25)}
 .xt-card.bad{background:linear-gradient(160deg,#6a2b2b,#3a1818)}
+.xt-card.tier-plat{box-shadow:0 0 0 2px rgba(214,228,240,.9),0 18px 40px rgba(40,20,80,.25)}
+.xt-card.tier-jade{box-shadow:0 0 0 2px rgba(120,235,185,.9),0 18px 40px rgba(40,20,80,.25)}
+.xt-card.tier-gold{box-shadow:0 0 0 2px rgba(255,214,120,.9),0 18px 40px rgba(40,20,80,.25)}
 .xt-pv{width:120px;height:120px;border-radius:50%;margin:0 auto 14px;overflow:hidden;background:rgba(255,255,255,.08);border:2px solid rgba(255,214,120,.7)}
 .xt-pv img{width:100%;height:100%;object-fit:cover}
 .xt-name{font:800 22px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#ffe9a8;margin:0 0 4px}
@@ -64,13 +67,16 @@
     .then(function (r) {
       if (r.status === 200 && r.json && r.json.ok) {
         var d = r.json, name = NAMES[d.char_id] || d.char_id;
-        box('<div id="xt-box" class="xt-card">' +
+        var tierCls = d.frame === 'fr_dn_plat' ? 'tier-plat' : (d.frame === 'fr_dn_jade' ? 'tier-jade' : 'tier-gold');
+        var tierName = d.frame === 'fr_dn_plat' ? 'Viền Bạc' : (d.frame === 'fr_dn_jade' ? 'Viền Ngọc Bích' : 'Viền Vàng');
+        box('<div id="xt-box" class="xt-card ' + tierCls + '">' +
           '<div class="xt-pv"><img src="app/assets/mascots/' + esc(d.char_id) + '_open.webp" alt=""></div>' +
           '<span class="xt-ok">Thẻ thật</span>' +
           '<div class="xt-name">' + esc(name) + '</div>' +
           '<div class="xt-row"><span>Số phát hành</span><b>No. ' + String(d.edition_no).padStart(6, '0') + '</b></div>' +
           '<div class="xt-row"><span>Mã tài khoản</span><b>#' + esc(d.player_id_last6) + '</b></div>' +
           '<div class="xt-row"><span>Số thành viên</span><b>#' + esc(d.member_no) + '</b></div>' +
+          '<div class="xt-row"><span>Hạng lúc mở</span><b>' + tierName + '</b></div>' +
           '<div class="xt-note">So 3 số này với màn hình trong app của người cầm thẻ, và so mã rada ở mặt sau — khớp đúng cả thì thẻ chắc chắn thật.</div>' +
           '</div>');
       } else {

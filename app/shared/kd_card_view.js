@@ -21,6 +21,9 @@
     '#kcv .kcv-back{transform:rotateY(180deg)}' +
     /* mặt trước: hình nhân vật (thật hoặc tạm) + dải định danh cố định đè lên dưới cùng */
     '#kcv .cvf{width:100%;height:100%;background:radial-gradient(120% 90% at 50% 0%,#4a3a86 0%,#2a1f55 42%,#1a1438 100%);background-size:cover;background-position:center;box-shadow:inset 0 0 0 2px rgba(255,214,120,.9),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(255,214,120,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#fff;position:relative}' +
+    /* Viền thẻ theo tier chốt lúc mở khóa nhân vật (giống màu khung Điện Danh Dự): vàng (mặc định, quant/gold) / bạc (plat) / ngọc bích (jade) */
+    '#kcv .cvf.tier-plat{box-shadow:inset 0 0 0 2px rgba(214,228,240,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(214,228,240,.6)}' +
+    '#kcv .cvf.tier-jade{box-shadow:inset 0 0 0 2px rgba(120,235,185,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(120,235,185,.55)}' +
     '#kcv .cvf-ph{display:flex;flex-direction:column;align-items:center;gap:8px}' +
     '#kcv .cvf.has-art .cvf-ph{display:none}' +
     '#kcv .cvf-ph svg{width:124px}' +
@@ -47,6 +50,13 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function pad(n) { return String(n || 0).padStart(6, '0'); }
+  /* frame máy chủ trả về (fr_dn_gold/fr_dn_plat/fr_dn_jade) -> class viền thẻ. Không rõ thì mặc định vàng. */
+  function tierCls(card) {
+    var f = card && card.frame;
+    if (f === 'fr_dn_plat') return 'tier-plat';
+    if (f === 'fr_dn_jade') return 'tier-jade';
+    return 'tier-gold';
+  }
 
   function ensure() {
     if ($('kcv')) return;
@@ -93,7 +103,7 @@
     var mine = window.KDCards ? KDCards.mine() : {};
     var card0 = Object.assign({ player_id_last6: mine.player_id_last6 || '', edition_no: 0 }, card || {});
     $('kcv-front').innerHTML = frontHtml(charId, m, card0);
-    $('kcv-front').className = 'kcv-face cvf';
+    $('kcv-front').className = 'kcv-face cvf ' + tierCls(card0);
     $('kcv-back').innerHTML = backHtml(mine);
     $('kcv-flip').classList.remove('flipped');
     $('kcv').classList.add('on');
@@ -103,6 +113,7 @@
       var freshMine = KDCards.mine();
       var freshCard = Object.assign({ player_id_last6: freshMine.player_id_last6 || '', edition_no: 0 }, KDCards.byChar()[charId] || card || {});
       $('kcv-front').innerHTML = frontHtml(charId, m, freshCard);
+      $('kcv-front').className = 'kcv-face cvf ' + tierCls(freshCard);
       $('kcv-back').innerHTML = backHtml(freshMine);
     });
   }
