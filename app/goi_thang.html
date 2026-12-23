@@ -124,7 +124,6 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
 @media (max-width:360px){.tier .art{width:108px;top:-36px}.tier .hd{margin-left:102px}.tier{padding-top:70px}}
 .tier button.buy{white-space:nowrap;padding:0 16px;flex:none}.tier .pr{min-width:0}
 .closed{margin:0 0 14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);line-height:1.5;text-wrap:pretty}.closed b{display:block;margin-bottom:4px;font-size:15px}.closed span{display:block;opacity:.88;font-size:13.5px}.packs.closed .pack{opacity:.5}
-.giftnote{margin:0 0 14px;padding:13px 15px;border-radius:16px;border:1px solid rgba(255,90,90,.45);background:rgba(255,60,60,.12);color:#ffb3b3;font-size:12.5px;line-height:1.6;text-wrap:pretty}.giftnote b{color:#ff6a6a}
 </style>
 </head>
 <body>
@@ -137,7 +136,6 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     <div id="first"></div>
     <div class="now" id="now"></div>
     <div id="list"></div>
-    <div class="giftnote" id="note-gift"></div>
     <div class="note" id="note-sub"></div>
   </section>
   <section id="pane-coin" hidden>
@@ -182,6 +180,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     ['Thưởng bài tập nhân 2,8'],
     ['Thưởng bài tập nhân 4,4'],
     ['Thưởng bài tập nhân 6,6']];
+  var GIFTS=EN?['','Physical ID card','Card + Mug','Card + Mug + T-shirt','Card + Mug + T-shirt + Cap (full set)']:['','Thẻ định danh vật lý','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Áo thun','Thẻ + Cốc sứ + Áo thun + Mũ (đầy đủ)'];
   var TG=EN?['Just setting out','One steady step a day','Tracking the dragon','Keeping the fire for the group','Master of the Black Dragon']:['Người mới lên đường','Bước đều mỗi ngày','Đi tìm dấu vết của rồng','Giữ lửa cho cả nhóm','Chủ nhân của Hắc Long Thần'];
   function paintLad(idx){
     $('lad').innerHTML='<div class="row">'+T.map(function(t,k){return '<div class="st'+(k===idx?' me':'')+'" style="--c:'+t.tone+'">'+(k===idx?'<em class="you">'+x('Bạn','You')+'</em>':'')+KDTierArt.svg(t.id,{label:nm(t)})+'<div class="dot"></div><small>'+nm(t)+'</small></div>'}).join('')+'</div><p>'+''+'</p>';
@@ -201,7 +200,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
       if(cur.daysLeft<=3)renew='<span style="display:block;margin-top:4px;color:var(--gold);font-weight:700">'+(cur.auto?x('Sắp tự gia hạn','Renews in '+cur.daysLeft+' days.'):x('Sắp hết hạn','Expires in '+cur.daysLeft+' days.'))+'</span>'+renew;
     }
     if(CLOSED&&cur.active)renew='<span style="display:block;margin-top:4px">'+x('Quà ra mắt, dùng đến hết '+fmtDate(cur.end)+'.','Launch gift, active until '+fmtDate(cur.end)+'.')+'</span>';
-    if(CLOSED)$('first').innerHTML='<div class="closed"><b>'+x('Gói tháng chưa mở bán','Monthly packs are not on sale yet')+'</b><span>'+x('1000 người đầu tiên được tặng gói Tầm Long 30 ngày và 1000 Coin. Các gói khác sẽ mở sau.','The first 1,000 players get a free 30-day Dragon Seeker pack and 1,000 Coin. Other packs open later.')+'</span></div>';
+    if(CLOSED)$('first').innerHTML='<div class="closed"><b>'+x('Gói tháng chưa mở bán','Monthly packs are not on sale yet')+'</b><span>'+x('1000 người đầu tiên được tặng 1000 Coin. Các gói khác sẽ mở sau.','The first 1,000 players get 1,000 Coin. Other packs open later.')+'</span></div>';
     $('now').style.borderColor=ct.tone;
     $('now').innerHTML='<div class="em">'+KDTierArt.svg(ct.id)+'</div><div style="flex:1;min-width:0"><b>'+x('Bạn đang ở cấp ','Your level: ')+nm(ct)+'</b><span>'+status+'</span>'+renew+exLine
       +(cur.active?'<div class="bar"><i style="width:'+Math.max(4,Math.min(100,cur.daysLeft/30*100))+'%"></i></div>'+(CLOSED?'':'<div class="acts"><button type="button" id="auto-btn">'+(cur.auto?x('Tắt tự gia hạn','Turn off auto-renew'):x('Bật tự gia hạn','Turn on auto-renew'))+'</button></div>'):'')+'</div>';
@@ -222,11 +221,10 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
       h+='<section class="tier '+t.id+(isFree?' free':'')+(isCur?' cur':'')+(k===2?' pop':'')+'" style="--tc:'+t.tone+'">'+(rib?'<span class="rib">'+rib+'</span>':'')
         +'<div class="art">'+KDTierArt.svg(t.id,{label:nm(t)})+'</div>'
         +'<div class="hd"><h2>'+nm(t)+'</h2><div class="tg">'+TG[k]+'</div><div class="co"><b>'+(t.coin>25?'+'+Math.round((t.coin/25-1)*100)+'%':'x1')+'</b><span>'+x('Coin mỗi bài tập','Coin per workout')+'</span></div></div>'
-        +'<ul>'+(isFree?'':'<li>'+x('Huy hiệu '+nm(t),'Your '+nm(t)+' badge')+'</li>')+PERKS[k].map(function(p){return '<li>'+p+'</li>'}).join('')+(CLOSED?'':'<li>'+x('Mua Thần Long sau ~'+days+' ngày','Finishing the daily quests earns about '+typical+' Coin, enough for the Golden Dragon ('+nfmt(DRAGON)+' Coin) in about '+days+' days')+'</li>')+'</ul>'
+        +'<ul>'+(GIFTS[k]?'<li><b>'+x('Quà vật lý','Physical gift')+':</b> '+GIFTS[k]+'</li>':'')+PERKS[k].map(function(p){return '<li>'+p+'</li>'}).join('')+(CLOSED?'':'<li>'+x('Mua Thần Long sau ~'+days+' ngày','Finishing the daily quests earns about '+typical+' Coin, enough for the Golden Dragon ('+nfmt(DRAGON)+' Coin) in about '+days+' days')+'</li>')+'</ul>'
         +'<div class="act"><div class="pr">'+(isFree?x('Miễn phí','Free'):((offer?'<s>'+money(t.vnd)+'</s>':'')+money(price)))+'<small>'+(isFree?x('mãi mãi','forever'):(offer?x('tháng đầu','first month, then '+money(t.vnd)+'/month'):x('mỗi tháng','per month')))+'</small>'+''+'</div><button type="button" class="buy" data-id="'+t.id+'"'+(dis?' disabled':'')+'>'+label+'</button></div></section>';
     });
     $('list').innerHTML=h;
-    $('note-gift').innerHTML='<b>'+x('Lưu ý','Note')+':</b> '+x('Bộ quà vật lý (thẻ, cốc, áo...) đi kèm gói sẽ có mã định danh độc quyền của riêng bạn, không trùng với bất kỳ ai khác.','The physical gift set (card, mug, shirt…) that comes with your pack carries your own exclusive ID code, unique to you.');
     $('packs').classList.toggle('closed',CLOSED);
     $('note-sub').innerHTML=x('Tự gia hạn qua Google Play, huỷ lúc nào cũng được.<br>Lên gói cao hơn thì đổi ngay.<br><b>Thử nghiệm:</b> chưa thu tiền thật.','<b>How packs work</b><br>Packs are monthly and renew through Google Play. Cancel any time: the pack keeps working until the paid period ends, then you return to the Traveller level and lose nothing you already own.<br>Moving up to a higher pack switches at once (days left on the old pack do not carry over). To move down, wait for the current pack to expire.<br>Coin buys decor, companions and the 5 Void scales at the Quantum Altar, all at fixed prices with no random draws. The 4 Element scales light up only through training and cannot be bought.<br><b>Test mode:</b> payment is simulated, no real money is charged.');
     if(CLOSED)$('note-sub').innerHTML=x('Chưa thu tiền và chưa bán gói trong bản này.','No payments are taken and no packs are sold in this version.');
