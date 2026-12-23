@@ -46,8 +46,8 @@
     '#kcp .kcp-visual{position:absolute;top:64px;left:0;right:0;bottom:168px;display:flex;align-items:center;justify-content:center}' +
     '#kcp .kcp-caption{position:absolute;left:14px;right:14px;bottom:76px;z-index:2;text-align:center}' +
     '#kcp .kcp-caption .orn{width:38px;height:2px;margin:0 auto 12px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd678,transparent);opacity:.8}' +
-    '#kcp h2{font:800 19px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#fff3d6;margin:0;text-wrap:balance;text-shadow:0 0 22px rgba(255,195,90,.55),0 2px 10px rgba(0,0,0,.6)}' +
-    '#kcp .kcp-caption .sub{margin-top:6px;font:700 12px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#cfc6f0}' +
+    '#kcp h2{font:600 22px/1.32 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.01em;color:#f6f1e7;max-width:310px;margin:28px auto 0;text-align:center;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.45)}' +
+    '#kcp .kcp-caption .sub{margin-top:12px;font:400 13px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(246,241,231,.68);letter-spacing:.02em;text-align:center}' +
     /* mat sau the - dung dung cau truc/CSS nhu kho the that (kd_card_view.js) */
     /* troi noi nhe sau khi the hien ra, cho sinh dong: .kcp-float giu kich co, .kcp-card chi lo hieu ung hien ra */
     '#kcp .kcp-float{position:relative;width:min(62vw,238px);aspect-ratio:320/466;animation:kcp-floaty 3.6s ease-in-out .65s infinite}' +
@@ -75,7 +75,7 @@
     '#kcp .kcp-flipcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1);cursor:pointer}' +
     '#kcp .kcp-flipcard.flipped{transform:rotateY(180deg)}' +
     '#kcp .kcp-ff{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;overflow:hidden}' +
-    '#kcp .kcp-ff.front{background:#1a1438 center/cover;box-shadow:0 20px 50px rgba(0,0,0,.5)}' +
+    '#kcp .kcp-ff.front{background:#1a1438 center/cover;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,224,150,.16)}' +
     '#kcp .kcp-ff.front img{width:100%;height:100%;object-fit:cover}' +
     '#kcp .kcp-ff.back{transform:rotateY(180deg)}';
 
