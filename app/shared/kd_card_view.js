@@ -13,7 +13,7 @@
     '#kcv.on{display:flex}' +
     '#kcv .kcv-x{position:absolute;left:14px;top:max(14px,env(safe-area-inset-top,0px));z-index:3;border:0;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;padding:10px 16px;cursor:pointer}' +
     '#kcv .kcv-hint{position:absolute;left:0;right:0;bottom:max(16px,env(safe-area-inset-bottom,0px));text-align:center;color:rgba(255,255,255,.55);font:700 11.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif}' +
-    '#kcv .kcv-stage{width:min(86vw,340px);perspective:1400px}' +
+    '#kcv .kcv-stage{position:relative;width:min(86vw,340px);perspective:1400px}' +
     '#kcv .kcv-flip{position:relative;width:100%;aspect-ratio:320/466;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer}' +
     '#kcv .kcv-flip.flipped{transform:rotateY(180deg)}' +
     '#kcv .kcv-face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.55)}' +
@@ -47,7 +47,39 @@
     '#kcv .cvb-mn{position:relative;width:34px;height:34px;flex:none;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}' +
     '#kcv .cvb-mn img{position:absolute;inset:0;width:100%;height:100%}' +
     '#kcv .cvb-mn b{position:absolute;left:50%;top:51%;transform:translate(-50%,-50%);color:#fff;font:800 11px/1 "Be Vietnam Pro",system-ui,sans-serif;text-shadow:0 0 5px rgba(124,243,255,.95),0 1px 2px rgba(0,0,0,.7)}' +
-    '#kcv .cvb-foot{font:700 8.5px/1.3 "Be Vietnam Pro";color:#7a6fae;text-align:center}';
+    '#kcv .cvb-foot{font:700 8.5px/1.3 "Be Vietnam Pro";color:#7a6fae;text-align:center}' +
+    /* nút lật thẻ: nổi rõ ở góc, để người chơi biết chắc là ấn được để xem mã mặt sau */
+    '#kcv .kcv-flipbtn{position:absolute;right:-8px;bottom:-8px;z-index:4;width:48px;height:48px;border:0;background:url(assets/ui2/nut_vang.webp) center/contain no-repeat;filter:drop-shadow(0 8px 16px rgba(0,0,0,.5));display:flex;align-items:center;justify-content:center;cursor:pointer}' +
+    '#kcv .kcv-flipbtn svg{width:19px;height:19px;color:#4a2f06;filter:drop-shadow(0 1px 0 rgba(255,255,255,.35))}' +
+    /* lớp phủ câu chuyện: hiện mỗi lần mở thẻ, gõ "truyền thuyết" + điều kiện phát hành thẻ vật lý */
+    '#kcv .kcv-story{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,4,20,.92)}' +
+    '#kcv .kcv-story.hide{display:none}' +
+    '#kcv .kst{position:relative;width:100%;max-width:300px;background:radial-gradient(130% 100% at 50% -10%,#4a3a8c 0%,#2a2156 42%,#160f33 100%);border:1px solid rgba(255,214,120,.5);border-radius:22px;padding:24px 20px 20px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);text-align:center;overflow:hidden}' +
+    '#kcv .kst::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 0%,rgba(255,214,120,.16),transparent 70%);pointer-events:none}' +
+    '#kcv .kst .sig{width:46px;height:46px;margin:0 auto 6px}' +
+    '#kcv .kst .sig img{width:100%;height:100%;filter:drop-shadow(0 4px 10px rgba(255,180,60,.45))}' +
+    '#kcv .kst h3{font:800 17px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#ffe9a8;margin:0 0 3px;text-wrap:balance;letter-spacing:.2px}' +
+    '#kcv .kst .rule{width:46px;height:2px;margin:10px auto 13px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd678,transparent);opacity:.75}' +
+    '#kcv .kst p{font:500 12.5px/1.75 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(255,255,255,.84);margin:0 0 18px;text-wrap:pretty}' +
+    '#kcv .kst p i{font-style:normal;color:#ffe9a8;font-weight:700}' +
+    '#kcv .kst .cond{position:relative;display:flex;align-items:center;gap:11px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:11px 13px;margin-bottom:9px;text-align:left}' +
+    '#kcv .kst .cond.ok{border-color:rgba(120,235,185,.5);background:rgba(120,235,185,.09)}' +
+    '#kcv .kst .cond .ic{position:relative;flex:none;width:34px;height:34px;border-radius:999px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1.5px rgba(255,214,120,.4)}' +
+    '#kcv .kst .cond.ok .ic{box-shadow:inset 0 0 0 1.5px rgba(120,235,185,.55)}' +
+    '#kcv .kst .cond .ic img{width:24px;height:24px;object-fit:contain;filter:saturate(.55) brightness(.85)}' +
+    '#kcv .kst .cond.ok .ic img{filter:none}' +
+    '#kcv .kst .cond .ic .ok-dot{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:999px;background:#2fd99a;border:2px solid #241a4a;display:flex;align-items:center;justify-content:center}' +
+    '#kcv .kst .cond .ic .ok-dot svg{width:8px;height:8px;color:#0d3324}' +
+    '#kcv .kst .cond .tx{flex:1;min-width:0}' +
+    '#kcv .kst .cond .nm{font:700 12px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#fff}' +
+    '#kcv .kst .cond .sub{font:600 10px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(255,255,255,.52);margin-top:1px}' +
+    '#kcv .kst .cond .bar{height:4px;border-radius:4px;background:rgba(255,255,255,.14);margin-top:7px;overflow:hidden}' +
+    '#kcv .kst .cond .bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffd678,#ffb648)}' +
+    '#kcv .kst .cond .st{flex:none;font:800 10.5px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#8ef0c2;letter-spacing:.2px}' +
+    '#kcv .kst .cond.todo .st{color:#ffd678}' +
+    '#kcv .kst .go{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;margin-top:15px;border:0;background:url(assets/ui2/nut_dai_vang.webp) center/100% 100% no-repeat;color:#3b2410;font:800 14.5px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.2px;cursor:pointer;filter:drop-shadow(0 10px 20px rgba(255,170,60,.28))}' +
+    '#kcv .kst .go[disabled]{filter:grayscale(1) opacity(.45);color:rgba(60,50,30,.7);cursor:default}' +
+    '#kcv .kst .skip{display:block;width:100%;margin-top:9px;padding:8px;background:0;border:0;color:rgba(255,255,255,.48);font:700 11.5px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}';
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
@@ -60,6 +92,8 @@
     return 'tier-gold';
   }
 
+  var FLIP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1 21 6l-4 3.9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 21.9 3 18l4-3.9"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+
   function ensure() {
     if ($('kcv')) return;
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -68,16 +102,48 @@
       '<div class="kcv-stage"><div class="kcv-flip" id="kcv-flip">' +
       '<div class="kcv-face cvf" id="kcv-front"></div>' +
       '<div class="kcv-face kcv-back"><div class="cvb" id="kcv-back"></div></div>' +
-      '</div></div>' +
-      '<div class="kcv-hint">Chạm vào thẻ để lật mặt</div>';
+      '</div>' +
+      '<button type="button" class="kcv-flipbtn" data-act="flip" aria-label="Lật thẻ xem mã">' + FLIP_ICON + '</button>' +
+      '</div>' +
+      '<div class="kcv-hint">Chạm vào thẻ hoặc nút xoay để xem mã mặt sau</div>' +
+      '<div class="kcv-story" id="kcv-story"></div>';
     document.body.appendChild(d);
     d.addEventListener('click', function (e) {
       if (e.target.closest('[data-act="close"]')) { close(); return; }
-      if (e.target.closest('#kcv-flip')) { $('kcv-flip').classList.toggle('flipped'); }
+      if (e.target.closest('[data-act="skip"]')) { $('kcv-story').classList.add('hide'); return; }
+      if (e.target.closest('[data-act="issue"]')) { return; } /* bản xem trước: chưa nối máy chủ, chỉ để xem giao diện */
+      if (e.target.closest('.kst')) return; /* không đóng khi chạm vào nội dung thẻ truyền thuyết */
+      if (e.target === $('kcv-story')) { $('kcv-story').classList.add('hide'); return; }
+      if (e.target.closest('[data-act="flip"]') || e.target.closest('#kcv-flip')) { $('kcv-flip').classList.toggle('flipped'); }
     });
   }
 
   function close() { var d = $('kcv'); if (d) d.classList.remove('on'); }
+
+  /* Lớp phủ "truyền thuyết" lúc mới mở thẻ: kể chuyện tấm thẻ + 2 điều kiện phát hành thẻ vật lý.
+     BẢN XEM TRƯỚC GIAO DIỆN: số ngày vô ngã đang tạm lấy từ chuỗi ngày hoạt động (KD.streakInfo),
+     chưa phải đúng khái niệm "ngày vô ngã" chốt từ nhật ký server — sẽ nối số liệu thật sau khi anh duyệt giao diện. */
+  function storyHtml() {
+    var need = 9;
+    var have = 0;
+    try { have = (window.KD && KD.streakInfo) ? (KD.streakInfo().days || 0) : 0; } catch (e) {}
+    have = Math.max(0, Math.min(have, need));
+    var dayOk = have >= need;
+    var subOk = false;
+    try { subOk = !!(window.KD && KD.tier && KD.tier().active); } catch (e) {}
+    var bothOk = dayOk && subOk;
+    var OK_DOT = '<span class="ok-dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></span>';
+    return '<div class="kst">' +
+      '<div class="sig"><img src="assets/ui2/sao_lon.webp" alt=""></div>' +
+      '<h3>Thẻ không tự sinh ra từ giao dịch</h3>' +
+      '<div class="rule"></div>' +
+      '<p>Khi cái tôi lùi lại đủ lâu, kỷ luật sẽ tự khắc để lại hình hài. Tấm thẻ này không chứng minh bạn sở hữu điều gì — nó ghi lại những ngày bạn đã đứng vững, đúc nên từ chính <i>mồ hôi</i> của bạn, không phải từ một giao dịch.</p>' +
+      '<div class="cond ' + (dayOk ? 'ok' : 'todo') + '"><div class="ic"><img src="assets/ui2/dong_ho_bam.webp" alt="">' + (dayOk ? OK_DOT : '') + '</div><div class="tx"><div class="nm">9 ngày vô ngã</div><div class="sub">' + have + '/' + need + ' ngày tích lũy</div><div class="bar"><i style="width:' + Math.round(have / need * 100) + '%"></i></div></div><div class="st">' + (dayOk ? 'Đủ' : have + '/' + need) + '</div></div>' +
+      '<div class="cond ' + (subOk ? 'ok' : 'todo') + '"><div class="ic"><img src="assets_radar/huy_hieu_thanh_vien.webp" alt="">' + (subOk ? OK_DOT : '') + '</div><div class="tx"><div class="nm">Gói hội viên</div><div class="sub">' + (subOk ? 'Đang hoạt động' : 'Chưa có gói') + '</div></div><div class="st">' + (subOk ? 'Đủ' : 'Thiếu') + '</div></div>' +
+      '<button type="button" class="go" data-act="issue"' + (bothOk ? '' : ' disabled') + '>Phát hành thẻ</button>' +
+      '<button type="button" class="skip" data-act="skip">Xem thẻ trước đã</button>' +
+      '</div>';
+  }
 
   function frontHtml(charId, m) {
     var art = 'assets/cards/front/' + charId + '.webp'; /* ảnh thật đặt đúng tên này là tự lên, không cần sửa code */
@@ -109,6 +175,8 @@
     $('kcv-back').innerHTML = backHtml(mine, card0);
     $('kcv-back').className = 'cvb ' + tierCls(card0);
     $('kcv-flip').classList.remove('flipped');
+    $('kcv-story').innerHTML = storyHtml();
+    $('kcv-story').classList.remove('hide');
     $('kcv').classList.add('on');
     /* dữ liệu có thể chưa kịp tải lần đầu mở app: xin lại rồi vẽ lại nếu có số mới */
     if (window.KDCards) KDCards.refresh(function () {
