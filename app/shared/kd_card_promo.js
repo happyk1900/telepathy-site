@@ -50,8 +50,17 @@
     '#kcp .kcp-hint{position:absolute;left:0;right:0;bottom:38px;z-index:2;text-align:center;font:700 10.5px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#ffe9a8;letter-spacing:.5px;animation:kcp-pulse 1.7s ease-in-out infinite}' +
     '@keyframes kcp-pulse{0%,100%{opacity:.55}50%{opacity:1;text-shadow:0 0 10px rgba(255,195,90,.6)}}' +
     /* mat sau the - dung dung cau truc/CSS nhu kho the that (kd_card_view.js) */
-    '#kcp .kcp-card{position:relative;width:min(62vw,238px);aspect-ratio:320/466;animation:kcp-entrance .6s cubic-bezier(.22,1.4,.4,1) both}' +
+    /* troi noi nhe sau khi the hien ra, cho sinh dong: .kcp-float giu kich co, .kcp-card chi lo hieu ung hien ra */
+    '#kcp .kcp-float{position:relative;width:min(62vw,238px);aspect-ratio:320/466;animation:kcp-floaty 3.6s ease-in-out .65s infinite}' +
+    '@keyframes kcp-floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}' +
+    '#kcp .kcp-card{position:relative;width:100%;height:100%;animation:kcp-entrance .6s cubic-bezier(.22,1.4,.4,1) both}' +
     '@keyframes kcp-entrance{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}' +
+    '#kcp .kcp-card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:22px;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.6) 50%,transparent 58%);background-size:260% 260%;background-position:-130% -130%;animation:kcp-shine 3.4s ease-in-out 1s infinite}' +
+    '@keyframes kcp-shine{0%,28%{background-position:-130% -130%}58%,100%{background-position:130% 130%}}' +
+    '#kcp .kcp-glow{position:absolute;left:8%;right:8%;bottom:-8%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,120,.5),transparent 70%);filter:blur(4px);animation:kcp-glowfloat 3.6s ease-in-out .65s infinite}' +
+    '@keyframes kcp-glowfloat{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(.78);opacity:.4}}' +
+    '#kcp .kcp-spark{position:absolute;z-index:3;opacity:0;filter:drop-shadow(0 0 4px rgba(255,214,120,.9));animation:kcp-sparkle 2.4s ease-in-out infinite}' +
+    '@keyframes kcp-sparkle{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(25deg)}}' +
     '#kcp .cvb{width:100%;height:100%;padding:18px;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#fff;border-radius:22px;background:radial-gradient(120% 90% at 50% 0%,#4a3a86 0%,#2a1f55 42%,#1a1438 100%);box-shadow:inset 0 0 0 2px rgba(255,214,120,.9),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(255,214,120,.55),0 20px 50px rgba(0,0,0,.5)}' +
     '#kcp .cvb-logo{width:62%;max-width:190px}' +
     '#kcp .cvb-badge{display:flex;align-items:center;gap:9px;background:rgba(10,8,28,.5);border:1px solid rgba(130,230,255,.3);border-radius:13px;padding:8px 12px;width:84%;max-width:220px;box-sizing:border-box}' +
@@ -95,11 +104,22 @@
     return '<div class="kcp-bg"><i class="o1"></i><i class="o2"></i><i class="o3"></i>' + stars + '</div>';
   }
 
+  /* vai cham lap lanh rai quanh the - % theo .kcp-visual */
+  var SPARKS = [[10, 14, 0], [88, 10, .3], [4, 46, .7], [93, 52, .45], [16, 82, .9], [80, 86, .15], [50, 4, .55], [46, 94, .25]];
+
+  function sparksHtml() {
+    return SPARKS.map(function (s, i) {
+      var sz = 5 + (i % 3) * 2;
+      return '<svg class="kcp-spark" style="left:' + s[0] + '%;top:' + s[1] + '%;width:' + sz + 'px;height:' + sz + 'px;animation-delay:' + s[2] + 's" viewBox="0 0 24 24" fill="#ffe9a8" aria-hidden="true"><path d="M12 0c1 6 2 11 12 12-10 1-11 6-12 12-1-6-2-11-12-12C10 11 11 6 12 0z"/></svg>';
+    }).join('');
+  }
+
   function cardHtml(charId) {
-    return '<div class="kcp-visual"><div class="kcp-card"><div class="kcp-flipcard" id="kcp-flip">' +
+    return '<div class="kcp-visual">' + sparksHtml() +
+      '<div class="kcp-float"><div class="kcp-card"><div class="kcp-flipcard" id="kcp-flip">' +
         '<div class="kcp-ff front"><img src="' + cardFront(charId) + '" alt=""></div>' +
         '<div class="kcp-ff back">' + cvbHtml() + '</div>' +
-      '</div></div></div>' +
+      '</div></div><div class="kcp-glow"></div></div></div>' +
       '<div class="kcp-caption" id="kcp-cap"><div class="orn"></div><h2>Mỗi nhân vật bạn sở hữu có một định danh riêng</h2></div>' +
       '<div class="kcp-hint" id="kcp-hint">Chạm vào thẻ để xem mã định danh</div>';
   }

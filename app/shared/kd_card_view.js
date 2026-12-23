@@ -140,7 +140,7 @@
       '<div class="sig"><img src="assets/ui2/sao_lon.webp" alt=""></div>' +
       '<h3>Thẻ không tự sinh ra từ giao dịch</h3>' +
       '<div class="rule"></div>' +
-      '<p>Khi cái tôi lùi lại đủ lâu, kỷ luật sẽ tự khắc để lại hình hài. Tấm thẻ này không chứng minh bạn sở hữu điều gì — nó ghi lại những ngày bạn đã đứng vững, đúc nên từ chính <i>mồ hôi</i> của bạn, không phải từ một giao dịch.</p>' +
+      '<p>Tấm thẻ này đúc nên từ chính <i>mồ hôi</i> của bạn, không phải từ một giao dịch.</p>' +
       '<div class="cond ' + (dayOk ? 'ok' : 'todo') + '"><div class="ic"><img src="assets/ui2/dong_ho_bam.webp" alt="">' + (dayOk ? OK_DOT : '') + '</div><div class="tx"><div class="nm">9 ngày vô ngã</div><div class="sub">' + have + '/' + need + ' ngày tích lũy</div><div class="bar"><i style="width:' + Math.round(have / need * 100) + '%"></i></div></div><div class="st">' + (dayOk ? 'Đủ' : have + '/' + need) + '</div></div>' +
       '<div class="cond ' + (subOk ? 'ok' : 'todo') + '"><div class="ic"><img src="assets_radar/huy_hieu_thanh_vien.webp" alt="">' + (subOk ? OK_DOT : '') + '</div><div class="tx"><div class="nm">Gói hội viên</div><div class="sub">' + (subOk ? 'Đang hoạt động' : 'Chưa có gói') + '</div></div><div class="st">' + (subOk ? 'Đủ' : 'Thiếu') + '</div></div>' +
       '<button type="button" class="go" data-act="issue"' + (bothOk ? '' : ' disabled') + '>Phát hành thẻ</button>' +
