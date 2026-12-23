@@ -100,15 +100,31 @@
   /* trần sinh lực: bằng đúng mức khởi đầu, nên hồi chỉ để vá lỗi chứ không tích luỹ thành đệm dày */
   window.TrainStore.HP_MAX=5;
   begin();   /* dự phòng: lấy lúc mở trang; bấm bắt đầu bài thì cập nhật lại */
+  /* Bắt đầu: tên hàm thật có thể là startArena HOẶC triggerStartGame tùy bài (mỗi bài nén khác nhau).
+     Kết thúc: nhiều bài không có window.finishGame lộ ra ngoài, nên đồng hồ không dựa vào đó nữa mà
+     tự theo dõi #result-overlay - bài nào thắng/thua xong cũng bật class "active" lên đúng lúc đó,
+     nên đấy là mốc chắc chắn nhất để chốt đồng hồ (xem hookResultOverlay bên dưới). */
   function wrap(){
-    if(typeof window.startArena==='function'&&!window.startArena.__kdw){
-      var f=window.startArena,w=function(){begin();startCap();return f.apply(this,arguments);};w.__kdw=1;window.startArena=w;
+    var starters=['startArena','triggerStartGame'];
+    for(var i=0;i<starters.length;i++){
+      (function(nm){
+        if(typeof window[nm]==='function'&&!window[nm].__kdw){
+          var f=window[nm],w=function(){begin();startCap();return f.apply(this,arguments);};w.__kdw=1;window[nm]=w;
+        }
+      })(starters[i]);
     }
     if(typeof window.finishGame==='function'&&!window.finishGame.__kdw){
       var g=window.finishGame,v=function(){stopCap();return g.apply(this,arguments);};v.__kdw=1;window.finishGame=v;
     }
   }
   wrap();window.addEventListener('load',wrap);
+  function hookResultOverlay(){
+    var ov=document.getElementById('result-overlay');if(!ov||ov.__kdwObs)return;
+    ov.__kdwObs=1;
+    new MutationObserver(function(){if(ov.classList.contains('active'))stopCap();}).observe(ov,{attributes:true,attributeFilter:['class']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',hookResultOverlay);else hookResultOverlay();
+  window.addEventListener('load',hookResultOverlay);
   var LABELS={'Kém':'Cần khởi động thêm','Trung Bình':'Ổn định','Giỏi':'Khá tốt','Xuất Sắc':'Rất tốt','Thần Đồng':'Bứt phá'};
   var STARS={'Kém':1,'Trung Bình':2,'Giỏi':3,'Xuất Sắc':4,'Thần Đồng':5};
   window.trainRankHTML=function(name){
