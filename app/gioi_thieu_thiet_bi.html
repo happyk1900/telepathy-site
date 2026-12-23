@@ -468,6 +468,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
 <script src="shared/kd_sfx.js"></script>
 <script src="shared/kd_ico.js"></script>
 <script src="shared/kd_music.js"></script>
+<script src="shared/kd_card_promo.js"></script>
 <script src="shared/kd_open.js"></script>
 <script src="shared/kd_pick.js"></script>
 <script src="shared/kd_voice_body.js"></script>
@@ -1274,6 +1275,13 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
       im.src = src;
     }
   }
+  /* Sau khi xem Chrono Boo: hiện thẻ vật lý định danh thật (chạm để lật mặt sau), rồi mới sang bước kế tiếp. */
+  function cardReveal(cb) {
+    try {
+      if (window.KDCardPromo) { KDCardPromo.show('chrono_boo', cb); return; }
+    } catch (e) {}
+    if (cb) cb();
+  }
   var cameoDone = false;
   function cameo(cb) {
     /* đã bỏ các cảnh giới thiệu nhân vật: đi thẳng bước kế tiếp */
@@ -1384,7 +1392,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     document.body.style.visibility = '';
     /* người đã chơi đăng nhập lại: chọn âm thanh trước, rồi ảnh thứ hai (lần đầu xem ảnh kd_intro), rồi vào Trạm */
     [2, 3, 4, 6, 7].forEach(function (i) { var e = $('s' + i); if (e) e.hidden = true; });
-    (function () { var run = function () { poster(function () { cameo(); }, function () { story(function () { cameo(); }, 'kd_return'); }); }; try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); } })();
+    (function () { var run = function () { poster(function () { cardReveal(function () { cameo(); }); }, function () { story(function () { cameo(); }, 'kd_return'); }); }; try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); } })();
     return;
   }
   /* Luồng sau đăng nhập Google: bảng chọn âm nhạc, tối dần, phim giới thiệu 8 giây hiện lên từ màu đen (có Bỏ qua),
@@ -1395,7 +1403,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   (function () {
     var run = function () {
       var next = function () { cameo(function () { show(2, false); var m = $('s2'); m.classList.remove('stin'); void m.offsetWidth; m.classList.add('stin'); }); };
-      poster(next, function () { story(next, restoredAcct ? 'kd_return' : undefined); });
+      poster(function () { cardReveal(next); }, function () { story(next, restoredAcct ? 'kd_return' : undefined); });
     };
     try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); }
   })();

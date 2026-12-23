@@ -725,8 +725,7 @@
       '<button type="button" class="o" data-m="sfx"><i>' + ico('sfx', 30) + '</i><span>Hiệu ứng</span></button>' +
       '<button type="button" class="q" data-m="none">' + '<span class="qe" aria-hidden="true">' + ico('mute', 16) + '</span>Tắt tiếng</button></div>';
     document.body.appendChild(el);
-    var tvStop = function () {};
-    try { tvStop = trailerFrame(el); } catch (eT) {}
+    var tvStop = function () {};   /* đã bỏ khung Trailer (trailerFrame) theo yêu cầu */
     var wave = null;
     try {
       var cv = el.querySelector('canvas'), cx = cv.getContext('2d'), t0 = 0, raf = 0;
@@ -808,7 +807,18 @@
     chosen: function () { return ls('kd_snd_chosen', '') === '1'; },
     /* Màn chọn âm thanh (hiện một lần mỗi lần đăng nhập; đăng xuất thì xóa cờ nên lần sau hỏi lại) */
     chooseMode: function (done) { openChoice(done); },
-    ensureChoice: function (done) { if (api.chosen()) { if (done) done(false); return false; } openChoice(done); return true; },
+    /* Đã bỏ màn hỏi chọn âm thanh (và khung Trailer đi kèm): mặc định luôn bật Nhạc nền & Hiệu ứng ngay,
+       không hỏi người chơi nữa. Người đã tự chọn từ trước (kd_snd_chosen=1, kể cả Tắt tiếng) thì giữ nguyên lựa chọn đó. */
+    ensureChoice: function (done) {
+      if (api.chosen()) { if (done) done(false); return false; }
+      lsw('kd_snd_chosen', '1'); lsw('kd_sfx_on', '1'); if (ls('kd_sfx_vol', '') === '') lsw('kd_sfx_vol', '0.5');
+      muteAll = false; lsw('kd_mute_all', '0');
+      if (master < 0.03) { master = DEF_VOL; lsw('kd_bgm_vol', master); }
+      prefOn = true; lsw('kd_bgm_on', '1');
+      api.setOn(true);
+      if (done) done('both');
+      return false;
+    },
     soundCheck: openSoundCheck,          /* mở bảng kiểm tra âm thanh (nút loa ở màn đăng nhập gọi hàm này) */
     autoSoundCheck: autoSoundCheck,      /* tự mở khi vào màn khởi động: theo cờ ALWAYS_SHOW_SOUND_MODAL */
     hold: function (v) {
