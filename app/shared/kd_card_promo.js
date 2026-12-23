@@ -42,12 +42,12 @@
     '@keyframes kcp-twinkle{0%,100%{opacity:.15}50%{opacity:.9}}' +
     '#kcp .kcp-x{position:absolute;top:26px;right:16px;z-index:5;width:34px;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer}' +
     '#kcp .kcp-eyebrow{position:absolute;top:28px;left:0;right:0;text-align:center;z-index:4;font:800 10.5px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#8ef0c2;letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 12px rgba(142,240,194,.5)}' +
-    '#kcp .kcp-stage{position:relative;z-index:1;width:100%;max-width:340px;height:640px}' +
-    '#kcp .kcp-visual{position:absolute;top:64px;left:0;right:0;bottom:168px;display:flex;align-items:center;justify-content:center}' +
-    '#kcp .kcp-caption{position:absolute;left:14px;right:14px;bottom:76px;z-index:2;text-align:center}' +
+    '#kcp .kcp-stage{position:relative;z-index:1;width:100%;max-width:340px;height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}' +
+    '#kcp .kcp-visual{display:none;align-items:center;justify-content:center}' +
+    '#kcp .kcp-caption{z-index:2;text-align:center;padding:0 14px;box-sizing:border-box;cursor:pointer}' +
     '#kcp .kcp-caption .orn{width:38px;height:2px;margin:0 auto 12px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd678,transparent);opacity:.8}' +
-    '#kcp h2{font:600 22px/1.32 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:-.01em;color:#f6f1e7;max-width:310px;margin:28px auto 0;text-align:center;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.45)}' +
-    '#kcp .kcp-caption .sub{margin-top:12px;font:400 13px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(246,241,231,.68);letter-spacing:.02em;text-align:center}' +
+    '#kcp h2{font:800 19px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#fff3d6;margin:0;text-wrap:balance;text-shadow:0 0 22px rgba(255,195,90,.55),0 2px 10px rgba(0,0,0,.6)}' +
+    '#kcp .kcp-caption .sub{margin-top:6px;font:700 12px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#cfc6f0}' +
     /* mat sau the - dung dung cau truc/CSS nhu kho the that (kd_card_view.js) */
     /* troi noi nhe sau khi the hien ra, cho sinh dong: .kcp-float giu kich co, .kcp-card chi lo hieu ung hien ra */
     '#kcp .kcp-float{position:relative;width:min(62vw,238px);aspect-ratio:320/466;animation:kcp-floaty 3.6s ease-in-out .65s infinite}' +
@@ -75,11 +75,19 @@
     '#kcp .kcp-flipcard{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .85s cubic-bezier(.4,.1,.2,1);cursor:pointer}' +
     '#kcp .kcp-flipcard.flipped{transform:rotateY(180deg)}' +
     '#kcp .kcp-ff{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;overflow:hidden}' +
-    '#kcp .kcp-ff.front{background:#1a1438 center/cover;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.65),0 0 0 1px rgba(255,224,150,.16)}' +
+    '#kcp .kcp-ff.front{background:#1a1438 center/cover;box-shadow:0 20px 50px rgba(0,0,0,.5)}' +
     '#kcp .kcp-ff.front img{width:100%;height:100%;object-fit:cover}' +
     '#kcp .kcp-ff.back{transform:rotateY(180deg)}';
 
+  function myMemberNo() {
+    /* Số thành viên là thật (có ngay khi đăng nhập); các mục còn lại (số phát hành, mã tài khoản, mã rada, QR)
+       chỉ có khi thẻ được phát hành thật, nên vẫn để dấu gạch ở màn xem trước này. */
+    try { var mine = window.KDCards ? KDCards.mine() : {}; return mine.member_no ? String(mine.member_no) : '-'; }
+    catch (e) { return '-'; }
+  }
+
   function cvbHtml() {
+    var mn = myMemberNo();
     return '<div class="cvb">' +
       '<img class="cvb-logo" src="assets/login/logo.webp" alt="K-DRIVE">' +
       '<div class="cvb-id"><div class="cvf-qr">' + QR_PLACEHOLDER + '</div><div class="cvf-txt">' +
@@ -87,7 +95,7 @@
         '<div class="cvf-row"><span class="k">MÃ TÀI KHOẢN</span><span class="v">#------</span></div>' +
       '</div></div>' +
       '<div class="cvb-badge"><img src="assets_radar/radar_chip.webp" alt=""><div><div class="l">Mã rada</div><div class="v">------</div></div></div>' +
-      '<div class="cvb-badge"><img src="assets_radar/huy_hieu_thanh_vien.webp" alt=""><div><div class="l">Số thành viên</div><div class="v">#-</div></div></div>' +
+      '<div class="cvb-badge"><img src="assets_radar/huy_hieu_thanh_vien.webp" alt=""><div><div class="l">Số thành viên</div><div class="v">#' + mn + '</div></div></div>' +
       '<div class="cvb-foot">Công ty TNHH Telepathy · telepathy.id.vn</div>' +
     '</div>';
   }
@@ -111,39 +119,63 @@
     }).join('');
   }
 
-  function cardHtml(charId) {
-    return '<div class="kcp-visual">' + sparksHtml() +
+  function capHtml(stage) {
+    if (stage === 'intro') return '<div class="orn"></div><h2>Mỗi nhân vật bạn sở hữu tạo ra một thẻ bài có mã định danh riêng.</h2><div class="sub">Chạm để xem</div>';
+    if (stage === 'revealed') return '<div class="orn"></div><div class="sub">Chạm vào thẻ để xem mặt sau</div>';
+    return '<div class="orn"></div><h2>Phát hành nó hay không phụ thuộc hoàn toàn do bạn.</h2>';
+  }
+
+  function visualHtml(charId) {
+    return '<div class="kcp-visual" id="kcp-visual">' + sparksHtml() +
       '<div class="kcp-float"><div class="kcp-card"><div class="kcp-flipcard" id="kcp-flip">' +
         '<div class="kcp-ff front"><img src="' + cardFront(charId) + '" alt=""></div>' +
         '<div class="kcp-ff back">' + cvbHtml() + '</div>' +
-      '</div></div><div class="kcp-glow"></div></div></div>' +
-      '<div class="kcp-caption" id="kcp-cap"><div class="orn"></div><h2>Mỗi nhân vật bạn sở hữu tạo ra một thẻ bài có mã định danh riêng.</h2><div class="sub">Chạm để xem mặt sau</div></div>';
+      '</div></div><div class="kcp-glow"></div></div></div>';
   }
+
+  var revealed = false;
 
   function ensure(charId) {
     var old = $('kcp'); if (old) old.parentNode.removeChild(old);
     if (!$('kcp-promo-style')) {
       var st = document.createElement('style'); st.id = 'kcp-promo-style'; st.textContent = CSS; document.head.appendChild(st);
     }
+    revealed = false;
     var d = document.createElement('div'); d.id = 'kcp';
     d.innerHTML =
       bgHtml() +
       '<button type="button" class="kcp-x" data-act="close">\u2715</button>' +
       '<div class="kcp-eyebrow">Thẻ định danh K-DRIVE</div>' +
-      '<div class="kcp-stage">' + cardHtml(charId) + '</div>';
+      '<div class="kcp-stage">' + visualHtml(charId) +
+        '<div class="kcp-caption" id="kcp-cap">' + capHtml('intro') + '</div>' +
+      '</div>';
     document.body.appendChild(d);
+    d.dataset.charId = charId;
     d.addEventListener('click', function (e) {
-      if (e.target.closest('[data-act="close"]') || e.target === d) { close(); return; }
+      if (e.target.closest('[data-act="close"]')) { close(); return; }
+      if (!revealed) {
+        if (e.target.closest('#kcp-cap')) reveal();
+        return;
+      }
+      if (e.target === d) { close(); return; }
       var flip = e.target.closest('#kcp-flip');
       if (flip) flipCard();
     });
+  }
+
+  function reveal() {
+    if (revealed) return;
+    revealed = true;
+    var vis = $('kcp-visual'); if (vis) vis.style.display = 'flex';
+    var cap = $('kcp-cap'); if (cap) cap.innerHTML = capHtml('revealed');
+    var d = $('kcp'); try { if (window.KDSfx) KDSfx.play('unlock', d && d.dataset.charId); } catch (e) {}
   }
 
   function flipCard() {
     var flip = $('kcp-flip'); if (!flip || flip.classList.contains('flipped')) return;
     flip.classList.add('flipped');
     var cap = $('kcp-cap');
-    if (cap) cap.innerHTML = '<div class="orn"></div><h2>Phát hành nó hay không phụ thuộc hoàn toàn do bạn.</h2>';
+    if (cap) cap.innerHTML = capHtml('flipped');
   }
 
   var onDone = null;
@@ -158,7 +190,6 @@
     ensure(charId || 'pig');
     markSeen();
     $('kcp').classList.add('on');
-    try { if (window.KDSfx) KDSfx.play('unlock', charId); } catch (e) {}
   }
   function maybeShow(charId, cb) {
     if (seenToday()) return false;
