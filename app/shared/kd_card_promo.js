@@ -47,16 +47,13 @@
     '#kcp .kcp-caption{position:absolute;left:14px;right:14px;bottom:76px;z-index:2;text-align:center}' +
     '#kcp .kcp-caption .orn{width:38px;height:2px;margin:0 auto 12px;border-radius:2px;background:linear-gradient(90deg,transparent,#ffd678,transparent);opacity:.8}' +
     '#kcp h2{font:800 19px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#fff3d6;margin:0;text-wrap:balance;text-shadow:0 0 22px rgba(255,195,90,.55),0 2px 10px rgba(0,0,0,.6)}' +
-    '#kcp .kcp-hint{position:absolute;left:0;right:0;bottom:38px;z-index:2;text-align:center;font:700 10.5px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#ffe9a8;letter-spacing:.5px;animation:kcp-pulse 1.7s ease-in-out infinite}' +
-    '@keyframes kcp-pulse{0%,100%{opacity:.55}50%{opacity:1;text-shadow:0 0 10px rgba(255,195,90,.6)}}' +
+    '#kcp .kcp-caption .sub{margin-top:6px;font:700 12px/1.5 "Be Vietnam Pro",system-ui,sans-serif;color:#cfc6f0}' +
     /* mat sau the - dung dung cau truc/CSS nhu kho the that (kd_card_view.js) */
     /* troi noi nhe sau khi the hien ra, cho sinh dong: .kcp-float giu kich co, .kcp-card chi lo hieu ung hien ra */
     '#kcp .kcp-float{position:relative;width:min(62vw,238px);aspect-ratio:320/466;animation:kcp-floaty 3.6s ease-in-out .65s infinite}' +
     '@keyframes kcp-floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}' +
     '#kcp .kcp-card{position:relative;width:100%;height:100%;animation:kcp-entrance .6s cubic-bezier(.22,1.4,.4,1) both}' +
     '@keyframes kcp-entrance{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}' +
-    '#kcp .kcp-card::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;border-radius:22px;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.45) 50%,transparent 56%);background-size:260% 260%;background-position:-130% -130%;animation:kcp-shine 7s ease-in-out 1.2s infinite}' +
-    '@keyframes kcp-shine{0%,78%{background-position:-130% -130%}92%,100%{background-position:130% 130%}}' +
     '#kcp .kcp-glow{position:absolute;left:8%;right:8%;bottom:-8%;height:22px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,214,120,.5),transparent 70%);filter:blur(4px);animation:kcp-glowfloat 3.6s ease-in-out .65s infinite}' +
     '@keyframes kcp-glowfloat{0%,100%{transform:scaleX(1);opacity:.7}50%{transform:scaleX(.78);opacity:.4}}' +
     '#kcp .kcp-spark{position:absolute;z-index:3;opacity:0;filter:drop-shadow(0 0 3px rgba(255,214,120,.8));animation:kcp-sparkle 5.5s ease-in-out infinite}' +
@@ -120,8 +117,7 @@
         '<div class="kcp-ff front"><img src="' + cardFront(charId) + '" alt=""></div>' +
         '<div class="kcp-ff back">' + cvbHtml() + '</div>' +
       '</div></div><div class="kcp-glow"></div></div></div>' +
-      '<div class="kcp-caption" id="kcp-cap"><div class="orn"></div><h2>Mỗi nhân vật bạn sở hữu có một định danh riêng</h2></div>' +
-      '<div class="kcp-hint" id="kcp-hint">Chạm vào thẻ để xem mã định danh</div>';
+      '<div class="kcp-caption" id="kcp-cap"><div class="orn"></div><h2>Mỗi nhân vật bạn sở hữu tạo ra một thẻ bài có mã định danh riêng.</h2><div class="sub">Chạm để xem mặt sau</div></div>';
   }
 
   function ensure(charId) {
@@ -146,9 +142,8 @@
   function flipCard() {
     var flip = $('kcp-flip'); if (!flip || flip.classList.contains('flipped')) return;
     flip.classList.add('flipped');
-    var cap = $('kcp-cap'), hint = $('kcp-hint');
-    if (cap) cap.innerHTML = '<div class="orn"></div><h2>Phát hành thành thẻ thật hay không do chính bạn quyết định</h2>';
-    if (hint) hint.style.display = 'none';
+    var cap = $('kcp-cap');
+    if (cap) cap.innerHTML = '<div class="orn"></div><h2>Phát hành nó hay không phụ thuộc hoàn toàn do bạn.</h2>';
   }
 
   var onDone = null;

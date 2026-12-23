@@ -28,32 +28,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Rửa mặt tắm mát"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Uống ngụm nước ấm"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Nấu ăn tối nhẹ"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Hạ bớt đèn phòng"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Hóng gió ngắm cảnh"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Sắp xếp giường nằm"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -63,32 +63,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Rửa mặt lau phấn"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Uống ngụm nước mát"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Hâm nóng đồ ăn"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Ngắt đèn dây rạp"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Ra hẻm hóng gió"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Cất gọn đạo cụ"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -98,32 +98,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Lau mồ hôi mặt"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Uống ngụm nước lạnh"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Sạc pin xe máy"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Tắt đèn pha xe"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Đón gió trên mái"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Kéo bạt phủ xe"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -133,32 +133,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Lau mặt khăn ẩm"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Nạp đầy bình oxy"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Xả van cân bằng"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Hạ đèn buồng lái"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Canh luồng khí trạm"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Soát tọa độ bay"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -168,32 +168,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Lau khối phát quang"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Thả đèn hoa đăng"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Gom tia sáng lạc"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Căn góc khúc xạ"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Dõi làn sao trôi"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Xếp cụm pha lê"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -203,32 +203,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Lau sạch vỏ sắt"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Xịt mát mạch điện"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Mài đầu mỏ hàn"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Quấn băng cách điện"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Đẩy then cửa thùng"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Gom đinh ốc cáp"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -238,32 +238,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Chải mượt lông đen"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Lau bóng hũ vàng"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Căn chỉnh thỏi vàng"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Buộc chặt túi gấm"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Hóng gió gác mái"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Xếp chuỗi ngọc lộc"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -273,32 +273,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Thu hồi bụi không"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Đếm chu kỳ trăng"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Tóm tia sáng nhánh"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Khép van năng lượng"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Đóng ba cánh cổng"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Xếp cỗ bài không"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -308,32 +308,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Lau bàn trà đá"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Đo độ sương mù"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Chẻ củi lò sưởi"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Thắp đèn dầu sân"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Quét tuyết bậc thềm"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Xếp thẻ kinh thư"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -343,32 +343,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Căn giọt dầu cân"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Đếm hòm châu báu"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Đánh bóng chuôi kiếm"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Tắt bớt đèn lồng"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phê duyệt sớ tấu"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Soát sổ công tội"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -378,32 +378,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Châm dầu đèn bão"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Phủi bụi giấy da"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Vặn nhỏ bấc đèn"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Cất bút mực thước"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Xem mộc niên giám"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Soát sổ ghi tay"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -413,32 +413,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Lưu thể trọng dân"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Đánh bóng mặt khiên"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Sạc lõi năng lượng"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Bật vòng bảo vệ"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Khóa chốt cổng thành"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Soát mục tiêu ngày"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -448,32 +448,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Soát đồng hồ nước"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Canh thủy triều đêm"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Lau chuỗi ngọc trượng"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Lên cót quả lắc"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Thả rèm ngọc cung"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Kiểm múi giờ nhịp"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -483,32 +483,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Phủ sương ngai vàng"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Điểm danh vạn vật"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Vuốt đôi cánh bạc"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Khép màn mây bạc"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Khảo sát hào quang"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Soát bảng chín ngày"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -518,32 +518,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Soát vách đá đen"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Đếm tàn tro sét"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Khơi đốm lửa tím"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Vuốt gai lưng rồng"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Thẩm định luồng gió"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Thu mình khóa vực"
+        "name": "Phán đoán 2"
       }
     ]
   },
@@ -553,32 +553,32 @@
       {
         "id": 1,
         "type": "memory",
-        "name": "Rửa mặt sương đêm"
+        "name": "Trí nhớ 1"
       },
       {
         "id": 2,
         "type": "memory",
-        "name": "Nhấp ngụm trà đêm"
+        "name": "Trí nhớ 2"
       },
       {
         "id": 3,
         "type": "reflex",
-        "name": "Hâm nóng bữa tối"
+        "name": "Phản xạ 1"
       },
       {
         "id": 4,
         "type": "reflex",
-        "name": "Hạ bớt đèn cát"
+        "name": "Phản xạ 2"
       },
       {
         "id": 5,
         "type": "judgment",
-        "name": "Mở hé gió đêm"
+        "name": "Phán đoán 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Trải chiếu nghỉ ngơi"
+        "name": "Phán đoán 2"
       }
     ]
   }
