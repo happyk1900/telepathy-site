@@ -1232,36 +1232,42 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     function build(st) {
       var src = 'assets/splash/kd_boo.webp', K = 1080 / 1790;
       var o = document.createElement('div'); o.id = 'kd-poster'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Chrono Boo, nhân vật mới');
-      o.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99998;background:#110d30;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;padding:max(8px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom)) 0;box-sizing:border-box';
+      o.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99998;background:#110d30;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;transition:opacity .7s ease;padding:max(8px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom)) 0;box-sizing:border-box;overflow-y:auto';
       var cv = document.createElement('canvas'); cv.width = 1080; cv.height = 1040; cv.setAttribute('role', 'img');
       var sold = st.price == null;
       cv.setAttribute('aria-label', 'Chrono Boo, Tinh Linh Cát. ' + (sold ? 'Tạm hết suất, đang có người giữ chỗ.' : 'Giá hiện tại ' + vn(st.price) + ', còn ' + st.left + ' trên ' + st.max + ' suất.'));
       cv.style.cssText = 'display:block;width:100%;flex:0 1 auto;min-height:0;object-fit:contain;max-width:560px;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%)';
       o.appendChild(cv);
-      /* danh sách các đợt giá: mỗi dòng một giá và số suất còn lại; đợt đang bán sáng vàng, đợt đã hết mờ */
-      var row = document.createElement('div'); row.style.cssText = 'flex:0 0 auto;width:calc(100% - 32px);max-width:420px;display:grid;gap:8px;margin-top:10px';
-      var taken = (typeof st.max === 'number' && typeof st.left === 'number') ? st.max - st.left : 0, prevUp = 0;
-      (st.tiers || []).forEach(function (t, i) {
-        var up = typeof t.upto === 'number' ? t.upto : [20, 50, 80, 100][i], size = up - prevUp, left = Math.max(0, Math.min(size, up - Math.max(taken, prevUp))); prevUp = up;
-        var cur = st.tier === i + 1, gone = left === 0;
-        var c = document.createElement('div'); c.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 18px;border-radius:16px;font:800 22px/1.2 "Be Vietnam Pro",system-ui,sans-serif;' + (cur ? 'background:#f6cf6a;color:#1a1450' : gone ? 'color:rgba(255,255,255,.4);border:1.5px solid rgba(255,255,255,.14)' : 'color:#fff;border:1.5px solid rgba(246,207,106,.45)');
-        var a1 = document.createElement('span'); a1.textContent = vn(t.price); if (gone) a1.style.textDecoration = 'line-through';
-        var a2 = document.createElement('span'); a2.textContent = gone ? 'Hết' : 'Còn ' + left + ' suất';
-        c.appendChild(a1); c.appendChild(a2); row.appendChild(c);
-      });
-      var hd = document.createElement('div'); hd.textContent = 'Đã bán ' + taken + ' trên ' + (st.max || 100) + ' suất';
-      hd.style.cssText = 'flex:0 0 auto;margin-top:10px;font:800 26px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;text-align:center';
-      o.appendChild(hd);
-      o.appendChild(row);
+      /* 1 dòng giá duy nhất (đợt đang bán) + số suất còn lại - không còn liệt kê các đợt 29k/39k/59k nữa */
+      if (!sold) {
+        var pl = document.createElement('div'); pl.style.cssText = 'flex:0 0 auto;margin-top:10px;display:flex;align-items:baseline;justify-content:center;gap:10px';
+        var p1 = document.createElement('span'); p1.textContent = vn(st.price);
+        p1.style.cssText = 'font:800 26px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a';
+        var p2 = document.createElement('span'); p2.textContent = 'Còn ' + st.left + ' suất';
+        p2.style.cssText = 'font:700 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(255,255,255,.6)';
+        pl.appendChild(p1); pl.appendChild(p2); o.appendChild(pl);
+      }
       if (sold) { var c2 = document.createElement('div'); c2.textContent = 'Đang có người giữ chỗ, bạn quay lại sau nhé';
       c2.style.cssText = 'flex:0 0 auto;margin-top:12px;font:800 22px/1.25 "Be Vietnam Pro",system-ui,sans-serif;color:#f6cf6a;text-align:center;padding:0 16px;text-wrap:balance';
       o.appendChild(c2); }
+      /* ngay dưới giá: thẻ định danh thật (mặt trước, chạm để lật mặt sau) - gộp luôn màn thẻ vào đây, không tách màn riêng nữa */
+      if (!sold) {
+        var cardwrap = document.createElement('div');
+        cardwrap.style.cssText = 'flex:0 0 auto;width:100%;display:flex;align-items:center;justify-content:center;margin-top:8px';
+        o.appendChild(cardwrap);
+        try { if (window.KDCardPromo && KDCardPromo.embed) KDCardPromo.embed(cardwrap, 'chrono_boo'); } catch (e) {}
+      }
+      var go = document.createElement('button'); go.type = 'button'; go.textContent = 'Vào ứng dụng';
+      go.style.cssText = 'flex:0 0 auto;margin-top:16px;width:calc(100% - 48px);max-width:360px;height:50px;border:0;border-radius:16px;background:linear-gradient(135deg,#7ee8c7,#4fb892);color:#0a1a14;font:800 15px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer';
+      o.appendChild(go);
       var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Đóng');
       b.innerHTML = '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
       b.style.cssText = 'position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));width:52px;height:52px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;z-index:2';
       o.appendChild(b); document.body.appendChild(o);
       var fin = false;
-      b.addEventListener('click', function () { if (fin) return; fin = true; o.style.transition = 'opacity .6s ease'; o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 620); });
+      function finishPoster() { if (fin) return; fin = true; o.style.transition = 'opacity .6s ease'; o.style.opacity = '0'; setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 620); }
+      b.addEventListener('click', finishPoster);
+      go.addEventListener('click', finishPoster);
       function draw(img) {
         var x = cv.getContext('2d'); x.drawImage(img, 0, 0, 1080, 1350);
         void o.offsetWidth; o.style.opacity = '1';
@@ -1392,7 +1398,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     document.body.style.visibility = '';
     /* người đã chơi đăng nhập lại: chọn âm thanh trước, rồi ảnh thứ hai (lần đầu xem ảnh kd_intro), rồi vào Trạm */
     [2, 3, 4, 6, 7].forEach(function (i) { var e = $('s' + i); if (e) e.hidden = true; });
-    (function () { var run = function () { poster(function () { cardReveal(function () { cameo(); }); }, function () { story(function () { cameo(); }, 'kd_return'); }); }; try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); } })();
+    (function () { var run = function () { poster(function () { cameo(); }, function () { story(function () { cameo(); }, 'kd_return'); }); }; try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); } })();
     return;
   }
   /* Luồng sau đăng nhập Google: bảng chọn âm nhạc, tối dần, phim giới thiệu 8 giây hiện lên từ màu đen (có Bỏ qua),
@@ -1403,7 +1409,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   (function () {
     var run = function () {
       var next = function () { cameo(function () { show(2, false); var m = $('s2'); m.classList.remove('stin'); void m.offsetWidth; m.classList.add('stin'); }); };
-      poster(function () { cardReveal(next); }, function () { story(next, restoredAcct ? 'kd_return' : undefined); });
+      poster(next, function () { story(next, restoredAcct ? 'kd_return' : undefined); });
     };
     try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); }
   })();

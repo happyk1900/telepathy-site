@@ -67,7 +67,7 @@
     TM=setInterval(function(){
       var n=Date.now(),dt=(n-last)/1000;last=n;if(document.hidden)return;
       left-=Math.min(dt,1);paintHud();
-      if(left<=0){stopCap();try{if(typeof isPlaying!=='undefined'&&isPlaying&&typeof window.finishGame==='function')window.finishGame();}catch(e){}}
+      if(left<=0){stopCap();try{if(typeof window.kdTimeUp==='function')window.kdTimeUp();}catch(e){}}
     },250);
   }
   window.TrainStore.cap=function(){var k=lk();return k?capOf(k):0;};
@@ -101,9 +101,10 @@
   window.TrainStore.HP_MAX=5;
   begin();   /* dự phòng: lấy lúc mở trang; bấm bắt đầu bài thì cập nhật lại */
   /* Bắt đầu: tên hàm thật có thể là startArena HOẶC triggerStartGame tùy bài (mỗi bài nén khác nhau).
-     Kết thúc: nhiều bài không có window.finishGame lộ ra ngoài, nên đồng hồ không dựa vào đó nữa mà
-     tự theo dõi #result-overlay - bài nào thắng/thua xong cũng bật class "active" lên đúng lúc đó,
-     nên đấy là mốc chắc chắn nhất để chốt đồng hồ (xem hookResultOverlay bên dưới). */
+     Dừng khi thắng/thua tự nhiên: theo dõi #result-overlay - bật class "active" lên lúc đó
+     (xem hookResultOverlay bên dưới). Hết giờ (left<=0): gọi window.kdTimeUp() - mỗi bài (thuyluan/
+     hoaluan/phongluan.html) đã lộ sẵn hàm này ra ngoài, gọi finishGame() thật của bài đó để chấm điểm
+     dở dang y như hết sinh lực, không để bài chạy mãi không dừng. */
   function wrap(){
     var starters=['startArena','triggerStartGame'];
     for(var i=0;i<starters.length;i++){
@@ -112,9 +113,6 @@
           var f=window[nm],w=function(){begin();startCap();return f.apply(this,arguments);};w.__kdw=1;window[nm]=w;
         }
       })(starters[i]);
-    }
-    if(typeof window.finishGame==='function'&&!window.finishGame.__kdw){
-      var g=window.finishGame,v=function(){stopCap();return g.apply(this,arguments);};v.__kdw=1;window.finishGame=v;
     }
   }
   wrap();window.addEventListener('load',wrap);
