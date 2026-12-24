@@ -221,7 +221,7 @@ function introDiaBay(cbStart, cbSkip) {
   function setActiveScene(i){ scenes.forEach(function(sc, idx){ sc.classList.toggle('is-active', idx === i); }); }
 
   var fill = o.querySelector('#krvProgressFill');
-  var TOTAL = 6000, rafId = null, t0 = 0, beat = -1, fin = false;
+  var TOTAL = 9000, rafId = null, t0 = 0, beat = -1, fin = false;
 
   function out(cb) {
     if (fin) return; fin = true;
@@ -234,7 +234,7 @@ function introDiaBay(cbStart, cbSkip) {
     if (fin) return;
     var el = now - t0;
     fill.style.width = Math.min(100, (el / TOTAL) * 100) + '%';
-    if (el < 2800) { if (beat !== 1) { beat = 1; setActiveScene(0); } }
+    if (el < 4200) { if (beat !== 1) { beat = 1; setActiveScene(0); } }
     else if (el < TOTAL) { if (beat !== 2) { beat = 2; setActiveScene(1); } }
     else { out(cbStart); return; }
     rafId = requestAnimationFrame(tick);
