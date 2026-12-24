@@ -192,6 +192,98 @@
 <ul class="sr"><li>Không lưu Gmail</li><li>Không lưu lịch sử vị trí</li><li>Không quảng cáo</li><li>Hiện chưa thu phí</li></ul>
 <div class="tape t1" aria-hidden="true"><div class="trk"><div class="grp"><span class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/><path d="M4 20L20 4"/></svg><b>Không lưu Gmail</b></span><i class="dia" aria-hidden="true"></i><span class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s6-5.6 6-10.5A6 6 0 0 0 6 10.5C6 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/><path d="M4 20L20 4"/></svg><b>Không lưu lịch sử vị trí</b></span><i class="dia" aria-hidden="true"></i><span class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 14.5l2-5 2 5M7.8 13h2.4M14 9.5v5M14 9.5h1.2a1.8 1.8 0 0 1 0 3.5H14"/><path d="M4 20L20 4"/></svg><b>Không quảng cáo</b></span><i class="dia" aria-hidden="true"></i><span class="it"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="2.6" ry="4.2"/></svg><b>Hiện chưa thu phí</b></span><i class="dia" aria-hidden="true"></i></div></div></div>
 </section>
+<script>
+function introDiaBay(cbStart, cbSkip) {
+  var o = document.createElement('div'); o.id = 'kd-intro-diabay'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Nhiệm vụ đĩa bay, thoát sức ỳ đón năng lượng');
+  o.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;background:#0b1a13;overflow:hidden;opacity:0;transition:opacity .7s ease';
+  if (!document.getElementById('kd-intro-fx-style')) {
+    var fx = document.createElement('style'); fx.id = 'kd-intro-fx-style';
+    fx.textContent =
+      '@keyframes kdFloat3d{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-9px) rotate(3deg) scale(1.05)}}' +
+      '@keyframes kdFloat3dR{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}50%{transform:translateY(-9px) rotate(-3deg) scale(1.05)}}' +
+      '@keyframes kdShadowPulse{0%,100%{opacity:.35;transform:translateX(-50%) scale(1)}50%{opacity:.14;transform:translateX(-50%) scale(.72)}}' +
+      '@keyframes kdBooFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.015)}}' +
+      '@keyframes kdStepPulse{0%,20%{opacity:0;transform:translateY(6px) scale(.92)}35%,55%{opacity:1;transform:translateY(0) scale(1)}75%,100%{opacity:0;transform:translateY(-4px) scale(.96)}}' +
+      '.kd-fl-shadow{position:absolute;left:50%;bottom:-8%;width:68%;height:16%;transform:translateX(-50%);background:radial-gradient(ellipse at center,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 72%);border-radius:50%;filter:blur(1.5px);pointer-events:none}' +
+      '.kd-fl-img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}';
+    document.head.appendChild(fx);
+  }
+
+  var bg = document.createElement('img'); bg.src = 'assets/splash/intro_bg_clean.webp'; bg.alt = 'Nhiệm vụ đĩa bay: thoát sức ỳ, đón năng lượng';
+  bg.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;z-index:0';
+  o.appendChild(bg);
+
+  var layer = document.createElement('div');
+  layer.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none';
+  o.appendChild(layer);
+
+  function addFloaty(src, left, top, w, h, dur, delay, rev) {
+    var wrap = document.createElement('div');
+    wrap.style.cssText = 'position:absolute;left:' + left + '%;top:' + top + '%;width:' + w + '%;height:' + h + '%';
+    var sh = document.createElement('div'); sh.className = 'kd-fl-shadow';
+    sh.style.animation = 'kdShadowPulse ' + dur + 's ease-in-out infinite'; sh.style.animationDelay = delay + 's';
+    wrap.appendChild(sh);
+    var im = document.createElement('img'); im.className = 'kd-fl-img'; im.src = src; im.alt = '';
+    im.style.animation = (rev ? 'kdFloat3dR ' : 'kdFloat3d ') + dur + 's ease-in-out infinite'; im.style.animationDelay = delay + 's';
+    wrap.appendChild(im);
+    layer.appendChild(wrap);
+  }
+  addFloaty('assets/splash/intro_ic_stopwatch.webp', 22.72, 33.82, 16.80, 9.20, 4.2, 0, false);
+  addFloaty('assets/splash/intro_ic_clipboard.webp', 12.52, 42.01, 17.89, 9.01, 4.8, .5, true);
+  addFloaty('assets/splash/intro_ic_badge.webp', 63.42, 33.58, 15.15, 7.29, 4.4, 1.0, true);
+  addFloaty('assets/splash/intro_ic_hourglass.webp', 73.33, 40.07, 14.40, 6.53, 5.0, 1.5, false);
+  addFloaty('assets/splash/intro_ic_arrow.webp', 60.48, 43.41, 8.59, 5.15, 4.0, .8, true);
+
+  var footUp = document.createElement('div');
+  footUp.style.cssText = 'position:absolute;left:43.47%;top:31.86%;width:7.05%;height:5.09%;opacity:0;animation:kdStepPulse 2.4s ease-in-out infinite;animation-delay:0s';
+  footUp.innerHTML = '<img class=kd-fl-img src=assets/splash/intro_ic_foot_up.webp alt=>';
+  layer.appendChild(footUp);
+  var footLow = document.createElement('div');
+  footLow.style.cssText = 'position:absolute;left:55.37%;top:33.91%;width:7.46%;height:5.06%;opacity:0;animation:kdStepPulse 2.4s ease-in-out infinite;animation-delay:1.2s';
+  footLow.innerHTML = '<img class=kd-fl-img src=assets/splash/intro_ic_foot_low.webp alt=>';
+  layer.appendChild(footLow);
+
+  var booWrap = document.createElement('div');
+  booWrap.style.cssText = 'position:absolute;left:28.36%;top:41.91%;width:39.03%;height:23.99%';
+  var booSh = document.createElement('div'); booSh.className = 'kd-fl-shadow';
+  booSh.style.bottom = '-4%'; booSh.style.width = '60%'; booSh.style.height = '10%';
+  booSh.style.animation = 'kdShadowPulse 3.6s ease-in-out infinite';
+  booWrap.appendChild(booSh);
+  var booImg = document.createElement('img'); booImg.className = 'kd-fl-img'; booImg.src = 'assets/splash/intro_ic_boo.webp'; booImg.alt = 'Baby Boo';
+  booImg.style.animation = 'kdBooFloat 3.6s ease-in-out infinite';
+  booWrap.appendChild(booImg);
+  layer.appendChild(booWrap);
+
+  var scrim = document.createElement('div');
+  scrim.style.cssText = 'position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(180deg,rgba(11,26,19,0) 0%,rgba(11,26,19,.55) 32%,rgba(11,26,19,.92) 68%,#0b1a13 100%);z-index:2';
+  o.appendChild(scrim);
+  var content = document.createElement('div');
+  content.style.cssText = 'position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;min-height:100%;box-sizing:border-box;padding:max(8px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom)) 0;justify-content:flex-end';
+  var head = document.createElement('div');
+  head.style.cssText = 'flex:0 0 auto;padding:0 22px;text-align:center';
+  head.innerHTML =
+    '<div style="font:800 21px/1.3 &#39;Be Vietnam Pro&#39;,system-ui,sans-serif;color:#fff;text-wrap:balance">HOÀN THÀNH NHIỆM VỤ TRÊN ĐĨA BAY</div>' +
+    '<div style="margin-top:6px;font:500 13.5px/1.4 &#39;Be Vietnam Pro&#39;,system-ui,sans-serif;color:rgba(255,255,255,.65);text-wrap:balance">Đập tan uể oải thể chất &amp; tinh thần · Đánh thức nhịp sống mỗi ngày</div>';
+  content.appendChild(head);
+  var go = document.createElement('button'); go.type = 'button'; go.textContent = 'Quyết tâm thay đổi';
+  go.style.cssText = 'flex:0 0 auto;margin-top:18px;width:calc(100% - 48px);max-width:360px;height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#ffb86b,#f6a63a);color:#2b1a00;font:800 16px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;box-shadow:0 10px 24px rgba(246,166,58,.35)';
+  content.appendChild(go);
+  var skip = document.createElement('button'); skip.type = 'button'; skip.textContent = 'Bỏ qua giới thiệu';
+  skip.style.cssText = 'flex:0 0 auto;margin-top:12px;background:transparent;border:0;color:rgba(255,255,255,.55);font:600 13px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;padding:8px 14px';
+  content.appendChild(skip);
+  var foot = document.createElement('div'); foot.textContent = 'K-DRIVE STUDIO · telepathy.id.vn';
+  foot.style.cssText = 'flex:0 0 auto;margin-top:6px;font:500 11px/1 "Be Vietnam Pro",system-ui,sans-serif;color:rgba(255,255,255,.35)';
+  content.appendChild(foot);
+  o.appendChild(content);
+  document.body.appendChild(o);
+  document.documentElement.style.overflow = 'hidden';
+  var fin = false;
+  function out(cb) { if (fin) return; fin = true; o.style.transition = 'opacity .5s ease'; o.style.opacity = '0'; document.documentElement.style.overflow = ''; setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 520); }
+  go.addEventListener('click', function () { out(cbStart); });
+  skip.addEventListener('click', function () { out(cbSkip); });
+  void o.offsetWidth; o.style.opacity = '1';
+}
+</script>
 <div class="booad" id="chrono-boo" role="dialog" aria-modal="true" aria-label="Chrono Boo, nhân vật mới" hidden>
 <style>
 .booad{position:fixed;inset:0;z-index:99990;background:#110d30;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 0 max(18px,env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;opacity:0;transition:opacity .5s ease}
@@ -213,7 +305,7 @@
 <div class="boorows" id="boorows"></div>
 <p class="boowait" id="boowait" hidden>Đang có người giữ chỗ, bạn quay lại sau nhé</p>
 <script>
-(function(){
+function __startChronoBoo(){
   var sec=document.getElementById('chrono-boo'); if(!sec) return;
   function vn(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+'đ';}
   function gift(){ var f=function(){ try{ window.dispatchEvent(new Event('kd-gift')); }catch(e){} }; if(document.readyState==='complete') f(); else window.addEventListener('load',f); }
@@ -241,7 +333,8 @@
     };
     img.onerror=gift; img.src='assets/img/kd-boo-poster.webp';
   }).catch(function(){ gift(); });
-})();
+}
+introDiaBay(__startChronoBoo, __startChronoBoo);
 </script>
 </div>
 <section class="sec dark cut-t" id="can-gi" style="margin-top:0">

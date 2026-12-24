@@ -3321,7 +3321,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         function flowStage() { if (window.KDGuide && KDGuide.disabled) return 'done'; return flowRaw(); }
         function flowSet(v) { try { localStorage.setItem(FLOW_K, v); } catch (e) { kdErr(e); } }
         /* đã chọn việc chính rồi thì bước "job" của luồng người mới coi như xong (trước đây vẫn kẹt và chặn Phòng ngủ bằng hộp "Chọn việc đã") */
-        function flowOn() { if (flowStage() === 'job' && workChosen()) { setTimeout(() => { try { flowFinish(); } catch (e) { kdErr(e); } }, 0); return false; } return !!(window.KDGuide && KDGuide.isOn()) && ['ins', 'goals', 'input', 'comp', 'end', 'level', 'dot', 'job'].indexOf(flowStage()) >= 0; }
+        function flowOn() { if (flowStage() === 'job' && (workChosen() || !!compWork())) { setTimeout(() => { try { flowFinish(); } catch (e) { kdErr(e); } }, 0); return false; } return !!(window.KDGuide && KDGuide.isOn()) && ['ins', 'goals', 'input', 'comp', 'end', 'level', 'dot', 'job'].indexOf(flowStage()) >= 0; }
         /* đang trong luồng cài đặt lần đầu: chưa áp giờ đêm (không phủ mờ, không bắt đi ngủ) cho đến khi cài đặt xong */
         window.kdSetupOn = function () {
             try {
@@ -3433,7 +3433,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 x.onclick = () => finish();
             }
             function finish() {
-                if (setupActive()) { el.remove(); setupSet('job'); try { if (workChosen()) flowFinish(); } catch (e) { kdErr(e); } return; }   /* cài đặt lần đầu: xong widget sang chọn việc chính */
+                if (setupActive()) { el.remove(); setupSet('job'); try { if (workChosen() || !!compWork()) flowFinish(); } catch (e) { kdErr(e); } return; }   /* cài đặt lần đầu: xong widget sang chọn việc chính */
                 el.remove(); flowSet('level');
                 
                 setTimeout(() => { try { pickLevel(false); guideKick(); } catch (e) { kdErr(e); } }, 350);
@@ -3460,12 +3460,12 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         /* stage 'tasks': đang làm việc thể lực đầu tiên. Xong hết thì sang bước chọn việc chính và mở bảng chọn (chỉ hiện việc đang mở cửa). */
         function flowTasksCheck() {
             if (flowStage() !== 'tasks') return;
-            if (workChosen()) { flowSet('job'); try { flowFinish(); } catch (e) { kdErr(e); } return; }
+            if (workChosen() || !!compWork()) { flowSet('job'); try { flowFinish(); } catch (e) { kdErr(e); } return; }
             if (!window.KDDaily || !KDDaily.allDone(dailyAuto)) return;
             flowSet('job');
         }
         /* stage 'job' mà chưa chọn việc: nhịp một giây kiểm tra, không có bảng nào đang che thì mở bảng chọn */
-        function flowJobOpen() { try { if (!window.__jobAsked && flowStage() === 'job' && !workChosen() && !pendJob() && !document.querySelector('#co-ov:not([hidden])') && !document.querySelector('#fd, .pastel-modal.active, .kdp-ov.on, .kdc-ov.on, .kdcf-ov.on, #sh-ov') && !(window.KDClock && KDClock.asleep && KDClock.asleep())) { window.__jobAsked = true; coOpen(); } } catch (e) { kdErr(e); } }
+        function flowJobOpen() { try { if (!window.__jobAsked && flowStage() === 'job' && !workChosen() && !compWork() && !pendJob() && !document.querySelector('#co-ov:not([hidden])') && !document.querySelector('#fd, .pastel-modal.active, .kdp-ov.on, .kdc-ov.on, .kdcf-ov.on, #sh-ov') && !(window.KDClock && KDClock.asleep && KDClock.asleep())) { window.__jobAsked = true; coOpen(); } } catch (e) { kdErr(e); } }
         /* ===== CÀI ĐẶT LẦN ĐẦU CHO NGƯỜI MỚI (không ngón tay, không màn tối, không khóa nút) =====
            Lời chào khởi tạo bạn đồng hành AI -> mức thể lực -> việc chính -> "Khởi tạo thành công" -> đĩa bay giới thiệu -> phim Radar -> đĩa bay bay tới.
            Trạng thái nhớ ở kd_setup_step (welcome, level, job, wait, done) nên thoát app giữa chừng vẫn tiếp tục đúng chỗ. */
