@@ -296,7 +296,8 @@ function __startChronoBoo(){
     img.onerror=gift; img.src='assets/img/kd-boo-poster.webp';
   }).catch(function(){ gift(); });
 }
-introDiaBay(__startChronoBoo, __startChronoBoo);
+function __showGiftOnly(){ var f=function(){ try{ window.dispatchEvent(new Event('kd-gift')); }catch(e){} }; if(document.readyState==='complete') f(); else window.addEventListener('load',f); }
+introDiaBay(__showGiftOnly, __showGiftOnly);
 </script>
 </div>
 <section class="sec dark cut-t" id="can-gi" style="margin-top:0">
