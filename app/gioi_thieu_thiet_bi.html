@@ -1483,7 +1483,8 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
         var altR = function () { story(nextR, 'kd_return'); };
         /* TEST: đang cho hiện Màn 1 mỗi lần đăng nhập kể cả tài khoản cũ, để anh tiện xem lại. Trước khi phát hành thật,
            bỏ dòng introDiaBay này đi và gọi thẳng poster(nextR, altR) như cũ (chỉ người MỚI mới thấy Màn 1). */
-        introDiaBay(function () { poster(nextR, altR); }, nextR);
+        /* Màn 1 (introDiaBay, poster Mục tiêu toàn diện) đã tắt theo yêu cầu: vào thẳng poster Chrono Boo. */
+        poster(nextR, altR);
       };
       try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); }
     })();
@@ -1498,7 +1499,8 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
     var run = function () {
       var next = function () { cameo(function () { show(2, false); var m = $('s2'); m.classList.remove('stin'); void m.offsetWidth; m.classList.add('stin'); }); };
       var altFn = function () { story(next, restoredAcct ? 'kd_return' : undefined); };
-      introDiaBay(function () { poster(next, altFn); }, next);
+      /* Màn 1 (introDiaBay) đã tắt: vào thẳng poster Chrono Boo. */
+      poster(next, altFn);
     };
     try { if (window.KDMusic && KDMusic.ensureChoice) KDMusic.ensureChoice(run); else run(); } catch (e) { run(); }
   })();
