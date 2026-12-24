@@ -17,7 +17,7 @@
       '#kd-wake .kw-b{background:rgba(255,255,255,.07)!important;border:1px solid rgba(255,255,255,.18)!important}#kd-wake .kw-b>svg{position:absolute;inset:0}#kd-wake .kw-ic{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}#kd-wake .kw-ic svg{width:54px;height:54px}' +
       '#kd-wake .kw-ring{stroke:#ffc93c!important}#kd-wake .kw-c{color:#cfc6ee!important;font-size:12.5px!important}#kd-wake .kw-c b{color:#fff!important;font-size:14.5px!important;margin-bottom:2px}';
     /* bảng đánh thức là một khung ảnh: rồng và sao ngủ trên trăng. Cả khung là nút giữ 2 giây, thanh sáng chạy dưới đáy khi giữ. */
-    s.textContent += '#kd-wake{padding:0!important;overflow:hidden;background:#140c32 url(assets/ui2/wake_sleep.webp) center 46%/cover no-repeat!important}' +
+    s.textContent += '#kd-wake{padding:0!important;overflow:hidden;background:#140c32 url(assets/ui2/wake_sleep2.webp) center/cover no-repeat!important}' +
       '#kd-wake::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:linear-gradient(180deg,rgba(12,8,40,0),rgba(12,8,40,.82));pointer-events:none}' +
       '#kd-wake .kw-b{position:absolute!important;inset:0;width:100%!important;height:100%!important;border:0!important;border-radius:22px!important;background:transparent!important}' +
       '#kd-wake .kw-b>svg,#kd-wake .kw-ic{display:none!important}' +
