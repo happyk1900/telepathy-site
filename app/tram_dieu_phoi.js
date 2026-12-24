@@ -2999,7 +2999,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 var RING = { pig: '#E8559A', boo: '#E8559A', kairos: '#2F8FE0', lumina: '#B04FD8', aether: '#2FB5B0', cat_mecha: '#FF4FA0', fox_quantum: '#6C7CFF', lion_zen: '#3F9D78', dragon_gold: '#E0A21A', kuro: '#D69E2E', hac_long: '#FFD36B', chrono_boo: '#8B6DFF' };
                 var hex = RING[id] || RING.pig, n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = 0.4;
                 var mr = Math.round(r + (255 - r) * f), mg = Math.round(g + (255 - g) * f), mb = Math.round(b + (255 - b) * f);
-                document.documentElement.style.setProperty('--kw-ring', 'rgba(' + mr + ',' + mg + ',' + mb + ',1)');
+                document.documentElement.style.setProperty('--comp-ring', 'rgba(' + mr + ',' + mg + ',' + mb + ',1)');
             } catch (e) {}
         }
         function refreshCompanion() {

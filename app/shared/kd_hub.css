@@ -1411,8 +1411,8 @@ html:root .module-card.wc{background-color:transparent!important;background-imag
 html:root .wc .wc-art:after{background:linear-gradient(180deg,rgba(132,112,214,0) 35%,rgba(132,112,214,.6))!important}
 
 /* ===== Vòng avatar: một vòng sáng cùng màu thế giới, quầng neon mềm, nền kính (bỏ viền trắng và nền kem đặc) ===== */
-html:root:root .comp-avatar{border:3px solid var(--kw-ring,#86efbf)!important;background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
-  box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 14px 2px var(--kw-ring,rgba(134,239,191,.75)),inset 0 0 10px rgba(255,255,255,.35),0 8px 18px rgba(60,40,140,.18)!important}
+html:root:root .comp-avatar{border:3px solid var(--comp-ring,var(--kw-ring,#86efbf))!important;background:rgba(255,255,255,.14)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 14px 2px var(--comp-ring,var(--kw-ring,rgba(134,239,191,.75))),inset 0 0 10px rgba(255,255,255,.35),0 8px 18px rgba(60,40,140,.18)!important}
 html:root:root .comp-avatar:has(svg.kd-ct){border-color:transparent!important;box-shadow:none!important}
 
 /* ===== POPUP ĐẸP (Check-in, Thiết bị, Thời tiết, Cài đặt, Xoá dữ liệu, Phân tích): kính tím nhạt, viền sáng, chip pastel, nút chính vàng nổi 3D.

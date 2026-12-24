@@ -203,7 +203,7 @@ function godForm() { try { var d = JSON.parse(localStorage.getItem('kdrive_user_
     'html[data-kw] .module-card:not(.featured){background:var(--kw-soft)!important;border-color:var(--kw-line)!important}' +
     'html[data-kw] .hub-lower-station{border-color:var(--kw-line)!important;box-shadow:0 16px 38px var(--kw-sh),inset 0 1.5px 0 rgba(255,255,255,.7)!important}' +
     'html[data-kw] .quest-chip{background:var(--kw-chip)!important;border-color:var(--kw-line)!important}' +
-    'html[data-kw] .comp-avatar{border-color:var(--kw-ring)!important;background:var(--kw-soft)!important;box-shadow:0 0 0 3px var(--kw-soft),0 10px 22px var(--kw-sh)!important}' +
+    'html[data-kw] .comp-avatar{border-color:var(--comp-ring,var(--kw-ring))!important;background:var(--kw-soft)!important;box-shadow:0 0 0 3px var(--kw-soft),0 10px 22px var(--kw-sh)!important}' +
     'html[data-kw] .hub-top-mid .kdm{--c:var(--kw-ring)}' +
     'html[data-kw] .icon-circle-btn{border-color:var(--kw-line)!important}' +
     'html[data-kw] .sat .sat-ico,html[data-kw] .radar-chip,html[data-kw] .mod-icon.jewel{filter:hue-rotate(var(--kw-hue))}' +
