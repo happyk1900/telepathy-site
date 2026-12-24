@@ -2994,8 +2994,17 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         setInterval(bedRingTick, 15000);
         /* đến giờ một câu hỏi mới (hoặc hết khung giờ) thì làm mới bong bóng, kể cả khi bạn cứ để app mở */
         let careSigLast = ''; setInterval(() => { try { const a = careAskNow(), nt = a ? null : careNotice(), sg = a ? a.k + a.t : (nt ? nt.k : ''); if (sg !== careSigLast) { careSigLast = sg; if (document.getElementById('view-hub').classList.contains('active')) refreshCompanion(); } } catch (e) { kdErr(e); } }, 30000);
+        function paintCompRing(id) {   /* viền quanh avatar: tô thẳng theo bạn đồng hành, không chờ kd_theme.js (hay lỗi/treo thì vẫn ra đúng màu) */
+            try {
+                var RING = { pig: '#E8559A', boo: '#E8559A', kairos: '#2F8FE0', lumina: '#B04FD8', aether: '#2FB5B0', cat_mecha: '#FF4FA0', fox_quantum: '#6C7CFF', lion_zen: '#3F9D78', dragon_gold: '#E0A21A', kuro: '#D69E2E', hac_long: '#FFD36B', chrono_boo: '#8B6DFF' };
+                var hex = RING[id] || RING.pig, n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255, f = 0.4;
+                var mr = Math.round(r + (255 - r) * f), mg = Math.round(g + (255 - g) * f), mb = Math.round(b + (255 - b) * f);
+                document.documentElement.style.setProperty('--kw-ring', 'rgba(' + mr + ',' + mg + ',' + mb + ',1)');
+            } catch (e) {}
+        }
         function refreshCompanion() {
             const id = getCompanion(), m = KD_MASCOTS[id];
+            paintCompRing(id);
             const av = document.getElementById('comp-avatar'), bb = document.getElementById('comp-bubble');
             if (!av || !bb) return;
             /* phông nền đã chọn trong Tủ đồ nằm sau lưng bạn ấy trong vòng tròn */
