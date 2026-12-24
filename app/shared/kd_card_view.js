@@ -25,6 +25,14 @@
     '#kcv .cvf.tier-jade{box-shadow:inset 0 0 0 2px rgba(120,235,185,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(120,235,185,.55)}' +
     '#kcv .cvb.tier-plat{box-shadow:inset 0 0 0 2px rgba(214,228,240,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(214,228,240,.6)}' +
     '#kcv .cvb.tier-jade{box-shadow:inset 0 0 0 2px rgba(120,235,185,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(120,235,185,.55)}' +
+    /* Hạng A/B/C/D: đúng màu với Radar (xanh lá/xanh dương/cam/tím). Hạng A thêm kim tuyến chạy quanh viền. */
+    '#kcv .cvf.rank-a,#kcv .cvb.rank-a{box-shadow:inset 0 0 0 2px rgba(52,211,153,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(52,211,153,.55)}' +
+    '#kcv .cvf.rank-b,#kcv .cvb.rank-b{box-shadow:inset 0 0 0 2px rgba(74,163,255,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(74,163,255,.55)}' +
+    '#kcv .cvf.rank-c,#kcv .cvb.rank-c{box-shadow:inset 0 0 0 2px rgba(246,173,59,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(246,173,59,.55)}' +
+    '#kcv .cvf.rank-d,#kcv .cvb.rank-d{box-shadow:inset 0 0 0 2px rgba(169,155,214,.95),inset 0 0 0 8px rgba(20,14,40,.9),inset 0 0 0 10px rgba(169,155,214,.55)}' +
+    '#kcv .cvf.rank-a::after,#kcv .cvb.rank-a::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:conic-gradient(from 0deg,transparent 0 78%,rgba(255,255,255,.95) 87%,rgba(255,250,210,.4) 92%,transparent 97%);animation:kcvShine 2.8s linear infinite}' +
+    '@keyframes kcvShine{to{transform:rotate(360deg)}}' +
+    '@media (prefers-reduced-motion: reduce){#kcv .cvf.rank-a::after,#kcv .cvb.rank-a::after{animation:none}}' +
     '#kcv .cvf-ph{display:flex;flex-direction:column;align-items:center;gap:8px}' +
     '#kcv .cvf.has-art .cvf-ph{display:none}' +
     '#kcv .cvf-ph svg{width:124px}' +
@@ -87,12 +95,24 @@
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
   function pad(n) { return String(n || 0).padStart(6, '0'); }
-  /* frame máy chủ trả về (fr_dn_gold/fr_dn_plat/fr_dn_jade) -> class viền thẻ. Không rõ thì mặc định vàng. */
+  /* hạng máy chủ trả về (A/B/C/D, đúng màu Radar) -> class viền thẻ. Chưa có rank (bản cache cũ) thì suy từ frame cho khỏi vỡ giao diện. */
   function tierCls(card) {
+    var r = card && card.rank;
+    if (r === 'A') return 'rank-a';
+    if (r === 'B') return 'rank-b';
+    if (r === 'C') return 'rank-c';
+    if (r === 'D') return 'rank-d';
     var f = card && card.frame;
-    if (f === 'fr_dn_plat') return 'tier-plat';
-    if (f === 'fr_dn_jade') return 'tier-jade';
-    return 'tier-gold';
+    if (f === 'fr_dn_plat') return 'rank-b';
+    if (f === 'fr_dn_jade') return 'rank-d';
+    return 'rank-c';
+  }
+  function fmtIssued(iso) {
+    try {
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return '';
+      return d.toLocaleString('vi-VN', { timeZone: 'Asia/Ho_Chi_Minh', hour12: false, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (e) { return ''; }
   }
 
   var FLIP_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M17 2.1 21 6l-4 3.9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 21.9 3 18l4-3.9"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
@@ -161,6 +181,7 @@
       '<div class="cvb-id"><div class="cvf-qr">' + qr + '</div><div class="cvf-txt">' +
       '<div class="cvf-row"><span class="k">SỐ PHÁT HÀNH</span><span class="v">No. ' + pad(card && card.edition_no) + '</span></div>' +
       '<div class="cvf-row"><span class="k">MÃ TÀI KHOẢN</span><span class="v">#' + esc((card && card.player_id_last6) || '------') + '</span></div>' +
+      '<div class="cvf-row"><span class="k">MỞ LÚC</span><span class="v">' + esc(fmtIssued(card && card.created_at)) + '</span></div>' +
       '</div></div>' +
       '<div class="cvb-badge"><img src="assets_radar/radar_chip.webp"><div><div class="l">Mã rada</div><div class="v">' + esc(mine.radar_code || 'Chưa có') + '</div></div></div>' +
       '<div class="cvb-badge"><div class="cvb-mn"><img src="assets_radar/huy_hieu_thanh_vien.webp"><b>' + esc(mn) + '</b></div><div><div class="l">Số thành viên</div><div class="v">#' + esc(mn) + '</div></div></div>' +
