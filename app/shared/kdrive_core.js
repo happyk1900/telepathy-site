@@ -79,7 +79,7 @@ D=load();
    TRƯỚC KHI PHÁT HÀNH: đặt KD_TEST_RICH = false. */
 window.KD_TEST_RICH=false;   /* ĐÃ TẮT chế độ thử: không còn nút TEST, không tự nạp Coin, không giả 99 ngày. Tài khoản thử của anh dùng KD_BOSS_SEED bên dưới. */
 var __noRich=false;try{__noRich=localStorage.getItem('kd_dev_norich')==='1'}catch(e){}
-window.KD_TEST_COINS=false;   /* tự nạp 999.999 Coin khi dưới 500.000 (chế độ thử). Đặt false để khóa. Đã bật lại vì tài khoản bị xóa về 100 Coin. */
+window.KD_TEST_COINS=false;   /* tự nạp 999.999 Coin khi dưới 500.000 (chế độ thử, chỉ chạy khi KD_TEST_RICH=true). Đang tắt. */
 if(window.KD_TEST_RICH&&window.KD_TEST_COINS&&!__noRich&&D.coins<500000)D.coins=999999;
 /* ===== TÀI KHOẢN THỬ CỦA ANH (chỉ chạy MỘT LẦN trên mỗi máy): 1.000.000 Coin + 99 ngày Vô Ngã ẢO (99 ngày liền trước hôm nay).
    Từ hôm nay là ngày thứ 100 và là dữ liệu thật. Các ngày ảo có cờ sd:1 trong 'kdrive_mushin_log' nên KHÔNG vào xếp hạng và không tính chuỗi.

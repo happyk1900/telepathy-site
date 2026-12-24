@@ -1091,8 +1091,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             try { d = Math.max(d, KDriveCore.vnDays()); } catch (e) { kdErr(e); }
             return d;
         }
-        /* BẢN THỬ: false = mở sẵn Phòng ngủ (việc nhà), không khóa 7 ngày thích ứng. TRƯỚC KHI PHÁT HÀNH đổi thành true. */
-        const ADAPT_LOCK = false;
+        /* Việc nhà mở ngay từ đầu cho mọi người, không còn khóa 7 ngày thích ứng (đã bỏ cờ ADAPT_LOCK). */
         /* người mới (đi qua bước cài đặt lần đầu, cờ kd_adapt_new): việc nhà chưa mở, mở sau 7 ngày dùng hoặc khi đạt Vô Ngã đủ 7 ngày. Người cũ không bị khóa. */
         function adaptOn() { return false; }   /* việc nhà mở ngay từ đầu cho mọi người: không còn khóa 7 ngày thích ứng (ADAPT_LOCK và cờ kd_adapt_new không còn tác dụng) */
         function adaptLeft() { return adaptOn() ? Math.max(0, 7 - usedDays()) : 0; }
