@@ -523,7 +523,7 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 @media (min-width:480px){.topbar{top:28px;left:24px;right:24px}.pill button{width:46px;height:28px;font-size:13px}.pill{padding:4px}html .brand p#t-tag .tg-tx{font-size:30px}}
 </style>
 <link rel="stylesheet" href="shared/kd_space.css">
-<script>(function(){function f(){try{var d=(screen.height||0)-window.innerHeight;document.documentElement.style.setProperty('--navsafe',d<=40?'52px':'0px')}catch(e){}}f();window.addEventListener('resize',f)})();</script>
+<script>(function(){function f(){try{var R=document.documentElement,w=window.innerWidth,h=window.innerHeight,d=(screen.height||0)-h,full=Math.abs((w/h)/.4612-1)<.06;R.classList.toggle('kd-full',full);R.style.setProperty('--navsafe',(!full&&d<=40)?'52px':'0px')}catch(e){}}f();window.addEventListener('resize',f)})();</script>
 <style id="kd-login-photo">
 /* Màn đăng nhập: ảnh "Mục tiêu toàn diện" làm nền thật, thay cảnh đĩa bay + quả cầu (cảnh cũ chỉ ẩn, không xóa) */
 #lg-art{display:none!important}
@@ -531,6 +531,9 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 #lg-photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1a13;pointer-events:none}
 /* ảnh gốc (672x1457) luôn nằm TRỌN trong vùng nhìn thấy, chính giữa, không bị cắt; phần thừa 4 phía là nền nối liền do ảnh mở rộng (812x1687) lấp. Giống nhau trên mọi máy: Note 20, S25, Chrome */
 #lg-photo::before{content:"";position:absolute;left:50%;top:calc((100dvh - var(--navsafe))/2);width:calc(var(--cw)*812/672);height:calc(var(--ch)*1687/1457);transform:translate(-50%,-50%);background:url(assets/login/login_muctieu_ext.webp) center/100% 100% no-repeat}
+/* máy có tỉ lệ màn hình gần bằng ảnh (S25 Ultra...): ảnh gốc phủ KÍN toàn màn hình, thanh nút Android đè lên đáy ảnh; huy hiệu nằm trên thanh nút */
+html.kd-full #lg-photo::before{left:0;top:0;width:100%;height:100%;transform:none;background:url(assets/login/login_muctieu.webp) center top/cover no-repeat}
+html.kd-full .topbar{right:8px!important;bottom:62px!important}
 /* bỏ nút VI/EN; huy hiệu thành viên xuống góc dưới phải, cạnh dòng ALL-IN-ONE */
 .pill{display:none!important}
 .topbar{top:auto!important;left:auto!important;right:calc((100vw - var(--cw))/2 + 6px)!important;bottom:calc(100dvh - (100dvh - var(--navsafe) - var(--ch))/2 - var(--ch)*.961 - 22px)!important;justify-content:flex-end}

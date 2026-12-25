@@ -1306,6 +1306,28 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
         hint.textContent = 'Chạm vào thẻ để xem mặt sau';
         hint.style.cssText = 'flex:0 0 auto;margin-top:8px;font:700 12px/1.3 &#39;Be Vietnam Pro&#39;,system-ui,sans-serif;color:#ffe9a8;text-shadow:0 0 10px rgba(255,233,168,.75);text-align:center';
         o.appendChild(hint);
+        /* nút giải thích: vì sao có tấm thẻ này */
+        var why = document.createElement('button'); why.type = 'button'; why.setAttribute('aria-haspopup', 'dialog');
+        why.innerHTML = '<span style="display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1.5px solid currentColor;font:800 11px/1 &#39;Be Vietnam Pro&#39;,system-ui,sans-serif;margin-right:8px">i</span>Vì sao có tấm thẻ này?';
+        why.style.cssText = 'flex:0 0 auto;margin-top:10px;display:inline-flex;align-items:center;white-space:nowrap;padding:9px 18px;border-radius:999px;border:1.5px solid rgba(246,207,106,.7);background:rgba(246,207,106,.12);color:#ffe9a8;font:700 13px/1 \'Be Vietnam Pro\',system-ui,sans-serif;cursor:pointer';
+        o.appendChild(why);
+        var pop = document.createElement('div'); pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true'); pop.setAttribute('aria-label', 'Vì sao có tấm thẻ này');
+        pop.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:5;display:none;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;background:rgba(6,4,24,.84)';
+        var pc = document.createElement('div');
+        pc.style.cssText = 'width:100%;max-width:360px;box-sizing:border-box;padding:24px 22px 20px;border-radius:22px;background:linear-gradient(180deg,#241a6b,#150f40);border:1.5px solid rgba(246,207,106,.6);box-shadow:0 18px 50px rgba(0,0,0,.55);color:#fff;font-family:\'Be Vietnam Pro\',system-ui,sans-serif;text-align:left';
+        var P = 'margin:0 0 12px;font-size:14.5px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.9);text-wrap:pretty';
+        pc.innerHTML =
+          '<div style="font:800 20px/1.25 &#39;Be Vietnam Pro&#39;,system-ui,sans-serif;color:#f6cf6a;margin-bottom:14px;text-wrap:balance">Vì sao có tấm thẻ này?</div>' +
+          '<p style="' + P + '">Mỗi nhân vật đồng hành được tạo nên từ <b style="color:#ffe9a8">mồ hôi của chính bạn</b>.</p>' +
+          '<p style="' + P + '">Khoảnh khắc bạn mở khóa bằng sự chăm chỉ, nhân vật ra đời vĩnh viễn trong hệ thống: có <b style="color:#ffe9a8">giấy khai sinh riêng</b>, không bao giờ trùng với ai.</p>' +
+          '<p style="' + P + '">Nhân vật nằm ngay trong kho đồ của bạn. Khi trở thành hội viên, bạn có thể đổi nhân vật thành thẻ.</p>';
+        var ok = document.createElement('button'); ok.type = 'button'; ok.textContent = 'Đã hiểu';
+        ok.style.cssText = 'display:block;width:100%;height:46px;margin-top:6px;border:0;border-radius:14px;background:linear-gradient(135deg,#7ee8c7,#4fb892);color:#0a1a14;font:800 15px/1 \'Be Vietnam Pro\',system-ui,sans-serif;cursor:pointer';
+        pc.appendChild(ok); pop.appendChild(pc); o.appendChild(pop);
+        function whyShow(v) { pop.style.display = v ? 'flex' : 'none'; }
+        why.addEventListener('click', function () { whyShow(true); });
+        ok.addEventListener('click', function () { whyShow(false); });
+        pop.addEventListener('click', function (e) { if (e.target === pop) whyShow(false); });
       }
       /* 1 dòng giá duy nhất (đợt đang bán) + số suất còn lại - không còn liệt kê các đợt 29k/39k/59k nữa */
       if (!sold) {
