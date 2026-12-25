@@ -527,12 +527,10 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 /* Màn đăng nhập: ảnh "Mục tiêu toàn diện" làm nền thật, thay cảnh đĩa bay + quả cầu (cảnh cũ chỉ ẩn, không xóa) */
 #lg-art{display:none!important}
 :root{--navsafe:max(env(safe-area-inset-bottom,0px),52px)}
-#lg-photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1a13;pointer-events:none}
-#lg-photo::before{content:"";position:absolute;inset:-24px;background:url(assets/login/login_muctieu.webp) center/cover no-repeat;filter:blur(18px) brightness(.85)}
-#lg-photo::after{content:"";position:absolute;left:0;right:0;top:0;bottom:var(--navsafe);background:url(assets/login/login_muctieu.webp) center top/contain no-repeat}
+#lg-photo{position:fixed;inset:0;z-index:0;background:#0b1a13 url(assets/login/login_muctieu.webp) center top/cover no-repeat;pointer-events:none}
 /* bỏ nút VI/EN; huy hiệu thành viên xuống góc dưới phải, cạnh dòng ALL-IN-ONE */
 .pill{display:none!important}
-.topbar{top:auto!important;left:auto!important;right:8px!important;bottom:calc(var(--navsafe) + (100dvh - var(--navsafe))*.039 - 22px)!important;justify-content:flex-end}
+.topbar{top:auto!important;left:auto!important;right:8px!important;bottom:calc(var(--navsafe) + 8px)!important;justify-content:flex-end}
 .lg-mb{width:44px;height:44px;margin-top:0}
 .brand{display:none}
 .page{justify-content:center;gap:0;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,var(--navsafe))}
