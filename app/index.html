@@ -6,7 +6,7 @@
 <style>html.kin-on{background:#04030c}html.kin-on .page,html.kin-on .topbar{visibility:hidden}</style>
 <script>
 /* khóa 2 nút đăng nhập NGAY từ khung hình đầu (nút tối sẵn, không chớp trắng): chỉ khi sắp có cảnh đĩa rơi. Mở khóa ở cuối trang / kd_crash.js */
-(function(){try{var ss=sessionStorage,rd=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(ss.getItem('kd_kin')!=='1'&&ss.getItem('kd_crash')!=='1'&&!rd){window.__kdLock=1;document.documentElement.classList.add('kd-lockbtn')}}catch(e){}})();
+(function(){try{sessionStorage.setItem('kd_crash','1')}catch(e){}try{var ss=sessionStorage,rd=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;if(ss.getItem('kd_kin')!=='1'&&ss.getItem('kd_crash')!=='1'&&!rd){window.__kdLock=1;document.documentElement.classList.add('kd-lockbtn')}}catch(e){}})();
 </script>
 <script src="shared/kd_lang.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
@@ -526,9 +526,16 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 <style id="kd-login-photo">
 /* Màn đăng nhập: ảnh "Mục tiêu toàn diện" làm nền thật, thay cảnh đĩa bay + quả cầu (cảnh cũ chỉ ẩn, không xóa) */
 #lg-art{display:none!important}
-#lg-photo{position:fixed;inset:0;z-index:0;background:#0b1a13 url(assets/login/login_muctieu.webp) center top/cover no-repeat;pointer-events:none}
+:root{--navsafe:max(env(safe-area-inset-bottom,0px),52px)}
+#lg-photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1a13;pointer-events:none}
+#lg-photo::before{content:"";position:absolute;inset:-24px;background:url(assets/login/login_muctieu.webp) center/cover no-repeat;filter:blur(18px) brightness(.85)}
+#lg-photo::after{content:"";position:absolute;left:0;right:0;top:0;bottom:var(--navsafe);background:url(assets/login/login_muctieu.webp) center top/contain no-repeat}
+/* bỏ nút VI/EN; huy hiệu thành viên xuống góc dưới phải, cạnh dòng ALL-IN-ONE */
+.pill{display:none!important}
+.topbar{top:auto!important;left:auto!important;right:8px!important;bottom:calc(var(--navsafe) + (100dvh - var(--navsafe))*.039 - 22px)!important;justify-content:flex-end}
+.lg-mb{width:44px;height:44px;margin-top:0}
 .brand{display:none}
-.page{justify-content:center;gap:0;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.page{justify-content:center;gap:0;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,var(--navsafe))}
 .card{max-width:360px;padding:12px 14px 14px;background:rgba(10,9,30,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff}
 .card .g-btn{padding:13px}
 #g-other{margin:2px auto 0!important;padding:6px 10px!important;min-height:30px!important;font-size:13px!important;color:#fff!important}
@@ -1375,6 +1382,5 @@ var area=W*H/(390*800);put(Math.round(5*area),true);put(Math.round(34*area),fals
     var w=Date.now()-t0;if((!window.__kdCrashRan&&w>3000)||w>45000){clearInterval(iv);window.kdLoginUnlock()}},500);
 })();
 </script>
-<script src="shared/kd_crash.js"></script>
 </body>
 </html>
