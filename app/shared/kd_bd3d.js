@@ -116,9 +116,6 @@
     "html:root:root body.bd-scene .bd-tools button .bd3i .bd3img{width:32px!important;height:32px!important;border-radius:9px;filter:none}" +
     /* Nhảy, Hát, Chơi DJ: ô màu, tên nằm trong ô */
     "html:root:root body.bd-scene .bd-play[data-act]:not(.locked):not(.ask){position:relative;overflow:hidden;min-height:100px;padding:0!important;justify-content:flex-end;background-color:#7a3fd0!important;background-repeat:no-repeat!important;background-size:100% auto!important;background-position:50% 0!important;border:1px solid rgba(255,255,255,.4)!important;box-shadow:0 5px 12px rgba(40,20,90,.25)!important}" +
-    "html:root:root body.bd-scene .bd-play[data-act=dance]:not(.locked):not(.ask){background-image:url(assets/art/kd_bd_nhay.webp)!important;background-color:#8a45d8!important}" +
-    "html:root:root body.bd-scene .bd-play[data-act=sing]:not(.locked):not(.ask){background-image:url(assets/art/kd_bd_hat.webp)!important;background-color:#d3a53a!important}" +
-    "html:root:root body.bd-scene .bd-play[data-act=dj]:not(.locked):not(.ask){background-image:url(assets/art/kd_bd_dj.webp)!important;background-color:#5a58d6!important}" +
     "html:root:root body.bd-scene .bd-play[data-act]:not(.locked):not(.ask) .bd3img{display:none}" +
     "html:root:root body.bd-scene .bd-play[data-act]:not(.locked):not(.ask) b{display:block;width:100%;box-sizing:border-box;padding:14px 0 7px;background:linear-gradient(transparent,rgba(30,10,80,.5));color:#fff!important;font-size:13.5px;text-shadow:0 1px 3px rgba(20,10,60,.6)}" +
     "html:root:root body.bd-scene .bd-play[data-act]:not(.locked):not(.ask) span{display:none}" +
@@ -135,7 +132,6 @@
   /* icon mới (ảnh 3D do anh gửi): 3 hành động + 3 công cụ */
   function IMG(n, c) { return '<img class="' + c + '" src="assets/art/kd_bd_' + n + '.webp" alt="" draggable="false">'; }
   TOOL.closet = IMG('tudo', 'bd3img'); TOOL.bag = IMG('cuahang', 'bd3img'); TOOL.swap = IMG('doiban', 'bd3img');
-  ACT.dance = IMG('nhay', 'bd3a bd3img'); ACT.sing = IMG('hat', 'bd3a bd3img'); ACT.dj = IMG('dj', 'bd3a bd3img');
   function paintTools() {
     document.querySelectorAll('.bd-tools button').forEach(function (b, i) {
       if (b.getAttribute('data-bd3')) return;

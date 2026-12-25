@@ -45,11 +45,6 @@
     'body.bd-room .bd-say.comp-bubble span::after{content:"";display:inline-block;width:' + U(18) + ';height:' + U(38) + ';margin:0 0 ' + U(-6) + ' ' + U(8) + ';background:#7ff0e0;box-shadow:0 0 6px #7ff0e0;animation:bdCaret .9s steps(2) infinite}' +
     '@keyframes bdCaret{50%{opacity:0}}@media (prefers-reduced-motion:reduce){body.bd-room .bd-say.comp-bubble span::after{animation:none}}' +
     /* hàng nút dưới cùng nằm trên sàn */
-    P + '.bd-tools{position:absolute;z-index:8;left:var(--ox);right:var(--ox);top:auto;bottom:calc(max(var(--navb,56px),env(safe-area-inset-bottom,0px)) + var(--cyb));margin:0;gap:0;padding:0 14px;justify-content:space-around;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
-    P + '.bd-tools button{flex:0 0 auto;width:84px;flex-direction:column;gap:3px!important;min-height:0;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:11.5px;font-weight:800;color:#3a2a62!important;text-shadow:0 1px 2px rgba(255,255,255,.7)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
-    P + '.bd-tools button .bd3i{width:46px;height:46px;border:0;background:none!important;box-shadow:none!important;border-radius:0}' +
-    P + '.bd-tools button .bd3i .bd3img{width:46px;height:46px}' +
-    '@media (max-height:760px){' + P + '.bd-tools button{flex-direction:row;width:auto;gap:5px!important;font-size:11px;align-items:center}' + P + '.bd-tools button .bd3i,' + P + '.bd-tools button .bd3i .bd3img{width:30px;height:30px}}' +
     /* ba ly nước trên mặt bàn, ba nút chơi trong hốc: .bd-body phủ cả khung, từng phần đặt theo toạ độ ảnh */
     P + '.bd-body{position:absolute;z-index:6;left:0;top:0;right:0;bottom:0;margin:0;padding:0;overflow:visible;display:block;background:none!important;border:0!important;box-shadow:none!important;pointer-events:none;border-radius:0}' +
     P + '.bd-body *{pointer-events:auto}' +
@@ -85,9 +80,9 @@
     P + '.bd-play.locked{background:rgba(255,255,255,.55)!important;border:1px dashed rgba(76,54,136,.35)!important;box-shadow:none!important}' +
     /* ba nút đã mở: ảnh nền ô màu, tên nằm đáy ô */
     P + '.bd-play[data-act]:not(.locked):not(.ask){position:relative;padding:0!important;justify-content:flex-end;background-color:#7a3fd0!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:50% 30%!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 0 rgba(60,30,110,.55),0 6px 10px rgba(40,20,90,.3)!important}' +
-    P + '.bd-play[data-act=dance]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_nhay.webp)!important;background-color:#8a45d8!important}' +
-    P + '.bd-play[data-act=sing]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_hat.webp)!important;background-color:#d3a53a!important}' +
-    P + '.bd-play[data-act=dj]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_dj.webp)!important;background-color:#5a58d6!important}' +
+    P + '.bd-play[data-act=closet]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_tudo.webp)!important;background-color:#e6d4f3!important}' +
+    P + '.bd-play[data-act=bag]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_cuahang.webp)!important;background-color:#f08aa6!important}' +
+    P + '.bd-play[data-act=swap]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_doiban.webp)!important;background-color:#a8a6ee!important}' +
     P + '.bd-play[data-act]:not(.locked):not(.ask) .bd3img,' + P + '.bd-play[data-act]:not(.locked):not(.ask) svg{display:none}' +
     P + '.bd-play[data-act]:not(.locked):not(.ask) b{display:block;width:100%;box-sizing:border-box;padding:12px 0 5px;background:linear-gradient(transparent,rgba(30,10,80,.55));color:#fff!important;text-shadow:0 1px 3px rgba(20,10,60,.6)}' +
     P + '.bd-play[data-act]:not(.locked):not(.ask) span{display:none}' +

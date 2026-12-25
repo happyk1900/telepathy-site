@@ -29,11 +29,7 @@
     <script src="shared/kd_garage.js"></script>
 <script src="shared/kd_alive.js"></script>
 <script src="shared/kd_honor.js"></script>
-<script src="shared/kd_actions.js"></script>
 <script src="shared/kd_look.js"></script>
-<script src="shared/kd_stage_own.js"></script>
-<script src="shared/kd_stage_own2.js"></script>
-<script src="shared/kd_stage.js"></script>
 <script src="shared/kd_care.js"></script>
 <script src="shared/kd_worldbg.js"></script>
 <script src="shared/kd_bdscene.js"></script>
@@ -196,11 +192,6 @@
     </section>
     <div class="bd-plate"><h1 id="care-title">Bạn đồng hành</h1><span class="bd-mood" id="bd-mood"></span></div>
     <div class="comp-bubble bd-say" id="comp-bubble" role="status"><b></b><span></span></div>
-    <div class="bd-tools">
-      <button type="button" onclick="openClosetPage()"><i data-kdi="closet"></i>Tủ đồ</button>
-      <button type="button" onclick="openShop()" id="bd-shop"><i data-kdi="bag"></i>Cửa hàng</button>
-      <button type="button" onclick="goPick()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h11l-3-3.2M18 16H7l3 3.2"/></svg>Đổi bạn</button>
-    </div>
     <div class="bd-body" id="care-body"></div>
   </div>
 </div>
@@ -242,7 +233,6 @@
 
   /* ----- trở về: từ Radar sang tủ đồ thì quay lại Radar, còn lại về Trạm điều phối ----- */
   const QS = new URLSearchParams(location.search);
-  const FLOWSONG = () => { try { return localStorage.getItem('kdrive_flow') === 'song' && localStorage.getItem('kdrive_guide') === '1'; } catch (e) { return false; } };
   function goBack() { playTapSound(700); location.href = QS.get('back') === 'radar' ? 'radar.html' : 'tram_dieu_phoi.html'; }
   function goPick() { playTapSound(780); location.href = 'tram_dieu_phoi.html?pick=1'; }
   function openClosetPage(tab) { playTapSound(780); KDCloset.open(tab); if (window.KD && KD.once) KD.once('first_closet'); }
@@ -270,7 +260,6 @@
     paintStageBg(); applyPedestal();
     const id = getCompanion(), m = KD_MASCOTS[id], av = document.getElementById('comp-avatar'), bb = document.getElementById('comp-bubble');
     if (!av || !bb) return;
-    if (window.KDActions && KDActions.active()) return;
     careTouch();
     const care = careNeed();
     compShownLv = care && care.kind === 'sulk' ? 1 : (sleepNow() ? 1 : 3);
@@ -319,7 +308,6 @@
     document.addEventListener('click', e => { if (!pop.hidden && !pop.contains(e.target)) { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); } });
   });
   function avatarTap() {
-    if (window.KDActions && KDActions.active()) { KDActions.stop('user'); return; }
     if (sleepNow()) return;   // đang ngủ: không nói, giữ 2 giây để đánh thức
     try { if (!(window.KDSfx && KDSfx.voice(KDCompanion.current()))) playTapSound(780); } catch (e) { playTapSound(780); }   // có file tiếng riêng của bạn ấy thì phát tiếng đó thay cho tiếng bấm
     const av = document.getElementById('comp-avatar'); av.classList.remove('poke'); void av.offsetWidth; av.classList.add('poke');
@@ -349,7 +337,7 @@
       try {
         const stage = document.body.classList.contains('stage-on');
         let quiet = false; try { const hh = new Date().getHours(); quiet = (typeof quietNow === 'function') ? quietNow() : !!(window.KDClock && KDClock.asleep()); } catch (e) {}   /* chỉ 0h-5h; đang thức (đã xin thức thêm) thì vẫn cử động */
-        const busy = (window.KDActions && KDActions.active()) || actMode;
+        const busy = false;
         const av = document.getElementById('comp-avatar');
         if (!document.hidden && !stage && !quiet && !busy && !sleepNow() && av && av.firstElementChild && Date.now() - (av._mvAt || 0) > 6000) bodyMove(kinds[Math.floor(Math.random() * kinds.length)]);
       } catch (e) {}
@@ -367,7 +355,7 @@
   (function compBlink() {
     function once(done) {
       const av = document.getElementById('comp-avatar'), f = av && av.firstElementChild;
-      if (!f || f.tagName.toLowerCase() !== 'svg' || compShownLv < 2 || (window.KDActions && KDActions.active())) { done && done(); return; }
+      if (!f || f.tagName.toLowerCase() !== 'svg' || compShownLv < 2) { done && done(); return; }
       if (window.kdBlinkEyes && kdBlinkEyes(f, 150)) { setTimeout(() => done && done(), 150); return; }
       const b = svgFrom(kdMascot(getCompanion(), compShownLv, Object.assign({ blink: true }, wornOpts())));
       av.replaceChild(b, f); setTimeout(() => { if (b.parentNode === av) av.replaceChild(f, b); done && done(); }, 150);
@@ -376,65 +364,7 @@
     setTimeout(loop, 2500);
   })();
 
-  /* ----- hành động Nhảy, Hát, Chơi DJ (chuyển từ Trạm điều phối) ----- */
-  let actAsk = '';
   function bedSet(v) { try { KDClock.setBedtime(v); } catch (e) {} playTapSound(700); refreshCompanion(); }
-  function stageFxOn() { try { return localStorage.getItem('kdrive_stage_fx') !== '0' && !fxLow(); } catch (e) { return !fxLow(); } }
-  function stageFxToggle() { try { localStorage.setItem('kdrive_stage_fx', stageFxOn() ? '0' : '1'); } catch (e) {} playTapSound(700); renderCare(); }
-  let actMode = '';   // 'sing' | 'dj' khi bạn ấy đang "lên đồ" biểu diễn
-  function actFace(lv) {
-      const av = document.getElementById('comp-avatar'), f = av && av.firstElementChild;
-      if (!f || f.tagName.toLowerCase() !== 'svg') return;
-      const look = (actMode && window.KDLook) ? KDLook.draw(getCompanion(), lv, actMode, wornOpts()) : '';
-      av.replaceChild(svgFrom(look || kdMascot(getCompanion(), lv, wornOpts())), f);
-  }
-  function actClear() {
-      const a = document.getElementById('comp-avatar'); if (!a) return;
-      a.classList.remove('act-dance', 'act-sing', 'act-dj'); a.style.removeProperty('--beat');
-      a.querySelectorAll('.act-x').forEach(n => n.remove());
-  }
-  function actNote(a) {
-      const n = document.createElement('span'); n.className = 'act-x act-note'; n.textContent = Math.random() < .5 ? '♪' : '♫';
-      n.style.left = (a.offsetWidth * (.12 + Math.random() * .7)) + 'px'; n.style.top = '-6px'; a.appendChild(n); setTimeout(() => n.remove(), 1750);
-  }
-  const DJ_HTML = '<span class="act-x act-hp"><svg viewBox="0 0 80 50" aria-hidden="true"><path d="M10 40 C10 4 70 4 70 40" fill="none" stroke="#2A1D45" stroke-width="5" stroke-linecap="round"/><rect x="3" y="30" width="15" height="20" rx="6" fill="#8B6FE0" stroke="#2A1D45" stroke-width="3"/><rect x="62" y="30" width="15" height="20" rx="6" fill="#8B6FE0" stroke="#2A1D45" stroke-width="3"/></svg></span><span class="act-x act-disc"></span><span class="act-x act-eq"><i></i><i></i><i></i><i></i><i></i></span>';
-  function actGo(id) {
-      playTapSound(780);
-      const av = document.getElementById('comp-avatar'), bb = document.getElementById('comp-bubble'), cid = getCompanion(), nm = KD_MASCOTS[cid].name;
-      const say = { dance: nm + ' đang nhảy! Chạm vào bạn ấy để dừng.', sing: nm + ' đang hát tặng bạn! Chạm vào bạn ấy để dừng.', dj: nm + ' đang chơi DJ! Chạm vào bạn ấy để dừng.' };
-      const r = KDActions.start(id, cid, {
-          onStart(bpm) {
-              if (id === 'sing') { try { localStorage.setItem('kdrive_flow_song', '1'); } catch (e) {} }
-              actClear(); av.querySelectorAll('.comp-alert').forEach(n => n.remove()); { const cb = document.getElementById('companion'); if (cb) cb.classList.add('open'); }
-              av.classList.add('act-' + id); av.style.setProperty('--beat', (60 / bpm).toFixed(3) + 's');
-              actMode = (id === 'sing' || id === 'dj') ? id : '';
-              if (id === 'dj' && !window.KDLook) av.insertAdjacentHTML('beforeend', DJ_HTML);
-              if (id !== 'dance') actFace(4); else actFace(5);
-              if (id !== 'dance' && window.KDStage) KDStage.start({ mode: id, char: cid, bpm });
-              if (bb) bb.querySelector('span').textContent = say[id];
-          },
-          onBeat(i) {
-              if (id === 'sing') { actFace(i % 2 ? 3 : 4); if (i % 2 === 0) actNote(av); }
-              else if (id === 'dance' && i % 2 === 0) actNote(av);
-          },
-          onStop(why) {
-              if (window.KDStage) KDStage.stop();
-              actMode = '';
-              actClear(); refreshCompanion();
-              if (why === 'missing') hubToast('Bài này chưa có trong app. Bạn thử lại sau nhé.');
-          }
-      });
-      if (!r.ok) hubToast(r.why === 'locked' ? 'Hãy mở khóa hành động này trước nhé.' : r.why === 'night' ? 'Bạn ấy đang ngủ. Về Trạm điều phối, giữ 2 giây vào chiếc giường để đánh thức nhé.' : 'Chưa thực hiện được.');
-  }
-  function actNo(id) { const a = KDActions.find(id); playTapSound(600); hubToast(KD_MASCOTS[getCompanion()].name + ' chưa biết ' + (id === 'dj' ? 'chơi DJ' : a.name.toLowerCase()) + '.'); }
-  function actBuy(id) {
-      if (actAsk !== id) { actAsk = id; renderCare(); setTimeout(() => { if (actAsk === id) { actAsk = ''; renderCare(); } }, 4500); return; }
-      actAsk = ''; const a = KDActions.find(id), r = KDActions.buy(id);
-      if (r.ok) { playTapSound(900); hubToast('Đã mở khóa "' + a.name + '". Còn ' + walletCoins() + ' Coin.'); }
-      else if (r.why === 'guest') hubToast('Chế độ chơi thử: hãy đăng nhập tài khoản chính để mua.');
-      else if (r.why === 'coin') hubToast('Chưa đủ Coin, bạn cần thêm ' + r.need + ' Coin.');
-      renderCare();
-  }
 
   /* ----- chăm sóc: hai tab Bản thân / bạn đồng hành ----- */
   function careCalm() {             // vỗ về / làm lành
@@ -443,11 +373,6 @@
       compHappy(3500); refreshCompanion();
       const bb = document.getElementById('comp-bubble'); if (bb) bb.querySelector('span').textContent = careSay('calm');
   }
-  const ACT_ICON = {
-    dance: (window.KDBd3d && KDBd3d.act('dance')) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.6" r="2.2"/><path d="M12 7.6V14M12 9.6 7.4 12M12 9.6l4.4-3M12 14l-3 6.2M12 14l4.2 5"/></svg>',
-    sing: (window.KDBd3d && KDBd3d.act('sing')) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.4V21M9 21h6"/></svg>',
-    dj: (window.KDBd3d && KDBd3d.act('dj')) || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 15.4v-3.2a7.8 7.8 0 0 1 15.6 0v3.2"/><rect x="3" y="14" width="4.6" height="7" rx="2"/><rect x="16.4" y="14" width="4.6" height="7" rx="2"/></svg>'
-  };
   function renderCare() {
       const m = KD_MASCOTS[getCompanion()], nd = careNeed(), dr = careDrinksToday(), got = Math.min(dr.n, DRINK_GOAL), zz = sleepNow();
       let ds = []; try { ds = KDCloset.drinks(); } catch (e) { ds = []; }
@@ -456,13 +381,8 @@
           '<div class="care-drinks">' + (ds.length ? ds.map(it => `<button type="button" class="care-drink${zz ? ' zz' : ''}" data-name="${it.name}" onclick="careGive('${it.id}', this)"><svg viewBox="0 0 48 48" aria-hidden="true">${it.svg}</svg></button>`).join('') : '<p class="quest-note">Bạn chưa có đồ uống nào. Ghé Cửa hàng nhé.</p>') + '</div>';
       if (nd && (nd.kind === 'miss' || nd.kind === 'sulk')) h += '<button type="button" class="btn-primary-pill bd-calm" onclick="careCalm()">' + (nd.kind === 'sulk' ? 'Làm lành' : 'Vỗ về') + '</button>';
       h += '</section>';
-      h += '<section class="bd-sec"><h2>Chơi cùng bạn ấy<button type="button" class="bd-switch mini" role="switch" aria-checked="' + stageFxOn() + '" onclick="stageFxToggle()"' + (fxLow() ? ' disabled' : '') + '><span>' + (fxLow() ? 'Hiệu ứng (Máy yếu)' : 'Hiệu ứng sân khấu') + '</span><i class="sw" aria-hidden="true"></i></button></h2>' + (FLOWSONG() ? '<p class="bd-flow">Chạm <b>Hát</b> để nghe ' + m.name + ' hát bài của bạn ấy.</p>' : '') + '<div class="bd-plays">' + (window.KDActions ? KDActions.list.map(a => {
-          const cid2 = getCompanion(), own = KDActions.owns(a.id, cid2), ask = actAsk === a.id, fx = KDActions.fixed(cid2);
-          const lk = (!own && fx) ? ((window.KDIco && KDIco.html) ? KDIco.html('lock', 22) : '') : '';
-          const sub = zz ? 'Đang ngủ' : own ? (a.price && KDActions.freeFor(cid2, a.id) && !KDActions.owns(a.id) ? 'Mở sẵn' : 'Chơi ngay') : fx ? 'Đã khóa' : ask ? 'Chạm lần nữa để mua' : a.price + ' Coin';
-          return `<button type="button" data-act="${a.id}" class="bd-play${(FLOWSONG() && a.id === 'sing') ? ' flow' : ''}${own ? '' : ' locked'}${own && sub === 'Chơi ngay' ? ' hot' : ''}${ask ? ' ask' : ''}${zz ? ' zz' : ''}" onclick="${own || zz ? 'actGo' : (fx ? 'actNo' : 'actBuy')}('${a.id}')">${lk || ACT_ICON[a.id] || ''}<b>${a.name}</b><span>${sub}</span></button>`;
-      }).join('') : '') + '</div>' +
-          (zz ? '<p class="bd-foot">Bạn ấy đang ngủ. Về Trạm điều phối, giữ 2 giây vào chiếc giường để đánh thức nhé.</p>' : '') + '</section>';
+      h += '<section class="bd-sec"><div class="bd-plays">' + [['closet', 'tudo', 'Tủ đồ', 'openClosetPage()'], ['bag', 'cuahang', 'Cửa hàng', 'openShop()'], ['swap', 'doiban', 'Đổi bạn', 'goPick()']].map(t =>
+          `<button type="button" data-act="${t[0]}" class="bd-play hot" onclick="${t[3]}"><img class="bd3a bd3img" src="assets/art/kd_bd_${t[1]}.webp" alt="" draggable="false"><b>${t[2]}</b></button>`).join('') + '</div></section>';
       h += '<section class="bd-sec">' +
           '<p class="bd-foot">Cho ' + m.name + ' uống đủ ' + DRINK_GOAL + ' ly trong ngày được +' + ((window.KD && KD.economy && KD.economy.care) || 5) + ' Coin. Dỗi hay khát đều không mất Coin hay chuỗi.</p></section>';
       document.getElementById('care-body').innerHTML = h;
@@ -491,7 +411,7 @@
     try { KDCloset.onChange(() => { refreshCompanion(); }); } catch (e) {}
     refreshCompanion(); renderCare();
     if (QS.get('open') === 'closet') setTimeout(() => openClosetPage(QS.get('tab') || undefined), 250);
-    setInterval(() => { if (!(window.KDActions && KDActions.active()) && !document.hidden) { refreshCompanion(); } }, 60000);
+    setInterval(() => { if (!document.hidden) { refreshCompanion(); } }, 60000);
   });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { refreshCompanion(); renderCare(); } });
 </script>
