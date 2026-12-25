@@ -523,6 +523,19 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 @media (min-width:480px){.topbar{top:28px;left:24px;right:24px}.pill button{width:46px;height:28px;font-size:13px}.pill{padding:4px}html .brand p#t-tag .tg-tx{font-size:30px}}
 </style>
 <link rel="stylesheet" href="shared/kd_space.css">
+<style id="kd-login-photo">
+/* Màn đăng nhập: ảnh "Mục tiêu toàn diện" làm nền thật, thay cảnh đĩa bay + quả cầu (cảnh cũ chỉ ẩn, không xóa) */
+#lg-art{display:none!important}
+#lg-photo{position:fixed;inset:0;z-index:0;background:#0b1a13 url(assets/login/login_muctieu.webp) center top/cover no-repeat;pointer-events:none}
+.brand{display:none}
+.page{justify-content:center;gap:0;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.card{max-width:360px;padding:12px 14px 14px;background:rgba(10,9,30,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.25);border-radius:22px;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#fff}
+.card .g-btn{padding:13px}
+#g-other{margin:2px auto 0!important;padding:6px 10px!important;min-height:30px!important;font-size:13px!important;color:#fff!important}
+.card .pledge{margin-top:0;padding:0 2px 2px;font-size:11px;line-height:1.5;color:rgba(255,255,255,.72)}
+.card .pledge a{color:#ffd98a}
+.card .status{margin-top:4px;color:#fff}
+</style>
 </head>
 <body oncontextmenu="return false;">
 <div id="kin" aria-hidden="true"><div class="kn-glow"></div><div class="kn-grain"></div><div class="kn-st" id="kn-st"></div><div class="kn-flash" id="kn-flash"></div><div class="kn-skip" id="kn-skip"></div></div>
@@ -555,6 +568,7 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 </script>
 
 
+<div id="lg-photo" aria-hidden="true"></div>
 <div id="lg-art" aria-hidden="true">
   <img class="lg-bg" src="assets/login/bg.webp" alt="" decoding="async">
   <div class="lg-fg">
