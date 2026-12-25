@@ -18,13 +18,13 @@
   var P = 'html:root:root body.bd-room ';
   var SKYID = 'bdr-sky';
   var CSS = '' +
-    'body.bd-room{--u:calc(min(100vw,460px,100vh*1376/2981)/1376);background:var(--bdr-floor,#d8d4ca)!important;overflow:hidden}html:has(body.bd-room){background:var(--bdr-floor,#d8d4ca)!important}' +
+    'body.bd-room{--u:calc(min(max(min(100vw,460px),min(100dvh*1376/2981,460px)),min(100vw,460px,100dvh*1376/2981)*1.12)/1376);--ox:max(0px,calc((var(--u)*1376 - 100vw)/2));--oy:max(0px,calc((var(--u)*2981 - 100dvh)/2));background:var(--bdr-floor,#d8d4ca)!important;overflow:hidden}html:root:root:has(body.bd-room){background:linear-gradient(rgba(16,12,34,.38),rgba(16,12,34,.38)),url(' + BASE + 'assets/scene/phong_sinh_hoat_chung.webp) center/cover no-repeat var(--bdr-floor,#d8d4ca)!important}' +
     P + '.pastel-backdrop,' + P + '#kd-wbg{display:none!important}' +
     P + '.app-shell{max-width:none;height:auto;display:block}' +
-    P + '.bd-wrap{position:relative;display:block;width:' + U(1376) + ';height:' + U(2981) + ';margin:0 auto;padding:0;gap:0;overflow:hidden}' +
+    P + '.bd-wrap{position:relative;display:block;width:' + U(1376) + ';height:' + U(2981) + ';margin:calc(var(--oy)*-1) 0 0 calc((100vw - var(--u)*1376)/2);padding:0;gap:0;overflow:hidden}' +
     '#' + SKYID + '{position:absolute;left:0;top:0;right:0;bottom:0;z-index:0;overflow:hidden;pointer-events:none}#' + SKYID + ' .bg{position:absolute;inset:0}' +
     '.bdr-tint{position:absolute;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none;background:var(--bdr-c,#d3dcff);mix-blend-mode:multiply;-webkit-mask:url(' + BASE + 'assets/scene/phong_sinh_hoat_chung_mask.webp) 0 0/100% 100% no-repeat;mask:url(' + BASE + 'assets/scene/phong_sinh_hoat_chung_mask.webp) 0 0/100% 100% no-repeat}' +
-    P + '.bd-top{position:absolute;z-index:9;left:0;right:0;top:0;padding:max(10px,env(safe-area-inset-top)) 16px 0}' +
+    P + '.bd-top{position:absolute;z-index:9;left:var(--ox);right:var(--ox);top:var(--oy);padding:max(10px,env(safe-area-inset-top)) 16px 0}' +
     P + '.bd-stage{position:absolute!important;z-index:3;left:0;top:0;right:0;bottom:0;height:auto!important;margin:0!important;perspective:none;pointer-events:none}' +
     P + '.bd-stage::before,' + P + '.bd-stage::after,' + P + '.bd-spot,' + P + '.bd-disc{display:none!important}' +
     P + '.bd-char{position:absolute;pointer-events:auto;z-index:3;left:' + U(688) + '!important;top:' + U(560) + '!important;bottom:auto!important;width:' + U(500) + '!important;height:' + U(500) + '!important;margin-left:' + U(-250) + '!important;animation:none}' +
@@ -44,7 +44,7 @@
     'body.bd-room .bd-say.comp-bubble span::after{content:"";display:inline-block;width:' + U(18) + ';height:' + U(38) + ';margin:0 0 ' + U(-6) + ' ' + U(8) + ';background:#7ff0e0;box-shadow:0 0 6px #7ff0e0;animation:bdCaret .9s steps(2) infinite}' +
     '@keyframes bdCaret{50%{opacity:0}}@media (prefers-reduced-motion:reduce){body.bd-room .bd-say.comp-bubble span::after{animation:none}}' +
     /* hàng nút dưới cùng nằm trên sàn */
-    P + '.bd-tools{position:absolute;z-index:8;left:0;right:0;top:auto;bottom:max(56px,calc(env(safe-area-inset-bottom) + 22px));margin:0;gap:0;padding:0 14px;justify-content:space-around;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
+    P + '.bd-tools{position:absolute;z-index:8;left:var(--ox);right:var(--ox);top:auto;bottom:calc(max(56px,calc(env(safe-area-inset-bottom) + 22px)) + var(--oy));margin:0;gap:0;padding:0 14px;justify-content:space-around;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
     P + '.bd-tools button{flex:0 0 auto;width:84px;flex-direction:column;gap:3px!important;min-height:0;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:11.5px;font-weight:800;color:#3a2a62!important;text-shadow:0 1px 2px rgba(255,255,255,.7)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}' +
     P + '.bd-tools button .bd3i{width:46px;height:46px;border:0;background:none!important;box-shadow:none!important;border-radius:0}' +
     P + '.bd-tools button .bd3i .bd3img{width:46px;height:46px}' +
