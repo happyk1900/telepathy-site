@@ -523,17 +523,17 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 @media (min-width:480px){.topbar{top:28px;left:24px;right:24px}.pill button{width:46px;height:28px;font-size:13px}.pill{padding:4px}html .brand p#t-tag .tg-tx{font-size:30px}}
 </style>
 <link rel="stylesheet" href="shared/kd_space.css">
+<script>(function(){function f(){try{var d=(screen.height||0)-window.innerHeight;document.documentElement.style.setProperty('--navsafe',d<=40?'52px':'0px')}catch(e){}}f();window.addEventListener('resize',f)})();</script>
 <style id="kd-login-photo">
 /* Màn đăng nhập: ảnh "Mục tiêu toàn diện" làm nền thật, thay cảnh đĩa bay + quả cầu (cảnh cũ chỉ ẩn, không xóa) */
 #lg-art{display:none!important}
-:root{--navsafe:env(safe-area-inset-bottom,0px)}
+:root{--navsafe:0px;--cw:min(100vw,calc((100dvh - var(--navsafe))*.4612));--ch:calc(var(--cw)/.4612)}
 #lg-photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1a13;pointer-events:none}
-/* ảnh luôn thấy ĐỦ (cao hết màn hình, không bị cắt); màn rộng hơn ảnh (trình duyệt web, máy tính) thì hai bên nối bằng bản mờ của chính ảnh */
-#lg-photo::before{content:"";position:absolute;inset:-24px;background:url(assets/login/login_muctieu.webp) center/cover no-repeat;filter:blur(18px) brightness(.85)}
-#lg-photo::after{content:"";position:absolute;inset:0;background:url(assets/login/login_muctieu.webp) center top/contain no-repeat}
+/* ảnh gốc (672x1457) luôn nằm TRỌN trong vùng nhìn thấy, chính giữa, không bị cắt; phần thừa 4 phía là nền nối liền do ảnh mở rộng (812x1687) lấp. Giống nhau trên mọi máy: Note 20, S25, Chrome */
+#lg-photo::before{content:"";position:absolute;left:50%;top:calc((100dvh - var(--navsafe))/2);width:calc(var(--cw)*812/672);height:calc(var(--ch)*1687/1457);transform:translate(-50%,-50%);background:url(assets/login/login_muctieu_ext.webp) center/100% 100% no-repeat}
 /* bỏ nút VI/EN; huy hiệu thành viên xuống góc dưới phải, cạnh dòng ALL-IN-ONE */
 .pill{display:none!important}
-.topbar{top:auto!important;left:auto!important;right:8px!important;bottom:calc(var(--navsafe) + 8px)!important;justify-content:flex-end}
+.topbar{top:auto!important;left:auto!important;right:calc((100vw - var(--cw))/2 + 6px)!important;bottom:calc(100dvh - (100dvh - var(--navsafe) - var(--ch))/2 - var(--ch)*.961 - 22px)!important;justify-content:flex-end}
 .lg-mb{width:44px;height:44px;margin-top:0}
 .brand{display:none}
 .page{justify-content:center;gap:0;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,var(--navsafe))}
