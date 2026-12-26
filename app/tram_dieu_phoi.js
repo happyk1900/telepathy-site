@@ -1326,10 +1326,10 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         }
         /* dòng vàng "Chinh phục N vảy rồng báu vật" dùng chung cho thẻ việc chính và thẻ Phòng ngủ; gid để gradient không trùng id */
         function vayGoldHTML(text, gid) { return '<svg viewBox="0 0 44 30" aria-hidden="true"><defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2b0"/><stop offset=".55" stop-color="#ffc83a"/><stop offset="1" stop-color="#d9830c"/></linearGradient></defs><g stroke="#7a4a00" stroke-width="1.2" stroke-linejoin="round" fill="url(#' + gid + ')"><path d="M3 6Q13 1 23 6Q25 19 13 28Q1 19 3 6Z"/><path d="M19 6Q29 1 39 6Q41 19 29 28Q17 19 19 6Z"/></g><g fill="none" stroke="#7a4a00" stroke-opacity=".55" stroke-width="1.1" stroke-linecap="round"><path d="M8 10Q13 8 18 10M9 15Q13 13 17 15M34 10Q29 8 24 10M33 15Q29 13 25 15"/></g></svg><span>' + text + '</span>'; }
-        /* mảnh vảy còn chưa sáng ở nơi nhận được: việc chính = Hư Không 7, 8; việc nhà = Hư Không 5, 6 (đọc cờ để khỏi chờ mở trang báo cáo) */
+        /* mảnh vảy còn chưa sáng ở nơi nhận được: việc chính = Hư Không 8; việc nhà = Hư Không 5, 6, 7 (Thủy/Hỏa/Phong Luân 4 sao) (đọc cờ để khỏi chờ mở trang báo cáo) */
         function vayOwned(id) { try { return ((KD.data && KD.data.owned_items) || []).indexOf(id) >= 0; } catch (e) { return false; } }
-        function vayLeftWork() { return (vayOwned('vay_7') ? 0 : 1) + (vayOwned('vay_8') ? 0 : 1); }
-        function vayLeftBed() { try { const c4 = ['thuy_luan', 'hoa_luan', 'phong_luan'].some(k => localStorage.getItem('kd_chore4_' + k) === '1'), c3 = c4 || localStorage.getItem('kd_chore3') === '1'; return ((c3 || vayOwned('vay_5')) ? 0 : 1) + ((c4 || vayOwned('vay_6')) ? 0 : 1); } catch (e) { return 2; } }
+        function vayLeftWork() { return vayOwned('vay_8') ? 0 : 1; }
+        function vayLeftBed() { try { return ['thuy_luan', 'hoa_luan', 'phong_luan'].filter(k => localStorage.getItem('kd_chore4_' + k) !== '1').length; } catch (e) { return 3; } }
         function vayLine(n) { return 'Chinh phục ' + n + ' vảy rồng báu vật'; }
         function paintBedCard() {
             const c = document.getElementById('card-bed'); if (!c) return;

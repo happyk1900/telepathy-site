@@ -9,6 +9,9 @@
   var KEYS = ['thuy_luan', 'thuy_luan', 'hoa_luan', 'hoa_luan', 'phong_luan', 'phong_luan'];
   var BAI = (N % 2 === 1) ? 1 : 2, KEY = KEYS[N - 1];
   window.__chore = { n: N, bai: BAI, key: KEY };
+  /* điểm đúng của lượt này: lấy ngay lúc bài lưu điểm. Số trên màn kết quả bị bộ đếm (kd_train_ui) đưa về 0 rồi đếm lên, đọc ở đó sẽ ra 0 và báo "chưa xong" dù đã đạt. */
+  var lastBai = null;
+  try { if (window.TrainStore && TrainStore.setBai) { var _sb = TrainStore.setBai; TrainStore.setBai = function (luan, n, score) { try { if (luan === KEY && String(n) === String(BAI)) lastBai = Math.round(score) || 0; } catch (e) {} return _sb.apply(this, arguments); }; } } catch (e) {}
   /* đủ 3 lượt hôm nay: quay về danh sách việc nhà (chống cày Coin) */
   try { if (window.TrainStore && TrainStore.choreTries && TrainStore.choreTries(KEY, BAI) >= TrainStore.choreMax) { try { sessionStorage.setItem('kd_chore_limit', '1'); } catch (e) {} location.replace('tap_luyen.html'); return; } } catch (e) {}
   var PRAISE = ['Đã gọn gàng rồi!', 'Xong một việc, nhẹ cả người!', 'Làm gọn ghê, tiếp nào!', 'Thế là xong, thở nhẹ một cái nhé.'];
@@ -56,6 +59,8 @@
     + '#kdch .h,#kdch .n,#kdch .stars,#kdch .say{align-self:center;max-width:100%;box-sizing:border-box;background:linear-gradient(180deg,rgba(92,74,190,.92),rgba(30,22,98,.96));border-radius:24px;box-shadow:0 0 0 1.5px rgba(205,190,255,.75) inset,0 5px 0 #160d52,0 12px 22px rgba(10,6,40,.45);text-wrap:balance}'
     + '#kdch .h{padding:12px 22px;font-size:18px;margin-bottom:2px}#kdch .n{padding:8px 20px;font-size:17px;opacity:1;margin-top:0}'
     + '#kdch .stars{padding:8px 22px 10px;margin:0}#kdch .stars small{font-size:16px;opacity:1}#kdch .say{padding:10px 20px;font-size:17px}#kdch .bn{font-size:16px}#kdch .r{font-size:16px}'
+    /* thanh nút dưới (lùi, tiến, âm thanh, tạm dừng): bỏ lớp mờ nền che phía sau nút */
+    + 'html:root:root .game-bottom-bar{background:none!important;border:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}'
     + '@media (prefers-reduced-motion:reduce){#kdch .p::after{display:none}}';
   document.head.appendChild(st);
   var t0 = 0;
@@ -72,11 +77,19 @@
   window.addEventListener('load', function () { setTimeout(begin, 700); });
 
   function go(u) { try { KDSfx.play('tap'); } catch (e) {} setTimeout(function () { location.href = u; }, 120); }
+  /* nút › ở thanh dưới: trong việc nhà thì sang việc kế tiếp (nút gốc chỉ đổi bài trong trang nên điểm không khớp việc trên địa chỉ). Việc 6 không có việc tiếp: ẩn nút. */
+  function wireNext() {
+    var b = document.getElementById('btn-skip-stage'); if (!b) return;
+    if (N >= 6) { b.style.visibility = 'hidden'; b.style.pointerEvents = 'none'; return; }
+    b.setAttribute('title', 'Sang việc tiếp theo'); b.setAttribute('aria-label', 'Việc tiếp theo');
+    b.onclick = function (e) { try { e.preventDefault(); e.stopPropagation(); } catch (x) {} go(urlOf(N + 1)); };
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireNext); else wireNext();
   function show(ov) {
     if (document.getElementById('kdch')) return;
     var sc = 0;
     try { sc = /phongluan/.test(location.pathname) ? (cGame === '1' ? sessionScoreG1 : sessionScoreG2) : Math.round(aScore); } catch (e) {}   /* điểm lần này (số trên màn cũ còn đang đếm lên từ 0) */
-    sc = Math.round(sc) || 0; if (!sc) sc = parseInt((document.getElementById('final-score-display') || {}).textContent, 10) || 0;
+    sc = Math.round(sc) || 0; if (lastBai !== null) sc = lastBai; else if (!sc) sc = parseInt((document.getElementById('final-score-display') || {}).textContent, 10) || 0;
     var sec = t0 ? Math.max(1, Math.round((Date.now() - t0) / 1000)) : 0;
     var ok = sc > 0, why = '', r = null, stars = 1;
     /* sao = trung bình các chỉ số của bài (làm tròn xuống), không lấy chỉ số tốt nhất. Hỏa Luân có 2 chỉ số: thiếu hạng phản xạ (chưa đủ chính xác) tính 1 sao. */
@@ -92,10 +105,7 @@
     if (info) { if (typeof info.ok === 'boolean') ok = info.ok; if (info.stars) stars = Math.max(1, Math.min(5, info.stars)); }
     var vayNew = [];   /* mảnh Vảy Rồng vừa sáng lần đầu ở việc này, để chúc mừng ngay tại màn kết quả */
     try {
-      if (ok && stars >= 3 && localStorage.getItem('kd_chore3') !== '1') { localStorage.setItem('kd_chore3', '1'); vayNew.push('Hư Không 5'); }   /* mảnh Hư Không 5: 1 việc nhà đạt 3 sao */
-    } catch (e) {}
-    try {
-      if (ok && stars >= 4 && localStorage.getItem('kd_chore4_' + KEY) !== '1') { localStorage.setItem('kd_chore4_' + KEY, '1'); vayNew.push('Hư Không 6'); }   /* mảnh Hư Không 6: 1 việc nhà đạt 4 sao */
+      if (ok && stars >= 4 && localStorage.getItem('kd_chore4_' + KEY) !== '1') { localStorage.setItem('kd_chore4_' + KEY, '1'); vayNew.push(KEY); }   /* mảnh Hư Không 5/6/7 = Thủy/Hỏa/Phong Luân: 1 việc nhà của Luân đó đạt 4 sao (trang báo cáo đọc cờ này) */
     } catch (e) {}
     var tn = 0;
     if (ok) {
@@ -121,7 +131,7 @@
     if (r && r.extra > 0) extras += '<div class="bn">+' + r.extra + ico('g') + ' thưởng ' + (r.all3 ? 'xong cả 6 việc' : 'nhiệm vụ ngày') + '</div>';
     if (r && r.bonus > 0) extras += '<div class="bn">+' + r.bonus + ico('g') + ' thưởng chuỗi ngày</div>';
     var starTxt = ''; for (var q = 0; q < 5; q++) starTxt += q < stars ? '★' : '☆';
-    var vayHTML = ''; if (vayNew.length) { vayHTML = '<div class="vg">✦ Chúc mừng, mảnh Vảy Rồng vừa sáng lên!<b>' + vayNew.map(esc).join(' · ') + '</b></div>'; try { if (window.KDSfx) KDSfx.play('unlock'); } catch (e) {} }
+    var vayHTML = '';   /* không báo mảnh Vảy Rồng ở màn kết quả: màn chính sẽ báo (cờ kd_chore3 / kd_chore4_* vẫn ghi ở trên) */
     ov.classList.add('kdch-on');
     for (var i = 0; i < ov.children.length; i++) ov.children[i].style.display = 'none';
     var last = N >= 6, w = document.createElement('div'); w.id = 'kdch';

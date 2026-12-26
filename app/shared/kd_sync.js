@@ -303,21 +303,20 @@
       return ch;
     } catch (e) { return false; }
   }
-  /* Luật vảy Hư Không 1, 3, 4 đổi sang cửa sổ 9 ngày (vảy 4 phải đủ 9 ngày đạt nhịp tim, bản cũ chỉ cần 1). Một lần trên mỗi máy: gỡ mảnh 4 đã sáng theo luật cũ,
-     nếu đủ 7 ngày thật thì trang báo cáo tự sáng lại; ghi nhớ để máy chủ cũng bỏ mảnh 4 cũ. */
+  /* Luật vảy Hư Không: 1, 3, 4 đổi sang cửa sổ 9 ngày (rule 4); 5, 6, 7 đổi thành Thủy/Hỏa/Phong Luân đạt 4 sao (rule 5). Một lần trên mỗi máy: gỡ mảnh đã sáng theo luật cũ
+     (trang báo cáo tự sáng lại mảnh nào đủ điều kiện mới); ghi nhớ để máy chủ cũng bỏ mảnh cũ và không nạp lại từ máy chủ. */
   function fixVayRule() {
     try {
-      if (ls(K_RULE) === '4') return false;
+      var rule = ls(K_RULE);
+      if (rule === '5') return false;
       var D = kdData(); if (!D) return false;
-      ls(K_RULE, '4');
-      /* Luôn báo máy chủ bỏ mảnh 1, 3, 4 cũ và không nạp lại chúng từ máy chủ: mảnh cũ sáng theo luật cũ có thể còn nằm trên máy chủ dù máy này không có.
-         Máy nào thật sự đủ 9 ngày thì trang báo cáo tự sáng lại từ lịch sử và gửi lên ở lần gửi sau. */
-      var cur = dropList(), add = ['vay_1', 'vay_3', 'vay_4'].filter(function (x) { return cur.indexOf(x) < 0; });
+      ls(K_RULE, '5');
+      var ids = rule === '4' ? ['vay_5', 'vay_6', 'vay_7'] : ['vay_1', 'vay_3', 'vay_4', 'vay_5', 'vay_6', 'vay_7'];
+      var cur = dropList(), add = ids.filter(function (x) { return cur.indexOf(x) < 0; });
       ls(K_DROP, cur.concat(add).join(','));
-      var ch = true;
-      if (Array.isArray(D.owned_items)) ['vay_1', 'vay_3', 'vay_4'].forEach(function (id) { var i = D.owned_items.indexOf(id); if (i >= 0) D.owned_items.splice(i, 1); });
+      if (Array.isArray(D.owned_items)) ids.forEach(function (id) { var i = D.owned_items.indexOf(id); if (i >= 0) D.owned_items.splice(i, 1); });
       try { KD.save(); } catch (e) {}
-      return ch;
+      return true;
     } catch (e) { return false; }
   }
   try {
