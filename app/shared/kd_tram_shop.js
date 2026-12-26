@@ -219,8 +219,8 @@ function sfHtml(st, tap, own, worn, gd) {
       else h += flyHtml(it, 'f');
     });
     st.decor.forEach(function (id) { var it = find(id); if (isFly(it)) h += flyHtml(it, 'f'); });
-    var fk = st.fr ? st.fr.slice(5) : 'mac_dinh', fim = UI_FR[fk];
-    h += '<div class="kdts-fr' + (fim ? ' im' : '') + '"' + (st.fr ? ' data-f="' + fk + '"' : '') + (fim ? ' style="--fi:url(assets/tram_ui/' + fim[0] + '.webp);--fk:' + f2(fim[1] / (1 - fim[1]) * 100) + '%"' : '') + '><i class="kdts-nt"></i><i class="kdts-sd l"></i><i class="kdts-sd r"></i></div></div>';
+    var fk = st.fr ? st.fr.slice(5) : 'buonglai', fim = UI_FR[fk];   /* khung mặc định của mọi người: Kính buồng lái */
+    h += '<div class="kdts-fr' + (fim ? ' im' : '') + '"' + ' data-f="' + fk + '"' + (fim ? ' style="--fi:url(assets/tram_ui/' + fim[0] + '.webp);--fk:' + f2(fim[1] / (1 - fim[1]) * 100) + '%"' : '') + '><i class="kdts-nt"></i><i class="kdts-sd l"></i><i class="kdts-sd r"></i></div></div>';
     h += '<div class="kdts-cp"></div>';
     /* nhân vật đứng sau bàn (thân dưới khuất sau mặt bàn), đồ đặt bàn ở trên mặt bàn */
     var dk = st.desk ? st.desk.slice(5) : 'mac_dinh', dm = UI_DESK[dk] || UI_DESK.mac_dinh, dh = dm.r * 100;
@@ -652,7 +652,7 @@ function sfHtml(st, tap, own, worn, gd) {
     if (owns(id)) { setOn(it, !eqOn(it)); sel = ''; sfx(eqOn(it) ? 'coin' : 'tap'); render(true); return; }   /* đã có: chạm là đổi ngay */
     sel = id; sfx('tap'); render(true);                                                                       /* chưa có: xem thử, rồi bấm Mua */
   }
-  var CATS = [{ id: 'fr', name: 'Khung' }, { id: 'bg', name: 'Hình nền' }, { id: 'orb', name: 'Bay quanh' }, { id: 'fx', name: 'Hạt bay' }, { id: 'desk', name: 'Mặt bàn' }, { id: 'tab', name: 'Trên bàn' }], cat = 0;
+  var CATS = [{ id: 'bg', name: 'Hình nền' }, { id: 'orb', name: 'Bay quanh' }, { id: 'fx', name: 'Hạt bay' }, { id: 'desk', name: 'Mặt bàn' }, { id: 'tab', name: 'Trên bàn' }], cat = 0;
   function catItems(c) {
     if (c.id === 'orb') return ITEMS.filter(function (x) { return x.k === 'orb' || (x.k === 'dec' && x.x != null); });
     if (c.id === 'tab') return ITEMS.filter(function (x) { return x.k === 'dec' && x.dx != null; });
