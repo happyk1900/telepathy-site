@@ -89,10 +89,14 @@
   /* lọc một bộ: keep(id) cho biết mã có được nhận không (mình: phải sở hữu; người khác: có trong danh mục) */
   /* đồ lấy từ kho của Trạm điều phối: cốc/đồ uống (prop_…) và nhân vật. invOk(id,'p'|'m') cho biết có nhận không */
   function propOf(id) { try { var it = window.kdItem ? kdItem(id) : null; return it && it.slot === 'prop' && it.svg ? it : null; } catch (e) { return null; } }
+  /* đồ uống riêng của từng nhân vật (dr_*, only = thế giới): mỗi bạn có 3 ly riêng, miễn phí. Ánh xạ nhân vật -> thế giới giống tủ đồ */
+  var M2W = { hero: 'boo', chrono_boo: 'chrono_boo', pig: 'boo', kairos: 'kairos', lumina: 'lumina', aether: 'aether', cat_mecha: 'cat_mecha', fox_quantum: 'fox_quantum', lion_zen: 'lion_zen', dragon_gold: 'dragon_gold', kuro: 'kuro', hac_long: 'hac_long', tam_long: 'tam_long', thu_ho: 'thu_ho', long_vuong: 'long_vuong', bach_long: 'hac_long' };
+  function worldOf(m) { return M2W[m] || 'boo'; }
+  function myWorlds() { var d = D(), o = {}; if (!d) return o; (d.owned_mascots || []).concat(['pig', d.active_mascot || '']).forEach(function (m) { if (m) o[worldOf(m)] = 1; }); return o; }
   function mascotOk(id) { return !!(window.KD_MASCOTS && KD_MASCOTS[id]); }
   function invHave(kind, id) {
     var d = D(); if (!d) return false;
-    if (kind === 'p') { var it = propOf(id); return !!(it && (((d.owned_items || []).indexOf(id) >= 0) || (!it.price && /^prop_/.test(id))));   /* cốc miễn phí cơ bản, hoặc đã mua/mở */ }
+    if (kind === 'p') { var it = propOf(id); return !!(it && (((d.owned_items || []).indexOf(id) >= 0) || (!it.price && (/^prop_/.test(id) || (it.only && myWorlds()[it.only])))));   /* cốc miễn phí cơ bản, ly riêng của nhân vật mình có, hoặc đã mua/mở */ }
     var om = d.owned_mascots || []; return mascotOk(id) && (om.indexOf(id) >= 0 || id === 'pig' || id === (d.active_mascot || ''));
   }
   function invAny(kind, id) { return kind === 'p' ? !!propOf(id) : (typeof id === 'string' && /^[a-z0-9_]{1,24}$/.test(id) && mascotOk(id)); }
@@ -750,7 +754,8 @@ function sfHtml(st, tap, own, worn, gd) {
   }
   function invList() {
     var out = [], d = D(); if (!d) return out;
-    (window.KD_SHOP && KD_SHOP.items || []).forEach(function (it) { if (it.slot === 'prop' && it.svg && invHave('p', it.id)) out.push({ key: 'p:' + it.id, kind: 'p', id: it.id, name: it.name, thumb: art(it.id, '<svg viewBox="0 0 48 48">' + it.svg + '</svg>') }); });
+    var wd = !!(window.KD_SHOP && KD_SHOP.__wdr), mw = 'boo'; try { var ps = previewSet(); mw = worldOf((ps && ps.mc) || d.active_mascot); } catch (e) { mw = worldOf(d.active_mascot); }
+    (window.KD_SHOP && KD_SHOP.items || []).forEach(function (it) { if (wd && it.oldDefault) return; if (it.only && it.only !== mw) return; if (it.slot === 'prop' && it.svg && invHave('p', it.id)) out.push({ key: 'p:' + it.id, kind: 'p', id: it.id, name: it.name, thumb: art(it.id, '<svg viewBox="0 0 48 48">' + it.svg + '</svg>') }); });
     return out;   /* khay "Trên bàn" chỉ có cốc và đồ đặt bàn; nhân vật chọn ở dấu cộng sau bàn */
   }
   /* nhân vật người chơi đang có, để chọn đứng sau bàn */
