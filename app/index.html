@@ -530,10 +530,10 @@ html .brand p#t-tag,html[data-ondark="1"] .brand p#t-tag.kd-ondark{display:none!
 :root{--navsafe:0px;--cw:min(100vw,calc((100dvh - var(--navsafe))*.4612));--ch:calc(var(--cw)/.4612)}
 #lg-photo{position:fixed;inset:0;z-index:0;overflow:hidden;background:#0b1a13;pointer-events:none}
 /* ảnh gốc (672x1457) luôn nằm TRỌN trong vùng nhìn thấy, chính giữa, không bị cắt; phần thừa 4 phía là nền nối liền do ảnh mở rộng (812x1687) lấp. Giống nhau trên mọi máy: Note 20, S25, Chrome */
-#lg-photo::before{content:"";position:absolute;left:50%;top:calc((100dvh - var(--navsafe))/2);width:calc(var(--cw)*812/672);height:calc(var(--ch)*1687/1457);transform:translate(-50%,-50%);background:url(assets/login/login_muctieu_ext.webp) center/100% 100% no-repeat}
+#lg-photo::before{content:"";position:absolute;left:50%;top:calc((100dvh - var(--navsafe))/2);width:calc(var(--cw)*812/672);height:calc(var(--ch)*1687/1457);transform:translate(-50%,-50%);background:url(assets/login/login_muctieu_ext.webp?v=2) center/100% 100% no-repeat}
 /* máy có tỉ lệ màn hình gần bằng ảnh (S25 Ultra...): ảnh gốc phủ KÍN toàn màn hình, thanh nút Android đè lên đáy ảnh; huy hiệu nằm trên thanh nút */
-html.kd-full{--fh:max(100dvh,calc(100vw/.4612))}html.kd-full #lg-photo::before{left:0;top:0;width:100%;height:100%;transform:none;background:url(assets/login/login_muctieu.webp) center calc(var(--py,.8)*100%)/cover no-repeat}
-html.kd-full .topbar{right:8px!important;bottom:max(10px,calc(100dvh - (var(--fh)*var(--pf,.961) + (100dvh - var(--fh))*var(--py,.8)) - 22px))!important}html.kd-full.kd-edge .topbar{bottom:62px!important}html.kd-web{--fh:max(100dvh,calc(100vw/.5553));--pf:.961}html.kd-web #lg-photo::before{background-image:url(assets/login/login_muctieu_web.webp)}
+html.kd-full{--fh:max(100dvh,calc(100vw/.4612))}html.kd-full #lg-photo::before{left:0;top:0;width:100%;height:100%;transform:none;background:url(assets/login/login_muctieu.webp?v=2) center calc(var(--py,.8)*100%)/cover no-repeat}
+html.kd-full .topbar{right:8px!important;bottom:max(10px,calc(100dvh - (var(--fh)*var(--pf,.961) + (100dvh - var(--fh))*var(--py,.8)) - 22px))!important}html.kd-full.kd-edge .topbar{bottom:62px!important}html.kd-web{--fh:max(100dvh,calc(100vw/.5553));--pf:.961}html.kd-web #lg-photo::before{background-image:url(assets/login/login_muctieu_web.webp?v=2)}
 /* bỏ nút VI/EN; huy hiệu thành viên xuống góc dưới phải, cạnh dòng ALL-IN-ONE */
 .pill{display:none!important}
 .topbar{top:auto!important;left:auto!important;right:calc((100vw - var(--cw))/2 + 6px)!important;bottom:calc(100dvh - (100dvh - var(--navsafe) - var(--ch))/2 - var(--ch)*.961 - 22px)!important;justify-content:flex-end}
