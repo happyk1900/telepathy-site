@@ -104,6 +104,15 @@
     if (!ch.art) return '<span class="tk-chph" style="width:' + s + 'px;height:' + s + 'px;background:' + ch.col + '22;border-color:' + ch.col + '" aria-hidden="true"><b style="color:' + ch.col + ';font-size:' + Math.round(s * 0.42) + 'px">' + esc(ch.name.charAt(0)) + '</b></span>';
     return '<span class="tk-chw" style="width:' + s + 'px;height:' + Math.round(s * 1.2) + 'px"><img class="tk-im" src="assets/tk/c_' + ch.key + '_o.webp" alt="" draggable="false"><img class="tk-im tk-bl" src="assets/tk/c_' + ch.key + '_b.webp" alt="" draggable="false"></span>';
   }
+  /* bong bóng bồng bềnh: dùng Web Animations (chạy mãi, không bị kd_fx dừng) */
+  function bob(root) {
+    try {
+      var n = 0; root.querySelectorAll('.tk-it:not(.out):not(.x) > img.tk-im, .tk-big > img.tk-im').forEach(function (e) {
+        if (e._bob) return; e._bob = 1; var i = n++;
+        e.animate([{ transform: 'translateY(0) rotate(-2.5deg)' }, { transform: 'translateY(-7%) rotate(2.5deg)' }, { transform: 'translateY(0) rotate(-2.5deg)' }], { duration: 2500 + (i % 5) * 300, delay: -(i * 410), iterations: 1e8, easing: 'ease-in-out' });
+      });
+    } catch (e) {}
+  }
   function itemIc(it, s) {
     if (it.isChar) return charIc(it, s);
     return '<img class="tk-im" src="' + it.img + '" alt="" width="' + s + '" height="' + s + '" draggable="false" style="width:' + s + 'px;height:' + s + 'px">';
@@ -558,7 +567,7 @@
       list.slice().sort(function (x, y) { return (own[y.id] ? 1 : 0) - (own[x.id] ? 1 : 0); }).forEach(function (it) {   /* món đã có lên đầu */
         var R = RAR[it.r], has = !!own[it.id], worn = isWorn(it.id), d;
         if (has) {
-          d = el('button', 'tk-it ' + it.r, (it.id === newId ? '<span class="tk-new">Mới</span>' : '') + (worn ? '<span class="tk-wn">Đang gắn</span>' : '') + itemIc(it, it.isChar ? 56 : 54) + '<small>' + esc(it.name) + '</small>');
+          d = el('button', 'tk-it ' + it.r, (it.id === newId ? '<span class="tk-new">Mới</span>' : '') + (worn ? '<span class="tk-wn">Đang gắn</span>' : '') + itemIc(it, it.isChar ? 60 : 70) + '<small>' + esc(it.name) + '</small>');
           d.type = 'button'; d.style.background = R.bg; d.style.borderColor = R.bd; d.onclick = function () { sfx('tap'); openItem(it, paint); };
         } else {
           d = el('div', 'tk-it x', '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#e2dcf3"/><text x="17" y="23" text-anchor="middle" font-weight="800" font-size="17" fill="#b3abd6">?</text></svg><small>Chưa có</small>');
@@ -567,7 +576,7 @@
       });
       if (flt === 'x') g.insertAdjacentHTML('beforeend', '<p class="tk-xnote">Nhân vật hiếm rơi rất ít (khoảng 0,5%, hộp A 1%). Có nhân vật thì phụ kiện trong bộ của bạn ấy dễ rơi hơn gấp đôi.</p>');
     }
-    c.root().appendChild(ov); paint();
+    c.root().appendChild(ov); paint(); bob(ov); try { new MutationObserver(function () { bob(ov); }).observe(ov, { childList: true, subtree: true }); } catch (e) {}
   }
   /* ---------- chi tiết một món: đeo, tháo, xem bộ ---------- */
   function openItem(it, done) {
@@ -592,7 +601,7 @@
     ov.innerHTML = h;
     ov.querySelector('#tk-xb').onclick = function () { sfx('tap'); ov.remove(); };
     var wb = ov.querySelector('#tk-wb'); if (wb) wb.onclick = function () { sfx('tap'); var on = toggleWear(it.id); c.toast(on ? (it.gift || it.sl === 'v' ? 'Đã gắn ' : 'Đã đeo ') + it.name : 'Đã tháo ' + it.name); ov.remove(); if (done) done(); try { c.refreshLook && c.refreshLook(); } catch (e) {} };
-    c.root().appendChild(ov);
+    c.root().appendChild(ov); bob(ov);
   }
   function odds(host, k) {
     k = BOX[k] ? k : 'A';
@@ -624,7 +633,7 @@
       var g = $('tk-bg'); g.innerHTML = '';
       ITEMS.forEach(function (it) {
         var R = RAR[it.r], yes = !!inb[it.id], hv = !!own[it.id];
-        var d = el('div', 'tk-it ' + (yes ? it.r : 'out'), (hv && yes ? '<span class="ck">' + CHK.replace('width="12" height="12"', 'width="10" height="10"') + '</span>' : '') + itemIc(it, 40) + '<small>' + esc(it.name) + '</small>' +
+        var d = el('div', 'tk-it ' + (yes ? it.r : 'out'), (hv && yes ? '<span class="ck">' + CHK.replace('width="12" height="12"', 'width="10" height="10"') + '</span>' : '') + itemIc(it, 62) + '<small>' + esc(it.name) + '</small>' +
           (yes ? '' : '<svg class="lk" width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#b3abd6" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.5"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>'));
         if (yes) { d.style.background = R.bg; d.style.borderColor = R.bd; }
         g.appendChild(d);
@@ -635,7 +644,7 @@
       $('tk-bo2').textContent = ['c', 'r', 'e', 'l'].filter(function (r) { return od[r]; }).map(function (r) { return RAR[r].n + ' ' + od[r] + '%'; }).join(' · ');
     }
     ov.querySelector('#tk-od2').onclick = function () { sfx('tap'); odds(ov, k); };
-    c.root().appendChild(ov); paint();
+    c.root().appendChild(ov); paint(); bob(ov); try { new MutationObserver(function () { bob(ov); }).observe(ov, { childList: true, subtree: true }); } catch (e) {}
   }
 
   /* ---------- khung chat ---------- */
