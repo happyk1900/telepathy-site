@@ -690,11 +690,13 @@
                     return v > 0 && g > 0 && srcOf('hr', v) === 'device' && v >= g;
                 } catch (e) { return false; }
             };
+            /* Số ly nước nhân vật hỏi (mục Ăn uống và giấc ngủ) đủ mức thì việc Uống nước tính là xong, giống bảng việc lúc đang chơi */
+            const waterCups = () => { try { const c = entry.care || {}; const n = c.cups != null ? c.cups : c.water; return Number(n) || 0; } catch (e) { return 0; } };
             const dailyCard = dy ? (() => {
                 const lv = dy.lv || 'mid', A = lvAmt(lv);
                 const T = [['water', 'Uống nước', A.w + ' ly'], ['breath', 'Thở sâu', A.b + ' phút'], ['sleep', 'Giấc ngủ', 'đêm qua'], ['weight', 'Cân nặng', ''], ['move', 'Vận động', A.m + ' phút']];
                 return `<div class="section-card"><div class="section-head">Việc nhỏ trong ngày <span class="src-tag manual">${A.nm}</span></div>` +
-                    T.map(t => `<div class="data-row"><span class="row-label">${t[1]}<span class="row-time">${t[2]}</span></span><div class="row-right">${t[0] === 'sleep' || t[0] === 'weight' ? ownBadge(t[0]) : t[0] === 'move' && moveDev() ? `<span class="badge-status ok">Xong · Máy đo</span>` : stBadge((dy.st || {})[t[0]], hmOf((dy.at || {})[t[0]]))}</div></div>`).join('') + `</div>`;
+                    T.map(t => `<div class="data-row"><span class="row-label">${t[1]}<span class="row-time">${t[2]}</span></span><div class="row-right">${t[0] === 'sleep' || t[0] === 'weight' ? ownBadge(t[0]) : t[0] === 'water' && (dy.st || {}).water !== 'done' && waterCups() >= A.w && A.w > 0 ? stBadge('done', hmOf((dy.at || {}).water)) : t[0] === 'move' && moveDev() ? `<span class="badge-status ok">Xong · Máy đo</span>` : stBadge((dy.st || {})[t[0]], hmOf((dy.at || {})[t[0]]))}</div></div>`).join('') + `</div>`;
             })() : '';
             const cr = entry.care || { meals: {}, water: 0, log: [] };
             const careCard = cr ? (() => {
