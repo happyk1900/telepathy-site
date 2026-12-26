@@ -204,6 +204,24 @@
     } catch (e) {}
   }
 function sayDone() { try { return localStorage.getItem('kd_mc_say') === '1'; } catch (e) { return true; } }
+  /* chạm vào nhân vật: phát câu chào riêng, nháy mắt cười, nảy lên và bay vài trái tim */
+  function mcReact(card) {
+    try {
+      var mc = card.querySelector('.kdts-mc'); if (!mc) return;
+      var id = card._mcId; try { if (window.KDSfx && id) KDSfx.voice(id, true); } catch (e) {}
+      var sv = mc.querySelector('svg'); try { if (sv && window.kdBlinkEyes) kdBlinkEyes(sv, 1100); } catch (e) {}
+      if (mc.animate) mc.animate([{ translate: '0 0' }, { translate: '0 -3.2cqw' }, { translate: '0 0' }, { translate: '0 -1.4cqw' }, { translate: '0 0' }], { duration: 720, easing: 'ease-out' });
+      var sf = card.querySelector(':scope>.kdts-sf'); if (!sf || !sf.animate) return;
+      var bot = parseFloat(mc.style.bottom) || 14, i;
+      for (i = 0; i < 3; i++) {
+        var h = document.createElement('span'); h.className = 'kdts-hrt';
+        h.innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.3C1.1 8.3 3.3 5 6.6 5c2 0 3.5 1.1 5.4 3.2C13.9 6.1 15.4 5 17.4 5c3.3 0 5.5 3.3 4.1 6.7C19.5 16.4 12 21 12 21z" fill="#ff6f9f" stroke="#fff" stroke-width="1.4"/></svg>';
+        h.style.left = (44 + i * 6 - 3) + '%'; h.style.bottom = (bot + 22) + 'cqw'; sf.appendChild(h);
+        var an = h.animate([{ opacity: 0, transform: 'translate(0,0) scale(.6)' }, { opacity: 1, offset: .2 }, { opacity: 0, transform: 'translate(' + (i - 1) * 7 + 'cqw,-14cqw) scale(1.1)' }], { duration: 1100, delay: i * 140, easing: 'ease-out', fill: 'both' });
+        an.onfinish = (function (el) { return function () { el.remove(); }; })(h);
+      }
+    } catch (e) {}
+  }
   function sayStop(card) { try { localStorage.setItem('kd_mc_say', '1'); } catch (e) {} var b = card && card.querySelectorAll ? card.querySelectorAll('.kdts-say') : []; for (var i = 0; i < b.length; i++) b[i].remove(); }
   /* lần đầu mở Trạm của mình: nhân vật AI đứng sẵn sau bàn (không bắt chọn qua dấu cộng); bỏ nhân vật đi thì không tự đặt lại */
   function autoMc() {
@@ -230,7 +248,7 @@ function sfHtml(st, tap, own, worn, gd) {
     /* nhân vật đứng sau bàn (thân dưới khuất sau mặt bàn), đồ đặt bàn ở trên mặt bàn */
     var dk = st.desk ? st.desk.slice(5) : 'mac_dinh', dm = UI_DESK[dk] || UI_DESK.mac_dinh, dh = dm.r * 100;
     var mbot = f2(dh * (1 - .3 * dm.f) + 9), pbot = f2(dh * (1 - .72 * dm.f));
-    if (st.mc && window.kdMascot) { var mh = '', wo = {}; try { if (st.mc === 'pig') wo = worn || (window.kdWornAcc ? kdWornAcc() : {}); } catch (e) {} try { mh = kdMascot(st.mc, 3, wo.acc ? { acc: wo.acc, noCrown: !!wo.noCrown } : undefined); } catch (e) {} mh += miniFor(worn) + fxFor(worn); if (mh) h += '<span class="kdts-halo" style="bottom:' + f2(mbot - 4) + 'cqw"></span><span class="kdts-mc' + (tap ? ' tap' : '') + '" style="bottom:' + mbot + 'cqw"' + (tap ? ' role="button" aria-label="Xem chỉ số luyện tập"' : '') + '>' + mh + '</span>' + (tap && own && !sayDone() ? '<span class="kdts-say" style="bottom:calc(' + mbot + 'cqw + 29cqw)" role="button">Chạm vào tôi</span>' : '') + (tap && !(own && !sayDone()) ? '<span class="kdts-hint" style="bottom:calc(' + mbot + 'cqw + 31cqw)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>' : ''); }
+    if (st.mc && window.kdMascot) { var mh = '', wo = {}; try { if (st.mc === 'pig') wo = worn || (window.kdWornAcc ? kdWornAcc() : {}); } catch (e) {} try { mh = kdMascot(st.mc, 3, wo.acc ? { acc: wo.acc, noCrown: !!wo.noCrown } : undefined); } catch (e) {} mh += miniFor(worn) + fxFor(worn); if (mh) h += '<span class="kdts-halo" style="bottom:' + f2(mbot - 4) + 'cqw"></span><span class="kdts-mc vc' + (tap ? ' tap' : '') + '" style="bottom:' + mbot + 'cqw"' + (tap ? ' role="button" aria-label="Xem chỉ số luyện tập"' : '') + '>' + mh + '</span>' + (tap && own && !sayDone() ? '<span class="kdts-say" style="bottom:calc(' + mbot + 'cqw + 29cqw)" role="button">Chạm vào tôi</span>' : '') + (tap && !(own && !sayDone()) ? '<span class="kdts-hint" style="bottom:calc(' + mbot + 'cqw + 31cqw)" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span>' : ''); }
     if (!st.mc && own) h += '<button type="button" class="kdts-plus" style="bottom:' + mbot + 'cqw" aria-label="Chọn nhân vật đứng sau bàn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>';   /* chưa có nhân vật: dấu cộng, bấm để chọn */
     h += '<div class="kdts-desk im"' + (st.desk ? ' data-k="' + dk + '"' : '') + ' style="--di:url(assets/tram_ui/' + (st.desk ? 'desk_' + dk : 'shop_be') + '.webp);--dh:' + f2(dh) + 'cqw"></div>';
     /* đồ đặt bàn (của Trạm + cốc lấy từ kho) xếp đều trên mặt bàn; có nhân vật đứng giữa thì chia hai bên */
@@ -513,7 +531,7 @@ function sfHtml(st, tap, own, worn, gd) {
   }
   function bindHolo(card) {
     if (card._kdb) return; card._kdb = 1;
-    card.addEventListener('click', function (e) { if (card._own && e.target.closest && e.target.closest('.kdts-plus')) { openMcPicker(); return; } if (card._kdt && e.target.closest && e.target.closest('.kdts-mc,.kdts-hint,.kdts-say')) { sayStop(card); holoToggle(card); } });
+    card.addEventListener('click', function (e) { if (card._own && e.target.closest && e.target.closest('.kdts-plus')) { openMcPicker(); return; } var onMc = e.target.closest && e.target.closest('.kdts-mc,.kdts-hint,.kdts-say'); if (onMc && e.target.closest('.kdts-mc')) mcReact(card); if (card._kdt && onMc) { sayStop(card); holoToggle(card); } });
   }
   var GDOWN = [];
   function bindGifts(card) {
@@ -528,7 +546,7 @@ function sfHtml(st, tap, own, worn, gd) {
   }
   function layer(card, cls) { var e = card.querySelector(':scope>.' + cls); if (!e) { e = document.createElement('div'); e.className = cls; card.appendChild(e); } return e; }
   function paint(card, st, opts) {
-    css(); if (opts && opts.own && st && !st.mc) { var am = autoMc(); if (am) st = am; } st = valid(st); card._tv = st.tv || []; card.classList.add('kdts-card');
+    css(); if (opts && opts.own && st && !st.mc) { var am = autoMc(); if (am) st = am; } st = valid(st); card._tv = st.tv || []; card._mcId = st.mc || ''; card.classList.add('kdts-card');
     card._own = !!(opts && opts.own); card._worn = (opts && opts.worn) || null; card._kdt = (opts && 'train' in opts) ? { t: opts.train, p: opts.profile || null, fbx: opts.fbx || null } : null; if (card._kdt) bindHolo(card); else { var oh = card.querySelector(':scope>.kdts-holo'); if (oh) oh.remove(); }
     var dm0 = UI_DESK[st.desk ? st.desk.slice(5) : 'mac_dinh'] || UI_DESK.mac_dinh; card.style.setProperty('--dh', f2(dm0.r * 100) + 'cqw'); card.style.setProperty('--mb', f2(dm0.r * 100 * (1 - .3 * dm0.f) + 9) + 'cqw');
     layer(card, 'kdts-sb').innerHTML = sbHtml(st); layer(card, 'kdts-win'); card._gd = (opts && opts.gd) || (card._own ? GDOWN : []); layer(card, 'kdts-sf').innerHTML = sfHtml(st, !!card._kdt, !!card._own, card._worn, card._gd); bindGifts(card); fitMini(card); watchWin(card);
@@ -573,7 +591,7 @@ function sfHtml(st, tap, own, worn, gd) {
       '.kdts-pk .gr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kdts-pk .c{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;font:700 12px/1.2 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}.kdts-pk .c.on{border-color:#ffd54a;background:rgba(255,213,74,.16)}.kdts-pk .c i{display:block;width:64px;height:64px}.kdts-pk .c i svg,.kdts-pk .c i img{width:100%;height:100%}.kdts-pk .em{grid-column:1/-1;margin:0;opacity:.8;font-size:13px}' +
       '.kdts-pk .rm{border:1px solid rgba(255,143,176,.6);background:transparent;color:#ffb0c8;border-radius:12px;padding:10px;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
       '.kdts-holo .chg{display:block;width:100%;margin-top:2cqw;min-height:40px;border-radius:12px;border:1px solid rgba(150,240,255,.6);background:rgba(80,220,255,.12);color:#9ff0ff;font:800 13px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
-      '.kdts-mc.tap{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+      '.kdts-mc.tap,.kdts-mc.vc{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.kdts-hrt{position:absolute;width:5cqw;height:5cqw;pointer-events:none;z-index:6;opacity:0}.kdts-hrt svg{width:100%;height:100%;display:block;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}' +
       '.kdts-say{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;padding:1.6cqw 3.6cqw;border-radius:99px;pointer-events:auto;cursor:pointer;font:800 clamp(12px,3.9cqw,15px)/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#06323f;background:linear-gradient(180deg,#f2feff,#a8ecff);border:1px solid rgba(255,255,255,.9);box-shadow:0 0 14px rgba(80,220,255,.75),0 3px 6px rgba(0,0,0,.35);animation:kdtsSay 1.8s ease-in-out infinite alternate}.kdts-say::after{content:"";position:absolute;left:50%;bottom:-1.3cqw;width:2.6cqw;height:2.6cqw;margin-left:-1.3cqw;background:#a8ecff;transform:rotate(45deg);border-right:1px solid rgba(255,255,255,.9);border-bottom:1px solid rgba(255,255,255,.9)}@keyframes kdtsSay{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-1.2cqw)}}@media(prefers-reduced-motion:reduce){.kdts-say{animation:none}}' +
       '.kdts-hint{position:absolute;left:50%;width:7cqw;height:7cqw;margin-left:-3.5cqw;display:grid;place-items:center;border-radius:50%;pointer-events:auto;cursor:pointer;color:#9ff0ff;background:radial-gradient(circle,rgba(80,220,255,.22),rgba(120,90,255,.12));border:1px solid rgba(150,240,255,.7);box-shadow:0 0 10px rgba(80,220,255,.6);animation:kdtsHint 2.6s ease-in-out infinite alternate}.kdts-hint svg{width:62%;height:62%}@keyframes kdtsHint{from{opacity:.45;transform:translateY(0) scale(.94)}to{opacity:.95;transform:translateY(-1cqw) scale(1.06)}}' +
       '.kdts-holo{position:absolute;z-index:6;left:50%;width:min(80cqw,330px);transform:translateX(-50%);bottom:calc(var(--mb,12cqw) + 32cqw);padding:3cqw 4cqw 3.4cqw;border-radius:14px;color:#eafcff;font:600 clamp(11px,3.5cqw,14px)/1.35 "Be Vietnam Pro",system-ui,sans-serif;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),linear-gradient(160deg,rgba(40,200,255,.26),rgba(140,90,255,.3)),linear-gradient(rgba(5,12,34,.55),rgba(5,12,34,.55));border:1px solid rgba(150,240,255,.75);box-shadow:0 0 18px rgba(80,220,255,.5),inset 0 0 22px rgba(120,230,255,.18);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);cursor:pointer;animation:kdtsHolo .28s ease-out,kdtsFlick 3.4s steps(1) infinite}' +

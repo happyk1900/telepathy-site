@@ -52,7 +52,7 @@
     (function tryNext() {
       if (i >= EXT.length) { st.state = 'missing'; markMissing(name); return; }
       var a = new Audio(); a.preload = 'auto';
-      a.addEventListener('canplaythrough', function () { if (st.state === 'loading') { st.state = 'ok'; st.audio = a; } }, { once: true });
+      a.addEventListener('canplaythrough', function () { if (st.state === 'loading') { st.state = 'ok'; st.audio = a; if (st.want && Date.now() - st.want < 2500) { var ex = st.excl; st.want = 0; try { playVoice(st, ex); } catch (e) {} } } }, { once: true });   /* chạm khi file còn đang tải: tải xong thì phát luôn, không bỏ im */
       a.addEventListener('error', function () { if (st.state === 'loading') { i++; tryNext(); } }, { once: true });
       a.src = BASE + name + EXT[i];
       try { a.load(); } catch (e) {}
@@ -221,7 +221,7 @@
   }
 
   /* nạp sẵn các file sau khi trang yên, để lần chạm đầu tiên có tiếng liền */
-  function preload() { var all = ['sfx_tap', 'sfx_coin', 'sfx_victory', 'sfx_companion', 'sfx_companion_pig', 'sfx_unlock_pig', 'sfx_companion_kairos', 'sfx_unlock_kairos', 'sfx_companion_lumina', 'sfx_unlock_lumina', 'sfx_companion_aether', 'sfx_unlock_aether', 'sfx_companion_cat_mecha', 'sfx_unlock_cat_mecha', 'sfx_companion_kuro', 'sfx_unlock_kuro', 'sfx_companion_fox_quantum', 'sfx_unlock_fox_quantum', 'sfx_companion_lion_zen', 'sfx_unlock_lion_zen', 'sfx_companion_hac_long', 'sfx_unlock_hac_long', 'sfx_companion_tam_long', 'sfx_companion_thu_ho', 'sfx_companion_long_vuong', 'sfx_companion_dragon_gold', 'sfx_unlock_dragon_gold', 'sfx_companion_chrono_boo', 'sfx_unlock_chrono_boo', ].concat(heroKey() === 'hero_x' ? [] : ['sfx_companion_' + heroKey(), 'sfx_unlock_' + heroKey()]).concat(['ha_vy', 'tieu_long', 'mai_anh', 'binh_minh', 'sao_mai', 'quang_huy'].map(function (n) { return 'sfx_companion_hero_' + n; })); var core = all.slice(0, 4); core.forEach(load); setTimeout(function () { all.slice(4).forEach(load); }, 6000); }
+  function preload() { var all = ['sfx_tap', 'sfx_coin', 'sfx_victory', 'sfx_companion', 'sfx_companion_pig', 'sfx_unlock_pig', 'sfx_companion_kairos', 'sfx_unlock_kairos', 'sfx_companion_lumina', 'sfx_unlock_lumina', 'sfx_companion_aether', 'sfx_unlock_aether', 'sfx_companion_cat_mecha', 'sfx_unlock_cat_mecha', 'sfx_companion_kuro', 'sfx_unlock_kuro', 'sfx_companion_fox_quantum', 'sfx_unlock_fox_quantum', 'sfx_companion_lion_zen', 'sfx_unlock_lion_zen', 'sfx_companion_hac_long', 'sfx_unlock_hac_long', 'sfx_companion_tam_long', 'sfx_companion_thu_ho', 'sfx_companion_long_vuong', 'sfx_companion_dragon_gold', 'sfx_unlock_dragon_gold', 'sfx_companion_chrono_boo', 'sfx_unlock_chrono_boo', ].concat(heroKey() === 'hero_x' ? [] : ['sfx_companion_' + heroKey(), 'sfx_unlock_' + heroKey()]).concat(['ha_vy', 'tieu_long', 'mai_anh', 'binh_minh', 'sao_mai', 'quang_huy'].map(function (n) { return 'sfx_companion_hero_' + n; })); var core = all.slice(0, 4); core.forEach(load); setTimeout(function () { all.slice(4).forEach(load); }, 1200); }
   if (document.readyState === 'complete') setTimeout(preload, 300); else window.addEventListener('load', function () { setTimeout(preload, 300); });
 
   /* Tiếng riêng của từng bạn khi chạm vào bạn ấy: chỉ phát khi có file sfx_companion_<id>, không có thì im (không dùng tiếng chung). Trả về độ dài (giây) của tiếng đã phát, 0 nếu không phát. */
@@ -230,7 +230,11 @@
     id = normId(id);
     if (!id || id === 'hero_x' || !enabled()) return 0;
     var st = load('sfx_companion_' + id);
+    if (st.state === 'loading') { st.want = Date.now(); st.excl = exclusive; return 1; }
     if (st.state !== 'ok') return 0;
+    return playVoice(st, exclusive);
+  }
+  function playVoice(st, exclusive) {
     try { if (exclusive && lastV) { try { lastV.pause(); } catch (e) {} } var a = st.audio.cloneNode(); lastV = a; a.volume = Math.max(0, Math.min(1, 0.9 * scale())); var p = a.play(); if (p && p.catch) p.catch(function () {}); return (st.audio.duration > 0 && isFinite(st.audio.duration)) ? st.audio.duration : 1; } catch (e) { return 0; }
   }
   window.KDSfx = {
