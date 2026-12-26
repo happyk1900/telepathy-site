@@ -325,7 +325,7 @@
   } catch (e) {}
 
   /* GÓI THÁNG do máy chủ giữ (thanh toán đang đóng, gói chỉ đến từ quà ra mắt). App chỉ đọc lại: không có gói hợp lệ thì xóa gói cũ ở máy. */
-  var TIER_MAP = { lu_khach: 't0', hanh_gia: 't1', tam_long: 't2', thu_ho: 't3', long_vuong: 't4' };
+  var TIER_MAP = { lu_khach: 't0', ket_noi: 't5', hanh_gia: 't1', tam_long: 't2', thu_ho: 't3', long_vuong: 't4' };
   function applySub(sub) {
     try {
       var D = kdData(); if (!D) return false;

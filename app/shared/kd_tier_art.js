@@ -149,6 +149,7 @@
   var IVB = { t0: '12 0 176 176', t1: '12 0 176 176', t2: '12 0 176 176', t3: '12 0 176 176', t4: '12 0 176 176' };   /* lấy cả người, không phóng vào đầu */
   function svg(id, o) {
     o = o || {};
+    if (id === 't5') id = 't0';
     if (IMGS[id] && !g.KD_TIER_FLAT && !o.flat) return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + (o.vb || '0 0 200 200') + '" role="img" aria-label="' + (o.label || '') + '"><image href="' + TB + 'tier_' + id + '_open.webp" x="0" y="0" width="200" height="200"/></svg>';
     var c = { t0: '#6C7A89', t1: '#1FA463', t2: '#2F7BE8', t3: '#8A3FE0', t4: '#D98A0B' }[id] || '#6C7A89';
     var u = 'ta' + (++n) + '_', fn = ART[id] || ART.t0;
@@ -156,6 +157,7 @@
   }
   /* huy hiệu tròn: cắt vào đầu + mũ */
   function icon(id) {
+    if (id === 't5') id = 't0';
     if (IMGS[id] && !g.KD_TIER_FLAT) return svg(id, { vb: IVB[id] });
     var vb = { t0: '26 14 108 108', t1: '34 22 92 92', t2: '30 30 100 100', t3: '30 8 100 100', t4: '24 12 112 112' }[id] || '30 20 100 100';
     return svg(id, { vb: vb });

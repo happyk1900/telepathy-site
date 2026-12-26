@@ -748,7 +748,7 @@
   function minPrice() { try { var t = window.KD && KD.tiers && KD.tiers[1]; var v = t && t.vnd ? t.vnd : 29000; return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; } catch (e) { return '29.000đ'; } }
   function age16() { try { var y = parseInt(localStorage.getItem('kdrive_core_year') || '0', 10); return y > 0 && (new Date().getFullYear() - y) >= 16; } catch (e) { return false; } }
   function memberGate(kind) {
-    if (kind === 'chat') { confirmDo('Cần là hội viên', 'Nhắn tin tự do dành cho hội viên từ 16 tuổi. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau'); return; }
+    if (kind === 'chat') { confirmDo('Cần là hội viên', 'Nhắn tin tự do dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau'); return; }
     confirmDo('Cần là hội viên', 'Vào Trạm của bạn bè dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau');
   }
   var LOCKSVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
@@ -788,7 +788,7 @@
   function confirmDo(title, body, ok, fn, noText) {
     var old = $('kdr-cf'); if (old) old.remove();
     var ov = document.createElement('div'); ov.id = 'kdr-cf'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
-    ov.style.cssText = 'position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:"Be Vietnam Pro",system-ui,sans-serif';
+    ov.style.cssText = 'position:absolute;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:"Be Vietnam Pro",system-ui,sans-serif';
     ov.innerHTML = '<div style="width:min(100%,340px);background:#140f33;border:1px solid rgba(150,255,214,.35);border-radius:22px;padding:18px 16px 12px;color:#fff;text-align:center"><div style="font-size:17px;font-weight:800;line-height:1.3;text-wrap:balance"></div><div style="margin:10px 0 14px;font-size:13px;line-height:1.55;color:#d7d0ff;text-wrap:pretty"></div>' +
       '<button type="button" id="kdr-cf-y" style="display:block;width:100%;border:0;border-radius:14px;background:#FFC83A;color:#3a2200;font:800 15px \'Be Vietnam Pro\',system-ui,sans-serif;padding:12px;cursor:pointer"></button>' +
       '<button type="button" id="kdr-cf-n" style="display:block;width:100%;margin-top:6px;border:0;background:none;color:#cfc8f5;font:600 13px \'Be Vietnam Pro\',system-ui,sans-serif;padding:10px;cursor:pointer">Thôi</button></div>';

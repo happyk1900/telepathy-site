@@ -163,11 +163,11 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
 (function(){
   var $=function(id){return document.getElementById(id)};
   var EN=!!(window.KDLang&&KDLang.lang()==='en');function x(vi,en){return EN?en:vi}
-  var TN={t0:'Traveller',t1:'Wayfarer',t2:'Dragon Seeker',t3:'Guardian',t4:'Dragon King'};function nm(t){return EN?TN[t.id]:t.name}
+  var TN={t0:'No pack',t5:'Traveller',t1:'Wayfarer',t2:'Dragon Seeker',t3:'Guardian',t4:'Dragon King'};function nm(t){return EN?TN[t.id]:t.name}
   var T=KD.tiers, FULL_DAY=19, tab='sub';
   var CLOSED=window.KD_PAYMENTS_OPEN!==true;   /* thanh toán đang đóng: chỉ xem, không mua */
   /* BÁN GÓI BẰNG CHUYỂN KHOẢN: máy chủ báo đang mở bán (SUB.open) thì hiện nút mua; anh duyệt tay. Nạp Coin vẫn đóng. */
-  var SALES=false,SUB=null,SMAP={t1:'hanh_gia',t2:'tam_long',t3:'thu_ho',t4:'long_vuong'},BANKS={'970416':'ACB'},lastBoot='';
+  var SALES=false,SUB=null,SMAP={t5:'ket_noi',t1:'hanh_gia',t2:'tam_long',t3:'thu_ho',t4:'long_vuong'},BANKS={'970416':'ACB'},lastBoot='';
   function sapi(m,p,b){return new Promise(function(res){var n=0;(function w(){if(window.KDSync&&KDSync.api){KDSync.api(m,p,b||undefined).then(res,function(){res(null)});return}if(++n>40){res(null);return}setTimeout(w,150)})()})}
   function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var DRAGON=(window.KD_MASCOT_PRICE&&KD_MASCOT_PRICE.dragon_gold)||10000;   /* giá Thần Long Hoàng Kim (đã gồm nền thế giới) */function nfmt(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,EN?',':'.')}
@@ -183,19 +183,21 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     return '<svg viewBox="0 0 94 118" aria-hidden="true"><defs><linearGradient id="g'+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".55"/></linearGradient></defs><g transform="translate(6,12)">'+layers+crown+'</g></svg>'}
   var PERKS=EN?[
     ['Up to 70 Coin a day from exercises','Every feature, nothing missing','Coin wallet keeps its default rim'],
-    ['Friends Station access','Free-text chat (age 16+)'],
+    ['Friends Station access','Free-text chat'],
+    ['Up to 40 Coin a day','All exercise rewards x1.6','Coin wallet gets a green rim'],
     ['Up to 70 Coin a day','All exercise rewards x2.8','Coin wallet gets a blue rim'],
     ['Up to 110 Coin a day','All exercise rewards x4.4','Coin wallet gets a violet rim'],
     ['Up to 165 Coin a day','All exercise rewards x6.6','Coin wallet gets a gold rim, a crown on the scale']]:[
     ['Đủ mọi tính năng'],
-    ['Vào Trạm của bạn bè','Nhắn tin tự do từ 16 tuổi'],
+    ['Vào Trạm của bạn bè','Nhắn tin tự do'],
+    ['Thưởng bài tập nhân 1,6'],
     ['Thưởng bài tập nhân 2,8'],
     ['Thưởng bài tập nhân 4,4'],
     ['Thưởng bài tập nhân 6,6']];
-  var GIFTS=EN?['','','Card + Mug','Card + Mug + Cap','Card + Mug + Cap + T-shirt (full set)']:['','','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Mũ','Thẻ + Cốc sứ + Mũ + Áo thun (đầy đủ)'];
-  var TG=EN?['Just setting out','One steady step a day','Tracking the dragon','Keeping the fire for the group','Master of the Black Dragon']:['Người mới lên đường','Bước đều mỗi ngày','Đi tìm dấu vết của rồng','Giữ lửa cho cả nhóm','Chủ nhân của Hắc Long Thần'];
+  var GIFTS=EN?['','','Physical ID card','Card + Mug','Card + Mug + Cap','Card + Mug + Cap + T-shirt (full set)']:['','','Thẻ định danh vật lý','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Mũ','Thẻ + Cốc sứ + Mũ + Áo thun (đầy đủ)'];
+  var TG=EN?['No pack','Just setting out','One steady step a day','Tracking the dragon','Keeping the fire for the group','Master of the Black Dragon']:['Chưa có gói','Người mới lên đường','Bước đều mỗi ngày','Đi tìm dấu vết của rồng','Giữ lửa cho cả nhóm','Chủ nhân của Hắc Long Thần'];
   function paintLad(idx){
-    $('lad').innerHTML='<div class="row">'+T.map(function(t,k){return '<div class="st'+(k===idx?' me':'')+'" style="--c:'+t.tone+'">'+(k===idx?'<em class="you">'+x('Bạn','You')+'</em>':'')+KDTierArt.svg(t.id,{label:nm(t)})+'<div class="dot"></div><small>'+nm(t)+'</small></div>'}).join('')+'</div><p>'+''+'</p>';
+    $('lad').innerHTML='<div class="row">'+T.filter(function(t){return t.id!=='t0'}).map(function(t){var k=T.indexOf(t);return '<div class="st'+(k===idx?' me':'')+'" style="--c:'+t.tone+'">'+(k===idx?'<em class="you">'+x('Bạn','You')+'</em>':'')+KDTierArt.svg(t.id,{label:nm(t)})+'<div class="dot"></div><small>'+nm(t)+'</small></div>'}).join('')+'</div><p>'+''+'</p>';
   }
   function paint(){
     var SC=CLOSED&&!SALES;
@@ -206,7 +208,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     $('first').innerHTML=offer?'<div class="first"><b>'+x('Giảm 50% tháng đầu','First time: 50% off your first month')+'</b><ul><li>'+x('Tặng '+KD.offer.info.coins+' Coin','Get '+KD.offer.info.coins+' Coin right away')+'</li><li>'+x('Khung Vảy Sơ Khai','The Primal Scale frame for Đồng đội, only for the first to open the door')+'</li><li>'+x('Huy hiệu Người Mở Cửa','The Door Opener badge under your nickname')+'</li><li>'+x('Băng Đô Ninja, quả cầu Giọt Sương, gói lời chào','Plus the Ninja Headband, the Rainbow Dew orb and a greeting pack for Đồng đội')+'</li></ul></div>':'';
     /* thẻ hiện tại */
     var ex=KD.memberExtra(), exLine=(cur.active&&ex.month>0)?'<span class="ext">'+x('Tháng này thêm '+ex.month+' Coin','This month your pack has earned you '+ex.month+' extra Coin.')+'</span>':'';
-    var status=cur.active?x('Còn '+cur.daysLeft+' ngày',cur.daysLeft+' days left, until '+fmtDate(cur.end)):x('Cấp miễn phí','Free level, no time limit');
+    var status=cur.active?x('Còn '+cur.daysLeft+' ngày',cur.daysLeft+' days left, until '+fmtDate(cur.end)):x('Gói từ '+money(T[1].vnd)+' một tháng','Packs from '+money(T[1].vnd)+' a month');
     var renew='';
     if(cur.active){
       renew=cur.auto?'<span style="display:block;margin-top:4px">'+x('Tự gia hạn '+fmtDate(nextDay(cur.end))+' · '+money(ct.vnd),'Renews on '+fmtDate(nextDay(cur.end))+' for '+money(ct.vnd)+'.')+'</span>':'<span style="display:block;margin-top:4px">'+x('Đã tắt tự gia hạn','Auto-renew is off, the pack stops after '+fmtDate(cur.end)+'.')+'</span>';
@@ -217,7 +219,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     if(SALES)$('first').innerHTML=orderBanner();
     if(SC)$('first').innerHTML='<div class="closed"><b>'+x('Gói tháng chưa mở bán','Monthly packs are not on sale yet')+'</b><span>'+x('1000 người đầu tiên được tặng 1000 Coin. Các gói khác sẽ mở sau.','The first 1,000 players get 1,000 Coin. Other packs open later.')+'</span></div>';
     $('now').style.borderColor=ct.tone;
-    $('now').innerHTML='<div class="em">'+KDTierArt.svg(ct.id)+'</div><div style="flex:1;min-width:0"><b>'+x('Bạn đang ở cấp ','Your level: ')+nm(ct)+'</b><span>'+status+'</span>'+renew+exLine
+    $('now').innerHTML='<div class="em"'+(ct.id==='t0'?' style="filter:grayscale(1);opacity:.55"':'')+'>'+KDTierArt.svg(ct.id)+'</div><div style="flex:1;min-width:0"><b>'+(ct.id==='t0'?x('Bạn chưa có gói','You have no pack'):x('Bạn đang ở cấp ','Your level: ')+nm(ct))+'</b><span>'+status+'</span>'+renew+exLine
       +(cur.active?'<div class="bar"><i style="width:'+Math.max(4,Math.min(100,cur.daysLeft/30*100))+'%"></i></div>'+(CLOSED?'':'<div class="acts"><button type="button" id="auto-btn">'+(cur.auto?x('Tắt tự gia hạn','Turn off auto-renew'):x('Bật tự gia hạn','Turn on auto-renew'))+'</button></div>'):'')+'</div>';
     var h='';
     T.forEach(function(t,k){
@@ -232,11 +234,11 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
       else if(lower){label=x('Đang dùng gói cao hơn','Higher pack active');dis=true}
       else label=cur.active?x('Nâng lên cấp này','Upgrade to this level'):(offer?x('Nhận ưu đãi','Claim offer'):x('Bắt đầu gói','Start this pack'));
       if(SC){if(isCur&&cur.active){label=x('Đang dùng','In use')}else{label=x('Chưa mở bán','Not on sale yet')}dis=true}
-      var rib=k===2?x('Phổ biến','Popular'):(k===4?x('Cao nhất','Top level'):'');
-      h+='<section class="tier '+t.id+(isFree?' free':'')+(isCur?' cur':'')+(k===2?' pop':'')+'" style="--tc:'+t.tone+'">'+(rib?'<span class="rib">'+rib+'</span>':'')
+      var rib=t.id==='t2'?x('Phổ biến','Popular'):(t.id==='t4'?x('Cao nhất','Top level'):'');
+      h+='<section class="tier '+t.id+(isFree?' free':'')+(isCur?' cur':'')+(t.id==='t2'?' pop':'')+'" style="--tc:'+t.tone+'">'+(rib?'<span class="rib">'+rib+'</span>':'')
         +'<div class="art">'+KDTierArt.svg(t.id,{label:nm(t)})+'</div>'
         +'<div class="hd"><h2>'+nm(t)+'</h2><div class="tg">'+TG[k]+'</div><div class="co"><b>'+(t.coin>25?'+'+Math.round((t.coin/25-1)*100)+'%':'x1')+'</b><span>'+x('Coin mỗi bài tập','Coin per workout')+'</span></div></div>'
-        +'<ul>'+(GIFTS[k]?'<li><b>'+x('Quà vật lý','Physical gift')+':</b> '+GIFTS[k]+'</li>':'')+PERKS[k].map(function(p){return '<li>'+p+'</li>'}).join('')+(CLOSED?'':'<li>'+x('Mua Thần Long sau ~'+days+' ngày','Finishing the daily quests earns about '+typical+' Coin, enough for the Golden Dragon ('+nfmt(DRAGON)+' Coin) in about '+days+' days')+'</li>')+'</ul>'
+        +'<ul>'+(GIFTS[k]?'<li><b>'+x('Quà vật lý','Physical gift')+':</b> '+GIFTS[k]+'</li>':'')+PERKS[k].map(function(p){return '<li>'+p+'</li>'}).join('')+(CLOSED||t.id==='t5'?'':'<li>'+x('Mua Thần Long sau ~'+days+' ngày','Finishing the daily quests earns about '+typical+' Coin, enough for the Golden Dragon ('+nfmt(DRAGON)+' Coin) in about '+days+' days')+'</li>')+'</ul>'
         +'<div class="act"><div class="pr">'+(isFree?x('Miễn phí','Free'):((offer?'<s>'+money(t.vnd)+'</s>':'')+money(price)))+'<small>'+(isFree?x('mãi mãi','forever'):(offer?x('tháng đầu','first month, then '+money(t.vnd)+'/month'):x('mỗi tháng','per month')))+'</small>'+''+'</div><button type="button" class="buy" data-id="'+t.id+'"'+(dis?' disabled':'')+'>'+label+'</button></div></section>';
     });
     $('list').innerHTML=h;
