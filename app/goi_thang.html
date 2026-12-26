@@ -183,16 +183,16 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     return '<svg viewBox="0 0 94 118" aria-hidden="true"><defs><linearGradient id="g'+n+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".35" stop-color="'+c+'"/><stop offset="1" stop-color="'+c+'" stop-opacity=".55"/></linearGradient></defs><g transform="translate(6,12)">'+layers+crown+'</g></svg>'}
   var PERKS=EN?[
     ['Up to 70 Coin a day from exercises','Every feature, nothing missing','Coin wallet keeps its default rim'],
-    ['Up to 40 Coin a day','All exercise rewards x1.6','Coin wallet gets a green rim'],
+    ['Friends Station access','Free-text chat (age 16+)'],
     ['Up to 70 Coin a day','All exercise rewards x2.8','Coin wallet gets a blue rim'],
     ['Up to 110 Coin a day','All exercise rewards x4.4','Coin wallet gets a violet rim'],
     ['Up to 165 Coin a day','All exercise rewards x6.6','Coin wallet gets a gold rim, a crown on the scale']]:[
     ['Đủ mọi tính năng'],
-    ['Thưởng bài tập nhân 1,6'],
+    ['Vào Trạm của bạn bè','Nhắn tin tự do từ 16 tuổi'],
     ['Thưởng bài tập nhân 2,8'],
     ['Thưởng bài tập nhân 4,4'],
     ['Thưởng bài tập nhân 6,6']];
-  var GIFTS=EN?['','Physical ID card','Card + Mug','Card + Mug + Cap','Card + Mug + Cap + T-shirt (full set)']:['','Thẻ định danh vật lý','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Mũ','Thẻ + Cốc sứ + Mũ + Áo thun (đầy đủ)'];
+  var GIFTS=EN?['','','Card + Mug','Card + Mug + Cap','Card + Mug + Cap + T-shirt (full set)']:['','','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Mũ','Thẻ + Cốc sứ + Mũ + Áo thun (đầy đủ)'];
   var TG=EN?['Just setting out','One steady step a day','Tracking the dragon','Keeping the fire for the group','Master of the Black Dragon']:['Người mới lên đường','Bước đều mỗi ngày','Đi tìm dấu vết của rồng','Giữ lửa cho cả nhóm','Chủ nhân của Hắc Long Thần'];
   function paintLad(idx){
     $('lad').innerHTML='<div class="row">'+T.map(function(t,k){return '<div class="st'+(k===idx?' me':'')+'" style="--c:'+t.tone+'">'+(k===idx?'<em class="you">'+x('Bạn','You')+'</em>':'')+KDTierArt.svg(t.id,{label:nm(t)})+'<div class="dot"></div><small>'+nm(t)+'</small></div>'}).join('')+'</div><p>'+''+'</p>';
@@ -360,7 +360,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
   document.title=x('K-DRIVE // Gói tháng','K-DRIVE // Monthly pack');
   if(EN){$('tab-sub').textContent='Monthly pack';$('tab-coin').textContent='Top up Coin';$('lead-sub').textContent='Playing for free still gives you every feature. Monthly packs help you earn Coin faster from the exercises themselves, so you can buy decor for your character sooner.';$('lead-coin').textContent='Buy Coin once and spend it right away. The bigger the pack, the more Coin you get for every 1,000đ.'}
   paint();
-  loadSub();pollSub();
+  loadSub().then(function(){try{if(/[?&]buy=1/.test(location.search)&&SALES&&!KD.isGuest()){var c0=KD.tier();if(!c0.active)manualBuy(KD.tiers[1],c0)}}catch(e){}});pollSub();
   if(/[?&]tab=coin/.test(location.search))setTab('coin');
 })();
 </script>

@@ -745,11 +745,11 @@
     var n = $('kdr-cf-n'); if (n) n.style.display = 'none';
   }
   function canGreet(code) { return true; }   /* gửi lời chào miễn phí; giới hạn 20 tin mỗi ngày cho mỗi người do máy chủ giữ */
-  function minPrice() { try { var t = window.KD && KD.tiers && KD.tiers[1]; var v = t && t.vnd ? t.vnd : 39000; return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; } catch (e) { return '39.000đ'; } }
+  function minPrice() { try { var t = window.KD && KD.tiers && KD.tiers[1]; var v = t && t.vnd ? t.vnd : 29000; return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; } catch (e) { return '29.000đ'; } }
   function age16() { try { var y = parseInt(localStorage.getItem('kdrive_core_year') || '0', 10); return y > 0 && (new Date().getFullYear() - y) >= 16; } catch (e) { return false; } }
   function memberGate(kind) {
-    if (kind === 'chat') { confirmDo('Cần là hội viên', 'Nhắn tin tự do dành cho hội viên từ 16 tuổi. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Xem các gói', function () { location.href = 'goi_thang.html'; }, 'Để sau'); return; }
-    confirmDo('Cần là hội viên', 'Vào Trạm của bạn bè dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Xem các gói', function () { location.href = 'goi_thang.html'; }, 'Để sau');
+    if (kind === 'chat') { confirmDo('Cần là hội viên', 'Nhắn tin tự do dành cho hội viên từ 16 tuổi. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau'); return; }
+    confirmDo('Cần là hội viên', 'Vào Trạm của bạn bè dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau');
   }
   var LOCKSVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   /* lời xin Facebook gửi tới mình: hỏi từng người, không đóng khi chạm ra ngoài */

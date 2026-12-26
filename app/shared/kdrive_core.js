@@ -349,7 +349,7 @@ function dailyFee(){return D.coins}
 window.KD_PAYMENTS_OPEN=false;
 var TIERS=[
   {id:'t0',name:'Lữ Khách',coin:25,vnd:0,tone:'#6C7A89',tint:'#E8EDF2'},
-  {id:'t1',name:'Hành Giả',coin:40,vnd:79000,tone:'#1FA463',tint:'#DDF6E8'},
+  {id:'t1',name:'Hành Giả',coin:25,vnd:29000,tone:'#1FA463',tint:'#DDF6E8'},
   {id:'t2',name:'Tầm Long',coin:70,vnd:199000,tone:'#2F7BE8',tint:'#DDEBFF'},
   {id:'t3',name:'Thủ Hộ',coin:110,vnd:329000,tone:'#8A3FE0',tint:'#EEE0FF'},
   {id:'t4',name:'Long Vương',coin:165,vnd:519000,tone:'#D98A0B',tint:'#FFEFC9'}],SUB_DAYS=30;
