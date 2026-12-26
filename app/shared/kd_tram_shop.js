@@ -248,7 +248,7 @@ function sfHtml(st, tap, own, worn, gd) {
   /* quả cầu trong khung Trạm: lớp mạch điện xoay + sáng nhịp thở, gắn từ trang chủ (iframe cùng nguồn) nên không phụ thuộc bản kd_radar.js */
   var ORB_TEX = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><g fill="none" stroke="#c8fff6" stroke-opacity=".62" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 52H40V30H78V64H112"/><path d="M96 118H132V92H170V126H192"/><path d="M14 150H52V172H92V146H124"/><path d="M130 40H160V18H190"/><path d="M150 168H178V150"/></g><g fill="#c8fff6" fill-opacity=".75"><circle cx="40" cy="30" r="3"/><circle cx="112" cy="64" r="3"/><circle cx="170" cy="92" r="3"/><circle cx="92" cy="172" r="3"/><circle cx="160" cy="18" r="2.4"/><circle cx="52" cy="150" r="2.4"/></g><g fill="#c8fff6" fill-opacity=".16"><ellipse cx="70" cy="100" rx="30" ry="18"/><ellipse cx="160" cy="62" rx="22" ry="14"/><ellipse cx="30" cy="112" rx="16" ry="11"/></g></svg>';
   var UIU = function (n) { try { return new URL('assets/tram_ui/' + n + '.webp', document.baseURI).href; } catch (e) { return 'assets/tram_ui/' + n + '.webp'; } };
-  var ORB_PASTEL = function () { return 'html body #kd-scene,html body .pastel-backdrop,html body #kd-sleepveil{display:none!important}html,html body{background:transparent!important}html body #sync-orb-btn.sync-orb{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;animation:none!important;filter:none!important}html body #sync-orb-btn.sync-orb::before,html body #sync-orb-btn.sync-orb::after{display:none!important}html body #sync-orb-btn canvas,html body #sync-orb-btn .kds-spin,html body #sync-orb-btn .orb-txt,html body #sync-orb-btn .orb-leds{display:none!important}html body #sync-orb-btn .kdz{position:absolute;pointer-events:none;border-radius:50%}html body #sync-orb-btn .kdz-orbit{left:-40%;right:-40%;top:-40%;bottom:-40%;border:1.5px dashed rgba(255,230,170,.75);z-index:0}html body #sync-orb-btn .kdz-ring{left:-24%;right:-24%;top:-24%;bottom:-24%;border-radius:0;background:url(' + UIU('shop_vong') + ') center/100% 100% no-repeat;z-index:1}html body #sync-orb-btn .kdz-rays{left:50%;top:50%;width:96%;aspect-ratio:1;margin:-48% 0 0 -48%;background:repeating-conic-gradient(from 0deg,rgba(255,246,205,.6) 0 5deg,transparent 5deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 66%);mask-image:radial-gradient(circle,#000 0,transparent 66%);z-index:1}html body #sync-orb-btn .kdz-glow{left:50%;top:50%;width:70%;aspect-ratio:1;margin:-35% 0 0 -35%;background:radial-gradient(circle,rgba(255,246,210,.95) 0,rgba(255,214,235,.45) 38%,transparent 68%);z-index:1}html body #sync-orb-btn .kdz-core{left:50%;top:50%;width:66%;aspect-ratio:1;margin:-33% 0 0 -33%;border-radius:0;background:url(' + UIU('shop_loi_sao') + ') center/contain no-repeat;z-index:2}html body #sync-orb-btn .kdz-core i{position:absolute;width:13%;aspect-ratio:1;background:#fff6cf;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 3px #fff)}html body #sync-orb-btn .kdz-core i:nth-child(1){left:6%;top:14%}html body #sync-orb-btn .kdz-core i:nth-child(2){left:82%;top:20%;width:10%}html body #sync-orb-btn .kdz-core i:nth-child(3){left:2%;top:68%;width:9%}html body #sync-orb-btn .kdz-core i:nth-child(4){left:88%;top:72%}html body #sync-orb-btn .kdz-core i:nth-child(5){left:46%;top:-4%;width:10%}html body #sync-orb-btn .kdz-core i:nth-child(6){left:50%;top:92%;width:9%}'; };
+  var ORB_PASTEL = function () { return 'html body #kd-scene,html body .pastel-backdrop,html body #kd-sleepveil{display:none!important}html,html body{background:transparent!important}html body #sync-orb-btn.sync-orb{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;animation:none!important;filter:none!important}html body #sync-orb-btn.sync-orb::before,html body #sync-orb-btn.sync-orb::after{display:none!important}html body #sync-orb-btn canvas,html body #sync-orb-btn .kds-spin,html body #sync-orb-btn .orb-txt,html body #sync-orb-btn .orb-leds{display:none!important}html body #sync-orb-btn .kdz{position:absolute;pointer-events:none;border-radius:50%}html body #sync-orb-btn .kdz-orbit{left:-40%;right:-40%;top:-40%;bottom:-40%;border:1.5px dashed rgba(255,230,170,.75);z-index:0}html body #sync-orb-btn .kdz-ring{left:-24%;right:-24%;top:-24%;bottom:-24%;border-radius:0;background:url(' + UIU('shop_vong') + ') center/100% 100% no-repeat;z-index:1}html body #sync-orb-btn .kdz-rays{left:50%;top:50%;width:96%;aspect-ratio:1;margin:-48% 0 0 -48%;background:repeating-conic-gradient(from 0deg,rgba(255,246,205,.6) 0 5deg,transparent 5deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 66%);mask-image:radial-gradient(circle,#000 0,transparent 66%);z-index:1}html body #sync-orb-btn .kdz-glow{left:50%;top:50%;width:70%;aspect-ratio:1;margin:-35% 0 0 -35%;background:radial-gradient(circle,rgba(255,246,210,.95) 0,rgba(255,214,235,.45) 38%,transparent 68%);z-index:1}html body #sync-orb-btn .kdz-core{left:50%;top:50%;width:66%;aspect-ratio:1;margin:-33% 0 0 -33%;border-radius:0;background:url(' + UIU('shop_loi_sao') + ') center/contain no-repeat;z-index:2}html body #sync-orb-btn .kdz-core i{position:absolute;width:13%;aspect-ratio:1;background:#fff6cf;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);filter:drop-shadow(0 0 3px #fff)}html body #sync-orb-btn .kdz-core i:nth-child(1){left:6%;top:14%}html body #sync-orb-btn .kdz-core i:nth-child(2){left:82%;top:20%;width:10%}html body #sync-orb-btn .kdz-core i:nth-child(3){left:2%;top:68%;width:9%}html body #sync-orb-btn .kdz-core i:nth-child(4){left:88%;top:72%}html body #sync-orb-btn .kdz-core i:nth-child(5){left:46%;top:-4%;width:10%}html body #sync-orb-btn .kdz-core i:nth-child(6){left:50%;top:92%;width:9%}html body #sync-orb-btn .kdz-bubs{left:0;right:0;top:0;bottom:0;border-radius:0;z-index:3}html body #sync-orb-btn .kdz-b{position:absolute;width:26%;aspect-ratio:1;margin:-13% 0 0 -13%;pointer-events:none}html body #sync-orb-btn .kdz-bi{position:absolute;left:0;top:0;right:0;bottom:0;display:block}html body #sync-orb-btn .kdz-sh,html body #sync-orb-btn .kdz-it{position:absolute;display:block;pointer-events:none}html body #sync-orb-btn .kdz-sh{left:0;top:0;width:100%;height:100%;z-index:2}html body #sync-orb-btn .kdz-it{left:19%;top:19%;width:62%;height:62%;object-fit:contain;z-index:1;filter:drop-shadow(0 2px 3px rgba(80,50,120,.35))}html body #sync-orb-btn .kdz-em .kdz-sh{opacity:.6}'; };
   var ORB_CSS = '.sync-orb{position:relative}.sync-orb .kds-spin{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;pointer-events:none;z-index:2;background-image:url("data:image/svg+xml,' + encodeURIComponent(ORB_TEX) + '");background-repeat:repeat-x;background-size:170px 100%;opacity:.95;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 0 46%,transparent 71%);mask-image:radial-gradient(circle at 50% 50%,#000 0 46%,transparent 71%);animation:kdsOrbSpin 11s linear infinite}@keyframes kdsOrbSpin{from{background-position:0 0}to{background-position:170px 0}}.sync-orb:not(.urgent){animation:kdsOrbBreath 5s ease-in-out infinite}@keyframes kdsOrbBreath{0%,100%{filter:brightness(1)}50%{filter:brightness(1.14)}}';
   /* lớp ánh sáng quanh lõi: dựng bằng DOM + Web Animations (không bị tắt khi máy bật "giảm chuyển động") */
   function kdzBuild(d, o) {
@@ -256,13 +256,41 @@ function sfHtml(st, tap, own, worn, gd) {
     var orbit = mk('kdz-orbit'), ring = mk('kdz-ring'), rays = mk('kdz-rays'), glow = mk('kdz-glow'), core = mk('kdz-core'), stars = [], i;
     for (i = 0; i < 6; i++) { var s = d.createElement('i'); core.appendChild(s); stars.push(s); }
     [orbit, ring, rays, glow, core].forEach(function (e) { o.appendChild(e); });
+    var grp = mk('kdz-bubs'), bis = [];
+    for (i = 0; i < 6; i++) { var bb = d.createElement('span'); bb.className = 'kdz-b kdz-em'; var an = (-90 + 60 * i) * Math.PI / 180; bb.style.left = (50 + 40 * Math.cos(an)) + '%'; bb.style.top = (50 + 40 * Math.sin(an)) + '%'; var bi = d.createElement('span'); bi.className = 'kdz-bi'; bb.appendChild(bi); grp.appendChild(bb); bis.push(bi); }
+    o.appendChild(grp);
     if (!orbit.animate) return;
     var inf = 1e8, spin = function (e, deg, ms) { e.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(' + deg + 'deg)' }], { duration: ms, iterations: inf, easing: 'linear' }); };
-    spin(ring, 360, 70000); spin(orbit, -360, 120000); spin(rays, 360, 36000);
+    spin(ring, 360, 70000); spin(orbit, -360, 120000); spin(rays, 360, 36000); spin(grp, 360, 100000); bis.forEach(function (e) { spin(e, -360, 100000); });
     glow.animate([{ transform: 'scale(.78)', opacity: .35 }, { transform: 'scale(1.22)', opacity: .95 }], { duration: 3400, iterations: inf, direction: 'alternate', easing: 'ease-in-out' });
     rays.animate([{ opacity: .25 }, { opacity: .85 }], { duration: 2800, iterations: inf, direction: 'alternate', easing: 'ease-in-out' });
     core.animate([{ transform: 'translateY(2%) scale(.97)', filter: 'drop-shadow(0 0 5px rgba(255,236,170,.55)) brightness(1)' }, { transform: 'translateY(-3%) scale(1.06)', filter: 'drop-shadow(0 0 20px rgba(255,240,180,1)) brightness(1.22)' }], { duration: 3200, iterations: inf, direction: 'alternate', easing: 'ease-in-out' });
     stars.forEach(function (e, n) { e.animate([{ opacity: .1, transform: 'scale(.4) rotate(0deg)' }, { opacity: 1, transform: 'scale(1.2) rotate(45deg)' }, { opacity: .1, transform: 'scale(.4) rotate(0deg)' }], { duration: 2200 + n * 260, delay: n * 520, fill: 'backwards', iterations: inf, easing: 'ease-in-out' }); });
+  }
+  /* 6 bong bóng trong vòng = 6 chỗ đeo tín vật: Đầu, Quỹ đạo 1, Tay, Lưng, Quỹ đạo 2, Quà. Chưa có món thì bong bóng trống; có món thì món nằm trong bong bóng. Chỉ hiện ở Trạm của mình. */
+  var KDZ_SH = { c: 1, r: 3, e: 2, l: 4, x: 5 };
+  function kdzFill(d, o, own) {
+    var grp = o.querySelector('.kdz-bubs'); if (!grp) return;
+    var T = window.KDTriKy, slots = [null, null, null, null, null, null];
+    try {
+      if (own && T && T.items) {
+        var w = { o: [] };
+        T.items.forEach(function (it) { if (it.isChar || it.sl === 'p') return; if (T.isWorn(it.id)) { if (it.sl === 'o') w.o.push(it); else w[it.sl] = it; } });
+        slots = [w.hd || null, w.o[0] || null, w.h || null, w.b || null, w.o[1] || null, null];
+        var gid = window.KD && KD.data && KD.data.equipped && KD.data.equipped.tkw && KD.data.equipped.tkw.g;
+        if (gid && /^gf_/.test(gid)) { var gr = 'c'; (T.gifts || []).forEach(function (g) { if (g[0] === gid) gr = g[1]; }); slots[5] = { id: gid, r: gr, img: 'assets/qua/' + gid + '.webp' }; }
+      }
+    } catch (e) {}
+    var sig = (own ? '1' : '0') + slots.map(function (s) { return s ? s.id : '-'; }).join('|');
+    if (grp._sg === sig) return; grp._sg = sig;
+    grp.style.display = own ? '' : 'none';
+    var abs = function (p) { try { return new URL(p, document.baseURI).href; } catch (e) { return p; } };
+    var bubs = grp.querySelectorAll('.kdz-b');
+    for (var i = 0; i < 6; i++) {
+      var s = slots[i], b = bubs[i]; if (!b) continue;
+      b.className = 'kdz-b' + (s ? '' : ' kdz-em');
+      b.firstChild.innerHTML = (s ? '<img class="kdz-it" alt="" src="' + abs(s.img) + '">' : '') + '<img class="kdz-sh" alt="" src="' + UIU('shop_vo_' + (s ? (KDZ_SH[s.r] || 1) : 6)) + '">';
+    }
   }
   function orbPatch(fr) {
     if (fr._kop) return; fr._kop = 1;
@@ -272,13 +300,13 @@ function sfHtml(st, tap, own, worn, gd) {
         var d = fr.contentDocument; if (!d || !d.head) return;
         if (!d.getElementById('kdts-orbp')) { var st = d.createElement('style'); st.id = 'kdts-orbp'; st.textContent = ORB_CSS + ORB_PASTEL(); d.head.appendChild(st); }
         var o = d.querySelector('.sync-orb'); if (o && !o.querySelector('.kds-spin')) { var sp = d.createElement('span'); sp.className = 'kds-spin'; sp.setAttribute('aria-hidden', 'true'); o.appendChild(sp); }
-        if (o && !o.querySelector('.kdz-core')) { kdzBuild(d, o); }
+        if (o && !o.querySelector('.kdz-core')) { kdzBuild(d, o); } if (o) kdzFill(d, o, !!fr._own);
       } catch (e) {}
     }, 500);
   }
   function watchWin(card) {
     var w = card.querySelector(':scope>.kdts-win'); if (!w || w._kow) return; w._kow = 1;
-    var chk = function () { var f = w.querySelector('iframe'); if (f) orbPatch(f); };
+    var chk = function () { var f = w.querySelector('iframe'); if (f) { f._own = !!card._own; orbPatch(f); } };
     try { new MutationObserver(chk).observe(w, { childList: true }); } catch (e) {} chk();
   }
   /* ---------- chỉ số luyện tập của chủ Trạm (chạm vào nhân vật để xem) ---------- */
