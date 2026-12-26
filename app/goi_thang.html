@@ -192,7 +192,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     ['Thưởng bài tập nhân 2,8'],
     ['Thưởng bài tập nhân 4,4'],
     ['Thưởng bài tập nhân 6,6']];
-  var GIFTS=EN?['','Physical ID card','Card + Mug','Card + Mug + T-shirt','Card + Mug + T-shirt + Cap (full set)']:['','Thẻ định danh vật lý','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Áo thun','Thẻ + Cốc sứ + Áo thun + Mũ (đầy đủ)'];
+  var GIFTS=EN?['','Physical ID card','Card + Mug','Card + Mug + Cap','Card + Mug + Cap + T-shirt (full set)']:['','Thẻ định danh vật lý','Thẻ + Cốc sứ','Thẻ + Cốc sứ + Mũ','Thẻ + Cốc sứ + Mũ + Áo thun (đầy đủ)'];
   var TG=EN?['Just setting out','One steady step a day','Tracking the dragon','Keeping the fire for the group','Master of the Black Dragon']:['Người mới lên đường','Bước đều mỗi ngày','Đi tìm dấu vết của rồng','Giữ lửa cho cả nhóm','Chủ nhân của Hắc Long Thần'];
   function paintLad(idx){
     $('lad').innerHTML='<div class="row">'+T.map(function(t,k){return '<div class="st'+(k===idx?' me':'')+'" style="--c:'+t.tone+'">'+(k===idx?'<em class="you">'+x('Bạn','You')+'</em>':'')+KDTierArt.svg(t.id,{label:nm(t)})+'<div class="dot"></div><small>'+nm(t)+'</small></div>'}).join('')+'</div><p>'+''+'</p>';
