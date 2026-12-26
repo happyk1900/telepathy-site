@@ -72,19 +72,19 @@
     P + '.bd-sec:nth-child(2) .bd-foot{position:absolute;left:' + U(120) + ';right:' + U(120) + ';top:' + U(2520) + ';margin:0;text-align:center;font:700 max(10px,' + U(30) + ')/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:#3a2a62!important}' +
     P + '.bd-switch.mini{font-size:max(10px,' + U(30) + ');color:rgba(42,29,69,.85)!important}' +
     P + '.bd-switch.mini .sw{width:30px;height:18px}' + P + '.bd-switch.mini .sw::after{width:12px;height:12px}' + P + '.bd-switch.mini[aria-checked="true"] .sw::after{transform:translateX(12px)}' +
-    P + '.bd-play{height:' + U(282) + ';min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px 3px;border-radius:14px!important;overflow:hidden;clip-path:none!important;background:rgba(255,255,255,.78)!important;border:0.5px solid #fff!important;color:#2a1d45!important;box-shadow:0 4px 0 rgba(120,100,80,.4),0 6px 10px rgba(60,40,90,.22)!important}' +
+    P + '.bd-play{height:' + U(365) + ';min-height:0;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:4px 3px;border-radius:14px!important;overflow:hidden;clip-path:none!important;background:rgba(255,255,255,.78)!important;border:0.5px solid #fff!important;color:#2a1d45!important;box-shadow:0 4px 0 rgba(120,100,80,.4),0 6px 10px rgba(60,40,90,.22)!important}' +
     P + '.bd-play b{font-size:max(11.5px,' + U(40) + ')}' +
     P + '.bd-play span{display:none;color:#5a4a80!important}' +
     P + '.bd-play.ask span,' + P + '.bd-play.locked span{display:block;font-size:max(9.5px,' + U(28) + ')}' +
     P + '.bd-play svg,' + P + '.bd-play .bd3a{width:max(34px,' + U(120) + ');height:max(34px,' + U(120) + ');flex:none;filter:none}' +
     P + '.bd-play.locked{background:rgba(255,255,255,.55)!important;border:1px dashed rgba(76,54,136,.35)!important;box-shadow:none!important}' +
     /* ba nút đã mở: ảnh nền ô màu, tên nằm đáy ô */
-    P + '.bd-play[data-act]:not(.locked):not(.ask){position:relative;padding:0!important;justify-content:flex-end;background-color:#7a3fd0!important;background-repeat:no-repeat!important;background-size:cover!important;background-position:50% 30%!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 0 rgba(60,30,110,.55),0 6px 10px rgba(40,20,90,.3)!important}' +
+    P + '.bd-play[data-act]:not(.locked):not(.ask){position:relative;padding:0!important;justify-content:flex-end;background-color:#7a3fd0!important;background-repeat:no-repeat!important;background-size:100% 100%!important;background-position:50% 50%!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 4px 0 rgba(60,30,110,.55),0 6px 10px rgba(40,20,90,.3)!important}' +
     P + '.bd-play[data-act=closet]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_tudo.webp)!important;background-color:#e6d4f3!important}' +
     P + '.bd-play[data-act=bag]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_cuahang.webp)!important;background-color:#f08aa6!important}' +
     P + '.bd-play[data-act=swap]:not(.locked):not(.ask){background-image:url(' + BASE + 'assets/art/kd_bd_doiban.webp)!important;background-color:#a8a6ee!important}' +
     P + '.bd-play[data-act]:not(.locked):not(.ask) .bd3img,' + P + '.bd-play[data-act]:not(.locked):not(.ask) svg{display:none}' +
-    P + '.bd-play[data-act]:not(.locked):not(.ask) b{display:block;width:100%;box-sizing:border-box;padding:12px 0 5px;background:linear-gradient(transparent,rgba(30,10,80,.55));color:#fff!important;text-shadow:0 1px 3px rgba(20,10,60,.6)}' +
+    P + '.bd-play[data-act]:not(.locked):not(.ask) b{display:block;width:100%;box-sizing:border-box;padding:9px 0 4px;background:linear-gradient(transparent,rgba(30,10,80,.55));color:#fff!important;text-shadow:0 1px 3px rgba(20,10,60,.6)}' +
     P + '.bd-play[data-act]:not(.locked):not(.ask) span{display:none}' +
     P + '.bd-play.ask{background:#fbe6b0!important;border:1.5px solid #e0a830!important;color:#4a3208!important}' +
     '.bd-play:active,.care-drink:active{transform:translateY(3px)}';
