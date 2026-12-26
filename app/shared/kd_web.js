@@ -56,3 +56,46 @@
   function boot() { vids(); try { new MutationObserver(vids).observe(document.documentElement, { childList: true, subtree: true }); } catch (e) {} }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
+
+/* Mỗi lúc chỉ một tab chơi được trên bản web: tab mở sau sẽ hỏi "Dùng tab này", tab cũ tự khóa lại. (Đổi trang trong cùng một tab thì không bị hỏi.) */
+(function () {
+  if (window.__kdTabLock) return; window.__kdTabLock = true;
+  try { if (window.top !== window) return; } catch (e) { return; }
+  var K = 'kd_tab_owner', me = Math.random().toString(36).slice(2) + Date.now().toString(36), hb = 0, ov = null, ending = false;
+  function rd() { try { return JSON.parse(localStorage.getItem(K) || 'null'); } catch (e) { return null; } }
+  function wr() { try { localStorage.setItem(K, JSON.stringify({ i: me, t: Date.now() })); } catch (e) {} }
+  function other(o) { return !!(o && o.i !== me && Date.now() - o.t < 5000); }
+  function stopMedia() { try { var m = document.querySelectorAll('audio,video'), i; for (i = 0; i < m.length; i++) m[i].pause(); } catch (e) {} }
+  function show() {
+    if (ov) return; stopMedia();
+    ov = document.createElement('div');
+    ov.setAttribute('role', 'alertdialog');
+    ov.style.cssText = 'position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;background:#140c34;color:#fff;font-family:"Be Vietnam Pro",system-ui,sans-serif;text-align:center';
+    ov.innerHTML = '<div style="font-size:19px;font-weight:800;white-space:nowrap">K-DRIVE đang mở ở tab khác</div>' +
+      '<div style="font-size:14px;opacity:.75;white-space:nowrap">Mỗi lúc chỉ chơi được một tab.</div>' +
+      '<button type="button" style="margin-top:8px;min-height:48px;padding:0 28px;border:0;border-radius:999px;font:800 16px \'Be Vietnam Pro\',system-ui,sans-serif;color:#2a1700;background:linear-gradient(180deg,#ffd35a,#f5a623);box-shadow:0 6px 0 #a8741a">Dùng tab này</button>';
+    ov.querySelector('button').onclick = function () { wr(); location.reload(); };
+    (document.body || document.documentElement).appendChild(ov);
+  }
+  function check() {
+    var o = rd();
+    if (other(o)) { show(); return; }
+    if (ov) return;   /* đã bị khóa thì chờ bấm nút */
+    wr();
+  }
+  function go() {
+    hb = setInterval(check, 1500);
+    window.addEventListener('storage', function (e) { if (e.key === K) { var o3 = rd(); if (other(o3)) show(); } });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) check(); });
+    window.addEventListener('pagehide', function () { var o4 = rd(); if (o4 && o4.i === me) { try { localStorage.removeItem(K); } catch (e) {} } });
+  }
+  function start() {
+    var o = rd();
+    if (other(o)) {
+      /* có thể là trang cũ của chính tab này vừa đóng (đổi trang): chờ một nhịp, nếu nó vẫn còn đập thì là tab khác */
+      var t0 = o.t, i0 = o.i;
+      setTimeout(function () { var o2 = rd(); if (other(o2) && (o2.t !== t0 || o2.i !== i0)) show(); else wr(); go(); }, 2300);
+    } else { wr(); go(); }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
