@@ -130,7 +130,7 @@
   function isTeen() { try { return !!(window.KDriveCore && KDriveCore.isTeen && KDriveCore.isTeen()); } catch (e) { return false; } }
   function bodyFind(ds, tgt) {
     var f = [];
-    if (isTeen()) return f;   /* nhóm 13-17: không nhận xét về cân nặng, mỡ, nước */
+    if (isTeen()) return f;   /* nhóm 16-17: không nhận xét về cân nặng, mỡ, nước */
     var w = ds.filter(function (d) { return d.weight > 0; });
     if (w.length >= 3) { var dw = w[w.length - 1].weight - w[0].weight; f.push({ t: Math.abs(dw) < 0.3 ? 'Cân nặng của bạn đang giữ ổn định.' : 'Cân nặng của bạn ' + (dw > 0 ? 'tăng ' : 'giảm ') + r1(Math.abs(dw)) + ' kg trong ' + w.length + ' lần cân gần đây.', why: ['Từ ' + r1(w[0].weight) + ' kg lên/xuống ' + r1(w[w.length - 1].weight) + ' kg, tính trên các lần cân trong toàn bộ dữ liệu.'] }); }
     if (w.length && tgt && tgt.weight) { var gap = w[w.length - 1].weight - tgt.weight; f.push({ t: Math.abs(gap) < 1 ? 'Cân nặng của bạn đang sát mục tiêu.' : 'Còn cách cân nặng mục tiêu khoảng ' + r1(Math.abs(gap)) + ' kg.', why: ['Lần cân gần nhất ' + r1(w[w.length - 1].weight) + ' kg, mục tiêu ' + r1(tgt.weight) + ' kg.'] }); }

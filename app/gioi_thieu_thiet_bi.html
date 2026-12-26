@@ -932,7 +932,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   }
   function initBody() {
     if (bodyBuilt) return; bodyBuilt = true;
-    fill('b-year', new Date().getFullYear() - 13, 1940, -1); fill('b-h', 120, 220, 1); fill('b-w', 30, 200, 1);
+    fill('b-year', new Date().getFullYear() - 16, 1940, -1); fill('b-h', 120, 220, 1); fill('b-w', 30, 200, 1);
     try { var pr = K.getProfile(); if (pr) { $('b-year').value = pr.birthYear; $('b-h').value = pr.height; $('b-w').value = pr.weight; $('b-sex').value = pr.sex || ''; } } catch (e) {}    try { KDPick.body({ sex: 'b-sex', year: 'b-year', h: 'b-h', w: 'b-w' }); } catch (e) {}   /* ô chọn gọn thay danh sách vuốt dài */
     try { window.__vb = KDVoiceBody.mount({ sex: 'b-sex', year: 'b-year', h: 'b-h', w: 'b-w' }); } catch (e) {}   /* nói một câu để điền cả bốn ô */
   }
@@ -962,10 +962,10 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   });
   $('bgo').addEventListener('click', function () {
     tap();
-    var sex = $('b-sex').value, by = parseInt($('b-year').value, 10), h = parseFloat($('b-h').value), w = parseFloat($('b-w').value), maxY = new Date().getFullYear() - 13;
+    var sex = $('b-sex').value, by = parseInt($('b-year').value, 10), h = parseFloat($('b-h').value), w = parseFloat($('b-w').value), maxY = new Date().getFullYear() - 16;
     if (!sex) return bodyErr('Hãy chọn giới tính sinh học để tính mốc tham khảo phù hợp.');
     if (!by) return bodyErr('Hãy chọn năm sinh.');
-    if (by > maxY) return bodyErr('K-DRIVE dành cho người từ 13 tuổi trở lên. Hẹn gặp bạn khi đủ tuổi nhé!');
+    if (by > maxY) return bodyErr('K-DRIVE dành cho người từ 16 tuổi trở lên. Hẹn gặp bạn khi đủ tuổi nhé!');
     if (!h || h < 100 || h > 230) return bodyErr('Hãy chọn chiều cao.');
     if (!w || w < 30 || w > 200) return bodyErr('Hãy chọn cân nặng.');
     /* Thành phố không bắt buộc. Chỉ lưu khi người dùng đã bấm đồng ý ở hộp hỏi lúc chọn tỉnh;
@@ -1047,7 +1047,7 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
   });
   $('hc-next').addEventListener('click', function () { tap(); finish(); });
 
-  /* 8 · Chỉ số cơ thể mục tiêu: vòng hologram, 6 mốc (13–17 tuổi: 3 mốc). Có tiếng: tia quét, nốt chuông từng mốc, số đếm, chuông xong. */
+  /* 8 · Chỉ số cơ thể mục tiêu: vòng hologram, 6 mốc (16–17 tuổi: 3 mốc). Có tiếng: tia quét, nốt chuông từng mốc, số đếm, chuông xong. */
   var TG_COL = { hr: [255, 143, 168], fat: [196, 178, 255], weight: [255, 211, 106], water: [79, 227, 255], sleep: [143, 168, 255], steps: [110, 231, 160] };
   var TG_ICO = {
     hr: '<path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.8a4.3 4.3 0 0 1 7.5 2.7c0 5.4-7.5 10-7.5 10z"/><path d="M7 12.5h3l1.5-2.5 2 4 1.3-1.5H17"/>',

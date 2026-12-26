@@ -28,7 +28,7 @@
             return localStorage.getItem('kdrive_core_initialized') === 'true' && p !== null && p.sex !== null;
         },
 
-        /* Nhóm tuổi: 'teen' = 13 đến 17 (tính theo năm sinh), 'adult' = từ 18. Nhóm teen KHÔNG có mục tiêu cân nặng, mỡ, nước,
+        /* Nhóm tuổi: 'teen' = 16 đến 17 (tính theo năm sinh), 'adult' = từ 18. Nhóm teen KHÔNG có mục tiêu cân nặng, mỡ, nước,
            không ước tính mỡ, không cảnh báo hay chấm điểm về cân/mỡ (cân nặng chỉ ghi xu hướng). */
         ageOf(birthYear) { return new Date().getFullYear() - birthYear; },
         ageGroup() {
@@ -91,10 +91,10 @@
 
         ensureCoreTargets() { try { if (localStorage.getItem('kdrive_core_pending') === '1') return this.applyCoreTargets(); } catch (e) {} return Promise.resolve(false); },
 
-        /* Từ 13 tuổi. Trả về { error } nếu không hợp lệ (không lưu gì). */
+        /* Từ 16 tuổi. Trả về { error } nếu không hợp lệ (không lưu gì). */
         saveProfile(birthYear, heightCm, weightKg, sex) {
             const age = new Date().getFullYear() - birthYear;
-            if (!(age >= 13)) return { error: 'UNDER_13' };
+            if (!(age >= 16)) return { error: 'UNDER_16' };
             if (sex !== 'male' && sex !== 'female') return { error: 'NO_SEX' };
             localStorage.setItem('kdrive_core_sex', sex);
 
@@ -116,7 +116,7 @@
             return Object.assign({ ready }, this.getTargets());
         },
 
-        /* Mục tiêu: bảng cố định theo Level (bước, nhịp tim) và chuẩn gốc (ngủ 6 giờ, nhóm 13-17 là 8 giờ). A.I KHÔNG đổi mục tiêu, chỉ phân tích và cảnh báo.
+        /* Mục tiêu: bảng cố định theo Level (bước, nhịp tim) và chuẩn gốc (ngủ 6 giờ, nhóm 16-17 là 8 giờ). A.I KHÔNG đổi mục tiêu, chỉ phân tích và cảnh báo.
            Chỉ số người chơi tự chỉnh bằng tay (đánh dấu trong kdrive_target_user) thì giữ đúng số đó. Cân, mỡ, nước lấy từ hồ sơ; chưa có hồ sơ thì trả 0 (không hiện mục tiêu). */
         userTargets() { try { return JSON.parse(localStorage.getItem('kdrive_target_user') || '{}') || {}; } catch (e) { return {}; } },
         setUserTarget(k, v) { try { const u = this.userTargets(); u[k] = 1; localStorage.setItem('kdrive_target_user', JSON.stringify(u)); localStorage.setItem('kdrive_target_' + k, String(v)); } catch (e) {} },
@@ -1455,3 +1455,6 @@
         setTimeout(kickLv, 2500); setTimeout(kickLv, 9000); setInterval(kickLv, 60000);
     } catch (e) {}
 })(window);
+
+/* KHÓA 16+: máy đã khai năm sinh dưới 16 tuổi thì hiện màn khóa toàn app */
+;(function(){try{var y=parseInt(localStorage.getItem('kdrive_core_year')||'0',10);if(!y||new Date().getFullYear()-y>=16)return;function show(){if(document.getElementById('kd-age-lock'))return;var d=document.createElement('div');d.id='kd-age-lock';d.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483647;background:#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 18px/1.5 system-ui,sans-serif;white-space:nowrap';d.innerHTML='<div style="font-size:44px;margin-bottom:12px">&#128274;</div><div>K-DRIVE dành cho từ 16 tuổi.</div><div style="font-weight:400;font-size:15px;opacity:.8;margin-top:8px">Hẹn gặp bạn khi đủ tuổi nhé!</div>';document.body.appendChild(d)}if(document.body)show();else document.addEventListener('DOMContentLoaded',show)}catch(e){}})();

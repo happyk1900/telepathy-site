@@ -649,7 +649,7 @@
     var k = (f.chain || 0) % CYCLE; if ((f.chain || 0) >= CYCLE && k === 0) k = CYCLE;
     var bar = ''; for (var i = 1; i <= CYCLE; i++) bar += '<i' + (i <= k ? ' class="on"' : '') + '></i>';
     ov.innerHTML = '<div class="tk-hd"><button type="button" class="tk-bk" aria-label="Quay lại">' + BACK + '</button><span class="num">' + no + '</span><div class="t"><b>Bạn ' + no + '</b><div class="tk-mini"><span class="bar">' + bar + '</span><span>' + k + '/' + CYCLE + ' ngày chung</span></div></div><div class="tk-hearts" id="tk-h" aria-live="polite"></div><button type="button" class="tk-more" id="tk-more" aria-label="Tùy chọn"><svg width="16" height="16" viewBox="0 0 16 16" fill="#4a3b8a" aria-hidden="true"><circle cx="3" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="13" cy="8" r="1.6"/></svg></button></div>' +
-      '<div class="tk-thread" id="tk-th"></div><div class="tk-qr" id="tk-qr" hidden></div><div class="tk-tray"><form class="tk-cmp" id="tk-cmp" autocomplete="off"><input class="tk-in" id="tk-in" type="text" maxlength="200" enterkeyhint="send" autocomplete="off" aria-label="Nhắn tin cho bạn ấy" placeholder="Nhắn tin cho bạn ấy…"><button type="submit" class="tk-snd" id="tk-snd" aria-label="Gửi">' + SEND + '</button></form><div class="tk-rule">Chỉ chữ và emoji. Không link, số điện thoại, lời tục.</div><div class="tk-tabs" id="tk-tabs"></div><div class="tk-lines" id="tk-lines"></div></div>';
+      '<div class="tk-thread" id="tk-th"></div><div class="tk-qr" id="tk-qr" hidden></div><div class="tk-tray"><form class="tk-cmp" id="tk-cmp" autocomplete="off"><input class="tk-in" id="tk-in" type="text" maxlength="200" enterkeyhint="send" autocomplete="off" aria-label="Nhắn tin cho bạn ấy" placeholder="Nhắn tin cho bạn ấy…"><button type="submit" class="tk-snd" id="tk-snd" aria-label="Gửi">' + SEND + '</button></form><div class="tk-rule" id="tk-rule">Chỉ chữ và emoji. Không link, số điện thoại, lời tục.</div><div class="tk-tabs" id="tk-tabs"></div><div class="tk-lines" id="tk-lines"></div></div>';
     ov.querySelector('.tk-bk').onclick = function () { sfx('tap'); ov.remove(); c.socLoad(function () { var b = $('kdr-rows'); if (b && $('kdr-list') && $('kdr-list').classList.contains('on')) list(b); c.teamBadge(); }); };
     function hearts() { var h = ''; if ((S.limit || 3) > 3) h = HEART(left > 0) + '<b style="font:800 13px \'Be Vietnam Pro\',system-ui,sans-serif;color:#c42b5a;margin-left:2px">' + left + '</b>'; else for (var i = 0; i < 3; i++) h += HEART(left > i); $('tk-h').innerHTML = h; $('tk-h').setAttribute('aria-label', 'Còn ' + left + ' lượt hôm nay'); }
     function thread() {
@@ -712,20 +712,30 @@
     }
     /* nhắn chữ tự do: máy chủ lọc link, số điện thoại, lời tục; ở đây chỉ hiện lời báo lỗi */
     var BADMSG = { blocked_link: 'Không gửi link nhé', blocked_contact: 'Không chia sẻ số điện thoại hay Zalo nhé', blocked_words: 'Tin có từ không phù hợp', too_long: 'Tin dài quá, tối đa 200 ký tự', duplicate: 'Bạn vừa gửi tin này rồi', chat_banned: 'Bạn đang bị khóa nhắn tin' };
+    /* nhắn chữ tự do chỉ cho hội viên từ 16 tuổi (máy chủ cũng kiểm tra lại); người khác dùng câu soạn sẵn bên dưới */
+    function lockWhy() { if (c.isMember && !c.isMember()) return 'member'; if (c.ageOk && !c.ageOk()) return 'age'; return ''; }
+    function gate(why) { sfx('tap'); if (why === 'member') { if (c.memberGate) c.memberGate('chat'); } else c.toast('Nhắn tin tự do từ 16 tuổi, bạn vẫn gửi được câu soạn sẵn'); }
     function composer() {
-      var fm = $('tk-cmp'), inp = $('tk-in'), sb = $('tk-snd'); if (!fm || !inp) return;
-      var off = left <= 0; inp.disabled = off; sb.disabled = off; inp.placeholder = off ? 'Hôm nay đã đủ lượt, mai nhắn tiếp nhé' : 'Nhắn tin cho bạn ấy…';
+      var fm = $('tk-cmp'), inp = $('tk-in'), sb = $('tk-snd'), ru = $('tk-rule'); if (!fm || !inp) return;
+      var why = lockWhy(), off = left <= 0;
+      if (why) { inp.readOnly = true; inp.disabled = false; sb.disabled = false; inp.placeholder = why === 'member' ? 'Hội viên mới nhắn tin tự do' : 'Nhắn tin tự do từ 16 tuổi'; if (ru) ru.textContent = 'Nhắn tự do dành cho hội viên từ 16 tuổi'; return; }
+      inp.readOnly = false; if (ru) ru.textContent = 'Chỉ chữ và emoji. Không link, số điện thoại, lời tục.';
+      inp.disabled = off; sb.disabled = off; inp.placeholder = off ? 'Hôm nay đã đủ lượt, mai nhắn tiếp nhé' : 'Nhắn tin cho bạn ấy…';
     }
     function sendText() {
-      var inp = $('tk-in'), sb = $('tk-snd'), v = (inp.value || '').replace(/\s+/g, ' ').trim();
+      var inp = $('tk-in'), sb = $('tk-snd'), v = (inp.value || '').replace(/\s+/g, ' ').trim(), why = lockWhy();
+      if (why) { gate(why); return; }
       if (!v || left <= 0 || sb.disabled) return;
+      var yr = 0; try { yr = parseInt(localStorage.getItem('kdrive_core_year') || '0', 10) || 0; } catch (e) {}
       sfx('tap'); sb.disabled = true;
-      c.api('send', { code: f.code, text: v }).then(function (r) {
+      c.api('send', { code: f.code, text: v, year: yr || undefined }).then(function (r) {
         sb.disabled = false;
         if (r.status === 200 && r.json) { left = r.json.left; S.left[f.code] = left; msgs.push({ mine: true, preset: 'tx:0', text: v, t: new Date().toISOString() }); inp.value = ''; }
         else if (r.status === 400 && r.json && BADMSG[r.json.error]) c.toast(BADMSG[r.json.error]);
         else if (r.status === 409 && r.json && r.json.error === 'duplicate') c.toast(BADMSG.duplicate);
         else if (r.status === 403 && r.json && r.json.error === 'chat_banned') c.toast(BADMSG.chat_banned);
+        else if (r.status === 403 && r.json && r.json.error === 'need_member') gate('member');
+        else if (r.status === 403 && r.json && r.json.error === 'age_locked') gate('age');
         else if (r.status === 403) c.toast('Hai bạn chưa là bạn bè');
         else if (r.status === 429 && r.json && r.json.error === 'rate_limited') c.toast('Gửi chậm lại một chút nhé');
         else if (r.status === 429) { left = 0; S.left[f.code] = 0; c.toast('Hôm nay bạn đã gửi đủ lượt cho bạn này'); }
@@ -786,6 +796,7 @@
     var mb = ov.querySelector('#tk-more'); if (mb) mb.onclick = function () { sfx('tap'); moreMenu(); };
     c.root().appendChild(ov); hearts(); thread();
     var cmp = $('tk-cmp'); if (cmp) cmp.addEventListener('submit', function (e) { e.preventDefault(); sendText(); });
+    var cin = $('tk-in'); if (cin) cin.addEventListener('click', function () { var w = lockWhy(); if (w) gate(w); });
     var first = packs.filter(isOpen)[0]; cur = first ? first.id : ''; tabs(); lines();
     c.api('thread', { code: f.code }).then(function (r) {
       if (r.status === 200 && r.json) { msgs = r.json.messages || []; if (typeof r.json.left === 'number') { left = r.json.left; S.left[f.code] = left; } hearts(); thread(); lines(); }

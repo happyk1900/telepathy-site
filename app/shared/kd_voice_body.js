@@ -69,11 +69,11 @@
         var k = next(i, 2);
         if (k >= 0) {
           var n = it[k].n, y = 0;
-          if (n >= 1940 && n <= cy - 13) y = n; else if (n >= 0 && n <= 13) y = 2000 + n; else if (n >= 40 && n <= 99) y = 1900 + n;
+          if (n >= 1940 && n <= cy - 16) y = n; else if (n >= 0 && n <= cy - 2016) y = 2000 + n; else if (n >= 40 && n <= 99) y = 1900 + n;
           if (y) { r.year = y; used[k] = 1; }
         }
       }
-      if (w(it[i]) === 'tuoi' && !r.year && i > 0 && isN(it[i - 1])) { var a = it[i - 1].n; if (a >= 13 && a <= 85) { r.year = cy - a; used[i - 1] = 1; } }
+      if (w(it[i]) === 'tuoi' && !r.year && i > 0 && isN(it[i - 1])) { var a = it[i - 1].n; if (a >= 16 && a <= 85) { r.year = cy - a; used[i - 1] = 1; } }
     }
     /* chiều cao */
     for (i = 0; i < it.length; i++) {
@@ -93,7 +93,7 @@
       else if (w(it[i]) === 'nang' && !r.w) { var k3 = next(i, 2); if (k3 >= 0 && !used[k3] && it[k3].n >= 30 && it[k3].n <= 200) { r.w = Math.round(it[k3].n); used[k3] = 1; } }
     }
     /* năm sinh nói trần ("1990") */
-    if (!r.year) for (i = 0; i < it.length; i++) if (isN(it[i]) && !used[i] && it[i].n >= 1940 && it[i].n <= cy - 13) { r.year = it[i].n; used[i] = 1; break; }
+    if (!r.year) for (i = 0; i < it.length; i++) if (isN(it[i]) && !used[i] && it[i].n >= 1940 && it[i].n <= cy - 16) { r.year = it[i].n; used[i] = 1; break; }
     /* giới tính */
     var flat = ' ' + it.map(function (x) { return x.w || ''; }).join(' ') + ' ';
     if (/ (nữ|phụ nữ|con gái|gái|chị|cô) /.test(flat)) r.sex = 'female';

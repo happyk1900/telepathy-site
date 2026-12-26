@@ -47,7 +47,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         }
 
         /* ---------- LUỒNG HỒ SƠ LÕI & MỤC TIÊU ---------- */
-        /* Năm sinh, chiều cao, cân nặng: chọn từ danh sách, không điền sẵn (tránh gõ sai). Năm sinh mới nhất = năm nay - 13 (tối thiểu 13 tuổi). */
+        /* Năm sinh, chiều cao, cân nặng: chọn từ danh sách, không điền sẵn (tránh gõ sai). Năm sinh mới nhất = năm nay - 16 (tối thiểu 16 tuổi). */
         function fillPicker(id, from, to, step, unit) {
             const el = document.getElementById(id); if (!el || el.dataset.built === '1') return;
             let h = '<option value="">Chọn…</option>';
@@ -56,7 +56,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             el.innerHTML = h; el.dataset.built = '1';
         }
         function buildProfilePickers() {
-            fillPicker('input-birth-year', new Date().getFullYear() - 13, 1940, -1, '');
+            fillPicker('input-birth-year', new Date().getFullYear() - 16, 1940, -1, '');
             fillPicker('input-height', 120, 220, 1, '');
             fillPicker('input-weight', 30, 200, 1, '');
             try { KDPick.body({ sex: 'input-sex', year: 'input-birth-year', h: 'input-height', w: 'input-weight' }); } catch (e) { kdErr(e); }   /* ô chọn gọn thay danh sách vuốt dài */
@@ -76,7 +76,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             if (!open) return;
             const bk = document.createElement('div'); bk.className = 'gn-pbk'; bk.onclick = () => biQ(false);
             const pop = document.createElement('div'); pop.className = 'gn-pop'; pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-label', 'Giải thích');
-            pop.innerHTML = '<b>Dữ liệu cơ thể</b><p>Để AI phân tích thói quen và cảnh báo. Dành cho người từ 13 tuổi, chỉ mang tính tham khảo.</p><p>Giờ ngủ và giờ thức dậy để chỉnh nhạc và nhắc nghỉ ngơi. Có thể để "Tự động".</p><p>Cuối tuần là đêm thứ Sáu và đêm thứ Bảy.</p>';
+            pop.innerHTML = '<b>Dữ liệu cơ thể</b><p>Để AI phân tích thói quen và cảnh báo. Dành cho người từ 16 tuổi, chỉ mang tính tham khảo.</p><p>Giờ ngủ và giờ thức dậy để chỉnh nhạc và nhắc nghỉ ngơi. Có thể để "Tự động".</p><p>Cuối tuần là đêm thứ Sáu và đêm thứ Bảy.</p>';
             box.appendChild(bk); box.appendChild(pop);
         }
         function openBodyInputScreen(allowBackToGoals = false) {
@@ -114,14 +114,14 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             const weight = parseFloat(document.getElementById('input-weight').value);
 
             const sex = document.getElementById('input-sex').value;
-            const maxYear = new Date().getFullYear() - 13;
+            const maxYear = new Date().getFullYear() - 16;
             if (!sex) { biErr('Chọn giới tính sinh học.', 'input-sex'); return; }
             if (!birthYear || birthYear < 1940 || birthYear > new Date().getFullYear()) {
                 biErr('Vui lòng chọn năm sinh.', 'input-birth-year');
                 return;
             }
             if (birthYear > maxYear) {
-                biErr('K-DRIVE dành cho từ 13 tuổi.', 'input-birth-year');
+                biErr('K-DRIVE dành cho từ 16 tuổi.', 'input-birth-year');
                 return;
             }
             if (!height || height < 100 || height > 230) {
@@ -1200,8 +1200,8 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             return box;
         }
         function wcShow(box) { box.classList.remove('out'); box.hidden = false; }
-        function lockKind(id) { const t = isTeenNow(); if (id === 'school') return t ? '' : 'age'; if (id === 'uni') return t ? 'uni' : ''; return t ? 'work' : ''; }   /* '' = chọn được; age = trường học dành cho 13-17; uni = giảng đường từ 18; work = chưa đủ tuổi việc chính */
-        function schoolLocked(id) { return lockKind(id) === 'age'; }   /* người lớn vẫn thấy Trường học, nhưng bấm vào chỉ được báo là dành cho 13 đến 17 tuổi */
+        function lockKind(id) { const t = isTeenNow(); if (id === 'school') return t ? '' : 'age'; if (id === 'uni') return t ? 'uni' : ''; return t ? 'work' : ''; }   /* '' = chọn được; age = trường học dành cho 16-17; uni = giảng đường từ 18; work = chưa đủ tuổi việc chính */
+        function schoolLocked(id) { return lockKind(id) === 'age'; }   /* người lớn vẫn thấy Trường học, nhưng bấm vào chỉ được báo là dành cho 16 đến 17 tuổi */
         /* Trạng thái giờ làm của một việc ngay lúc này: { on: đang mở cửa, txt: 'Đang mở' | 'Mở lúc 07:00' }. Để người chơi khỏi chọn nhầm việc chưa đến giờ. */
         function jobTimeInfo(id) {
             return null;   /* không hiện giờ mở/đóng cửa: việc làm mở mọi giờ */
@@ -1217,7 +1217,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             return L.some(x => x.on) ? { on: true, txt: L.every(x => x.on) ? 'Đang mở' : 'Có việc đang mở' } : L[0];
         }
         function timeChip(t) { return t ? '<em class="wcp-t' + (t.on ? ' on' : '') + '">' + t.txt + '</em>' : ''; }
-        function wcJobsHTML(list, cur, noHrs) { return '<div class="wcp-g">' + list.map(w => { const lk = lockKind(w.id), sl = !!lk, gu = gradDone() && w.id === 'uni'; return '<button type="button" class="wcp-op' + (w.id === cur ? ' sel' : '') + (gu || sl ? ' lk' : '') + '" data-id="' + w.id + '" data-lk="' + lk + '"><span class="wcp-img">' + workArt(w) + '</span><b>' + w.name + '' + (gu ? ' · Đã tốt nghiệp' : lk === 'age' ? ' · Dành cho 13 đến 17 tuổi' : lk === 'uni' ? ' · Từ 18 tuổi' : lk === 'work' ? ' · Chưa đủ 18 tuổi' : '') + '</b>' + (sl || gu ? '' : timeChip(jobTimeInfo(w.id))) + '</button>'; }).join('') + '</div>'; }
+        function wcJobsHTML(list, cur, noHrs) { return '<div class="wcp-g">' + list.map(w => { const lk = lockKind(w.id), sl = !!lk, gu = gradDone() && w.id === 'uni'; return '<button type="button" class="wcp-op' + (w.id === cur ? ' sel' : '') + (gu || sl ? ' lk' : '') + '" data-id="' + w.id + '" data-lk="' + lk + '"><span class="wcp-img">' + workArt(w) + '</span><b>' + w.name + '' + (gu ? ' · Đã tốt nghiệp' : lk === 'age' ? ' · Dành cho 16 đến 17 tuổi' : lk === 'uni' ? ' · Từ 18 tuổi' : lk === 'work' ? ' · Chưa đủ 18 tuổi' : '') + '</b>' + (sl || gu ? '' : timeChip(jobTimeInfo(w.id))) + '</button>'; }).join('') + '</div>'; }
         /* Lần đầu sau khi duyệt sức khoẻ: chọn 1 trong 3 nhánh, rồi chọn nơi làm trong nhánh */
         function wcBranchOpen() {
             const box = wcPickBox(); if (!box) return;
@@ -1262,7 +1262,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         function wcPickClose() { const ov = document.getElementById('co-ov'); if (ov && !ov.hidden) { coClose(); return; } const box = document.getElementById('wc-pick'); if (!box || box.hidden) return; box.classList.add('out'); setTimeout(() => { box.hidden = true; box.classList.remove('out'); }, 260); }
         document.addEventListener('click', e => {
             const b = e.target.closest && e.target.closest('.wcp-op'); if (!b) return;
-            if (b.classList.contains('lk')) { playTapSound(700); try { KD.toast({ age: 'Trường học dành cho 13 đến 17 tuổi', uni: 'Giảng đường dành cho người từ 18 tuổi', work: 'Chưa đủ 18 tuổi: chọn Trường học' }[b.dataset.lk] || 'Đã tốt nghiệp'); } catch (x) {} return; }
+            if (b.classList.contains('lk')) { playTapSound(700); try { KD.toast({ age: 'Trường học dành cho 16 đến 17 tuổi', uni: 'Giảng đường dành cho người từ 18 tuổi', work: 'Chưa đủ 18 tuổi: chọn Trường học' }[b.dataset.lk] || 'Đã tốt nghiệp'); } catch (x) {} return; }
             playTapSound(760); pendSet(b.dataset.id);
             wcPickClose();
             afterJobPick();
