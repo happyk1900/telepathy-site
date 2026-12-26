@@ -695,7 +695,11 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                         k.d = f.k === 'D' ? 'Giấc ngủ, cân nặng 7 ngày một lần' : f.k === 'C' ? 'Giấc ngủ. Cân tự ghi' : f.k === 'B' ? 'Cân nặng 7 ngày một lần. Đồng hồ tự ghi giấc ngủ' : 'Đồng hồ và cân tự ghi';
                         if (f.waitSleep) { k.d = f.k === 'A' ? 'Chờ đồng hồ gửi giấc ngủ' : 'Chờ đồng hồ gửi giấc ngủ. ' + (f.ask ? 'Cân nặng 7 ngày một lần' : 'Cân nặng chưa đến kỳ'); if (!f.ask) k.kind = 'auto'; }
                         if (f.miss) k.d = 'Không tìm thấy giấc ngủ đêm qua trong đồng hồ. Bạn nhập tay nhé' + (f.ask > 1 ? '. Cân nặng 7 ngày một lần' : '');
-                        if (f.k === 'A' && !f.waitSleep && !f.miss) k.hide = true;   /* đủ thiết bị, máy đã gửi đủ: không còn gì để làm ở dòng này */
+                        if (f.k === 'A' && !f.waitSleep && !f.miss) {   /* đủ thiết bị, máy đã gửi đủ: không còn gì để làm ở dòng này. Giấc ngủ từ máy mà ngắn hơn mục tiêu thì hiện thẻ chỉ để xem (không tính vào việc), vì chính nó đang chặn Vô Ngã */
+                            let sl = 0, tg = 0; try { sl = KDriveCore.getLiveMetrics().sleep || 0; tg = KDriveCore.getTargets().sleep || 0; } catch (e2) {}
+                            if (sl > 0 && tg > 0 && sl < tg && localStorage.getItem('kdrive_sleep_src') !== 'manual') { k.info = true; k.kind = 'auto'; k.sv = String(Math.round(sl * 10) / 10); k.tg = String(tg); k.d = 'Ngủ chưa đủ. Đồng hồ tự ghi.'; }
+                            else k.hide = true;
+                        }
                     }
                     if (f.waitSleep) return false;
                     if (f.k === 'A' && !f.miss) return true;

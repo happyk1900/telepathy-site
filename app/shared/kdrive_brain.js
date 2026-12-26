@@ -488,13 +488,13 @@
             const d = this.dayKey(), log = this.getMushinLog();
             if (log.some(e => e && e.d === d)) return false;   // đã chốt hôm nay: không đổi nữa
             const raw = this.rawDevices(), ym = d.slice(0, 7);
-            let x = 0;
+            let x = 0, xd = '';
             /* Miễn trừ: mỗi thiết bị 1 lần mỗi tháng, tính riêng (đồng hồ: kdrive_exempt_watch, cân: kdrive_exempt_scale). Ngày bật cả hai công tắc cần còn đủ cả hai quyền. */
             if (raw.watch === true && raw.scale === true && (this.dayNoWatch() || this.dayNoScale())) {
                 const need = [this.dayNoWatch() ? 'watch' : null, this.dayNoScale() ? 'scale' : null].filter(Boolean);
-                if (need.every(k => localStorage.getItem('kdrive_exempt_' + k) !== ym)) { need.forEach(k => localStorage.setItem('kdrive_exempt_' + k, ym)); x = 1; }
+                if (need.every(k => localStorage.getItem('kdrive_exempt_' + k) !== ym)) { need.forEach(k => localStorage.setItem('kdrive_exempt_' + k, ym)); x = 1; xd = need.join('+'); }
             }
-            log.push({ d, m: this.modeKind() || 'D', v: this.trustToday() === 'device', x });
+            log.push(x ? { d, m: this.modeKind() || 'D', v: this.trustToday() === 'device', x, xd } : { d, m: this.modeKind() || 'D', v: this.trustToday() === 'device', x });   /* xd: thiết bị được miễn trừ ('watch', 'scale' hoặc 'watch+scale') để báo máy chủ đúng quota */
             try { localStorage.setItem('kdrive_mushin_log', JSON.stringify(log)); } catch (e) { return false; }
             return true;
         },
@@ -989,6 +989,16 @@
                 return steps;
             } catch (e) { this.notePhoneStepsFail(); return 0; }
         },
+        /* Chỉ để đối chiếu: ghi lại số mẫu theo nguồn và nhãn cách ghi (rm: 0 không rõ, 1 chủ động, 2 tự ghi, 3 nhập tay) của lần đọc Health Connect gần nhất. Chưa dùng để lọc số nào. */
+        noteRm(type, res) {
+            try {
+                const list = (res && (res.samples || res.values)) || [], m = {};
+                list.forEach(i => { const k = String(i.sourceName || i.sourceId || '?') + ' | ' + (i.recordingMethod == null ? 'rm?' : 'rm' + i.recordingMethod) + (i.deviceType ? ' | ' + i.deviceType : ''); m[k] = (m[k] || 0) + 1; });
+                let o = {}; try { o = JSON.parse(localStorage.getItem('kdrive_rm_diag') || '{}') || {}; } catch (e) { o = {}; }
+                o.t = Date.now(); o.d = o.d || {}; o.d[type] = m;
+                localStorage.setItem('kdrive_rm_diag', JSON.stringify(o));
+            } catch (e) {}
+        },
         async triggerHealthConnectSync() {
             if (this.isScanning) return { status: 'busy' };
             this.isScanning = true;
@@ -1023,13 +1033,15 @@
 
                 const safeQuery = async (type, startISO) => {
                     try {
-                        return await Health.readSamples({
+                        const rr = await Health.readSamples({
                             sampleName: type,
                             dataType: type,
                             startDate: startISO,
                             endDate: now.toISOString(),
                             limit: 1000
                         });
+                        this.noteRm(type, rr);
+                        return rr;
                     } catch (e) {
                         return { samples: [] };
                     }

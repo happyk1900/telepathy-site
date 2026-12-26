@@ -963,6 +963,33 @@
             window.addEventListener('storage', tick);
         });
     </script>
+<script>
+/* Giữ ngón tay lên chữ "Nhật ký" khoảng 1 giây: xem nhãn nguồn số đo (chỉ để đối chiếu, không đổi gì) */
+(function () {
+    var h = document.querySelector('h1.serif-heading'); if (!h) return;
+    var tm = null;
+    function show() {
+        var o = {}; try { o = JSON.parse(localStorage.getItem('kdrive_rm_diag') || '{}') || {}; } catch (e) { o = {}; }
+        var L = ['Nhãn cách ghi: rm0 không rõ, rm1 chủ động, rm2 tự ghi, rm3 nhập tay'];
+        if (!o.t) L.push('', 'Chưa có dữ liệu. Mở trạm điều phối cho đồng bộ rồi thử lại.');
+        else { var d = new Date(o.t); L.push('Đọc lúc ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') + ' ' + d.getDate() + '/' + (d.getMonth() + 1));
+            Object.keys(o.d || {}).forEach(function (t) { L.push('', t + ':'); var m = o.d[t], ks = Object.keys(m); if (!ks.length) L.push('  (không có mẫu)'); ks.forEach(function (k) { L.push('  ' + k + ' x' + m[k]); }); }); }
+        var ov = document.createElement('div'); ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(20,10,50,.82);display:flex;align-items:center;justify-content:center;padding:16px';
+        var bx = document.createElement('div'); bx.style.cssText = 'background:#fff;color:#1a1040;border-radius:18px;padding:14px;width:100%;max-width:420px';
+        var ta = document.createElement('textarea'); ta.readOnly = true; ta.value = L.join('\n'); ta.style.cssText = 'width:100%;height:46vh;font:12px/1.4 monospace;border:1px solid #ccc;border-radius:10px;padding:8px;box-sizing:border-box';
+        var b1 = document.createElement('button'), b2 = document.createElement('button');
+        b1.textContent = 'Sao chép'; b2.textContent = 'Đóng';
+        [b1, b2].forEach(function (b) { b.type = 'button'; b.style.cssText = 'margin:10px 8px 0 0;padding:10px 16px;border-radius:12px;border:0;background:#5b3fd0;color:#fff;font-weight:700'; });
+        b1.onclick = function () { try { navigator.clipboard.writeText(ta.value).then(function () { b1.textContent = 'Đã chép'; }, function () { ta.select(); }); } catch (e) { ta.select(); } };
+        b2.onclick = function () { ov.remove(); };
+        bx.appendChild(ta); bx.appendChild(b1); bx.appendChild(b2); ov.appendChild(bx); document.body.appendChild(ov);
+    }
+    h.addEventListener('touchstart', function () { clearTimeout(tm); tm = setTimeout(show, 1000); }, { passive: true });
+    ['touchend', 'touchmove', 'touchcancel'].forEach(function (ev) { h.addEventListener(ev, function () { clearTimeout(tm); }, { passive: true }); });
+    h.addEventListener('mousedown', function () { clearTimeout(tm); tm = setTimeout(show, 1000); });
+    ['mouseup', 'mouseleave'].forEach(function (ev) { h.addEventListener(ev, function () { clearTimeout(tm); }); });
+})();
+</script>
 <script src="shared/kd_icons.js"></script>
 <script src="shared/kd_music.js" data-ui="1" data-pos="bottom"></script>
 <script src="shared/kd_cdbox.js"></script>

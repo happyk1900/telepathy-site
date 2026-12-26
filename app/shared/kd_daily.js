@@ -457,6 +457,7 @@
     if (k.id === 'water') return { big: nf(tb(n).water), unit: 'ly', d: 'Trong cả ngày, uống rải rác', live: '' };
     if (k.id === 'breath') return { big: nf(tb(n).breath), unit: 'phút', d: 'Thở chậm, đều', live: '' };
     if (k.id === 'log') {
+      if (k.st === 'info') return { big: k.tg || '--', unit: 'giờ', d: k.d || '', live: '' };   /* giấc ngủ từ máy ngắn hơn mục tiêu: thẻ chỉ để xem */
       var d = k.d || '', waitHint = k.kind === 'auto' && k.st === 'todo';
       if (!d || d === 'Giấc ngủ và cân nặng' || d === 'Giấc ngủ, cân nặng 7 ngày một lần') d = 'Và cân nặng, 7 ngày một lần';
       return { big: 'Giấc ngủ', unit: '', d: waitHint ? 'Đeo đồng hồ khi ngủ, giấc ngủ tự gửi về' : d, live: '', w: true };
@@ -596,8 +597,8 @@
     function tickOf(k) { return '<span class="kd2-ok' + popCls(k) + '" role="img" aria-label="Đã xong"><img src="' + UI2 + 'xong.webp" alt=""></span>'; }
     /* thẻ chưa xong: chấm đỏ nhấp nháy cùng chỗ với tick; ban đêm (quietNow) không có chấm, chỉ chữ cho trình đọc màn hình */
     function dotOf(k) { return qt ? '<span class="kdd-sr">Chưa xong</span>' : '<span class="kd2-rd" role="img" aria-label="Chưa xong"><i></i></span>'; }
-    function markOf(k) { return k.st === 'done' ? tickOf(k) : dotOf(k); }
-    function cname(k) { return k.id === 'hr' ? 'Vận động' : (k.id === 'steps' ? 'Bước chân' : (k.id === 'log' ? 'Ghi chỉ số' : k.t)); }
+    function markOf(k) { return k.st === 'done' ? tickOf(k) : ((k.st === 'info' && k.id === 'log') ? '' : dotOf(k)); }
+    function cname(k) { return k.id === 'hr' ? 'Vận động' : (k.id === 'steps' ? 'Bước chân' : (k.id === 'log' ? (k.st === 'info' ? 'Giấc ngủ' : 'Ghi chỉ số') : k.t)); }
     function num(t) { return '<span class="kd2-num' + (t.w ? ' w' : '') + '">' + esc(t.big) + (t.unit ? '<small>' + esc(t.unit) + '</small>' : '') + '</span>'; }
     /* ô chỉ có tên và số; mô tả và nút làm nằm trong màn chi tiết khi chạm vào ô */
     var rv = null; try { rv = (KDriveCore.aiReview && KDriveCore.aiReview()) || null; } catch (e) { rv = null; }
@@ -633,8 +634,8 @@
           else act = '<button type="button" class="kdd-go" data-a="go" data-id="' + ko.id + '">' + esc(ko.go || 'Làm ngay') + '</button>';
         }
         if (ko.id === 'steps' && ko.st !== 'done' && !(lm().steps > 0 && (watchOn() || (KDriveCore.phoneStepsOn && KDriveCore.phoneStepsOn())))) act += (box._kdChk ? '<span class="kd2-wait">' + esc(box._kdChk) + '</span>' : '') + (box._kdOffer ? '<button type="button" class="kdd-go" data-a="swm" data-m="' + box._kdOffer + '">' + (box._kdOffer === 'watch' ? 'Chuyển sang chế độ đồng hồ' : 'Chuyển sang chế độ không đồng hồ') + '</button>' : '') + '<button type="button" class="kd2-sec" data-a="chk">Kiểm tra kết nối</button>';
-        var pill = ko.st === 'done' ? '<span class="kd2-pill ok">Đã xong hôm nay</span>' : (ko.st === 'info' ? '<span class="kd2-pill">Chưa đo được</span>' : '<span class="kd2-pill go">Đang thực hiện</span>');
-        var today = ms.today || (ko.st === 'done' ? 'Xong' : (to.live ? to.live.replace(/^Hôm nay:\s*/, '') : 'Chưa xong'));
+        var pill = ko.st === 'done' ? '<span class="kd2-pill ok">Đã xong hôm nay</span>' : (ko.st === 'info' ? '<span class="kd2-pill">' + (ko.id === 'log' ? 'Chỉ để xem' : 'Chưa đo được') + '</span>' : '<span class="kd2-pill go">Đang thực hiện</span>');
+        var today = (ko.st === 'info' && ko.id === 'log') ? (String(ko.sv || '--').replace('.', ',') + ' giờ') : ms.today || (ko.st === 'done' ? 'Xong' : (to.live ? to.live.replace(/^Hôm nay:\s*/, '') : 'Chưa xong'));
         sheet = '<div class="kd2-sheet" data-sh="1"><div class="kd2-sh" style="--c:' + co + '"><div class="kd2-hd"></div><div class="kd2-shtop"><div>' + pill + '<h5>' + esc(cname(ko)) + '</h5></div><button type="button" class="kd2-sx" data-a="shx" aria-label="Đóng"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
           '<div class="kd2-box"><div><small>Mục tiêu ngày</small>' + num(to) + '</div><div class="r"><small>Hôm nay</small><b>' + esc(today) + '</b></div></div>' +
           (ms.rows.length ? '<div class="kd2-rows">' + ms.rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><b>' + esc(r[1]) + '</b></div>'; }).join('') + '</div>' : '') + '<p>' + esc(to.d) + '</p>' + act + '</div></div>';

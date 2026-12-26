@@ -778,7 +778,7 @@
       var mode = /^[ABCD]$/.test(e.m) ? e.m : 'D', st = e.x ? 'exempt' : ((e.m === 'A' && e.v === true) ? 'real' : 'unranked'), key = e.d + ':' + mode + ':' + st + ':' + (e.s === 1 ? 1 : 0);
       if (sent[e.d] === key) return;
       var o = { date_vn: e.d, mode: mode, vonga_status: st, is_self_checkin: e.s === 1 };
-      if (st === 'exempt') o.exempt_device = 'watch';
+      if (st === 'exempt') o.exempt_device = (e.xd === 'scale') ? 'scale' : 'watch';   /* chỉ quên cân thì trừ quota cân; quên cả hai hoặc dòng cũ (không có xd) giữ như trước: trừ quota đồng hồ */
       days.push(o); keys.push(key);
     });
     if (!days.length) return Promise.resolve(0);
