@@ -739,14 +739,15 @@
   var FREE_NOW = true;
   function noticeSeen() { try { return localStorage.getItem('kd_free_notice') === '1'; } catch (e) { return true; } }
   function freeNotice(fn) {
+    fn(); return;   /* chào và kết bạn miễn phí lâu dài, không còn thông báo 'dùng thử' */
     if (!FREE_NOW || noticeSeen()) { fn(); return; }
     confirmDo('Đang mở cho mọi người dùng thử', 'Kết bạn và nhắn tin hiện miễn phí cho tất cả. Sau này hai tính năng này sẽ chỉ dành cho hội viên.', 'Đã hiểu', function () { try { localStorage.setItem('kd_free_notice', '1'); } catch (e) {} fn(); });
     var n = $('kdr-cf-n'); if (n) n.style.display = 'none';
   }
-  function canGreet(code) { if (FREE_NOW || myVip()) return true; for (var i = 0; i < SOC.inbox.length; i++) if (SOC.inbox[i].code === code) return true; return false; }
+  function canGreet(code) { return true; }   /* gửi lời chào miễn phí; giới hạn 20 tin mỗi ngày cho mỗi người do máy chủ giữ */
   function minPrice() { try { var t = window.KD && KD.tiers && KD.tiers[1]; var v = t && t.vnd ? t.vnd : 39000; return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; } catch (e) { return '39.000đ'; } }
   function memberGate() {
-    confirmDo('Cần là hội viên', 'Gửi lời chào và vào Trạm của bạn bè dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Xem các gói', function () { location.href = 'goi_thang.html'; }, 'Để sau');
+    confirmDo('Cần là hội viên', 'Vào Trạm của bạn bè dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Xem các gói', function () { location.href = 'goi_thang.html'; }, 'Để sau');
   }
   var LOCKSVG = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:5px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   /* lời xin Facebook gửi tới mình: hỏi từng người, không đóng khi chạm ra ngoài */
@@ -814,7 +815,9 @@
     else if (rel === 'got') h.innerHTML = '<div class="kdr-ok">Bạn ấy muốn kết nối với bạn</div>' + btn('kdr-ac', 'kdr-btn', 'Chấp nhận') + btn('kdr-dc', 'kdr-chip', 'Từ chối');
     else {
       var left = SOC.left[p.code] != null ? SOC.left[p.code] : SOC.limit;
-      h.innerHTML = '<div class="kdr-ok">Đã kết nối</div><div id="kdr-prof"></div>';
+      var fr = null; for (var fi = 0; fi < SOC.friends.length; fi++) if (SOC.friends[fi].code === p.code) fr = SOC.friends[fi];
+      h.innerHTML = '<div class="kdr-ok">Đã kết nối</div>' + (fr && window.KDTriKy && KDTriKy.openChat ? '<button type="button" class="kdr-btn" id="kdr-chat" style="margin:0 0 8px">Gửi lời chào</button>' : '') + '<div id="kdr-prof"></div>';
+      if ($('kdr-chat')) $('kdr-chat').onclick = function () { sfx('tap'); KDTriKy.openChat(fr); };   /* mở thẳng khung nhắn tin, không cần vào mục Bạn bè */
       profileInto($('kdr-prof'), p.code, rel, p.nick);
     }
     try { if (p.mode && window.KDTriKy && KDTriKy.boxOf) { readMe(); var bx0 = KDTriKy.boxOf(MYMODE, p.mode); h.insertAdjacentHTML('beforeend', '<p class="kdr-bxn">Bạn ' + MYMODE + ', bạn ấy ' + p.mode + ': hai bạn sẽ mở <b>Hộp ' + bx0 + '</b></p>'); } } catch (e) {}
@@ -841,7 +844,7 @@
       row(f.code, f.nick, 'Muốn kết nối với bạn', [mk('Chấp nhận', function () { api('respond', { code: f.code, accept: true }).then(again); }), mk('Từ chối', function () { api('respond', { code: f.code, accept: false }).then(again); })]);
     });
     if (SOC.inbox.length) { var h2 = document.createElement('p'); h2.className = 'kdr-bondn'; h2.textContent = 'Lời chào nhận được'; box.appendChild(h2); }
-    SOC.inbox.slice(0, 8).forEach(function (m) { row(m.code, m.nick, keyText(m.preset), []); });
+    SOC.inbox.slice(0, 8).forEach(function (m) { row(m.code, m.nick, m.text || keyText(m.preset), []); });
     var h3 = document.createElement('p'); h3.className = 'kdr-bondn'; h3.textContent = 'Bạn bè'; box.appendChild(h3);
     if (!SOC.friends.length) { var e = document.createElement('p'); e.className = 'kdr-empty'; e.textContent = 'Chưa có bạn bè. Chạm một chấm trên Đồng đội để gửi sóng kết nối.'; box.appendChild(e); }
     SOC.friends.forEach(function (f) {

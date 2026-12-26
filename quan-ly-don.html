@@ -38,6 +38,8 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
 .armed{background:#ff8a5c!important;color:#2a0f00!important}
 .msg{margin-top:12px;font-weight:700;color:#ffd9a0;text-wrap:balance}.msg.g{color:#8ee6f0}
 .empty{color:rgba(255,255,255,.6);text-align:center;padding:22px 6px}
+.ev{margin-top:8px;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px;font-size:13px;line-height:1.5}
+.ev div{padding:2px 0;overflow-wrap:anywhere}.ev b{color:#ff9db0}.ev i{font-style:normal;color:#8ee6f0;font-weight:700}.ev small{color:rgba(255,255,255,.45);margin-left:6px}
 </style>
 <script src="shared/anti_save.js?v=1"></script>
 </head>
@@ -65,7 +67,9 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
   var TABS_BOO = [['claimed', 'Chờ duyệt'], ['pending', 'Giữ chỗ'], ['approved', 'Đã duyệt'], ['rejected', 'Từ chối']];
   var TABS_SUB = [['claimed', 'Chờ duyệt'], ['pending', 'Giữ chỗ'], ['cancelled', 'Đã huỷ giữ chỗ'], ['approved', 'Đã duyệt'], ['rejected', 'Từ chối']];
   var TIERN = { hanh_gia: 'Hành Giả', tam_long: 'Tầm Long', thu_ho: 'Thủ Hộ', long_vuong: 'Long Vương' };
-  function TABS() { return MODE === 'sub' ? TABS_SUB : TABS_BOO; }
+  var TABS_REP = [['open', 'Chưa xử lý'], ['banned', 'Đã khóa chat'], ['dismissed', 'Đã bỏ qua']];
+  var REASON = { abuse: 'Nói bậy, xúc phạm', spam: 'Spam, quảng cáo, link', fake: 'Giả mạo', other: 'Lý do khác' };
+  function TABS() { return MODE === 'sub' ? TABS_SUB : (MODE === 'rep' ? TABS_REP : TABS_BOO); }
   function base() { return MODE === 'sub' ? '/admin/sub/' : '/admin/boo/'; }
   var $ = function (i) { return document.getElementById(i); };
   function vn(n) { return n == null ? '?' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
@@ -92,14 +96,45 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
     });
   }
   function kind() {
-    $('kind').innerHTML = '<button type="button" data-m="boo" class="' + (MODE === 'boo' ? 'on' : '') + '">Chrono Boo</button><button type="button" data-m="sub" class="' + (MODE === 'sub' ? 'on' : '') + '">Gói tháng</button>';
-    Array.prototype.forEach.call($('kind').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { MODE = b.getAttribute('data-m'); TAB = 'claimed'; armed = null; say(''); show(); }); });
+    $('kind').innerHTML = '<button type="button" data-m="boo" class="' + (MODE === 'boo' ? 'on' : '') + '">Chrono Boo</button><button type="button" data-m="sub" class="' + (MODE === 'sub' ? 'on' : '') + '">Gói tháng</button><button type="button" data-m="rep" class="' + (MODE === 'rep' ? 'on' : '') + '">Báo cáo chat</button>';
+    Array.prototype.forEach.call($('kind').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { MODE = b.getAttribute('data-m'); TAB = MODE === 'rep' ? 'open' : 'claimed'; armed = null; say(''); show(); }); });
   }
   function tabs() {
     $('tabs').innerHTML = TABS().map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === TAB ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
     Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { TAB = b.getAttribute('data-t'); armed = null; show(); }); });
   }
+  /* Báo cáo chat: xem tin gần đây giữa hai người, khóa chat người bị báo hoặc bỏ qua (bấm hai lần để xác nhận) */
+  function showRep(keep) {
+    $('sum').innerHTML = '';
+    call('GET', '/admin/reports?status=' + TAB).then(function (r) {
+      if (r.status === 401 || r.status === 403) { $('main').hidden = true; say('Khóa admin chưa đúng.'); return; }
+      if (r.status !== 200) { $('list').innerHTML = '<div class="empty">Chưa tải được. Thử lại sau.</div>'; return; }
+      $('main').hidden = false; if (!keep) say('');
+      var L = r.json.reports || [];
+      if (!L.length) { $('list').innerHTML = '<div class="empty">Chưa có báo cáo ở mục này.</div>'; return; }
+      $('list').innerHTML = L.map(function (o) {
+        var ev = (o.evidence || []).map(function (e) { return '<div>' + (e.by === 'reported' ? '<b>Người bị báo</b>' : '<i>Người báo cáo</i>') + ': ' + esc(e.x) + '<small>' + esc(when(e.t)) + '</small></div>'; }).join('') || '<div>Chưa có tin nào được lưu.</div>';
+        var act = TAB === 'open' ? '<div class="act"><button type="button" class="ok" data-r="ban" data-i="' + o.id + '">Khóa chat</button><button type="button" class="no" data-r="dismiss" data-i="' + o.id + '">Bỏ qua</button></div>' : (TAB === 'banned' ? '<div class="act"><button type="button" class="no" data-r="unban" data-i="' + o.id + '">Mở khóa chat</button></div>' : '');
+        return '<div class="o"><div class="top"><span class="code">' + esc(o.reported) + '</span><span class="pr">' + esc(o.reporters) + ' người báo</span></div><div class="meta">' + esc(REASON[o.reason] || o.reason) + ' · ' + esc(when(o.created_at)) + ' · mã ' + esc(o.reported_code || '?') + (o.banned ? ' · đang bị khóa chat' : '') + '</div><div class="ev">' + ev + '</div>' + act + '</div>';
+      }).join('');
+      Array.prototype.forEach.call($('list').querySelectorAll('[data-r]'), function (b) { b.addEventListener('click', function () { actRep(b); }); });
+    }).catch(function () { $('list').innerHTML = '<div class="empty">Chưa kết nối được. Kiểm tra mạng.</div>'; });
+  }
+  function actRep(b) {
+    var a = b.getAttribute('data-r'), key = 'rep' + a + b.getAttribute('data-i');
+    if (armed !== key) {
+      armed = key; clearTimeout(armT); armT = setTimeout(function () { armed = null; show(true); }, 4000);
+      Array.prototype.forEach.call($('list').querySelectorAll('.armed'), function (x) { x.classList.remove('armed'); });
+      b.classList.add('armed'); b.textContent = a === 'ban' ? 'Chắc chắn khóa?' : (a === 'unban' ? 'Chắc chắn mở?' : 'Chắc chắn bỏ qua?'); return;
+    }
+    clearTimeout(armT); armed = null; b.disabled = true; b.textContent = 'Đang gửi...';
+    call('POST', '/admin/reports/act', { id: Number(b.getAttribute('data-i')), action: a }).then(function (r) {
+      say(r.status === 200 ? (a === 'ban' ? 'Đã khóa chat người này.' : (a === 'unban' ? 'Đã mở khóa chat.' : 'Đã bỏ qua báo cáo.')) : 'Chưa làm được. Thử lại sau.', r.status === 200);
+      show(true);
+    }).catch(function () { say('Chưa kết nối được. Kiểm tra mạng rồi thử lại.'); show(true); });
+  }
   function show(keep) {
+    if (MODE === 'rep') { kind(); tabs(); $('list').innerHTML = '<div class="empty">Đang tải...</div>'; showRep(keep); return; }
     kind(); tabs(); $('list').innerHTML = '<div class="empty">Đang tải...</div>';
     call('GET', base() + 'orders?status=' + TAB).then(function (r) {
       if (r.status === 401 || r.status === 403) { $('main').hidden = true; say('Khóa admin chưa đúng.'); return; }
