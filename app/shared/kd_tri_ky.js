@@ -17,31 +17,29 @@
   };
   var ODDS = { c: 60, r: 28, e: 10, l: 2 }, DUP = { c: 20, r: 60, e: 150, l: 400 };
   /* 36 món: id tk_01..tk_36, thứ tự hạng phải khớp máy chủ (Thường 01-18, Hiếm 19-28, Cực hiếm 29-34, Huyền thoại 35-36).
-     sl = chỗ đeo: b Lưng (cánh, áo choàng), h Tay, hd Đầu, o Quỹ đạo (đeo tối đa 2), p thú bông đặt ở Trạm. Ảnh: assets/tk/iNN.webp */
-  var SL = { b: 'Lưng', h: 'Tay', hd: 'Đầu', o: 'Quỹ đạo', p: 'Thú bông đặt ở Trạm', g: 'Quà (tối đa 1)' };
+     sl = chỗ gắn: v = bong bóng bay quanh lõi Trạm (gắn tối đa 6, lưu ở equipped.tkv). Mỗi món là một bong bóng, ảnh: assets/tk/iNN.webp. Các chỗ cũ b/h/hd/o/p và g (quà) vẫn chạy cho quà tặng. */
+  var SL = { v: 'Bong bóng quanh lõi (tối đa 6)', b: 'Lưng', h: 'Tay', hd: 'Đầu', o: 'Quỹ đạo', p: 'Thú bông đặt ở Trạm', g: 'Quà (tối đa 1)' };
   var DEF = [
-    [1, 'c', 'Gấu Bông Nâu', 'p'], [2, 'c', 'Tai Nghe DJ Neon', 'hd'], [3, 'c', 'Micro Vàng Ngôi Sao', 'h'], [4, 'c', 'Gấu Bông Phi Hành Gia', 'p'],
-    [5, 'c', 'Thỏ Bông Sao', 'p'], [6, 'c', 'Cánh Hoa Bay Quanh', 'o'], [7, 'c', 'Cáo Bông Lửa', 'p'], [8, 'c', 'Rồng Xanh Bông', 'p'],
-    [9, 'c', 'Vệ Tinh Mini', 'o'], [10, 'c', 'Hành Tinh Nhỏ', 'o'], [11, 'c', 'Sao Băng Nhỏ', 'o'], [12, 'c', 'Trái Tim Bay Quanh', 'o'],
-    [13, 'c', 'Đom Đóm Ánh Sáng', 'o'], [14, 'c', 'Bướm Thiên Đàng', 'o'], [15, 'c', 'Tàn Lửa Địa Ngục', 'o'], [16, 'c', 'Nốt Nhạc Bay Quanh', 'o'],
-    [17, 'c', 'Áo Choàng Huyết Tộc', 'b'], [18, 'c', 'Kiếm Gỗ Sao', 'h'],
-    [19, 'r', 'Vòng Song Nguyệt', 'o'], [20, 'r', 'Quả Cầu Disco', 'o'], [21, 'r', 'Vòng Nguyệt Quế Vàng', 'hd'], [22, 'r', 'Thánh Giá Ánh Sáng', 'o'],
-    [23, 'r', 'Cánh Bướm Pha Lê', 'b'], [24, 'r', 'Vương Miện Hoa Hồng', 'hd'], [25, 'r', 'Cánh Dơi Đỏ', 'b'], [26, 'r', 'Bó Hoa Cầu Vồng', 'h'],
-    [27, 'r', 'Hạt Lượng Tử', 'o'], [28, 'r', 'Vòng Hào Quang Thiên Đàng', 'hd'],
-    [29, 'e', 'Gấu Bông Thiên Thần', 'p'], [30, 'e', 'Kiếm Quang', 'h'], [31, 'e', 'Kiếm Bóng Tối', 'h'], [32, 'e', 'Cung Tên Tình Yêu', 'h'],
-    [33, 'e', 'Súng Laser Điện Tử', 'h'], [34, 'e', 'Tia Sét Lượng Tử', 'o'],
-    [35, 'l', 'Đôi Cánh Thiên Thần Ánh Sáng', 'b'], [36, 'l', 'Đôi Cánh Huyết Tộc', 'b']
+    [1, 'c', 'Chìa Khóa Tri Kỷ', 'v'], [2, 'c', 'Đồng Hồ Vĩnh Cửu', 'v'], [3, 'c', 'Nhẫn Tinh Tú', 'v'], [4, 'c', 'Mặt Dây Trái Tim', 'v'],
+    [5, 'c', 'Kính Viễn Vọng Nhỏ', 'v'], [6, 'c', 'La Bàn Định Mệnh', 'v'], [7, 'c', 'Hộp Âm Nhạc Tình Bạn', 'v'], [8, 'c', 'Cánh Thần Hộ Mệnh', 'v'],
+    [9, 'c', 'Lọ Ước Tinh Cầu', 'v'], [10, 'c', 'Bút Lông Tinh Tú', 'v'], [11, 'c', 'Đồng Hồ Cát Tình Yêu', 'v'], [12, 'c', 'Hạc Giấy Ước Nguyện', 'v'],
+    [13, 'c', 'Khóa Đôi Tâm Giao', 'v'], [14, 'c', 'Chuông Gió Bình Yên', 'v'], [15, 'c', 'Mặt Trăng Tri Kỷ', 'v'], [16, 'c', 'Ngọc Bội Song Sinh', 'v'],
+    [17, 'c', 'Hộp Thư Tình Bạn', 'v'], [18, 'c', 'Đèn Bão Tinh Vân', 'v'], [19, 'r', 'Dây Chuyền Trăng Sao', 'v'], [20, 'r', 'Sách Ghi Ước Hẹn', 'v'],
+    [21, 'r', 'Mũi Tên Tình Yêu', 'v'], [22, 'r', 'Hạt Mầm Tri Kỷ', 'v'], [23, 'r', 'Vương Miện Ánh Dương', 'v'], [24, 'r', 'Kính Thần Kỳ', 'v'],
+    [25, 'r', 'Quả Cầu Ước Nguyện', 'v'], [26, 'r', 'Thắt Nút May Mắn', 'v'], [27, 'r', 'Cốc Trà Tri Kỷ', 'v'], [28, 'r', 'Chỉ Hồng Định Mệnh', 'v'],
+    [29, 'e', 'Quạt Trăng Khuyết', 'v'], [30, 'e', 'Kèn Thần Tiên', 'v'], [31, 'e', 'Bông Hồng Pha Lê', 'v'], [32, 'e', 'Xúc Xắc Vận Mệnh', 'v'],
+    [33, 'e', 'Cánh Diều Tâm Tình', 'v'], [34, 'e', 'Dây Ruy Băng Ước', 'v'], [35, 'l', 'Vòng Tay Chỉ Đỏ', 'v'], [36, 'l', 'Vỏ Sò Tinh Tú', 'v']
   ];
   var ITEMS = [];
   DEF.forEach(function (d) { ITEMS.push({ id: 'tk_' + pad(d[0]), n: d[0], r: d[1], name: d[2], sl: d[3], img: 'assets/tk/i' + pad(d[0]) + '.webp' }); });
   /* 6 nhân vật hiếm (hạng x, id tk_37..tk_42): mỗi bạn có thế giới riêng và bộ 3 phụ kiện nằm trong 36 món. art = đã có ảnh. Rơi: hộp A 1%, hộp khác 0,5% */
   var CHARS = [
-    { id: 'tk_37', n: 37, key: 'anhsang', name: 'Thiên Thần Ánh Sáng', world: 'Thiên Đàng', set: [35, 30, 22], boxes: 'BA', art: true, w: true, col: '#f0b429' },
-    { id: 'tk_38', n: 38, key: 'bongtoi', name: 'Thiên Thần Bóng Tối', world: 'Địa Ngục', set: [31, 25, 15], boxes: 'CA', art: true, w: true, col: '#7a5ccf' },
-    { id: 'tk_39', n: 39, key: 'huyettoc', name: 'Bá Tước Huyết Tộc', world: 'Lâu đài đêm', set: [36, 17, 15], boxes: 'A', art: true, w: true, col: '#c0344a' },
-    { id: 'tk_40', n: 40, key: 'luongtu', name: 'Phi Hành Gia Lượng Tử', world: 'Vũ trụ lượng tử', set: [34, 27, 33], boxes: 'A', art: true, w: true, col: '#3b8be8' },
-    { id: 'tk_41', n: 41, key: 'dj', name: 'DJ Neon Thiên Hà', world: 'Sàn Nhảy Vũ Trụ', set: [2, 3, 20], boxes: 'CBA', art: true, w: true, col: '#d946ef' },
-    { id: 'tk_42', n: 42, key: 'tinhyeu', name: 'Thần Tình Yêu', world: 'Vườn Tình Yêu', set: [32, 12, 21], boxes: 'DCBA', art: true, w: true, col: '#ef5b86' }
+    { id: 'tk_37', n: 37, key: 'anhsang', name: 'Thiên Thần Ánh Sáng', world: 'Thiên Đàng', set: [8, 23, 18], boxes: 'BA', art: true, w: true, col: '#f0b429' },
+    { id: 'tk_38', n: 38, key: 'bongtoi', name: 'Thiên Thần Bóng Tối', world: 'Địa Ngục', set: [15, 10, 24], boxes: 'CA', art: true, w: true, col: '#7a5ccf' },
+    { id: 'tk_39', n: 39, key: 'huyettoc', name: 'Bá Tước Huyết Tộc', world: 'Lâu đài đêm', set: [26, 35, 19], boxes: 'A', art: true, w: true, col: '#c0344a' },
+    { id: 'tk_40', n: 40, key: 'luongtu', name: 'Phi Hành Gia Lượng Tử', world: 'Vũ trụ lượng tử', set: [5, 6, 9], boxes: 'A', art: true, w: true, col: '#3b8be8' },
+    { id: 'tk_41', n: 41, key: 'dj', name: 'DJ Neon Thiên Hà', world: 'Sàn Nhảy Vũ Trụ', set: [30, 7, 32], boxes: 'CBA', art: true, w: true, col: '#d946ef' },
+    { id: 'tk_42', n: 42, key: 'tinhyeu', name: 'Thần Tình Yêu', world: 'Vườn Tình Yêu', set: [21, 4, 25], boxes: 'DCBA', art: true, w: true, col: '#ef5b86' }
   ];
   CHARS.forEach(function (ch) { ch.r = 'x'; ch.isChar = true; });
   /* 21 món Quà tặng (id gf_*): bạn bè tặng bằng Coin vàng, nằm trong hộp quà ở Trạm (shared/kd_gifts.js), gắn tối đa 1 món (chỗ 'g', bay lơ lửng cạnh linh vật). Không nằm trong 36 món sưu tập và không rơi từ hộp.
@@ -127,18 +125,20 @@
   var HDP = { tk_02: [80, 10, -20], tk_21: [74, 13, -22], tk_24: [74, 13, -22], tk_28: [70, 15, -32] };   /* món đầu: [rộng %, trái %, trên %] */
   var HAP = { tk_03: [62, 72, 30, 14], tk_18: [70, 74, 26, 14], tk_26: [46, 70, 46, 10], tk_30: [74, 74, 24, 14], tk_31: [74, 74, 24, 14], tk_32: [74, 70, 24, 10], tk_33: [50, 72, 44, 16] };   /* món tay: [cao %, trái %, trên %, nghiêng độ] */
   function getW() {
-    var d = D(), w = d && d.equipped && d.equipped.tkw; if (!w || typeof w !== 'object') return {};
-    var own = owned(), o = {};
+    var d = D(), w = d && d.equipped && d.equipped.tkw; if (!d) return {};
+    var own = owned(), o = {}; if (!w || typeof w !== 'object') w = {};
     ['b', 'h', 'hd', 'g'].forEach(function (k) { if (w[k] && own[w[k]] && BYID[w[k]].sl === k) o[k] = w[k]; });
     if (Array.isArray(w.o)) { var q = w.o.filter(function (id) { return own[id] && BYID[id].sl === 'o'; }).slice(0, 2); if (q.length) o.o = q; }
+    var tv = d.equipped && d.equipped.tkv; if (Array.isArray(tv)) { var vv = tv.filter(function (id, i) { return own[id] && BYID[id] && BYID[id].sl === 'v' && tv.indexOf(id) === i; }).slice(0, 6); if (vv.length) o.v = vv; }
     return o;
   }
-  function putW(w) { var d = D(); if (!d) return; d.equipped = d.equipped || {}; if (Object.keys(w).length) d.equipped.tkw = w; else delete d.equipped.tkw; try { KD.save(); } catch (e) {} }
-  function isWorn(id) { var w = getW(), it = BYID[id]; if (!it || it.isChar) return false; return it.sl === 'o' ? (w.o || []).indexOf(id) >= 0 : w[it.sl] === id; }
+  function putW(w) { var d = D(); if (!d) return; d.equipped = d.equipped || {}; if (w.v && w.v.length) d.equipped.tkv = w.v.slice(0, 6); else delete d.equipped.tkv; w = Object.assign({}, w); delete w.v; if (Object.keys(w).length) d.equipped.tkw = w; else delete d.equipped.tkw; try { KD.save(); } catch (e) {} }
+  function isWorn(id) { var w = getW(), it = BYID[id]; if (!it || it.isChar) return false; if (it.sl === 'v') return (w.v || []).indexOf(id) >= 0; return it.sl === 'o' ? (w.o || []).indexOf(id) >= 0 : w[it.sl] === id; }
   function toggleWear(id) {
     var it = BYID[id]; if (!it || it.isChar || it.sl === 'p') return false;
     var w = getW();
-    if (it.sl === 'o') { var q = (w.o || []).slice(), i = q.indexOf(id); if (i >= 0) q.splice(i, 1); else { q.push(id); if (q.length > 2) q.shift(); } if (q.length) w.o = q; else delete w.o; }
+    if (it.sl === 'v') { var vq = (w.v || []).slice(), vi = vq.indexOf(id); if (vi >= 0) vq.splice(vi, 1); else { vq.push(id); if (vq.length > 6) vq.shift(); } if (vq.length) w.v = vq; else delete w.v; }
+    else if (it.sl === 'o') { var q = (w.o || []).slice(), i = q.indexOf(id); if (i >= 0) q.splice(i, 1); else { q.push(id); if (q.length > 2) q.shift(); } if (q.length) w.o = q; else delete w.o; }
     else { if (w[it.sl] === id) delete w[it.sl]; else w[it.sl] = id; }
     putW(w); return isWorn(id);
   }
@@ -541,8 +541,8 @@
     ov.querySelector('.tk-bk').onclick = function () { sfx('tap'); ov.remove(); };
     ov.querySelector('#tk-od').onclick = function () { sfx('tap'); var m = (c.SOC && c.SOC.myMd) || ''; openBox(m ? boxOf(m, m) : 'A', m ? boxOf(m, m) : ''); };
     function stage() {
-      var w = getW(), n = (w.b ? 1 : 0) + (w.h ? 1 : 0) + (w.hd ? 1 : 0) + (w.g ? 1 : 0) + (w.o ? w.o.length : 0);
-      $('tk-st').innerHTML = stageHtml(84) + '<div class="tk-sth"><b>Linh vật của bạn</b><span>' + (n ? 'Đang đeo ' + n + ' món. Chạm một món để đeo hoặc tháo.' : 'Chạm một món để đeo thử.') + '</span></div>';
+      var w = getW(), n = (w.b ? 1 : 0) + (w.h ? 1 : 0) + (w.hd ? 1 : 0) + (w.g ? 1 : 0) + (w.o ? w.o.length : 0) + (w.v ? w.v.length : 0);
+      $('tk-st').innerHTML = stageHtml(84) + '<div class="tk-sth"><b>Linh vật của bạn</b><span>' + (n ? 'Đang gắn ' + n + ' món. Chạm một món để gắn hoặc tháo.' : 'Chạm một món để gắn vào bong bóng.') + '</span></div>';
     }
     function paint() {
       own = owned();
@@ -558,7 +558,7 @@
       list.slice().sort(function (x, y) { return (own[y.id] ? 1 : 0) - (own[x.id] ? 1 : 0); }).forEach(function (it) {   /* món đã có lên đầu */
         var R = RAR[it.r], has = !!own[it.id], worn = isWorn(it.id), d;
         if (has) {
-          d = el('button', 'tk-it ' + it.r, (it.id === newId ? '<span class="tk-new">Mới</span>' : '') + (worn ? '<span class="tk-wn">Đang đeo</span>' : '') + itemIc(it, it.isChar ? 56 : 54) + '<small>' + esc(it.name) + '</small>');
+          d = el('button', 'tk-it ' + it.r, (it.id === newId ? '<span class="tk-new">Mới</span>' : '') + (worn ? '<span class="tk-wn">Đang gắn</span>' : '') + itemIc(it, it.isChar ? 56 : 54) + '<small>' + esc(it.name) + '</small>');
           d.type = 'button'; d.style.background = R.bg; d.style.borderColor = R.bd; d.onclick = function () { sfx('tap'); openItem(it, paint); };
         } else {
           d = el('div', 'tk-it x', '<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="12" fill="#e2dcf3"/><text x="17" y="23" text-anchor="middle" font-weight="800" font-size="17" fill="#b3abd6">?</text></svg><small>Chưa có</small>');
@@ -576,7 +576,7 @@
     var own = owned(), R = RAR[it.r], ov = el('div', 'tk-ov tk-dim'); ov.id = 'tk-itd';
     var h = '<div class="tk-dlg tk-itd"><div class="tk-big" style="background:linear-gradient(160deg,#fff,' + R.bg + ');border-color:' + R.bd + '">' + itemIc(it, it.isChar ? 130 : 120) + '</div><h3>' + esc(it.name) + '</h3><div class="tk-tg"><span class="tk-rar" style="background:' + R.col + '">' + (it.rn || R.n) + '</span>';
     if (it.isChar) h += '<span class="tk-tag">Thế giới: ' + esc(it.world) + '</span></div>';
-    else h += '<span class="tk-tag">' + (it.gift ? 'Quà tặng · ' : '') + 'Chỗ đeo: ' + SL[it.sl] + '</span></div>';
+    else h += '<span class="tk-tag">' + (it.gift ? 'Quà tặng · ' : '') + (it.sl === 'v' ? 'Chỗ gắn: ' : 'Chỗ đeo: ') + SL[it.sl] + '</span></div>';
     if (it.isChar) {
       h += '<div class="tk-set"><b>Bộ phụ kiện ' + setOwn(it, own) + '/' + it.set.length + '</b><div class="tk-sg">' + it.set.map(function (n) { var m = itemN(n), has = !!own[m.id]; return '<div class="tk-sc' + (has ? '' : ' no') + '">' + itemIc(m, 44) + '<small>' + esc(m.name) + '</small></div>'; }).join('') + '</div></div>';
       h += '<p class="tk-sm">' + (it.w ? 'Thế giới ' + esc(it.world) + ' đi kèm bạn ấy.' : 'Ảnh thế giới ' + esc(it.world) + ' đang được vẽ.') + ' Phụ kiện phải quay tìm từng món.</p>';
@@ -587,11 +587,11 @@
       if (it.sl === 'p') h += '<p class="tk-sm">Thú bông sẽ đặt được ở Trạm ở bản sau.</p>';
     }
     h += '<div class="tk-act">';
-    if (!it.isChar && it.sl !== 'p') h += '<button type="button" class="tk-btn gold" id="tk-wb">' + (isWorn(it.id) ? 'Tháo ra' : it.gift ? 'Gắn lên linh vật' : 'Đeo lên linh vật') + '</button>';
+    if (!it.isChar && it.sl !== 'p') h += '<button type="button" class="tk-btn gold" id="tk-wb">' + (isWorn(it.id) ? 'Tháo ra' : it.sl === 'v' ? 'Gắn vào bong bóng' : it.gift ? 'Gắn lên linh vật' : 'Đeo lên linh vật') + '</button>';
     h += '<button type="button" class="tk-btn g" id="tk-xb">Đóng</button></div></div>';
     ov.innerHTML = h;
     ov.querySelector('#tk-xb').onclick = function () { sfx('tap'); ov.remove(); };
-    var wb = ov.querySelector('#tk-wb'); if (wb) wb.onclick = function () { sfx('tap'); var on = toggleWear(it.id); c.toast(on ? (it.gift ? 'Đã gắn ' : 'Đã đeo ') + it.name : 'Đã tháo ' + it.name); ov.remove(); if (done) done(); try { c.refreshLook && c.refreshLook(); } catch (e) {} };
+    var wb = ov.querySelector('#tk-wb'); if (wb) wb.onclick = function () { sfx('tap'); var on = toggleWear(it.id); c.toast(on ? (it.gift || it.sl === 'v' ? 'Đã gắn ' : 'Đã đeo ') + it.name : 'Đã tháo ' + it.name); ov.remove(); if (done) done(); try { c.refreshLook && c.refreshLook(); } catch (e) {} };
     c.root().appendChild(ov);
   }
   function odds(host, k) {
