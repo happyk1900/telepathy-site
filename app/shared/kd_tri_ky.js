@@ -714,7 +714,7 @@
     var BADMSG = { blocked_link: 'Không gửi link nhé', blocked_contact: 'Không chia sẻ số điện thoại hay Zalo nhé', blocked_words: 'Tin có từ không phù hợp', too_long: 'Tin dài quá, tối đa 200 ký tự', duplicate: 'Bạn vừa gửi tin này rồi', chat_banned: 'Bạn đang bị khóa nhắn tin' };
     /* nhắn chữ tự do chỉ cho hội viên từ 16 tuổi (máy chủ cũng kiểm tra lại); người khác dùng câu soạn sẵn bên dưới */
     function lockWhy() { if (c.isMember && !c.isMember()) return 'member'; if (c.ageOk && !c.ageOk()) return 'age'; return ''; }
-    function gate(why) { sfx('tap'); if (why === 'member') { if (c.memberGate) c.memberGate('chat'); } else c.toast('Bạn vẫn gửi được câu soạn sẵn'); }
+    function gate(why) { sfx('tap'); if (why === 'member') { if (c.memberGate) c.memberGate('chat', function () { composer(); c.toast('Gói đã mở. Nhắn tin được rồi.'); }); } else c.toast('Bạn vẫn gửi được câu soạn sẵn'); }
     function composer() {
       var fm = $('tk-cmp'), inp = $('tk-in'), sb = $('tk-snd'), ru = $('tk-rule'); if (!fm || !inp) return;
       var why = lockWhy(), off = left <= 0;

@@ -747,7 +747,13 @@
   function canGreet(code) { return true; }   /* gửi lời chào miễn phí; giới hạn 20 tin mỗi ngày cho mỗi người do máy chủ giữ */
   function minPrice() { try { var t = window.KD && KD.tiers && KD.tiers[1]; var v = t && t.vnd ? t.vnd : 29000; return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; } catch (e) { return '29.000đ'; } }
   function age16() { try { var y = parseInt(localStorage.getItem('kdrive_core_year') || '0', 10); return y > 0 && (new Date().getFullYear() - y) >= 16; } catch (e) { return false; } }
-  function memberGate(kind) {
+  function memberGate(kind, onOk, again) {
+    /* gói vừa được duyệt mà trang chưa biết: hỏi máy chủ một lần trước khi đòi mua */
+    if (!again && window.KDSync && KDSync.bootstrap) {
+      var fin = function () { if (myVip()) { if (onOk) onOk(); else toast('Gói đã mở. Bấm lại nhé.'); } else memberGate(kind, onOk, true); };
+      try { KDSync.bootstrap().then(fin, function () { memberGate(kind, onOk, true); }); } catch (e) { memberGate(kind, onOk, true); }
+      return;
+    }
     if (kind === 'chat') { confirmDo('Cần là hội viên', 'Nhắn tin tự do dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau'); return; }
     confirmDo('Cần là hội viên', 'Vào Trạm của bạn bè dành cho hội viên. Gói thấp nhất ' + minPrice() + ' một tháng.', 'Mua gói ' + minPrice(), function () { location.href = 'goi_thang.html?buy=1'; }, 'Để sau');
   }
