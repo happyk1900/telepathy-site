@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Quản lý đơn Chrono Boo</title>
+<title>Quản lý đơn</title>
 <style>
 @font-face{font-family:"Be Vietnam Pro";font-weight:500;src:url(BeVietnamPro-Medium.ttf) format("truetype");font-display:swap}
 @font-face{font-family:"Be Vietnam Pro";font-weight:700;src:url(BeVietnamPro-Bold.ttf) format("truetype");font-display:swap}
@@ -20,6 +20,7 @@ input{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(25
 button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-radius:99px;padding:13px 20px;cursor:pointer}
 .go{width:100%;margin-top:10px;background:#f6cf6a;color:#1a1450}
 .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.kind{display:flex;gap:8px;margin-top:14px}.kind button{flex:1;background:rgba(255,255,255,.1);color:#fff}.kind button.on{background:#8ee6f0;color:#10204a}
 .tabs button{padding:9px 13px;font-size:13px;background:transparent;color:rgba(255,255,255,.8);border:1px solid rgba(255,255,255,.25)}
 .tabs button.on{background:#f6cf6a;color:#1a1450;border-color:#f6cf6a}
 .sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
@@ -42,7 +43,7 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
 </head>
 <body>
 <div class="w">
-<h1>Quản lý đơn Chrono Boo</h1>
+<h1>Quản lý đơn</h1>
 <p class="sub">Chỉ dành cho chủ ứng dụng. Cần khóa admin; khóa chỉ nằm trên màn hình này, không được lưu lại.</p>
 <div class="card" id="kcard">
 <label for="k">Khóa admin</label>
@@ -51,6 +52,7 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
 <div class="msg" id="msg" role="status"></div>
 </div>
 <div id="main" hidden>
+<div class="kind" id="kind"></div>
 <div class="sum" id="sum"></div>
 <div class="tabs" id="tabs"></div>
 <div id="list"></div>
@@ -59,8 +61,12 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
 <script>
 (function () {
   var API = 'https://kdrive-server.telepathy-vn.workers.dev';
-  var KEY = '', TAB = 'claimed', armed = null, armT = 0;
-  var TABS = [['claimed', 'Chờ duyệt'], ['pending', 'Giữ chỗ'], ['approved', 'Đã duyệt'], ['rejected', 'Từ chối']];
+  var KEY = '', TAB = 'claimed', MODE = 'boo', armed = null, armT = 0;
+  var TABS_BOO = [['claimed', 'Chờ duyệt'], ['pending', 'Giữ chỗ'], ['approved', 'Đã duyệt'], ['rejected', 'Từ chối']];
+  var TABS_SUB = [['claimed', 'Chờ duyệt'], ['pending', 'Giữ chỗ'], ['cancelled', 'Đã huỷ giữ chỗ'], ['approved', 'Đã duyệt'], ['rejected', 'Từ chối']];
+  var TIERN = { hanh_gia: 'Hành Giả', tam_long: 'Tầm Long', thu_ho: 'Thủ Hộ', long_vuong: 'Long Vương' };
+  function TABS() { return MODE === 'sub' ? TABS_SUB : TABS_BOO; }
+  function base() { return MODE === 'sub' ? '/admin/sub/' : '/admin/boo/'; }
   var $ = function (i) { return document.getElementById(i); };
   function vn(n) { return n == null ? '?' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + 'đ'; }
   function when(s) { try { var d = new Date(s); return d.toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit' }); } catch (e) { return s || ''; } }
@@ -71,27 +77,39 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
   }
   function summary() {
+    if (MODE === 'sub') {
+      Promise.all([call('GET', '/admin/sub/orders?status=approved'), call('GET', '/admin/sub/orders?status=claimed')]).then(function (x) {
+        var ap = (x[0].json.orders || []), cl = (x[1].json.orders || []);
+        var tot = ap.reduce(function (a, o) { return a + (Number(o.price) || 0); }, 0);
+        $('sum').innerHTML = '<div><b>' + cl.length + '</b><span>chờ duyệt</span></div><div><b>' + ap.length + '</b><span>đơn đã duyệt</span></div><div><b>' + vn(tot) + '</b><span>đã thu (theo giá đơn)</span></div>';
+      });
+      return;
+    }
     Promise.all([call('GET', '/admin/boo/orders?status=approved'), call('GET', '/admin/boo/orders?status=claimed'), fetch(API + '/v1/boo/stock', { cache: 'no-store' }).then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (x) {
       var ap = (x[0].json.orders || []), cl = (x[1].json.orders || []), st = x[2];
       var tot = ap.reduce(function (a, o) { return a + (Number(o.price) || 0); }, 0);
       $('sum').innerHTML = '<div><b>' + ap.length + '/100</b><span>đã duyệt</span></div><div><b>' + cl.length + '</b><span>chờ duyệt</span></div><div><b>' + vn(tot) + '</b><span>đã thu (theo giá đơn)</span></div>' + (st ? '<div><b>' + st.left + '</b><span>suất còn</span></div>' : '');
     });
   }
+  function kind() {
+    $('kind').innerHTML = '<button type="button" data-m="boo" class="' + (MODE === 'boo' ? 'on' : '') + '">Chrono Boo</button><button type="button" data-m="sub" class="' + (MODE === 'sub' ? 'on' : '') + '">Gói tháng</button>';
+    Array.prototype.forEach.call($('kind').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { MODE = b.getAttribute('data-m'); TAB = 'claimed'; armed = null; say(''); show(); }); });
+  }
   function tabs() {
-    $('tabs').innerHTML = TABS.map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === TAB ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
+    $('tabs').innerHTML = TABS().map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (t[0] === TAB ? 'on' : '') + '">' + t[1] + '</button>'; }).join('');
     Array.prototype.forEach.call($('tabs').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { TAB = b.getAttribute('data-t'); armed = null; show(); }); });
   }
   function show(keep) {
-    tabs(); $('list').innerHTML = '<div class="empty">Đang tải...</div>';
-    call('GET', '/admin/boo/orders?status=' + TAB).then(function (r) {
+    kind(); tabs(); $('list').innerHTML = '<div class="empty">Đang tải...</div>';
+    call('GET', base() + 'orders?status=' + TAB).then(function (r) {
       if (r.status === 401 || r.status === 403) { $('main').hidden = true; say('Khóa admin chưa đúng.'); return; }
       if (r.status !== 200) { $('list').innerHTML = '<div class="empty">Chưa tải được. Thử lại sau.</div>'; return; }
       $('main').hidden = false; if (!keep) say('');
       var L = r.json.orders || [];
       if (!L.length) { $('list').innerHTML = '<div class="empty">Chưa có đơn ở mục này.</div>'; return; }
       $('list').innerHTML = L.map(function (o) {
-        var act = (TAB === 'claimed' || TAB === 'pending') ? '<div class="act"><button type="button" class="ok" data-a="approve" data-c="' + esc(o.code) + '">Duyệt</button><button type="button" class="no" data-a="reject" data-c="' + esc(o.code) + '">Từ chối</button></div>' : '';
-        return '<div class="o"><div class="top"><span class="code">' + esc(o.code) + '</span><span class="pr">' + vn(o.price) + '</span></div><div class="meta">Thành viên số ' + esc(o.member_no) + ' · tạo ' + esc(when(o.created_at)) + (o.decided_at ? ' · xử lý ' + esc(when(o.decided_at)) : '') + '</div>' + act + '</div>';
+        var act = (TAB === 'claimed' || TAB === 'pending' || TAB === 'cancelled') ? '<div class="act"><button type="button" class="ok" data-a="approve" data-c="' + esc(o.code) + '">Duyệt</button><button type="button" class="no" data-a="reject" data-c="' + esc(o.code) + '">Từ chối</button></div>' : '';
+        return '<div class="o"><div class="top"><span class="code">' + esc(o.code) + '</span><span class="pr">' + vn(o.price) + '</span></div><div class="meta">' + (o.tier ? 'Gói ' + esc(TIERN[o.tier] || o.tier) + ' · ' : '') + 'Thành viên số ' + esc(o.member_no) + ' · tạo ' + esc(when(o.created_at)) + (o.decided_at ? ' · xử lý ' + esc(when(o.decided_at)) : '') + '</div>' + act + '</div>';
       }).join('');
       Array.prototype.forEach.call($('list').querySelectorAll('[data-a]'), function (b) { b.addEventListener('click', function () { act(b); }); });
     }).catch(function () { $('list').innerHTML = '<div class="empty">Chưa kết nối được. Kiểm tra mạng.</div>'; });
@@ -106,13 +124,16 @@ button{font:700 15px/1 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-rad
       b.classList.add('armed'); b.textContent = b.getAttribute('data-a') === 'approve' ? 'Chắc chắn duyệt?' : 'Chắc chắn từ chối?'; return;
     }
     clearTimeout(armT); armed = null; b.disabled = true; b.textContent = 'Đang gửi...';
-    call('POST', '/admin/boo/' + b.getAttribute('data-a'), { code: b.getAttribute('data-c') }).then(function (r) {
-      if (r.status === 200) { say((b.getAttribute('data-a') === 'approve' ? 'Đã duyệt ' : 'Đã từ chối ') + b.getAttribute('data-c') + '.', true); }
-      else { var e = r.json && r.json.error; say(e === 'sold_out' ? 'Đã đủ 100 người, không duyệt thêm được.' : e === 'order_not_pending' ? 'Đơn này đã được xử lý rồi.' : 'Chưa xử lý được (' + (e || r.status) + ').'); }
+    call('POST', base() + b.getAttribute('data-a'), { code: b.getAttribute('data-c') }).then(function (r) {
+      if (r.status === 200) {
+        var until = (MODE === 'sub' && r.json && r.json.end) ? ' Gói dùng đến ' + String(r.json.end).split('-').reverse().join('/') + '.' : '';
+        say((b.getAttribute('data-a') === 'approve' ? 'Đã duyệt ' : 'Đã từ chối ') + b.getAttribute('data-c') + '.' + until, true);
+      }
+      else { var e = r.json && r.json.error; say(e === 'sold_out' ? 'Đã đủ 100 người, không duyệt thêm được.' : e === 'order_not_pending' ? 'Đơn này đã được xử lý rồi.' : e === 'lower_active' ? 'Người này đang dùng gói cao hơn còn hạn. Hãy từ chối rồi hoàn tiền.' : 'Chưa xử lý được (' + (e || r.status) + ').'); }
       show(true);
     }).catch(function () { say('Chưa kết nối được. Kiểm tra mạng rồi thử lại.'); show(true); });
   }
-  $('load').addEventListener('click', function () { KEY = $('k').value.trim(); if (!KEY) { say('Dán khóa admin trước.'); return; } say('Đang kiểm tra...', true); TAB = 'claimed'; show(); });
+  $('load').addEventListener('click', function () { KEY = $('k').value.trim(); if (!KEY) { say('Dán khóa admin trước.'); return; } say('Đang kiểm tra...', true); TAB = 'claimed'; MODE = 'boo'; show(); });
   $('k').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('load').click(); });
 })();
 </script>

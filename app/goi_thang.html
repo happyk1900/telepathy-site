@@ -121,6 +121,13 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
 .tier .rib{top:-13px;right:16px;z-index:2}
 .tier.pop .rib{background:linear-gradient(90deg,#1f54b0,#4f96ff);color:#fff}
 .sheet .card svg{width:120px}
+.sheet .card .qrb{width:196px;height:196px;margin:4px auto 8px;padding:8px;box-sizing:border-box;border-radius:16px;background:#fff}.sheet .card .qrb svg{width:100%;margin:0;display:block}
+.sheet .card .rws{margin:0 0 12px;border-radius:14px;background:rgba(255,255,255,.07);overflow:hidden;text-align:left}
+.sheet .card .rw{display:flex;align-items:center;gap:8px;padding:9px 12px;border-top:1px solid rgba(255,255,255,.08)}.sheet .card .rw:first-child{border-top:0}
+.sheet .card .rw .k{flex:none;width:84px;font-size:12px;color:var(--soft)}.sheet .card .rw .v{flex:1;min-width:0;font-weight:700;font-size:14px;word-break:break-all}
+.sheet .card .rw button{flex:none;border:0;border-radius:99px;padding:6px 12px;background:rgba(142,230,240,.18);color:#8ee6f0;font:700 12px 'Be Vietnam Pro',sans-serif;cursor:pointer}
+.sheet .card p.wn{font-size:12.5px;color:#ffd9a0;margin:-4px 0 12px}
+.ord{margin:0 0 14px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(142,230,240,.6);background:rgba(142,230,240,.1);line-height:1.5}.ord b{display:block;margin-bottom:4px;font-size:15px}.ord span{display:block;opacity:.85;font-size:13px}.ord button{margin-top:10px;min-height:40px;padding:0 16px;border-radius:99px;border:0;background:#8ee6f0;color:#10204a;font:700 14px 'Be Vietnam Pro',sans-serif;cursor:pointer}
 @media (max-width:360px){.tier .art{width:108px;top:-36px}.tier .hd{margin-left:102px}.tier{padding-top:70px}}
 .tier button.buy{white-space:nowrap;padding:0 16px;flex:none}.tier .pr{min-width:0}
 .closed{margin:0 0 14px;padding:14px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);line-height:1.5;text-wrap:pretty}.closed b{display:block;margin-bottom:4px;font-size:15px}.closed span{display:block;opacity:.88;font-size:13.5px}.packs.closed .pack{opacity:.5}
@@ -149,6 +156,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
 <script src="shared/kd_sfx.js"></script>
 <script src="shared/kd_billing.js"></script>
 <script src="shared/kdrive_core.js"></script>
+<script src="shared/kd_qr.js"></script>
 <script src="shared/kd_tier_art.js"></script>
 <script src="shared/kd_music.js" data-ui="1"></script>
 <script>
@@ -158,6 +166,10 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
   var TN={t0:'Traveller',t1:'Wayfarer',t2:'Dragon Seeker',t3:'Guardian',t4:'Dragon King'};function nm(t){return EN?TN[t.id]:t.name}
   var T=KD.tiers, FULL_DAY=19, tab='sub';
   var CLOSED=window.KD_PAYMENTS_OPEN!==true;   /* thanh toán đang đóng: chỉ xem, không mua */
+  /* BÁN GÓI BẰNG CHUYỂN KHOẢN: máy chủ báo đang mở bán (SUB.open) thì hiện nút mua; anh duyệt tay. Nạp Coin vẫn đóng. */
+  var SALES=false,SUB=null,SMAP={t1:'hanh_gia',t2:'tam_long',t3:'thu_ho',t4:'long_vuong'},BANKS={'970416':'ACB'},lastBoot='';
+  function sapi(m,p,b){return new Promise(function(res){var n=0;(function w(){if(window.KDSync&&KDSync.api){KDSync.api(m,p,b||undefined).then(res,function(){res(null)});return}if(++n>40){res(null);return}setTimeout(w,150)})()})}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   var DRAGON=(window.KD_MASCOT_PRICE&&KD_MASCOT_PRICE.dragon_gold)||10000;   /* giá Thần Long Hoàng Kim (đã gồm nền thế giới) */function nfmt(v){return String(v).replace(/\B(?=(\d{3})+(?!\d))/g,EN?',':'.')}
   function money(v){return v?String(v).replace(/\B(?=(\d{3})+(?!\d))/g,EN?',':'.')+'đ':x('Miễn phí','Free')}
   function fmtDate(s){return s?s.split('-').reverse().join('/'):''}
@@ -186,6 +198,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     $('lad').innerHTML='<div class="row">'+T.map(function(t,k){return '<div class="st'+(k===idx?' me':'')+'" style="--c:'+t.tone+'">'+(k===idx?'<em class="you">'+x('Bạn','You')+'</em>':'')+KDTierArt.svg(t.id,{label:nm(t)})+'<div class="dot"></div><small>'+nm(t)+'</small></div>'}).join('')+'</div><p>'+''+'</p>';
   }
   function paint(){
+    var SC=CLOSED&&!SALES;
     var cur=KD.tier(), idx=0, offer=!CLOSED&&KD.offer.avail()&&!cur.active;
     T.forEach(function(t,k){if(t.id===cur.id)idx=k});
     var ct=T[idx];paintLad(idx);
@@ -199,8 +212,10 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
       renew=cur.auto?'<span style="display:block;margin-top:4px">'+x('Tự gia hạn '+fmtDate(nextDay(cur.end))+' · '+money(ct.vnd),'Renews on '+fmtDate(nextDay(cur.end))+' for '+money(ct.vnd)+'.')+'</span>':'<span style="display:block;margin-top:4px">'+x('Đã tắt tự gia hạn','Auto-renew is off, the pack stops after '+fmtDate(cur.end)+'.')+'</span>';
       if(cur.daysLeft<=3)renew='<span style="display:block;margin-top:4px;color:var(--gold);font-weight:700">'+(cur.auto?x('Sắp tự gia hạn','Renews in '+cur.daysLeft+' days.'):x('Sắp hết hạn','Expires in '+cur.daysLeft+' days.'))+'</span>'+renew;
     }
-    if(CLOSED&&cur.active)renew='<span style="display:block;margin-top:4px">'+x('Quà ra mắt, dùng đến hết '+fmtDate(cur.end)+'.','Launch gift, active until '+fmtDate(cur.end)+'.')+'</span>';
-    if(CLOSED)$('first').innerHTML='<div class="closed"><b>'+x('Gói tháng chưa mở bán','Monthly packs are not on sale yet')+'</b><span>'+x('1000 người đầu tiên được tặng 1000 Coin. Các gói khác sẽ mở sau.','The first 1,000 players get 1,000 Coin. Other packs open later.')+'</span></div>';
+    if(SC&&cur.active)renew='<span style="display:block;margin-top:4px">'+x('Quà ra mắt, dùng đến hết '+fmtDate(cur.end)+'.','Launch gift, active until '+fmtDate(cur.end)+'.')+'</span>';
+    if(SALES)renew=cur.active?(cur.daysLeft<=3?'<span style="display:block;margin-top:4px;color:var(--gold);font-weight:700">'+x('Sắp hết hạn','Ends soon')+'</span>':'')+'<span style="display:block;margin-top:4px">'+x('Dùng đến hết '+fmtDate(cur.end)+'. Không tự gia hạn.','Active until '+fmtDate(cur.end)+'. No auto-renew.')+'</span>':'';
+    if(SALES)$('first').innerHTML=orderBanner();
+    if(SC)$('first').innerHTML='<div class="closed"><b>'+x('Gói tháng chưa mở bán','Monthly packs are not on sale yet')+'</b><span>'+x('1000 người đầu tiên được tặng 1000 Coin. Các gói khác sẽ mở sau.','The first 1,000 players get 1,000 Coin. Other packs open later.')+'</span></div>';
     $('now').style.borderColor=ct.tone;
     $('now').innerHTML='<div class="em">'+KDTierArt.svg(ct.id)+'</div><div style="flex:1;min-width:0"><b>'+x('Bạn đang ở cấp ','Your level: ')+nm(ct)+'</b><span>'+status+'</span>'+renew+exLine
       +(cur.active?'<div class="bar"><i style="width:'+Math.max(4,Math.min(100,cur.daysLeft/30*100))+'%"></i></div>'+(CLOSED?'':'<div class="acts"><button type="button" id="auto-btn">'+(cur.auto?x('Tắt tự gia hạn','Turn off auto-renew'):x('Bật tự gia hạn','Turn on auto-renew'))+'</button></div>'):'')+'</div>';
@@ -216,7 +231,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
       else if(isCur&&cur.active)label=x('Gia hạn thêm 30 ngày','Extend by 30 days');
       else if(lower){label=x('Đang dùng gói cao hơn','Higher pack active');dis=true}
       else label=cur.active?x('Nâng lên cấp này','Upgrade to this level'):(offer?x('Nhận ưu đãi','Claim offer'):x('Bắt đầu gói','Start this pack'));
-      if(CLOSED){if(isCur&&cur.active){label=x('Đang dùng','In use')}else{label=x('Chưa mở bán','Not on sale yet')}dis=true}
+      if(SC){if(isCur&&cur.active){label=x('Đang dùng','In use')}else{label=x('Chưa mở bán','Not on sale yet')}dis=true}
       var rib=k===2?x('Phổ biến','Popular'):(k===4?x('Cao nhất','Top level'):'');
       h+='<section class="tier '+t.id+(isFree?' free':'')+(isCur?' cur':'')+(k===2?' pop':'')+'" style="--tc:'+t.tone+'">'+(rib?'<span class="rib">'+rib+'</span>':'')
         +'<div class="art">'+KDTierArt.svg(t.id,{label:nm(t)})+'</div>'
@@ -227,7 +242,8 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     $('list').innerHTML=h;
     $('packs').classList.toggle('closed',CLOSED);
     $('note-sub').innerHTML=x('Tự gia hạn qua Google Play, huỷ lúc nào cũng được.<br>Lên gói cao hơn thì đổi ngay.<br><b>Thử nghiệm:</b> chưa thu tiền thật.','<b>How packs work</b><br>Packs are monthly and renew through Google Play. Cancel any time: the pack keeps working until the paid period ends, then you return to the Traveller level and lose nothing you already own.<br>Moving up to a higher pack switches at once (days left on the old pack do not carry over). To move down, wait for the current pack to expire.<br>Coin buys decor, companions and the 5 Void scales at the Quantum Altar, all at fixed prices with no random draws. The 4 Element scales light up only through training and cannot be bought.<br><b>Test mode:</b> payment is simulated, no real money is charged.');
-    if(CLOSED)$('note-sub').innerHTML=x('Chưa thu tiền và chưa bán gói trong bản này.','No payments are taken and no packs are sold in this version.');
+    if(SC)$('note-sub').innerHTML=x('Chưa thu tiền và chưa bán gói trong bản này.','No payments are taken and no packs are sold in this version.');
+    if(SALES)$('note-sub').innerHTML=x('Mỗi gói 30 ngày, không tự gia hạn.<br>Thanh toán bằng chuyển khoản, gói mở sau khi xác nhận tiền về.<br>Lên gói cao hơn thì đổi ngay.','Each pack lasts 30 days with no auto-renew.<br>Pay by bank transfer; the pack opens once the payment is confirmed.<br>Moving up to a higher pack switches at once.');
     /* tab Nạp Coin */
     var ph='';
     KD.packs.forEach(function(p){
@@ -242,6 +258,68 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
   function setTab(k){tab=k;$('pane-sub').hidden=k!=='sub';$('pane-coin').hidden=k!=='coin';
     $('tab-sub').setAttribute('aria-selected',k==='sub');$('tab-coin').setAttribute('aria-selected',k==='coin');
     $('h1').textContent=k==='sub'?x('Gói tháng','Monthly pack'):x('Nạp Coin','Top up Coin');window.scrollTo(0,0)}
+  function tname(tier){var k=Object.keys(SMAP).filter(function(q){return SMAP[q]===tier})[0],t=T.filter(function(q){return q.id===k})[0];return t?nm(t):tier}
+  function orderBanner(){
+    var o=SUB&&SUB.order;if(!o)return '';
+    if(o.live&&o.status==='claimed')return '<div class="ord"><b>'+x('Đơn '+tname(o.tier)+' đang chờ xác nhận','Your '+tname(o.tier)+' order is awaiting confirmation')+'</b><span>'+x('Gói tự mở khi tiền về. Bạn không cần làm gì thêm.','The pack opens once the payment arrives. Nothing more to do.')+'</span><button type="button" id="ord-open">'+x('Xem đơn','View order')+'</button></div>';
+    if(o.live&&o.status==='pending')return '<div class="ord"><b>'+x('Đơn '+tname(o.tier)+' đang giữ giá','Your '+tname(o.tier)+' order is on hold')+'</b><span>'+x('Chuyển khoản trong '+SUB.hold_min+' phút để giữ giá.','Pay within '+SUB.hold_min+' minutes to keep the price.')+'</span><button type="button" id="ord-open">'+x('Tiếp tục thanh toán','Continue to pay')+'</button></div>';
+    if(o.status==='rejected')return '<div class="ord"><b>'+x('Đơn '+o.code+' chưa được xác nhận','Order '+o.code+' was not confirmed')+'</b><span>'+x('Đã chuyển tiền? Liên hệ telepathy.vn@gmail.com.','Already paid? Email telepathy.vn@gmail.com.')+'</span></div>';
+    return '';
+  }
+  function cpRow(k,v,cp){return '<div class="rw"><span class="k">'+esc(k)+'</span><span class="v">'+esc(v)+'</span>'+(cp?'<button type="button" data-cp="'+esc(cp)+'">'+x('Sao chép','Copy')+'</button>':'')+'</div>'}
+  function bindCopy(){Array.prototype.forEach.call($('sh').querySelectorAll('[data-cp]'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-cp');
+    function done(){var o=b.textContent;b.textContent=x('Đã chép','Copied');setTimeout(function(){b.textContent=o},1400)}
+    function fb(){try{var a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();done()}catch(e){}}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fb);return}}catch(e){}fb()})})}
+  function waitSheet(){
+    var o=SUB&&SUB.order;if(!o){closeSheet();return}
+    sheet('<h3 id="sh-t">'+x('Đơn đang chờ xác nhận','Order awaiting confirmation')+'</h3><p>'+x('Khi tiền về, gói '+tname(o.tier)+' tự mở. Bạn không cần làm gì thêm.','When the payment arrives, your '+tname(o.tier)+' pack opens by itself. Nothing more to do.')+'</p><div class="rws">'+cpRow(x('Nội dung','Content'),o.code,o.code)+cpRow(x('Số tiền','Amount'),money(o.price))+'</div><div class="row"><button type="button" id="sh-no">'+x('Đóng','Close')+'</button><button type="button" class="pri" id="sh-re">'+x('Kiểm tra lại','Check again')+'</button></div>');
+    bindCopy();$('sh-no').onclick=closeSheet;
+    $('sh-re').onclick=function(){var b=$('sh-re');b.disabled=true;loadSub().then(function(){closeSheet();paint()})};
+  }
+  function paySheet(){
+    var o=SUB&&SUB.order,p=SUB&&SUB.pay;
+    if(!o||!o.live||!p){closeSheet();KD.toast(x('Phiên giữ giá đã hết. Chọn gói lại nhé.','The price hold has ended. Pick the pack again.'));return}
+    if(o.status==='claimed'){waitSheet();return}
+    var bank=BANKS[p.bin]||('Bank '+p.bin),qr='';try{if(window.KDQR)qr=KDQR.svg(KDQR.vietqr(p))}catch(e){}
+    sheet('<h3 id="sh-t">'+x('Gói ','Pack: ')+tname(o.tier)+'</h3>'+(qr?'<div class="qrb">'+qr+'</div><p>'+x('Quét QR bằng app ngân hàng, giữ giá '+SUB.hold_min+' phút','Scan with your bank app; price held for '+SUB.hold_min+' min')+'</p>':'')
+      +'<div class="rws">'+cpRow(x('Tài khoản','Account'),bank+' · '+p.acc,p.acc)+cpRow(x('Số tiền','Amount'),money(p.amount),String(p.amount))+cpRow(x('Nội dung','Content'),p.content,p.content)+'</div>'
+      +'<p class="wn">'+x('Nhập đúng nội dung chuyển khoản.','Enter the transfer content exactly.')+'</p><div class="row"><button type="button" id="sh-no">'+x('Để sau','Later')+'</button><button type="button" class="pri" id="sh-go">'+x('Tôi đã chuyển','I have paid')+'</button></div>');
+    bindCopy();$('sh-no').onclick=closeSheet;
+    $('sh-go').onclick=function(){var g=$('sh-go');g.disabled=true;g.textContent=x('Đang gửi…','Sending…');
+      sapi('POST','/v1/sub/order').then(function(r){
+        if(r&&r.status===200&&r.json){SUB=r.json;paint();waitSheet()}
+        else{g.disabled=false;g.textContent=x('Tôi đã chuyển','I have paid');KD.toast(r&&r.json&&r.json.error==='no_reservation'?x('Phiên giữ giá đã hết. Đóng rồi chọn gói lại.','The hold has ended. Close and pick the pack again.'):x('Chưa gửi được. Kiểm tra mạng.','Could not send. Check your connection.'))}})}
+  }
+  function manualBuy(t,cur){
+    var tier=SMAP[t.id],o=SUB&&SUB.order,price=(SUB&&SUB.prices&&SUB.prices[tier])||t.vnd;
+    if(!tier)return;
+    if(o&&o.live&&o.status==='claimed'){waitSheet();return}
+    var same=cur.active&&cur.id===t.id,up=cur.active&&!same;
+    var msg=same?x('Cộng thêm 30 ngày nối tiếp vào gói đang dùng.','Adds 30 more days after the current pack.'):up?x('Đổi sang cấp này ngay. Ngày còn lại của gói cũ không cộng dồn.','Switches to this level now. Days left on the old pack do not carry over.'):x('Gói 30 ngày, không tự gia hạn. Thanh toán bằng chuyển khoản.','A 30-day pack with no auto-renew. Pay by bank transfer.');
+    sheet('<div>'+KDTierArt.svg(t.id)+'</div><h3 id="sh-t">'+x('Gói ','Pack: ')+nm(t)+'</h3><p>'+msg+'</p><div class="row"><button type="button" id="sh-no">'+x('Để sau','Not now')+'</button><button type="button" class="pri" id="sh-ok">'+x('Chuyển khoản ','Pay ')+money(price)+'</button></div>');
+    $('sh-no').onclick=closeSheet;
+    $('sh-ok').onclick=function(){var ok=$('sh-ok');ok.disabled=true;ok.textContent=x('Đang tạo đơn…','Creating order…');
+      sapi('POST','/v1/sub/reserve',{tier:tier}).then(function(r){
+        if(r&&r.status===200&&r.json){SUB=r.json;paint();paySheet();return}
+        var er=r&&r.json&&r.json.error;closeSheet();
+        if(er==='order_waiting'){loadSub().then(function(){paint();waitSheet()});return}
+        KD.toast(er==='lower_active'?x('Hãy đợi gói hiện tại hết hạn rồi chọn cấp thấp hơn.','Wait for the current pack to expire, then pick a lower level.'):er==='sales_closed'?x('Gói tháng chưa mở bán.','Monthly packs are not on sale yet.'):er==='rate_limited'?x('Bạn bấm nhiều quá, đợi một lúc rồi thử lại.','Too many taps. Try again in a while.'):er==='payment_not_configured'?x('Thanh toán chưa sẵn sàng.','Payment is not ready yet.'):x('Chưa tạo được đơn. Kiểm tra mạng.','Could not create the order. Check your connection.'));
+        paint()})}
+  }
+  /* đọc trạng thái bán/đơn từ máy chủ; nếu gói trên máy chủ khác trên máy thì nạp lại hồ sơ (một lần cho mỗi thay đổi) */
+  function loadSub(){
+    return sapi('GET','/v1/sub/status').then(function(r){
+      if(!(r&&r.status===200&&r.json))return;
+      SUB=r.json;SALES=!!SUB.open;
+      var c=SUB.current;
+      if(c){var sid=Object.keys(SMAP).filter(function(k){return SMAP[k]===c.tier})[0],l=KD.tier(),key=c.tier+'|'+c.end;
+        if((!l.active||l.id!==sid||l.end!==c.end)&&lastBoot!==key&&window.KDSync&&KDSync.bootstrap){lastBoot=key;
+          return KDSync.bootstrap().then(function(){KD.toast(x('Gói đã mở. Cảm ơn bạn!','Your pack is active. Thank you!'))}).catch(function(){})}}
+    }).then(function(){paint()});
+  }
+  function pollSub(){setInterval(function(){if(document.hidden||!SALES)return;var o=SUB&&SUB.order;if(o&&o.live&&o.status==='claimed')loadSub()},20000)}
+  document.addEventListener('click',function(e){if(e.target&&e.target.id==='ord-open'){var o=SUB&&SUB.order;if(!o)return;if(o.status==='claimed')waitSheet();else paySheet()}});
   $('tabs').addEventListener('click',function(e){var b=e.target.closest('button[data-tab]');if(b)setTab(b.getAttribute('data-tab'))});
   function sheet(html){$('sh').innerHTML=html;$('sheet').classList.add('on')}
   function closeSheet(){$('sheet').classList.remove('on')}
@@ -255,9 +333,10 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
     paint()});
   $('list').addEventListener('click',function(e){
     var b=e.target.closest('button.buy');if(!b||b.disabled)return;
-    if(CLOSED){KD.toast(x('Gói tháng chưa mở bán.','Monthly packs are not on sale yet.'));return}
+    if(CLOSED&&!SALES){KD.toast(x('Gói tháng chưa mở bán.','Monthly packs are not on sale yet.'));return}
     var id=b.getAttribute('data-id'),t=T.filter(function(q){return q.id===id})[0],k=T.indexOf(t),cur=KD.tier();
     if(KD.isGuest()){KD.toast(x('Chế độ chơi thử chưa mua được gói. Hãy đăng nhập.','Trial mode can\'t buy packs. Please sign in.'));return}
+    if(SALES){manualBuy(t,cur);return}
     var same=cur.active&&cur.id===id, up=cur.active&&!same, offer=KD.offer.avail()&&!cur.active, price=offer?KD.offer.price(t):t.vnd;
     var msg=same?x('Cộng thêm 30 ngày nối tiếp vào gói đang dùng.','Adds 30 more days after the current pack.'):up?x('Đổi sang cấp này ngay. Ngày còn lại của gói cũ không cộng dồn.','Switches to this level now. Days left on the old pack do not carry over.'):x('Gói 30 ngày, tự gia hạn mỗi tháng qua Google Play, huỷ bất cứ lúc nào.','A 30-day pack that renews monthly through Google Play. Cancel any time.');
     if(offer)msg+=' '+x('Tháng đầu '+money(price)+' (giảm 50%), kèm '+KD.offer.info.coins+' Coin, Khung Vảy Sơ Khai và huy hiệu Người Mở Cửa. Từ tháng sau '+money(t.vnd)+'.','First month '+money(price)+' (50% off), plus '+KD.offer.info.coins+' Coin, the Primal Scale frame and the Door Opener badge. Then '+money(t.vnd)+' a month.');
@@ -281,6 +360,7 @@ button:focus-visible{outline:3px solid #7fb4ff;outline-offset:2px}
   document.title=x('K-DRIVE // Gói tháng','K-DRIVE // Monthly pack');
   if(EN){$('tab-sub').textContent='Monthly pack';$('tab-coin').textContent='Top up Coin';$('lead-sub').textContent='Playing for free still gives you every feature. Monthly packs help you earn Coin faster from the exercises themselves, so you can buy decor for your character sooner.';$('lead-coin').textContent='Buy Coin once and spend it right away. The bigger the pack, the more Coin you get for every 1,000đ.'}
   paint();
+  loadSub();pollSub();
   if(/[?&]tab=coin/.test(location.search))setTab('coin');
 })();
 </script>
