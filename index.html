@@ -226,13 +226,19 @@ function introDiaBay(cbStart, cbSkip) {
   var scenes = [o.querySelector('#krvS1'), o.querySelector('#krvS2')];
   function setActiveScene(i){ scenes.forEach(function(sc, idx){ sc.classList.toggle('is-active', idx === i); }); }
 
+  var snd = null, sndOn = true;
+  try { sndOn = localStorage.getItem('kd_bgm_off') !== '1'; } catch (e) {}
+  if (sndOn) { try { snd = new Audio('assets/media/telepathy_k-drive.mp3'); snd.preload = 'auto'; } catch (e) { snd = null; } }
+  window.__kdIntroHold = true;
   var fill = o.querySelector('#krvProgressFill');
-  var TOTAL = 7000, rafId = null, t0 = 0, beat = -1, fin = false;
+  var TOTAL = 7000, SPLIT = 3300, rafId = null, t0 = 0, beat = -1, fin = false, started = false;
 
   function out(cb) {
     if (fin) return; fin = true;
     if (rafId) cancelAnimationFrame(rafId);
     o.style.opacity = '0'; document.documentElement.style.overflow = '';
+    if (snd) { try { var sv = snd.volume, sk = 0, si = setInterval(function () { sk++; snd.volume = Math.max(0, sv * (1 - sk / 6)); if (sk >= 6) { clearInterval(si); snd.pause(); } }, 50); } catch (e) {} }
+    window.__kdIntroHold = false; if (window.kdBgm) window.kdBgm.release();
     setTimeout(function () { try { o.remove(); } catch (e) {} if (cb) cb(); }, 620);
   }
 
@@ -240,16 +246,46 @@ function introDiaBay(cbStart, cbSkip) {
     if (fin) return;
     var el = now - t0;
     fill.style.width = Math.min(100, (el / TOTAL) * 100) + '%';
-    if (el < 3300) { if (beat !== 1) { beat = 1; setActiveScene(0); } }
+    if (el < SPLIT) { if (beat !== 1) { beat = 1; setActiveScene(0); } }
     else if (el < TOTAL) { if (beat !== 2) { beat = 2; setActiveScene(1); } }
     else { out(cbStart); return; }
     rafId = requestAnimationFrame(tick);
   }
 
   o.querySelector('#krvSkip').addEventListener('click', function () { out(cbSkip); });
-  t0 = performance.now();
-  rafId = requestAnimationFrame(tick);
+
+  function begin(withSound) {
+    if (started || fin) return; started = true;
+    if (withSound) { TOTAL = 8500; SPLIT = 3600; }
+    else if (snd) { try { snd.pause(); } catch (e) {} }
+    t0 = performance.now(); rafId = requestAnimationFrame(tick);
+  }
+  function tryPlay(onOk, onFail) {
+    var pr; try { pr = snd.play(); } catch (e) { onFail(); return; }
+    if (pr && pr.then) pr.then(onOk, onFail); else onOk();
+  }
+  function gate() {
+    if (started || fin) return;
+    var g = document.createElement('div');
+    g.id = 'krvGate';
+    g.style.cssText = 'position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center';
+    g.innerHTML = '<style>@keyframes krvPulse{0%{box-shadow:0 0 0 0 rgba(245,207,110,.45)}100%{box-shadow:0 0 0 26px rgba(245,207,110,0)}}#krvPlay:focus-visible{outline:3px solid #fff;outline-offset:4px}@media(prefers-reduced-motion:reduce){#krvPlay{animation:none!important}}</style>' +
+      '<button type="button" id="krvPlay" aria-label="Phát intro" style="width:96px;height:96px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:#f5cf6e;background:rgba(255,255,255,.08);border:2px solid #f5cf6e;animation:krvPulse 1.6s ease-out infinite"><svg viewBox="0 0 24 24" width="44" height="44" fill="currentColor" aria-hidden="true" style="margin-left:5px"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg></button>';
+    o.appendChild(g);
+    var pb = g.querySelector('#krvPlay');
+    pb.addEventListener('click', function () {
+      g.remove();
+      tryPlay(function () { begin(true); }, function () { begin(false); });
+    });
+  }
+
   void o.offsetWidth; o.style.opacity = '1';
+  if (!snd) { begin(false); }
+  else {
+    setActiveScene(-1);
+    tryPlay(function () { begin(true); }, gate);
+    setTimeout(function () { if (!started && !document.getElementById('krvGate')) begin(false); }, 3500);
+  }
 }
 </script>
 <div class="booad" id="chrono-boo" role="dialog" aria-modal="true" aria-label="Chrono Boo, nhân vật mới" hidden>
@@ -464,7 +500,7 @@ document.addEventListener('visibilitychange',function(){if(document.hidden)vids.
 <audio id="bgm" src="assets/media/noon.mp3" loop preload="auto"></audio>
 <script>(function(){
 var a=document.getElementById('bgm'),b=document.getElementById('bgmBtn');if(!a||!b)return;
-var KEY='kd_bgm_off',VOL=.55,want=true,playing=false,fade=null,held=false;window.kdBgm={hold:function(){held=true;if(playing)a.pause()},release:function(){held=false;if(want&&playing){a.play().catch(function(){})}}};
+var KEY='kd_bgm_off',VOL=.55,want=true,playing=false,fade=null,held=!!window.__kdIntroHold;window.kdBgm={hold:function(){held=true;if(playing)a.pause()},release:function(){held=false;if(!want)return;if(playing){a.play().catch(function(){});fadeTo(VOL)}else start()}};
 try{if(localStorage.getItem(KEY)==='1')want=false}catch(e){}
 var h=new Date().getHours();var night=h>=0&&h<5; /* khung đêm 0-5h: không tự bật */
 if(night&&want)want=false;
