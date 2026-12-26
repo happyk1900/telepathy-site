@@ -208,13 +208,18 @@
         }
         /* việc nhà nào làm đủ 3 lần trong ngày thì mai mới làm tiếp */
         function choreFullNotice() { try { if (window.KDConfirm) KDConfirm.ask({ title: 'Đã đủ 3 lần hôm nay', body: 'Việc này mai làm tiếp nhé. Hôm nay mình nghỉ tay thôi.', icon: 'bed', tone: 'violet', hideNo: true, ok: 'Đã hiểu' }); } catch (e) {} }
+        /* "Xong" theo cùng nguồn với màn hình chính: việc đã được ghi sổ (nhận Coin) hôm nay; không có sổ thì mới dựa vào điểm đã lưu */
+        function choreOk(i, sc) {
+            try { if (window.KD && KD.dayLog) { const lg = KD.dayLog(); if (lg && typeof lg === 'object') return !!lg['chore:' + i.key + '_' + i.bai]; } } catch (e) {}
+            return sc > 0;
+        }
         function renderChores() {
             const c = choreSet(), list = document.getElementById('drill-list');
             try { sessionStorage.setItem('kd_chore_names', JSON.stringify(c.tasks.map(t => t.name))); } catch (e) {}
             { const rt = document.getElementById('room-title'); if (window.KDNeon) KDNeon.sign(rt, c.room, 'home', currentCompanionId(), true); else rt.textContent = c.room; }
             let done = 0;
             list.innerHTML = c.tasks.map(t => {
-                const i = choreInfo(t), sc = TrainStore.bai(i.key, i.bai), ok = sc > 0, tries = TrainStore.choreTries ? TrainStore.choreTries(i.key, i.bai) : 0, full = tries >= (TrainStore.choreMax || 3);
+                const i = choreInfo(t), sc = TrainStore.bai(i.key, i.bai), ok = choreOk(i, sc), tries = TrainStore.choreTries ? TrainStore.choreTries(i.key, i.bai) : 0, full = tries >= (TrainStore.choreMax || 3);
                 if (ok) done++;
                 return '<button type="button" class="drill-card" data-url="' + esc(i.url) + '" data-name="' + esc(t.name) + '"' + (full ? ' data-full="1"' : '') + '>'
                     + '<img class="ct" alt="" src="assets/ui/mg/p-' + ({memory:'thuy',reflex:'hoa',judgment:'phong'})[t.type] + '.webp"><div class="ctx"><div class="drill-title">' + esc(t.name) + '</div><div class="drill-meta">' + (ok ? 'Hôm nay: ' + choreMetric(i) + (tries ? ' · ' + tries + '/' + (TrainStore.choreMax || 3) + ' lần' : '') : 'Hôm nay: chưa làm') + '</div></div>'
