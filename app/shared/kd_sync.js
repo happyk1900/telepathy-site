@@ -336,7 +336,7 @@
           D.sub = { tier: id, start: sub.start, end: sub.end, auto: false, renewed: 0 }; ch = true;
         }
       } else if (D.sub) { delete D.sub; ch = true; }
-      if (ch) { try { KD.save(); } catch (e) {} try { if (KD.refreshSub) KD.refreshSub(); } catch (e) {} }
+      if (ch) { try { KD.save(); } catch (e) {} try { if (KD.refreshSub) KD.refreshSub(); } catch (e) {} try { window.dispatchEvent(new Event('kd-sub')); } catch (e) {} }
       return ch;
     } catch (e) { return false; }
   }

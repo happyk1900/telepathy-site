@@ -311,6 +311,18 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             m.setAttribute('aria-label', s.k === 'free' ? (payClosed() ? 'Thành viên K-DRIVE, các gói sắp mở' : 'Thành viên K-DRIVE, xem các gói từ 29.000 đồng') : s.a + ', ' + s.b);
             m.hidden = false; placeMemberBadge(); try { setTimeout(mgPlace, 0); setTimeout(mgPlace, 400); } catch (e) { kdErr(e); }
         }
+        /* huy hiệu thành viên vẽ lại khi quay về từ trang gói hoặc khi máy chủ trả gói về muộn */
+        (function () {
+            const re = () => { try { paintMemberBadge(); } catch (e) { kdErr(e); } };
+            let last = 0;
+            window.addEventListener('pageshow', re);
+            window.addEventListener('kd-sub', re);
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) return; re();
+                const now = Date.now(); if (now - last < 20000) return; last = now;
+                try { if (window.KDSync && KDSync.bootstrap) { const p = KDSync.bootstrap(); if (p && p.then) p.then(re, re); } } catch (e) { kdErr(e); }
+            });
+        })();
         function openMemberPage() { playTapSound(640); closeMemberSheet(); window.location.href = 'goi_thang.html'; }
         function closeMemberSheet() { const w = document.getElementById('kds-wrap'); if (w) { w.classList.remove('on'); w.setAttribute('aria-hidden', 'true'); } }
         /* chạm biểu tượng thành viên: hiện bảng thông tin; chạm nút trong bảng mới sang trang gói để đồng ý mua */
