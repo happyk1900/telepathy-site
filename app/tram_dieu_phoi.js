@@ -2409,6 +2409,19 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             try { if (!rest && !weekendOff()) jobOk = workChosen() && (workState() === 'done' || workPaintPartial().all); } catch (e) { kdErr(e); }
             return { synced: !!synced, early, body: !early && todoN === 0, todoN, listOk, part: partOk(), rest, jobOk, mind: mindOk() };
         }
+        /* BÙ NGÀY: hôm nay đã xong hết mọi việc, chỉ còn thiếu số cân (cân chưa đồng bộ) thì ghi dấu "chờ cân". Hôm sau cân gửi số có giờ đo của ngày này thì sổ tự bù (xem backfillMushin). Không hiện gì trên màn hình. */
+        function pendScaleCheck() {
+            const K = KDriveCore;
+            if (K.rawDevices().scale !== true || K.dayNoScale()) return;
+            const c = dayChecks();
+            if (!c.mind || !c.part || !(c.rest || c.jobOk)) return;
+            const todo = (currentDirectives || []).filter(d => d.level !== 'info');
+            if (todo.length !== 1 || !/Chưa có dữ liệu từ cân/.test(todo[0].title || '')) return;   // chỉ thiếu đúng cân: nếu còn thiếu đồng hồ hay gợi ý khác thì không bù
+            if (window.KDDaily && KDDaily.hasLevel() && !KDDaily.list(dailyAuto).filter(k => k.st !== 'info' && k.id !== 'log').every(k => k.st === 'done')) return;
+            const lm = K.getLiveMetrics(), ci = K.getCI2() || {};
+            if (!(lm.sleep > 0 || ci.sleepB != null)) return;   // giấc ngủ phải có rồi
+            K.notePendingScale();
+        }
         function companionState() {
             const c = dayChecks();
             if (!c.synced) return 'not_synced';
@@ -3016,7 +3029,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             av.innerHTML = kdMascot(id, compShownLv, wornOpts()) + cornerBadge() + ((care || ask) ? '<span class="comp-alert" aria-hidden="true">!</span>' : '');
             const done = brainDoneCount(), left = 3 - done, tasks = (localStorage.getItem('kdrive_ai_connected') === 'true' && currentDirectives) ? unseenTasks(softCount(currentDirectives)) : 0;
             const st = companionState();
-            if (st === 'mushin') { try { KDriveCore.recordMushin(); } catch (e) { kdErr(e); } }
+            if (st === 'mushin') { try { KDriveCore.recordMushin(); } catch (e) { kdErr(e); } } else { try { pendScaleCheck(); } catch (e) { kdErr(e); } }
             try { KDriveCore.syncSelfMind(); } catch (e) { kdErr(e); }   // ngày Tự Điểm Danh: đủ 3 bài Tam Luân thì mới được cộng   // chốt sổ Vô Ngã: ghi chế độ, máy đo thật, miễn trừ đúng lúc đạt (mỗi ngày một dòng)
             if (window.KDRadarChip) KDRadarChip.syncEntry(st, KDriveCore.trustToday(), KDriveCore.modeKind());
             try { if (window.KDMushin) KDMushin.tick(st); } catch (e) { kdErr(e); }   // màn mừng Vô Ngã: mỗi ngày một lần, 0h đến 5h hoặc đang ngủ thì chỉ đổi màu và mở Radar

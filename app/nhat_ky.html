@@ -709,6 +709,7 @@
                     (cr.out ? `<div class="data-row"><span class="row-label">Hôm nay</span><div class="row-right"><span class="row-val">${cr.out.a === 'out' ? 'Ra ngoài' : 'Ở nhà'}${cr.out.wx ? ', ' + ({ thunder: 'giông', rain: 'mưa', hot: 'nóng', cold: 'lạnh', fog: 'sương mù', ok: 'trời dễ chịu' }[cr.out.wx] || '') + (cr.out.t != null ? ' ' + cr.out.t + '°' : '') : ''}</span></div></div>` : '') + `</div>`;
             })() : '';
             const mushinAct = (entry.acts || []).some(x => x.k === 'mushin');
+            const mushinBu = (entry.acts || []).some(x => x.k === 'mushin' && x.bu);   // ngày được bù do quên đồng bộ cân
             /* SCI = 70 điểm số đo cơ thể + 30 điểm trí não (mỗi bài Trí nhớ, Phản xạ, Phán đoán làm đạt trong ngày được đủ 10). Kỷ luật chứ không xếp hạng:
                người không có cân hay đồng hồ vẫn đủ 100 nếu nhập đủ (điểm mỡ và nước chỉ có khi cân đo thật nên phần cơ thể được quy lại về thang 70); ngày đã đạt Vô Ngã là đủ 100. */
             const sciCalc = (() => {
@@ -743,7 +744,7 @@
 
                     <div class="data-row">
                         <span class="row-label">Vô Ngã</span>
-                        <span class="badge-status ${mushinAct ? 'ok' : 'pending'}">${mushinAct ? 'Đã đạt' : (entry.live ? 'Chưa' : 'Không đạt')}</span>
+                        <span class="badge-status ${mushinAct ? 'ok' : 'pending'}">${mushinAct ? ('Đã đạt' + (mushinBu ? ' · bù' : '')) : (entry.live ? 'Chưa' : 'Không đạt')}</span>
                     </div>
                     ${trustRow}
                 </div>

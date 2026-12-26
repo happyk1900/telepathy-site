@@ -499,6 +499,43 @@
             return true;
         },
         mushinToday() { const d = this.dayKey(); return this.getMushinLog().find(e => e && e.d === d) || null; },
+        /* ===== BÙ NGÀY QUÊN ĐỒNG BỘ CÂN =====
+           Điều kiện "đạt Vô Ngã" ghép từ nhiều phần chỉ có trong ngày (việc chính, danh sách việc, chấm đỏ), nên sang ngày mới không tính lại được ngày cũ.
+           Vì vậy ngay lúc ngày đó đã xong hết mọi việc và chỉ còn thiếu số cân, Trạm ghi dấu "chờ cân" (kdrive_mushin_pend). Hôm sau, khi Health Connect có số cân
+           mang giờ đo của ĐÚNG ngày đó thì ngày đó được ghi vào sổ (cờ bu:1). Tối đa 3 ngày, chỉ nhận số cân máy gửi (không nhận nhập tay). Không hiện gì trên màn hình, chỉ vào Nhật ký. */
+        getMushinPend() { try { const o = JSON.parse(localStorage.getItem('kdrive_mushin_pend') || '{}'); return (o && typeof o === 'object' && !Array.isArray(o)) ? o : {}; } catch (e) { return {}; } },
+        notePendingScale() {
+            const d = this.dayKey(), o = this.getMushinPend();
+            if (o[d] || this.getMushinLog().some(e => e && e.d === d)) return false;
+            o[d] = { m: this.modeKind() || 'A', t: Date.now() };
+            const keep = this.dayKey(new Date(Date.now() - 5 * 86400000));
+            Object.keys(o).forEach(k => { if (k < keep) delete o[k]; });
+            try { localStorage.setItem('kdrive_mushin_pend', JSON.stringify(o)); } catch (e) { return false; }
+            return true;
+        },
+        async backfillMushin(Health) {
+            if (!Health) return 0;
+            const pend = this.getMushinPend(), today = this.dayKey();
+            const minD = this.dayKey(new Date(Date.now() - 3 * 86400000));
+            const log = this.getMushinLog();
+            const todo = Object.keys(pend).filter(d => /^\d{4}-\d\d-\d\d$/.test(d) && d < today && d >= minD && !log.some(e => e && e.d === d)).sort();
+            if (!todo.length) return 0;
+            let res;
+            try { res = await Health.readSamples({ sampleName: 'weight', dataType: 'weight', startDate: new Date(todo[0] + 'T00:00:00').toISOString(), endDate: new Date().toISOString(), limit: 1000 }); } catch (e) { return 0; }
+            const list = (res && (res.samples || res.values)) || [];
+            let n = 0;
+            todo.forEach(d => {
+                const lo = new Date(d + 'T00:00:00').getTime(), hi = lo + 86400000;
+                const ok = list.some(s => { const t = Date.parse((s && (s.endDate || s.startDate)) || ''); return !isNaN(t) && t >= lo && t < hi && parseFloat(s.value) > 0; });
+                if (ok) { log.push({ d, m: pend[d].m || 'A', v: true, x: 0, bu: 1 }); n++; }
+            });
+            if (n) {
+                log.sort((a, b) => a.d < b.d ? -1 : 1);
+                try { localStorage.setItem('kdrive_mushin_log', JSON.stringify(log)); } catch (e) { return 0; }
+                try { if (window.KDSync && window.KDSync.syncDays) window.KDSync.syncDays(); } catch (e) {}
+            }
+            return n;
+        },
         /* Tự Điểm Danh Ý Thức: lối đi cho người không có đồng hồ hoặc cân. Thở chánh niệm 3 phút trong app và tự xác nhận khung giờ ngủ.
            Một lần mỗi ngày. Ngày này được tính cho Điện Kỷ Luật, Đài Cửu Giới và mốc mở khóa (shopTotal), nhưng KHÔNG vào xếp hạng/Radar (total chỉ nhận ngày máy đo thật). */
         /* TRÍ: đủ 3 bài Tam Luân (Thủy, Hỏa, Phong) có điểm trong ngày. Bắt buộc cho MỌI người chơi, có máy hay không. */
@@ -709,7 +746,7 @@
             try {
                 const k = this._dayKeys(dateStr); if (!k) return out;
                 (JSON.parse(localStorage.getItem('kdrive_train_log') || '[]') || []).forEach(x => { if (x && x.d === dateStr) out.push({ k: 'train', key: x.k, sc: x.s, h: x.h }); });
-                (this.getMushinLog() || []).forEach(x => { if (x && x.d === k.iso && !x.sd) out.push({ k: 'mushin', dev: !!x.v, m: x.m }); });
+                (this.getMushinLog() || []).forEach(x => { if (x && x.d === k.iso && !x.sd) out.push({ k: 'mushin', dev: !!x.v, m: x.m, bu: !!x.bu }); });
             } catch (e) {}
             return out;
         },
@@ -1161,6 +1198,7 @@
                 hasWatchError = !(merged.hr > 0 || merged.sleep > 0 || merged.steps > 0);   // cùng tiêu chuẩn với biểu tượng đồng hồ: có nhịp tim, giấc ngủ hoặc bước chân là đã có dữ liệu đồng hồ
                 hasScaleError = !(merged.weight > 0);
                 localStorage.setItem('kdrive_last_sync_date', (window.kdDayDate?kdDayDate():new Date()).toDateString());
+                try { await this.backfillMushin(Health); } catch (e) {}   // ngày cũ quên đồng bộ cân: nếu cân vừa gửi số mang giờ đo của ngày đó thì bù vào sổ (âm thầm)
                 const gotRealData = liveHR !== null || liveWeight !== null || liveSteps > 0 || liveSleep !== null;
                 if (gotRealData) localStorage.setItem('kdrive_ai_connected', 'true');
 
