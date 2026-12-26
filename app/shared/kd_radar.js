@@ -635,7 +635,9 @@
     (g.lines || []).forEach(function (l, i) { var t = typeof l === 'string' ? l : l.t, nightOnly = typeof l !== 'string' && l.night; if (typeof l !== 'string' && l.r) return; if (!nightOnly || night) out.push({ k: g.id + ':' + i, t: t }); });
     return out;
   }
+  function aliasOf(code) { try { var v = JSON.parse(localStorage.getItem('kd_alias') || '{}')[code]; return typeof v === 'string' ? v : ''; } catch (e) { return ''; } }   /* tên bạn tự đặt cho người bạn, chỉ trên máy này */
   function openPicker(code, nick, left, after) {
+    nick = aliasOf(code) || nick;
     if (!noticeSeen() && FREE_NOW) { freeNotice(function () { openPicker(code, nick, left, after); }); return; }
     var old = $('kdr-pk'); if (old) old.remove();
     var owned = me().owned, ov = document.createElement('div'); ov.id = 'kdr-pk'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
@@ -737,6 +739,7 @@
     return '(' + shim.toString() + ')(' + JSON.stringify(raw) + ',' + JSON.stringify(mid) + ');';
   }
   function openStation(nick, lk, code, since, fb, gifts) {
+    nick = (code && aliasOf(code)) || nick;
     var old = $('kdr-st'); if (old) old.remove();
     var ov = document.createElement('div'); ov.id = 'kdr-st'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     ov.style.cssText = 'position:absolute;inset:0;z-index:45;display:flex;flex-direction:column;background:radial-gradient(120% 60% at 50% 0%,#3a2a7c 0,#1a1040 55%,#0c0724 100%);color:#fff;font-family:"Be Vietnam Pro",system-ui,sans-serif;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))';
@@ -808,7 +811,7 @@
     var it = null, i; for (i = 0; i < SOC.fbIn.length; i++) if (!FBSEEN[SOC.fbIn[i].code]) { it = SOC.fbIn[i]; break; }
     if (!it) return; FBSEEN[it.code] = 1;
     var no = 0; for (i = 0; i < SOC.friends.length; i++) if (SOC.friends[i].code === it.code) no = SOC.friends[i].n || 0;
-    var who = no ? 'Bạn ' + (no < 10 ? '0' + no : no) : (it.nick || 'Một người bạn');
+    var who = aliasOf(it.code) || (no ? 'Bạn ' + (no < 10 ? '0' + no : no) : (it.nick || 'Một người bạn'));
     var ov = document.createElement('div'); ov.id = 'kdr-fbq'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
     ov.style.cssText = 'position:absolute;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:"Be Vietnam Pro",system-ui,sans-serif';
     ov.innerHTML = '<div style="width:min(100%,340px);background:#140f33;border:1px solid rgba(150,255,214,.35);border-radius:22px;padding:18px 16px 14px;color:#fff;text-align:center"><div class="t" style="font-size:17px;font-weight:800;line-height:1.3;text-wrap:balance"></div><p style="margin:8px 0 14px;font-size:13.5px;line-height:1.5;color:#d7d0ff;text-wrap:pretty">Nếu đồng ý, chỉ người này thấy link Facebook của bạn. Bạn thu hồi được trong Thông tin chia sẻ ở Trạm.</p><div style="display:flex;gap:8px"><button type="button" class="n" style="flex:1;min-height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 14px \'Be Vietnam Pro\',system-ui,sans-serif;cursor:pointer">Không</button><button type="button" class="y" style="flex:1;min-height:46px;border-radius:14px;border:0;background:#FFC83A;color:#3a2200;font:800 14px \'Be Vietnam Pro\',system-ui,sans-serif;cursor:pointer">Đồng ý</button></div></div>';
@@ -885,7 +888,7 @@
     function row(code, nick, sub, btns, mn) {
       var r = document.createElement('div'); r.className = 'kdr-row';
       r.innerHTML = '<div class="kdr-row-t"><div class="kdr-row-n"><span class="nm"></span></div><div class="kdr-row-s"></div></div>';
-      r.querySelector('.nm').textContent = nick || 'Người bạn chưa biết tên'; r.querySelector('.kdr-row-s').textContent = sub; if (mn) r.querySelector('.kdr-row-n').insertAdjacentHTML('beforeend', ' ' + memberBadge(mn));
+      r.querySelector('.nm').textContent = aliasOf(code) || nick || 'Người bạn chưa biết tên'; r.querySelector('.kdr-row-s').textContent = sub; if (mn) r.querySelector('.kdr-row-n').insertAdjacentHTML('beforeend', ' ' + memberBadge(mn));
       btns.forEach(function (b) { r.appendChild(b); }); box.appendChild(r);
     }
     function mk(t, fn, dis) { var b = document.createElement('button'); b.type = 'button'; b.className = 'kdr-chip'; b.textContent = t; b.disabled = !!dis; b.onclick = fn; return b; }
@@ -903,7 +906,7 @@
       var col = document.createElement('div'); col.style.cssText = 'display:flex;flex-direction:column;gap:4px;align-items:stretch;flex:none';
       col.appendChild(mk(left > 0 ? 'Chào' : 'Đủ lượt', function () { sfx('tap'); if (!canGreet(f.code)) { memberGate(); return; } openPicker(f.code, f.nick, left, renderRealList); }, left <= 0));
       var un = mk('Hủy kết bạn', function () {
-        confirmDo('Hủy kết bạn?', 'Bạn chắc chắn muốn hủy kết bạn với ' + (f.nick || 'người này') + '? Hai bên sẽ không còn thấy nhau trong danh sách bạn bè.', 'Hủy kết bạn', function () {
+        confirmDo('Hủy kết bạn?', 'Bạn chắc chắn muốn hủy kết bạn với ' + (aliasOf(f.code) || f.nick || 'người này') + '? Hai bên sẽ không còn thấy nhau trong danh sách bạn bè.', 'Hủy kết bạn', function () {
           api('remove', { code: f.code }).then(function (r) { if (r.status === 200) { toast('Đã hủy kết bạn'); } else toast('Chưa hủy được, thử lại sau'); socLoad(renderRealList); });
         });
       }); un.style.cssText = 'min-height:28px;border:0;background:none;color:#a23b5c;font:600 11.5px "Be Vietnam Pro",system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:0 4px';

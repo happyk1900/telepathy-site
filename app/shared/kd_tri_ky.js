@@ -81,6 +81,25 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function pad(n) { return (n < 10 ? '0' : '') + n; }
+  /* tên riêng bạn tự đặt cho từng người bạn: chỉ lưu trên máy này (theo mã bạn), người kia không thấy */
+  var AKEY = 'kd_alias';
+  function aliasMap() { try { var o = JSON.parse(localStorage.getItem(AKEY) || '{}'); return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; } }
+  function aliasOf(code) { var v = aliasMap()[code]; return typeof v === 'string' ? v : ''; }
+  function aliasClean(v) { return String(v || '').replace(/[\u0000-\u001f<>"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 20); }
+  function aliasSet(code, name) { name = aliasClean(name); var m = aliasMap(); if (name) m[code] = name; else delete m[code]; try { localStorage.setItem(AKEY, JSON.stringify(m)); } catch (e) {} return name; }
+  function nameOf(f) { return aliasOf(f.code) || ('Bạn ' + pad(f.n || 1)); }
+  function renameDlg(f, done) {
+    var c = C(); if (!c) return; var d = el('div', 'tk-ov tk-dim'), cur = aliasOf(f.code);
+    d.innerHTML = '<div class="tk-dlg"><h3>Đặt tên cho Bạn ' + pad(f.n || 1) + '</h3><div class="tk-mn"><p>Chỉ hiện trên máy bạn, người kia không thấy.</p><input class="tk-in tk-ren" type="text" maxlength="20" autocomplete="off" placeholder="Tên bạn muốn gọi"><button type="button" class="ok" id="tk-rn-y">Lưu</button><button type="button" id="tk-rn-r">Về Bạn ' + pad(f.n || 1) + '</button><button type="button" id="tk-rn-x">Đóng</button></div></div>';
+    var inp = d.querySelector('.tk-ren'); inp.value = cur;
+    function close() { d.remove(); }
+    d.querySelector('#tk-rn-x').onclick = function () { sfx('tap'); close(); };
+    d.addEventListener('click', function (e) { if (e.target === d) close(); });
+    d.querySelector('#tk-rn-y').onclick = function () { sfx('tap'); aliasSet(f.code, inp.value); close(); if (done) done(); };
+    d.querySelector('#tk-rn-r').onclick = function () { sfx('tap'); aliasSet(f.code, ''); close(); if (done) done(); };
+    inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); d.querySelector('#tk-rn-y').click(); } });
+    c.root().appendChild(d); try { inp.focus(); } catch (e) {}
+  }
   function D() { return (window.KD && KD.data) || null; }
   function owned() { var d = D(), o = (d && d.owned_items) || [], out = {}; o.forEach(function (x) { if (BYID[x]) out[x] = 1; }); return out; }
   function sfx(n) { try { var c = C(); if (c) c.sfx(n); } catch (e) {} }
@@ -123,6 +142,7 @@
   var HEART = function (on) { return '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 14C3 10.6 1.5 8 1.5 5.7A3.4 3.4 0 0 1 8 4.4a3.4 3.4 0 0 1 6.5 1.3C14.5 8 13 10.6 8 14z" fill="' + (on ? '#ef5b86' : '#eadff0') + '" stroke="' + (on ? '#d63e6c' : '#d6c9e6') + '" stroke-width="1"/></svg>'; };
   var SEND = '<svg width="14" height="14" viewBox="0 0 16 16" fill="#fff" aria-hidden="true"><path d="M2 8.2L14 2.5 10.6 14l-2.4-4.3z"/></svg>';
   var BACK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#4a3b8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2L4 7l5 5"/></svg>';
+  var PEN = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#4a3b8a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>';
   var XICO = '<svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="#4a3b8a" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12"/></svg>';
 
   /* ---------- kiểu ---------- */
@@ -228,6 +248,7 @@
       /* khung chat */
       '.tk-chat{position:absolute;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 10px);bottom:12px;z-index:45;max-width:420px;margin:0 auto;border-radius:28px;background:#faf8ff;box-shadow:0 0 0 100vmax rgba(6,4,20,.6),0 -10px 40px rgba(0,0,0,.45);display:flex;flex-direction:column;overflow:hidden;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#2a2150}' +
       '.tk-hd{display:flex;align-items:center;gap:10px;padding:14px 14px 10px;border-bottom:1px solid rgba(91,63,192,.1);background:#fff}' +
+      '.tk-nr{display:flex;align-items:center;gap:6px;min-width:0}.tk-nr b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tk-ed{width:26px;height:26px;border-radius:50%;border:0;background:rgba(80,60,160,.1);display:grid;place-items:center;flex:none;padding:0;cursor:pointer}.tk-ren{width:100%;box-sizing:border-box;height:46px;border-radius:14px;border:1.5px solid rgba(91,63,192,.3);background:#fff;padding:0 14px;font:700 15px "Be Vietnam Pro",system-ui,sans-serif;color:#2a2150;margin-bottom:2px}.tk-mn button.ok{background:#5b3fc0;color:#fff;border-color:#5b3fc0}' +
       '.tk-more{width:34px;height:34px;border-radius:50%;border:0;background:rgba(80,60,160,.1);display:grid;place-items:center;flex:none;padding:0;cursor:pointer}' +
       '.tk-mn{display:flex;flex-direction:column;gap:8px}.tk-mn button{min-height:46px;border-radius:14px;border:1px solid rgba(91,63,192,.16);background:#f6f3fe;color:#2a2150;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}.tk-mn button.rd{color:#b42352;background:#fff0f4;border-color:#ffd3df}.tk-mn p{margin:0 0 4px;font:600 13.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;color:#4a3b8a;text-wrap:pretty}' +
       '.tk-bk{width:34px;height:34px;border-radius:50%;border:0;background:rgba(80,60,160,.1);display:grid;place-items:center;flex:none;padding:0;cursor:pointer}' +
@@ -339,7 +360,7 @@
       var card = el('div', 'tk-card' + (done ? ' done' : '') + (un ? ' new' : ''));
       var hearts = ''; for (var h = 0; h < 3; h++) hearts += HEART(left > h);
       var mk = MODEN[f.md] ? f.md : '', bk = BOX[f.box] ? f.box : '';
-      card.innerHTML = '<div class="tk-r1"><span class="tk-num' + (done ? ' g' : '') + '">' + pad(no) + mbadge(mk, '') + (un ? '<i class="dot">' + un + '</i>' : '') + '</span><div class="t"><b>Bạn ' + pad(no) + (mk ? '-' + mk : '') + '</b>' + (mk ? '<span class="tk-sb">' + MODEN[mk][1] + '</span>' : '') + '<div style="margin-top:3px">' + (window.KDMemberBadge ? KDMemberBadge(f.mn) : '') + '</div><div class="tk-pips" aria-label="Còn ' + left + ' lượt hôm nay">' + hearts + '</div></div></div>' +
+      card.innerHTML = '<div class="tk-r1"><span class="tk-num' + (done ? ' g' : '') + '">' + pad(no) + mbadge(mk, '') + (un ? '<i class="dot">' + un + '</i>' : '') + '</span><div class="t"><div class="tk-nr"><b class="tk-nm">' + esc(nameOf(f)) + (mk ? '-' + mk : '') + '</b><button type="button" class="tk-ed" aria-label="Đặt tên">' + PEN + '</button></div>' + (mk ? '<span class="tk-sb">' + MODEN[mk][1] + '</span>' : '') + '<div style="margin-top:3px">' + (window.KDMemberBadge ? KDMemberBadge(f.mn) : '') + '</div><div class="tk-pips" aria-label="Còn ' + left + ' lượt hôm nay">' + hearts + '</div></div></div>' +
         '<div class="tk-tr">' + track(k, k >= CYCLE) + '</div>' +
         '<div class="tk-cap"><span>' + (chain >= CYCLE ? '<span class="gd">Chuỗi chung ' + chain + ' ngày</span>' : '<b>' + k + '/' + CYCLE + '</b> ngày chung') + '</span>' + (bk ? '<span class="tk-bxl" data-b="' + bk + '">' + bxChip(bk) + '</span>' : '<span>' + dayState(f) + '</span>') + '</div>' + (bk ? '<div class="tk-ds">' + dayState(f) + '</div>' : '');
       var bl = card.querySelector('.tk-bxl'); if (bl) { bl.style.cursor = 'pointer'; bl.onclick = function () { sfx('tap'); openBox(bl.getAttribute('data-b'), bl.getAttribute('data-b')); }; }
@@ -347,7 +368,8 @@
       if (c.canGreet && !c.canGreet(f.code)) go.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' + go.textContent;
       go.onclick = function () { sfx('tap'); if (c.canGreet && !c.canGreet(f.code)) { c.memberGate(); return; } openChat(f); };
       card.querySelector('.tk-r1').appendChild(go);
-      if (un) { var nw = el('div', 'tk-msg', 'Bạn ' + pad(no) + ' vừa nhắn cho bạn' + (un > 1 ? ' (' + un + ' tin)' : '')); card.insertBefore(nw, card.children[1]); go.textContent = 'Xem tin'; go.classList.add('pink'); }
+      var edb = card.querySelector('.tk-ed'); if (edb) edb.onclick = function (e) { e.stopPropagation(); sfx('tap'); renameDlg(f, function () { list(box); }); };
+      if (un) { var nw = el('div', 'tk-msg', nameOf(f) + ' vừa nhắn cho bạn' + (un > 1 ? ' (' + un + ' tin)' : '')); card.insertBefore(nw, card.children[1]); go.textContent = 'Xem tin'; go.classList.add('pink'); }
       if (f.ready > 0) {
         var cl = el('button', 'tk-btn gold tk-claim', outOf ? 'Hết lượt nhận quà' + (nx ? ', mở lại ' + nx : '') : 'Nhận quà Tri kỷ'); cl.type = 'button';
         if (outOf) cl.disabled = true; else cl.onclick = function () { sfx('tap'); cl.disabled = true; claim(f, refresh); };
@@ -406,7 +428,7 @@
 
     /* màn 1: đủ 7 ngày */
     async function p0() {
-      text('', '7 ngày chung với Bạn ' + pad(f.n || 1), 'Hai bạn cùng đạt Vô Ngã mỗi ngày'); hideBtn();
+      text('', '7 ngày chung với ' + nameOf(f), 'Hai bạn cùng đạt Vô Ngã mỗi ngày'); hideBtn();
       var dots = ov.querySelectorAll('.tkx-dy');
       if (!(await sleep(350))) return;
       for (var i = 0; i < 7; i++) { dots[i].classList.add('on'); sfx('tap'); if (!(await sleep(230))) return; }
@@ -654,10 +676,10 @@
     var c = C(); if (!c) return; css();
     var old = $('tk-chat'); if (old) old.remove();
     var S = c.SOC, no = pad(f.n || 1), left = S.left[f.code] != null ? S.left[f.code] : S.limit, packs = c.GR(), cur = '', msgs = [];
-    var ov = el('div', 'tk-chat'); ov.id = 'tk-chat'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Nói chuyện với Bạn ' + no);
+    var ov = el('div', 'tk-chat'); ov.id = 'tk-chat'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', 'Nói chuyện với ' + nameOf(f));
     var k = (f.chain || 0) % CYCLE; if ((f.chain || 0) >= CYCLE && k === 0) k = CYCLE;
     var bar = ''; for (var i = 1; i <= CYCLE; i++) bar += '<i' + (i <= k ? ' class="on"' : '') + '></i>';
-    ov.innerHTML = '<div class="tk-hd"><button type="button" class="tk-bk" aria-label="Quay lại">' + BACK + '</button><span class="num">' + no + '</span><div class="t"><b>Bạn ' + no + '</b><div class="tk-mini"><span class="bar">' + bar + '</span><span>' + k + '/' + CYCLE + ' ngày chung</span></div></div><div class="tk-hearts" id="tk-h" aria-live="polite"></div><button type="button" class="tk-more" id="tk-more" aria-label="Tùy chọn"><svg width="16" height="16" viewBox="0 0 16 16" fill="#4a3b8a" aria-hidden="true"><circle cx="3" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="13" cy="8" r="1.6"/></svg></button></div>' +
+    ov.innerHTML = '<div class="tk-hd"><button type="button" class="tk-bk" aria-label="Quay lại">' + BACK + '</button><span class="num">' + no + '</span><div class="t"><b id="tk-cn">' + esc(nameOf(f)) + '</b><div class="tk-mini"><span class="bar">' + bar + '</span><span>' + k + '/' + CYCLE + ' ngày chung</span></div></div><div class="tk-hearts" id="tk-h" aria-live="polite"></div><button type="button" class="tk-more" id="tk-more" aria-label="Tùy chọn"><svg width="16" height="16" viewBox="0 0 16 16" fill="#4a3b8a" aria-hidden="true"><circle cx="3" cy="8" r="1.6"/><circle cx="8" cy="8" r="1.6"/><circle cx="13" cy="8" r="1.6"/></svg></button></div>' +
       '<div class="tk-thread" id="tk-th"></div><div class="tk-qr" id="tk-qr" hidden></div><div class="tk-tray"><form class="tk-cmp" id="tk-cmp" autocomplete="off"><input class="tk-in" id="tk-in" type="text" maxlength="200" enterkeyhint="send" autocomplete="off" aria-label="Nhắn tin cho bạn ấy" placeholder="Nhắn tin cho bạn ấy…"><button type="submit" class="tk-snd" id="tk-snd" aria-label="Gửi">' + SEND + '</button></form><div class="tk-rule" id="tk-rule">Chỉ chữ và emoji. Không link, số điện thoại, lời tục.</div><div class="tk-tabs" id="tk-tabs"></div><div class="tk-lines" id="tk-lines"></div></div>';
     ov.querySelector('.tk-bk').onclick = function () { sfx('tap'); ov.remove(); c.socLoad(function () { var b = $('kdr-rows'); if (b && $('kdr-list') && $('kdr-list').classList.contains('on')) list(b); c.teamBadge(); }); };
     function hearts() { var h = ''; if ((S.limit || 3) > 3) h = HEART(left > 0) + '<b style="font:800 13px \'Be Vietnam Pro\',system-ui,sans-serif;color:#c42b5a;margin-left:2px">' + left + '</b>'; else for (var i = 0; i < 3; i++) h += HEART(left > i); $('tk-h').innerHTML = h; $('tk-h').setAttribute('aria-label', 'Còn ' + left + ' lượt hôm nay'); }
@@ -782,8 +804,9 @@
           });
         };
       }
-      d3.innerHTML = '<div class="tk-dlg"><h3>Bạn ' + no + '</h3><div class="tk-mn"><button type="button" id="tk-m-un">Hủy kết bạn</button><button type="button" id="tk-m-bl" class="rd">Chặn</button><button type="button" id="tk-m-rp" class="rd">Báo cáo</button><button type="button" id="tk-m-x">Đóng</button></div></div>';
+      d3.innerHTML = '<div class="tk-dlg"><h3>' + esc(nameOf(f)) + '</h3><div class="tk-mn"><button type="button" id="tk-m-rn">Đặt tên</button><button type="button" id="tk-m-un">Hủy kết bạn</button><button type="button" id="tk-m-bl" class="rd">Chặn</button><button type="button" id="tk-m-rp" class="rd">Báo cáo</button><button type="button" id="tk-m-x">Đóng</button></div></div>';
       d3.querySelector('#tk-m-x').onclick = function () { sfx('tap'); close(); };
+      d3.querySelector('#tk-m-rn').onclick = function () { sfx('tap'); close(); renameDlg(f, function () { var cn = $('tk-cn'); if (cn) cn.textContent = nameOf(f); ov.setAttribute('aria-label', 'Nói chuyện với ' + nameOf(f)); }); };
       d3.addEventListener('click', function (e) { if (e.target === d3) close(); });
       d3.querySelector('#tk-m-un').onclick = function () { sfx('tap'); ask('Hủy kết bạn?', 'Hai bên sẽ không còn thấy nhau trong danh sách bạn bè.', 'Hủy kết bạn', function () { return c.api('remove', { code: f.code }); }, 'Đã hủy kết bạn', true); };
       d3.querySelector('#tk-m-bl').onclick = function () { sfx('tap'); ask('Chặn người này?', 'Hai bên sẽ không thấy nhau và không nhắn được. Bạn bè (nếu có) sẽ bị gỡ.', 'Chặn', function () { return c.api('block', { code: f.code }); }, 'Đã chặn', true); };
@@ -824,5 +847,5 @@
     ov.addEventListener('pointerdown', function () { touch = performance.now(); }, true);
   }
 
-  window.KDTriKy = { gifts: GIFTS, toggleWear: toggleWear, isWorn: isWorn, wear: wear, getW: getW, chars: CHARS, itemById: function (id) { return BYID[id] || null; }, list: list, openChat: openChat, openCloset: openCloset, openBox: openBox, boxOf: boxOf, claim: claim, items: ITEMS, rar: RAR, odds: ODDS, boxes: BOX };
+  window.KDTriKy = { alias: { get: aliasOf, set: aliasSet, name: nameOf, edit: renameDlg }, gifts: GIFTS, toggleWear: toggleWear, isWorn: isWorn, wear: wear, getW: getW, chars: CHARS, itemById: function (id) { return BYID[id] || null; }, list: list, openChat: openChat, openCloset: openCloset, openBox: openBox, boxOf: boxOf, claim: claim, items: ITEMS, rar: RAR, odds: ODDS, boxes: BOX };
 })();
