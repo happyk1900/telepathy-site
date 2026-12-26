@@ -386,7 +386,7 @@
         .orb-wrapper { width: 100%; max-width: 340px; }
         .orb-wrapper .orb-notify-badge { right: calc(50% - 81px - 8px); top: -8px; }
         .sat {
-            position: absolute; top: 50%; width: 76px; height: 76px; margin-top: -38px;
+            position: absolute; top: 50%; width: 62px; height: 62px; margin-top: -31px;
             border-radius: 50%; border: 0; background: none;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
             font-size: 24px; cursor: pointer; padding: 0; color: var(--ink-deep);
@@ -394,20 +394,6 @@
             transition: opacity .3s;
         }
         .sat small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 6px; white-space: nowrap; font-size: 11px; font-weight: 800; color: #fff; padding: 3px 9px; border-radius: 999px; background: rgba(38,20,88,.78); box-shadow: 0 2px 8px rgba(30,12,70,.35); text-shadow: none; }
-        .sat .sat-ico { transform: scale(1.226); }   /* viên ngọc vệ tinh vẽ 62px, phóng lên khớp khung 76px */
-        /* nhãn AI trên đầu vệ tinh: luôn hiện khi vệ tinh còn hiện (còn chạm được) */
-        .sat::before {
-            content: "AI"; position: absolute; top: -17px; left: 50%; transform: translateX(-50%);
-            padding: 3px 9px 3px 16px; border-radius: 8px; white-space: nowrap; pointer-events: none;
-            font: 800 11px/1 'Share Tech Mono', ui-monospace, 'Be Vietnam Pro', monospace; letter-spacing: .16em; color: #c8fff3;
-            background: linear-gradient(180deg, #34207a, #1a1040); border: 1px solid #5eead4;
-            box-shadow: 0 0 10px rgba(94,234,212,.55), 0 2px 6px rgba(20,10,60,.5); text-shadow: 0 0 6px rgba(94,234,212,.8);
-        }
-        .sat::after {
-            content: ""; position: absolute; top: -9px; left: calc(50% - 17px); width: 5px; height: 5px; border-radius: 50%;
-            background: #5eead4; box-shadow: 0 0 6px #5eead4; pointer-events: none; animation: satAiBlink 1.4s ease-in-out infinite;
-        }
-        @keyframes satAiBlink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
         .sat.left { left: 2px; }
         .sat.right { right: 2px; animation-delay: -1.8s; }
         .sat .sat-dot {
@@ -449,7 +435,7 @@
         @media (prefers-reduced-motion: reduce) { .sync-orb.connected::after, .sync-orb.led, .orb-leds, .orb-leds .ls { animation: none !important; } }
         .orb-pulse { animation: orbGulp .6s ease-out; }
         @keyframes orbGulp { 0% { transform: scale(1); } 40% { transform: scale(1.12); } 100% { transform: scale(1); } }
-        @media (prefers-reduced-motion: reduce) { .sat, .sat.absorbing, .sat::after { animation: none !important; } }
+        @media (prefers-reduced-motion: reduce) { .sat, .sat.absorbing { animation: none !important; } }
 
         /* CHẤM ĐỎ 3 BÀI TẬP LUYỆN */
         .train-dots { display: inline-flex; align-items: center; margin-right: 6px; }

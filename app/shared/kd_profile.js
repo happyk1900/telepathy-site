@@ -177,7 +177,7 @@
   window.addEventListener('kd-insight-ready', function () { try { var b = document.getElementById('ins-chip'); if (b) paintChip(b); } catch (e) {} });
   /* ---------- Phi thuyền Sao nhỏ: ĐẬU NGHỈ rồi thỉnh thoảng BAY sang chỗ khác (thay kiểu chạy vòng cố định). Một phần tử, chỉ dùng transform. ---------- */
   var fl = { btn: null, timer: 0, flying: false, x: 0, y: 0, s: 1, placed: false, anim: null, raf: 0 };
-  var FBASE = 56, FR = 42;   /* cỡ nút (dp) và bán kính giữ cách nút khác khi chọn chỗ đậu */
+  var FBASE = 72, FR = 50;   /* cỡ nút (dp) và bán kính giữ cách nút khác khi chọn chỗ đậu */
   function nightQ() { try { if (window.KDClock) return !!KDClock.asleep(); } catch (e) {} var h = new Date().getHours(); return h >= 0 && h < 5; }
   window.__kdPodHour = function () { var h = new Date().getHours(); if (nightQ()) return 2; return h < 5 ? 6 : h; };   /* đêm: sao ngủ; đã đánh thức giữa đêm thì coi như buổi sáng */
   function hubReady(btn) { var w = btn.parentNode, o = w && w.querySelector('.sync-orb'); return !!(o && o.offsetWidth && !btn.hidden && btn.offsetParent !== null); }
@@ -312,8 +312,10 @@
 
   /* ---------- bảng đầy đủ ---------- */
   var CSS = '' +
-    '.kdp-chip{--g:#f5d27a;--p:0%;position:absolute;left:50%;top:50%;z-index:4;width:56px;height:56px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform,left,top;filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}' +
+    '.kdp-chip{--g:#f5d27a;--p:0%;position:absolute;left:50%;top:50%;z-index:4;width:72px;height:72px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;will-change:transform,left,top;filter:drop-shadow(0 3px 7px rgba(0,0,0,.5))}' +
     '.kdp-chip[hidden]{display:none}.kdp-chip::before{content:"";position:absolute;inset:-12px;border-radius:50%}' +
+    /* nhãn AI trên đầu vệ tinh Phân tích & Cảnh báo, để người chơi biết chạm vào */
+    '.kdp-chip::after{content:"AI";position:absolute;top:-8px;left:50%;transform:translateX(-50%);padding:3px 8px 3px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;z-index:5;font:800 11px/1 "Share Tech Mono",ui-monospace,"Be Vietnam Pro",monospace;letter-spacing:.16em;text-indent:.16em;color:#c8fff3;background:linear-gradient(180deg,#34207a,#1a1040);border:1px solid #5eead4;box-shadow:0 0 10px rgba(94,234,212,.55),0 2px 6px rgba(20,10,60,.5);text-shadow:0 0 6px rgba(94,234,212,.8)}' +
     '.kdp-ring{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:conic-gradient(var(--g) var(--p),rgba(255,255,255,.28) 0)}' +
     '.kdp-core{width:31px;height:31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#f6d77a 55%,#c99a3a);box-shadow:inset 0 0 6px rgba(255,255,255,.7),0 0 0 1.5px rgba(255,255,255,.9);display:grid;place-items:center;color:#3a2a00;font:800 13px/1 "Be Vietnam Pro",system-ui,sans-serif}' +
     '.kdp-podhost{position:absolute;inset:0;display:block;pointer-events:none}.kdp-sat{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none;}' +
