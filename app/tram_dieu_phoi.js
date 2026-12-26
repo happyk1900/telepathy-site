@@ -2093,6 +2093,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                 const flag = 'kdrive_absorbed_' + k;
                 const done = localStorage.getItem(flag) === todayKey();
                 el.classList.remove('absorbing');
+                el.classList.toggle('sat-ready', !!has);   // nhãn AI chỉ hiện khi vệ tinh có dữ liệu chờ chạm
                 if (dvc[k] === false) { el.hidden = true; return; }   // người dùng khai báo chưa có thiết bị này: không hiện vệ tinh báo thiếu
                 if (!has) { el.hidden = false; localStorage.removeItem(flag); return; }
                 if (done) { el.hidden = true; return; }
