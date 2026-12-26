@@ -297,15 +297,22 @@ function sfHtml(st, tap, own, worn, gd) {
   }
   function orbPatch(fr) {
     if (fr._kop) return; fr._kop = 1;
-    var iv = setInterval(function () {
-      if (!fr.isConnected) { clearInterval(iv); return; }
+    /* ẩn khung cho tới khi quả cầu cầu vồng dựng xong, để không thấy trái đất cũ nháy lên ~1 giây */
+    var t0 = Date.now(), shown = false, fi = 0;
+    try { fr.style.opacity = '0'; fr.style.transition = 'opacity .25s'; } catch (e) {}
+    function show() { if (shown) return; shown = true; try { fr.style.opacity = '1'; } catch (e) {} if (fi) { clearInterval(fi); fi = 0; } }
+    function tick() {
       try {
-        var d = fr.contentDocument; if (!d || !d.head) return;
+        var d = fr.contentDocument; if (!d || !d.head) { if (Date.now() - t0 > 3500) show(); return; }
         if (!d.getElementById('kdts-orbp')) { var st = d.createElement('style'); st.id = 'kdts-orbp'; st.textContent = ORB_CSS + ORB_PASTEL(); d.head.appendChild(st); }
         var o = d.querySelector('.sync-orb'); if (o && !o.querySelector('.kds-spin')) { var sp = d.createElement('span'); sp.className = 'kds-spin'; sp.setAttribute('aria-hidden', 'true'); o.appendChild(sp); }
         if (o && !o.querySelector('.kdz-core')) { kdzBuild(d, o); } if (o) { var cd = fr.closest ? fr.closest('.kdts-card') : null; kdzFill(d, o, !!fr._own, cd && cd._tv); }
-      } catch (e) {}
-    }, 500);
+        if ((o && o.querySelector('.kdz-core')) || Date.now() - t0 > 3500) show();
+      } catch (e) { if (Date.now() - t0 > 3500) show(); }
+    }
+    var iv = setInterval(function () { if (!fr.isConnected) { clearInterval(iv); if (fi) clearInterval(fi); return; } tick(); }, 500);
+    fi = setInterval(function () { if (!fr.isConnected) { clearInterval(fi); fi = 0; return; } tick(); }, 50);
+    tick();
   }
   function watchWin(card) {
     var w = card.querySelector(':scope>.kdts-win'); if (!w || w._kow) return; w._kow = 1;
