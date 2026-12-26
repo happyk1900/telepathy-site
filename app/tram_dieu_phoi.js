@@ -261,7 +261,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             let t = { id: 't0', active: false, daysLeft: 0, name: '' };
             try { t = KD.tier(); } catch (e) { kdErr(e); }
             if (t.id !== 't0' && t.active) return (t.daysLeft <= 3 && !payClosed()) ? { k: 'exp', a: t.auto ? 'Sắp gia hạn' : 'Gia hạn gói', b: 'còn ' + t.daysLeft + ' ngày', t } : { k: 'on', a: t.name, b: 'còn ' + t.daysLeft + ' ngày', t };
-            return { k: 'free', a: 'Thành viên', b: payClosed() ? 'sắp mở' : 'từ 39.000đ', t };
+            return { k: 'free', a: 'Thành viên', b: payClosed() ? 'sắp mở' : 'từ 29.000đ', t };
         }
         /* thanh toán đang đóng (KD_PAYMENTS_OPEN trong kdrive_core.js): không mời mua, không nhắc gia hạn */
         function payClosed() { return window.KD_PAYMENTS_OPEN !== true; }
@@ -305,10 +305,10 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             if (guest) { m.hidden = true; return; }
             const s = memberState();
             const tid = s.k === 'free' ? 't0' : ((s.t && s.t.id) || 't0');
-            const TONE = { t0: '#8a7fb8', t1: '#1FA463', t2: '#2F7BE8', t3: '#8A3FE0', t4: '#D98A0B' };
+            const TONE = { t0: '#8a7fb8', t5: '#6C7A89', t1: '#1FA463', t2: '#2F7BE8', t3: '#8A3FE0', t4: '#D98A0B' };
             m.className = 'kdm ' + s.k + ' ' + tid; m.style.setProperty('--c', s.k === 'exp' ? '#ff7a45' : TONE[tid]);
             m.innerHTML = '<span class="ic">' + (window.KDTierArt ? KDTierArt.svg(tid) : KDM_CROWN) + '</span>' + (s.k === 'exp' ? '<i class="dot">!</i>' : '') + (offerLabelOn(s) ? '<em class="nhn">Nhận ưu đãi</em>' : '') + '<span class="tx">' + s.a + '<small>' + s.b + '</small></span>';
-            m.setAttribute('aria-label', s.k === 'free' ? (payClosed() ? 'Thành viên K-DRIVE, các gói sắp mở' : 'Thành viên K-DRIVE, xem các gói từ 39.000 đồng') : s.a + ', ' + s.b);
+            m.setAttribute('aria-label', s.k === 'free' ? (payClosed() ? 'Thành viên K-DRIVE, các gói sắp mở' : 'Thành viên K-DRIVE, xem các gói từ 29.000 đồng') : s.a + ', ' + s.b);
             m.hidden = false; placeMemberBadge(); try { setTimeout(mgPlace, 0); setTimeout(mgPlace, 400); } catch (e) { kdErr(e); }
         }
         function openMemberPage() { playTapSound(640); closeMemberSheet(); window.location.href = 'goi_thang.html'; }
