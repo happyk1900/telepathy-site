@@ -234,7 +234,7 @@ function sfHtml(st, tap, own, worn, gd) {
     (gd || []).forEach(function (g) { if (g && g.slot >= 0 && g.slot < GS.length && /^gf_(?:[fm](?:0[1-9]|10)|x01)$/.test(g.item)) gdm[g.slot] = g; });
     GS.forEach(function (sl, i) {
       var g = gdm[i];
-      if (g) h += '<span class="kdg-dk' + (own ? ' own' : '') + '" data-s="' + i + '" data-id="' + (g.id || '') + '" style="left:' + sl[0] + '%;width:' + sl[1] + '%;bottom:' + gb + 'cqw"><img src="assets/qua/' + g.item + '.webp" alt="" draggable="false"></span>';
+      if (g) h += '<span class="kdg-dk' + (own ? ' own' : '') + '" data-s="' + i + '" data-id="' + (g.id || '') + '" style="left:' + sl[0] + '%;width:' + sl[1] + '%;bottom:' + f2(gb + 8) + 'cqw"><img src="assets/qua/' + g.item + '.webp" alt="" draggable="false"></span>';
       else if (own) h += '<button type="button" class="kdg-plus" data-s="' + i + '" aria-label="Đặt quà lên bàn" style="left:' + sl[0] + '%;width:' + sl[1] + '%;bottom:' + f2(gb + 8) + 'cqw"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></button>';
     });
     var row = [];
@@ -656,8 +656,8 @@ function sfHtml(st, tap, own, worn, gd) {
       '.kdts-desk.im{filter:drop-shadow(0 -2px 8px rgba(110,80,170,.35))}' +
       '.kdts-fr[data-f=buonglai]{--w:5px;--ring:linear-gradient(135deg,rgba(255,255,255,.9),rgba(214,200,255,.5) 50%,rgba(255,255,255,.85));filter:drop-shadow(0 0 7px rgba(190,170,255,.6))}' +
       '.kdts-fr[data-f=buonglai]::after{background:linear-gradient(#fff4c9,#fff4c9) 0 0/22px 2px no-repeat,linear-gradient(#fff4c9,#fff4c9) 0 0/2px 22px no-repeat,linear-gradient(#fff4c9,#fff4c9) 100% 0/22px 2px no-repeat,linear-gradient(#fff4c9,#fff4c9) 100% 0/2px 22px no-repeat,linear-gradient(#fff4c9,#fff4c9) 0 100%/22px 2px no-repeat,linear-gradient(#fff4c9,#fff4c9) 0 100%/2px 22px no-repeat,linear-gradient(#fff4c9,#fff4c9) 100% 100%/22px 2px no-repeat,linear-gradient(#fff4c9,#fff4c9) 100% 100%/2px 22px no-repeat;opacity:.9}' +
-      '.kdg-dk::before,.kdts-p::before{content:"";position:absolute;left:-5%;right:-5%;bottom:-6%;top:auto;height:auto;aspect-ratio:480/235;border-radius:0;filter:none;background:url(assets/tram_ui/shop_chan_de.webp) center bottom/100% 100% no-repeat;z-index:0;pointer-events:none}' +
-      '.kdg-dk img{position:relative;z-index:1;transform:translateY(-33%) scale(.92);transform-origin:50% 100%}.kdts-p>*{position:relative;z-index:1;transform:translateY(-4.6cqw)}' +
+      '.kdg-dk::before,.kdts-p::before{content:"";position:absolute;left:19%;right:19%;bottom:0;top:auto;height:auto;aspect-ratio:480/207;border-radius:0;filter:none;background:url(assets/tram_ui/shop_chan_de.webp) center bottom/100% 100% no-repeat;z-index:0;pointer-events:none}' +
+      '.kdts-p::before{left:17%;right:17%}.kdg-dk img{position:relative;z-index:1;transform:translateY(-17%)}.kdts-p>*{position:relative;z-index:1;transform:translateY(-1.1cqw)}' +
       '.kdg-plus{place-items:end center}.kdg-plus i{position:relative;width:80%!important;height:80%!important;border:0;border-radius:0;background:url(assets/tram_ui/shop_o_trong.webp) center bottom/contain no-repeat;box-shadow:none;animation:none!important;filter:drop-shadow(0 4px 5px rgba(96,70,150,.35))}' +
       '.kdg-plus svg{position:absolute;left:50%;top:39%;width:30%!important;height:30%!important;transform:translate(-50%,-50%);color:#e0a63a;filter:drop-shadow(0 0 4px rgba(255,255,255,.9))}' +
       '.kdg-plus.sm i{width:88%!important;height:88%!important}.kdts-gw{opacity:.3;filter:grayscale(1) brightness(2.4) sepia(1) saturate(1.4)}' +
