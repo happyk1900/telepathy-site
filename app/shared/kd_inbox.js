@@ -113,8 +113,8 @@
       if (!m || !mine || m.id !== mine.id || m.status === 'pending') return;
       var nm = m.name || 'Bạn ấy', id = mine.id; mine = null;
       if (m.status === 'accepted') { info(nm + ' đã nhận lời', 'Đấu người sắp mở.', id, 'host'); }
-      else if (m.status === 'declined') toast(nm + ' chưa muốn đấu lúc này');
-      else if (m.status === 'expired') toast(nm + ' chưa trả lời');
+      else if (m.status === 'declined') dialog('Lời mời đấu bài', nm + ' chưa muốn đấu lúc này.', 'Đã hiểu');
+      else if (m.status === 'expired') dialog('Lời mời đấu bài', nm + ' chưa trả lời.', 'Đã hiểu');
     }, function () {});
   }
   function tick() {
@@ -185,17 +185,20 @@
   }
   /* gửi lời mời (gọi từ Radar và bảng Tri kỷ) */
   function invite(code, nick) {
-    if (!real()) { toast('Cần đăng nhập để mời bạn bè'); return; }
+    var nm = nick || 'Bạn ấy', ok = function (t, b) { dialog(t, b, 'Đã hiểu'); };
+    if (!real()) { ok('Chưa mời được', 'Cần đăng nhập để mời bạn bè.'); return; }
     api('duel_invite', { code: code }).then(function (r) {
-      var j = r && r.json || {};
-      if (r && r.status === 200 && j.ok) {
+      var j = (r && r.json) || {}, c = r ? r.status : 0;
+      if (c === 200 && j.ok) {
         mine = { id: j.id, until: Date.now() + (j.ttl || 90) * 1000 };
-        toast('Đã mời ' + (nick || 'bạn ấy') + ' đấu bài'); loop();
-      } else if (r && r.status === 429 && j.error === 'cooldown') toast((nick || 'Bạn ấy') + ' vừa từ chối, thử lại sau ít phút');
-      else if (r && r.status === 429) toast('Mời hơi nhanh, đợi một chút');
-      else if (r && r.status === 403 && j.error === 'not_friends') toast('Chỉ mời được bạn bè');
-      else toast('Chưa gửi được lời mời');
-    }, function () { toast('Chưa gửi được lời mời'); });
+        ok('Đã gửi lời mời', nm + ' có ' + (j.ttl || 90) + ' giây để nhận lời.'); loop();
+      } else if (c === 429 && j.error === 'cooldown') ok('Chưa mời được', nm + ' vừa từ chối, thử lại sau ít phút.');
+      else if (c === 429) ok('Mời hơi nhanh', 'Đợi một chút rồi mời lại.');
+      else if (c === 403 && j.error === 'not_friends') ok('Chưa mời được', 'Chỉ mời được bạn bè.');
+      else if (c === 403 && j.error === 'chat_banned') ok('Chưa mời được', 'Tài khoản đang bị hạn chế.');
+      else if (c === 404) ok('Chưa mời được', 'Không tìm thấy ' + nm.toLowerCase() + '.');
+      else ok('Chưa gửi được', 'Lỗi ' + c + (j.error ? ' · ' + j.error : '') + '. Thử lại sau.');
+    }, function () { ok('Chưa gửi được', 'Không nối được máy chủ.'); });
   }
 
   function start() {
