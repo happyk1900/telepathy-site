@@ -24,8 +24,8 @@
 
   /* ---- hiển thị ---- */
   function css() {
-    if (document.getElementById('kdi-css')) return;
-    var s = document.createElement('style'); s.id = 'kdi-css';
+    if (document.getElementById('kdinbox-css')) return;
+    var s = document.createElement('style'); s.id = 'kdinbox-css';
     s.textContent =
       '#kdi{position:fixed;z-index:9600;right:max(6px,env(safe-area-inset-right,0px));display:none;flex-direction:column;gap:8px;align-items:center;pointer-events:none}' +
       '#kdi.on{display:flex}' +
