@@ -592,11 +592,11 @@ const finale=async r=>{new Image().src='san/cuoi.jpg';const S=G,A=1-G.first,D=G.
   if(!here())return;G.fin.j=j;keep()}
  ft('');const w=Engine.finWall(G,i,j),hD=$('fh'+D);rise(D,j);{const go=phim(e,[1,0].map(p=>un(p,X[p].l).id));await wait(1000);if(!here())return;
  // Hai bên cùng xuất chiêu: dọn các lá còn lại, phim mờ phủ lên 4 lá. Giây 4,3 là lúc đòn chạm khiên
- e.className='on';go();await wait(4250);if(!here())return}
+ e.className='on now';go();await wait(4250);if(!here())return}
  // Hai chiêu chạm nhau: cả hai bên rung, lặng một nhịp rồi mới biết ai trụ
  const hA=$('fh'+A);sfx.hit();for(const h of[hA,hD])h.classList.add('shk');tone(80,1.2,'sawtooth',.14,130);await wait(950);for(const h of[hA,hD])h.classList.remove('shk');e.classList.add('hush');await wait(850);if(!here())return;
  const v=Engine.settle(G,i,j),win=v.win===0,brk=d>=w.sum;meta.fin=`${nm(A,X[A].l)} cùng ${nm(A,i)} −${d}`;note(`Sân Khấu Tử Thần: ${nm(A,X[A].l)} cùng ${nm(A,i)} đánh ${d}, ${nD} cùng ${nm(D,j)} đỡ ${w.sum}`,1,`Trận cuối: đòn ${d}, đỡ ${w.sum}`);keep();
- const fl=q('.fl',e);fl.classList.add('on');e.className='on fight xong '+(win?'win':'lose');sfx.ko();(brk?hD:hA).classList.add('dn');
+ const fl=q('.fl',e);fl.classList.add('on');e.className='on now fight xong '+(win?'win':'lose');sfx.ko();(brk?hD:hA).classList.add('dn');
  await wait(620);if(!here())return;
  {const kq=(p,l,a)=>{const u=un(p,X[p].l),x=un(p,a);return{html:card({...u},{at:'tabindex="-1"'}),ally:card(fresh(x.id),{at:'tabindex="-1"'}),art:u.id,c:UC[C[u.id].el],role:p===A?'ĐÁNH':'ĐỠ',num:p===A?d:w.sum}};await ketMan({top:kq(1,0,D===1?j:i),bot:kq(0,0,D===0?j:i),win,sound:()=>MUTE()?null:ac,tone,onCover:()=>{if(here()){e.className='';e.innerHTML=''}}});if(!here())return}
  // Xong là vào thẳng bảng tổng kết như ván thường
