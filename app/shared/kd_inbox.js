@@ -2,7 +2,7 @@
    Hai icon nhỏ sát mép phải, ngay dưới nút Radar: bức thư (lời mời kết bạn + tin chưa đọc) và thẻ bài (lời mời đấu TCG).
    Chỉ hiện khi có việc, kèm số nhỏ. Đây là chỗ DUY NHẤT hỏi máy chủ /v1/social/pulse (kd_presence.js không hỏi nữa).
    Nhịp hỏi: 30 giây (app đang mở); 8 giây ở trang Radar; 5 giây khi mình vừa gửi lời mời. Trang không có KDSync chỉ hiện số đã lưu.
-   Lời mời đấu chỉ gửi được cho bạn bè, sống 90 giây. Việc vào trận thật chờ game có chế độ đấu người (xem KDTcgPvp bên dưới). */
+   Lời mời đấu chỉ gửi được cho bạn bè, sống 90 giây. Nhận lời xong thì vào phòng đấu trên máy chủ (shared/kd_tcg_net.js). */
 (function () {
   'use strict';
   if (window.KDInbox) return;
@@ -154,10 +154,12 @@
     css(); var e = document.createElement('div'); e.id = 'kdi-t'; e.textContent = t; document.body.appendChild(e);
     clearTimeout(tt); tt = setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 2600);
   }
-  /* vào trận thật: game đấu người sẽ gắn window.KDTcgPvp = { start: function (o) {...} }; chưa có thì báo "sắp mở" */
+  /* vào phòng đấu thật: shared/kd_tcg_net.js (tải khi cần) gắn window.KDTcgPvp; lỗi tải thì báo "sắp mở" */
   function info(title, body, inv, role) {
-    try { if (window.KDTcgPvp && KDTcgPvp.start) { KDTcgPvp.start({ invite: inv, role: role }); return; } } catch (e) {}
-    dialog(title, body, 'Đã hiểu');
+    var fallback = function () { dialog(title, body, 'Đã hiểu'); };
+    var go = function () { try { KDTcgPvp.start({ invite: inv, role: role }); } catch (e) { fallback(); } };
+    if (window.KDTcgPvp && KDTcgPvp.start) { go(); return; }
+    try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; sc.onload = function () { if (window.KDTcgPvp) go(); else fallback(); }; sc.onerror = fallback; document.head.appendChild(sc); } catch (e) { fallback(); }
   }
   function openDuel() {
     if (!real()) {   /* trang này không có kết nối máy chủ: sang Radar rồi mở hộp lời mời */

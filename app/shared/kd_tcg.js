@@ -65,7 +65,15 @@
       x.style.cssText = 'position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 6px);left:max(6px,env(safe-area-inset-left,0px));width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,8,22,.6);display:flex;align-items:center;justify-content:center;cursor:pointer';
       x.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
       x.onclick = close;
-      wrap.appendChild(fr); wrap.appendChild(x);
+      var m = document.createElement('button');
+      m.type = 'button'; m.setAttribute('aria-label', 'Đấu bằng mã phòng'); m.textContent = 'Đấu mã';
+      m.style.cssText = 'position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 6px);right:max(6px,env(safe-area-inset-right,0px));height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(8,8,22,.6);color:#fff;font:700 13px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer';
+      m.onclick = function () {
+        var go = function () { try { KDTcgPvp.menu(); } catch (e) {} };
+        if (window.KDTcgPvp) { go(); return; }
+        try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
+      };
+      wrap.appendChild(fr); wrap.appendChild(x); wrap.appendChild(m);
       document.body.appendChild(wrap);
       window.addEventListener('message', onMsg);
       try { history.pushState({ kdtcg: 1 }, ''); pushed = true; window.addEventListener('popstate', onPop); } catch (e) {}
