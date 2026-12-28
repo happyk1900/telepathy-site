@@ -389,7 +389,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             const live = KDriveCore.getLiveMetrics(), dvc = KDriveCore.getDevices();
             KDriveCore.ensureCarriedWeight();
             const weight = KDriveCore.getLiveMetrics().weight > 0 || live.weight > 0;
-            const watchData = live.hr > 0 || live.sleep > 0 || live.steps > 0;
+            const watchData = KDriveCore.watchEvidence(live);
             // người chưa có đồng hồ: check-in cảm nhận hôm nay thay cho dữ liệu đồng hồ
             // cân chỉ tính là "đã kết nối" khi số đến từ cân thật; người chưa có cân (khai báo) thì số nhập tay là đủ
             const scaleOK = weight && (KDriveCore.getSources().weight === 'device' || dvc.scale === false);
@@ -2100,7 +2100,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             const live = KDriveCore.getLiveMetrics();
             const orb = document.getElementById('sync-orb-btn');
             const dvc = KDriveCore.getDevices();
-            [['watch', live.hr > 0 || live.sleep > 0 || live.steps > 0], ['scale', live.weight > 0 && KDriveCore.getSources().weight === 'device']].forEach(([k, has]) => {
+            [['watch', KDriveCore.watchEvidence(live)], ['scale', live.weight > 0 && KDriveCore.getSources().weight === 'device']].forEach(([k, has]) => {
                 const el = document.getElementById('sat-' + k);
                 const flag = 'kdrive_absorbed_' + k;
                 const done = localStorage.getItem(flag) === todayKey();

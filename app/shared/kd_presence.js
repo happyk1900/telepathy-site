@@ -59,6 +59,7 @@
     c.setAttribute('aria-label', 'Radar, có ' + n + ' thông báo');
   }
   function pulse() {
+    if (window.KDInbox) return;   /* kd_inbox.js lo việc hỏi thông báo và vẽ icon */
     if (!real() || !visible()) return;
     try {
       KDSync.api('POST', '/v1/social/pulse', {}).then(function (r) {

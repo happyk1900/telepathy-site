@@ -195,6 +195,16 @@
                 localStorage.setItem('kdrive_dev_seen', JSON.stringify(sn)); localStorage.setItem('kdrive_dev_deny', JSON.stringify(dn));
             } catch (e) {}
         },
+        /* Bằng chứng có đồng hồ: giấc ngủ từ máy hôm nay, hoặc đã thấy giấc ngủ từ máy hôm qua (ân hạn 1 ngày: đêm đó chưa ngủ hay đồng hồ chưa kịp đồng bộ thì không báo oan). Bước chân và nhịp tim không tính (điện thoại và cân cũng cho ra). */
+        watchEvidence(v) {
+            try {
+                v = v || this.getLiveMetrics();
+                if (v.sleep > 0 && localStorage.getItem('kdrive_sleep_src') !== 'manual') return true;
+                const seen = localStorage.getItem('kdrive_sleep_seen'); if (!seen) return false;
+                const n = Math.round((Date.parse(this.dayKey() + 'T00:00:00') - Date.parse(seen + 'T00:00:00')) / 864e5);
+                return !isNaN(n) && n <= 1;
+            } catch (e) { return false; }
+        },
         watchStillOn() { try { localStorage.setItem('kdrive_watch_seen', this.dayKey()); } catch (e) {} },
         getDevices() {
             const d = this.rawDevices();
@@ -1196,7 +1206,7 @@
                     }
                 }
                 /* số bước một mình có thể là của điện thoại, chưa chứng tỏ có đồng hồ: chỉ nhịp tim hoặc giấc ngủ mới đổi sang 'Máy đo' */
-                if (liveHR !== null || liveSleep !== null) { localStorage.setItem('kdrive_src_watch', 'device'); localStorage.setItem('kdrive_watch_seen', this.dayKey()); }
+                if (liveSleep !== null) { localStorage.setItem('kdrive_sleep_seen', this.dayKey()); localStorage.setItem('kdrive_src_watch', 'device'); localStorage.setItem('kdrive_watch_seen', this.dayKey()); }
                 if (liveWeight !== null) localStorage.setItem('kdrive_src_weight', 'device');
                 if (liveHR !== null) { localStorage.setItem('kdrive_live_hr_sus', String(hrSustained)); localStorage.setItem('kdrive_live_hr', String(liveHR)); localStorage.setItem('kdrive_src_hr', 'device'); const t = peakHRAt && this.localISO(peakHRAt); if (t) localStorage.setItem('kdrive_live_hr_at', t); }
                 if (mainSleep) { const b = this.localISO(new Date(mainSleep.start)), w = this.localISO(new Date(mainSleep.end)); if (b && w) { localStorage.setItem('kdrive_live_sleep_bed', b); localStorage.setItem('kdrive_live_sleep_wake', w); } }
@@ -1207,7 +1217,7 @@
                 if (liveWater !== null) localStorage.setItem('kdrive_live_water', String(liveWater));
                 if (liveSteps > 0) { localStorage.setItem('kdrive_live_steps', String(liveSteps)); localStorage.setItem('kdrive_src_steps', 'device'); localStorage.removeItem('kdrive_live_steps_at'); }
                 const merged = this.getLiveMetrics();
-                hasWatchError = !(merged.hr > 0 || merged.sleep > 0 || merged.steps > 0);   // cùng tiêu chuẩn với biểu tượng đồng hồ: có nhịp tim, giấc ngủ hoặc bước chân là đã có dữ liệu đồng hồ
+                hasWatchError = !this.watchEvidence(merged); /* chỉ giấc ngủ mới chứng tỏ có đồng hồ: bước chân và nhịp tim có thể đến từ nguồn khác */   // cùng tiêu chuẩn với biểu tượng đồng hồ: có nhịp tim, giấc ngủ hoặc bước chân là đã có dữ liệu đồng hồ
                 hasScaleError = !(merged.weight > 0);
                 localStorage.setItem('kdrive_last_sync_date', (window.kdDayDate?kdDayDate():new Date()).toDateString());
                 try { await this.backfillMushin(Health); } catch (e) {}   // ngày cũ quên đồng bộ cân: nếu cân vừa gửi số mang giờ đo của ngày đó thì bù vào sổ (âm thầm)
@@ -1310,7 +1320,7 @@
             const currentHour = new Date().getHours();
 
             const sleepFromWatch = v.sleep > 0 && localStorage.getItem('kdrive_sleep_src') !== 'manual';
-            const hasWatchData = (v.hr > 0 || sleepFromWatch || v.steps > 0);
+            const hasWatchData = this.watchEvidence(v);   /* chỉ giấc ngủ từ máy mới là bằng chứng có đồng hồ */
             const isMissingWatch = noWatch ? false : (hasWatchError || !hasWatchData);   // cùng tiêu chuẩn với biểu tượng đồng hồ ở trạm điều phối: có nhịp tim, giấc ngủ hoặc bước chân là đã nhận được dữ liệu đồng hồ
             const isMissingScale = noScale ? !(v.weight > 0) : (hasScaleError || v.weight === 0);
 

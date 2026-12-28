@@ -33,7 +33,7 @@
   /* đã mở Thế Giới Thần Linh thì chọn được Radar Thần Giới hoặc Radar Vũ Trụ; chưa mở thì chỉ có Vũ Trụ */
   /* đã có Hắc Long Thần (hoặc lên Thần Giới): Radar Vũ Trụ nhìn rộng gấp đôi, thêm vành ngoài và nhiều tín hiệu hơn */
   function wide() { try { return !isGod() && !!(window.KD && KD.data && (KD.data.god_realm === 1 || (KD.data.owned_mascots || []).indexOf('hac_long') >= 0)); } catch (e) { return false; } }
-  function isGod() { if (window.KD_FILM) return window.KD_FILM === 'god'; try { var v = localStorage.getItem('kd_radar_view'); return realm() && (v === 'god' || (v !== 'normal' && !!(window.KD && KD.data && KD.data.god_realm === 1))); } catch (e) { return false; } }   /* mới có Hắc Long Thần (79 ngày) thì mở đầu ở Vũ Trụ; vào Thế Giới Thần Linh (99 ngày) thì mở đầu ở Thần Linh */
+  function isGod() { if (window.KD_FILM) return window.KD_FILM === 'god'; return false; /* Đấu Trường thay nút Thần Linh: chế độ Thần Giới tạm tắt, mã giữ nguyên bên dưới */ try { var v = localStorage.getItem('kd_radar_view'); return realm() && (v === 'god' || (v !== 'normal' && !!(window.KD && KD.data && KD.data.god_realm === 1))); } catch (e) { return false; } }   /* mới có Hắc Long Thần (79 ngày) thì mở đầu ở Vũ Trụ; vào Thế Giới Thần Linh (99 ngày) thì mở đầu ở Thần Linh */
   /* Thần linh mốc 99 ngày: Vua Bạch Kim Long Thần và 3 Hộ Vệ là 3 nhân vật gói thành viên (Tầm Long, Thủ Hộ, Long Vương) */
   var GF = { tam_long: { t: 't2', n: 'TẦM LONG XANH' }, thu_ho: { t: 't3', n: 'THỦ HỘ TÍM ĐỎ' }, long_vuong: { t: 't4', n: 'LONG VƯƠNG VÀNG' } };
   function avOf(p, big) { try { if (p.real && p.dot && (p.dot.hat || p.dot.sticker || p.dot.glass || p.dot.aura)) return wornMascot({ mascot: p.id, hat: p.dot.hat, sticker: p.dot.sticker, glass: p.dot.glass, aura: p.dot.aura });  if (p.god && p.form === 'bach_long' && window.KDWorldArt && KDWorldArt.bachPortrait) return KDWorldArt.bachPortrait(); if (p.god && GF[p.form] && window.KDTierArt) return KDTierArt.icon(GF[p.form].t); if (big && p.id === 'hac_long' && window.KDWorldArt && KDWorldArt.dragonPortrait) return KDWorldArt.dragonPortrait(); } catch (e) {} return mascot(p.id, p.lv); }
@@ -126,6 +126,14 @@
     '.kdr-vsb{flex:0 1 118px;min-width:0;height:39px;padding:0 6px 2px;border:0;background:url(assets/ui/radar_pill_off.webp) center/100% 100% no-repeat;color:#e4defc;font:800 13px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:transform .12s,filter .2s;-webkit-tap-highlight-color:transparent}' +
     '.kdr-vsb:active{transform:scale(.95)}' +
     '.kdr-vsb.on{background-image:url(assets/ui/radar_pill_on.webp);color:#3a2300}.kdr-vsb.lk{opacity:.5}' +
+    '.kdr-vsb.kdr-arena{position:relative;flex:0 0 142px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 26px 2px 8px;overflow:hidden;border-radius:999px;background:linear-gradient(120deg,#ff5a36 0%,#ffb02e 52%,#ff3d7f 100%)!important;color:#2b0c00!important;text-shadow:0 1px 0 rgba(255,255,255,.45)!important;box-shadow:0 0 0 1.5px #fff0b8,0 0 16px 3px rgba(255,150,40,.7),0 4px 10px rgba(0,0,0,.35);animation:kdrArPulse 2.2s ease-in-out infinite}' +
+    '.kdr-vsb.kdr-arena:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-18deg);animation:kdrArShine 2.8s ease-in-out infinite;pointer-events:none}' +
+    '.kdr-vsb.kdr-arena .kdr-ar-ic{width:17px;height:17px;flex:none}.kdr-vsb.kdr-arena span{position:relative;white-space:nowrap}' +
+    '.kdr-ar-new{position:absolute;top:3px;right:5px;padding:1px 4px;border-radius:6px;background:#2b0c00;color:#ffe48a;font:900 7.5px/1.2 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;letter-spacing:.3px;text-shadow:none}' +
+    '.kdr-vs .kdr-vsb:not(.kdr-arena){flex:0 1 100px}' +
+    '@keyframes kdrArPulse{0%,100%{box-shadow:0 0 0 1.5px #fff0b8,0 0 12px 2px rgba(255,150,40,.55),0 4px 10px rgba(0,0,0,.35)}50%{box-shadow:0 0 0 1.5px #fff6d6,0 0 22px 6px rgba(255,170,50,.9),0 4px 10px rgba(0,0,0,.35)}}' +
+    '@keyframes kdrArShine{0%,55%{left:-40%}100%{left:130%}}' +
+    '@media(prefers-reduced-motion:reduce){.kdr-vsb.kdr-arena,.kdr-vsb.kdr-arena:after{animation:none}}' +
     '.kdr.god .kdr-vsb.on{filter:grayscale(1) brightness(1.12);color:#10121c}' +
     '.kdr-top{padding-right:40px;box-sizing:border-box}' +
     '.kdr .kdr-stage{width:min(94vw,58vh,430px);margin:auto}.kdr .kdr-dock{margin-top:0;z-index:3}.kdr-nm{display:none}' +
@@ -317,8 +325,8 @@
     '.kdr-cmp{position:absolute;left:-6%;top:-6%;width:112%;height:112%;pointer-events:none;overflow:visible}' +
     '.kdr-sk{pointer-events:auto;cursor:pointer}' +
     '.kdr:not(.god) .kdr-av{background:radial-gradient(circle at 50% 38%,#4a3f94 0%,#241b57 62%,#140f38 100%)}' +
-    '.kdr-fact{display:flex;align-items:center;gap:12px;margin:34px auto 0;width:min(88vw,380px);box-sizing:border-box;padding:10px 14px;border-radius:0;background:none;border:0;color:#eef3ff;text-shadow:0 1px 3px rgba(8,6,30,.95),0 0 12px rgba(8,6,30,.9);font:600 13.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;text-wrap:pretty;height:78px;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .9s ease}' +
-    '.kdr-fact svg{flex:none;width:30px;height:30px}.kdr-fact span{flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}.kdr-fact.out{opacity:0}.kdr-fact:empty{display:none}.kdr.god .kdr-fact{display:none}' +
+    '.kdr-fact{display:flex;align-items:center;gap:12px;margin:34px auto 0;width:min(88vw,380px);box-sizing:border-box;padding:8px 14px;border-radius:0;background:none;border:0;color:#eef3ff;text-shadow:0 1px 3px rgba(8,6,30,.95),0 0 12px rgba(8,6,30,.9);font:600 13.5px/1.45 "Be Vietnam Pro",system-ui,sans-serif;text-wrap:pretty;flex:none;min-height:92px;justify-content:center;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .9s ease}' +
+    '.kdr-fact svg{flex:none;width:30px;height:30px}.kdr-fact span{flex:0 1 auto;text-align:center;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;text-wrap:balance}.kdr-fact.out{opacity:0}.kdr-fact:empty{display:none}.kdr.god .kdr-fact{display:none}' +
     '.kdr-cmp .cd{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:600;font-size:30px;fill:#a9c3ee;fill-opacity:.9;letter-spacing:1px}' +
     '.kdr-cmp .cc{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-weight:800;font-size:58px;filter:drop-shadow(0 0 8px rgba(120,160,255,.55))}' +
     '.kdr:not(.god) .kdr-sweep{inset:10.5%}' +
@@ -408,7 +416,7 @@
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
     root = document.createElement('div'); root.className = 'kdr' + (isGod() ? ' god' : ''); root.id = 'kdr'; root.setAttribute('role', 'dialog'); root.setAttribute('aria-modal', 'true'); root.setAttribute('aria-label', 'Đồng đội Vũ Trụ');
     root.innerHTML =
-      auroraHtml() + '<div class="kdr-top"><button type="button" class="kdr-x" id="kdr-x" aria-label="Đóng đồng đội">✕</button><div class="kdr-vs" role="group" aria-label="Chế độ đồng đội"><button type="button" id="kdr-vn" class="kdr-vsb">Vũ Trụ</button><button type="button" id="kdr-vg" class="kdr-vsb">Thần Linh</button></div><span class="kdr-sr" id="kdr-ttl"></span></div>' +
+      auroraHtml() + '<div class="kdr-top"><button type="button" class="kdr-x" id="kdr-x" aria-label="Đóng đồng đội">✕</button><div class="kdr-vs" role="group" aria-label="Chế độ đồng đội"><button type="button" id="kdr-vn" class="kdr-vsb">Vũ Trụ</button><button type="button" id="kdr-vg" class="kdr-vsb kdr-arena" aria-label="Đấu Trường thẻ bài"><svg class="kdr-ar-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l10 10M20 4L10 14"/><path d="M3 15l4 4M21 15l-4 4M7 19l-3 2M17 19l3 2"/></svg><span>Đấu Trường</span><i class="kdr-ar-new" aria-hidden="true">MỚI</i></button></div><span class="kdr-sr" id="kdr-ttl"></span></div>' +
       '<button type="button" class="kdr-sxp" id="kdr-sxp" aria-pressed="false"></button>' +
       '<button type="button" class="kdr-tkc" id="kdr-tkc" aria-label="Mở Tín vật Tri kỷ"></button>' +
       '<div class="kdr-stage" id="kdr-stage">' +
@@ -458,11 +466,11 @@
     $('kdr-ginv').onclick = function () { toast('Mời bạn bè sẽ mở khi đồng đội ra mắt thật'); };
     $('kdr-scan').onclick = scan;
     $('kdr-vn').onclick = function () { setView('normal'); };
-    $('kdr-vg').onclick = function () { setView('god'); };
+    $('kdr-vg').onclick = openArena;
     $('kdr-block').onclick = function () { if (cur < 0) return; var i = cur; closeSheet(); var d = document.querySelector('.kdr-dot[data-i="' + i + '"]'); if (d) d.classList.add('gone'); people[i].gone = true; later(function () { if (d && d.parentNode) d.parentNode.removeChild(d); status(); }, 420); toast('Đã chặn tín hiệu này (mô phỏng)'); };
     $('kdr-report').onclick = function () { toast('Đã ghi nhận báo cáo (mô phỏng)'); };
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.classList.contains('on')) { if (grpOpen) closeGrp(); else if (rankOpen) closeRank(); else if (listOpen) closeList(); else if ($('kdr-sheet').classList.contains('on')) closeSheet(); else close(); } });
-    if (LOCK_MORE) { lockBtn('kdr-rk', 'Bảng xếp hạng'); lockBtn('kdr-vg', 'Chế độ Thần Linh'); }
+    if (LOCK_MORE) { lockBtn('kdr-rk', 'Bảng xếp hạng'); }
     built = true; viewSync();
   }
 
@@ -870,8 +878,9 @@
     else {
       var left = SOC.left[p.code] != null ? SOC.left[p.code] : SOC.limit;
       var fr = null; for (var fi = 0; fi < SOC.friends.length; fi++) if (SOC.friends[fi].code === p.code) fr = SOC.friends[fi];
-      h.innerHTML = '<div class="kdr-ok">Đã kết nối</div>' + (fr && window.KDTriKy && KDTriKy.openChat ? '<button type="button" class="kdr-btn" id="kdr-chat" style="margin:0 0 8px">Gửi lời chào</button>' : '') + '<div id="kdr-prof"></div>';
-      if ($('kdr-chat')) $('kdr-chat').onclick = function () { sfx('tap'); KDTriKy.openChat(fr); };   /* mở thẳng khung nhắn tin, không cần vào mục Bạn bè */
+      h.innerHTML = '<div class="kdr-ok">Đã kết nối</div>' + (fr && window.KDTriKy && KDTriKy.openChat ? '<button type="button" class="kdr-btn" id="kdr-chat" style="margin:0 0 8px">Gửi lời chào</button>' : '') + (fr && window.KDInbox ? '<button type="button" class="kdr-btn" id="kdr-duel" style="margin:0 0 8px">Mời đấu bài</button>' : '') + '<div id="kdr-prof"></div>';
+      if ($('kdr-chat')) $('kdr-chat').onclick = function () { sfx('tap'); KDTriKy.openChat(fr); };
+      if ($('kdr-duel')) $('kdr-duel').onclick = function () { sfx('tap'); KDInbox.invite(fr.code, aliasOf(fr.code) || fr.nick); };   /* mở thẳng khung nhắn tin, không cần vào mục Bạn bè */
       profileInto($('kdr-prof'), p.code, rel, p.nick);
     }
     try { if (p.mode && window.KDTriKy && KDTriKy.boxOf) { readMe(); var bx0 = KDTriKy.boxOf(MYMODE, p.mode); h.insertAdjacentHTML('beforeend', '<p class="kdr-bxn">Bạn ' + MYMODE + ', bạn ấy ' + p.mode + ': hai bạn sẽ mở <b>Hộp ' + bx0 + '</b></p>'); } } catch (e) {}
@@ -1183,7 +1192,20 @@
   function resStart() { try { var o = ((window.KD && KD.data) || {}).owned_items || []; if (o.indexOf('ti_79') < 0 || resT) return; resT = setInterval(function () { if (document.hidden || !root) return; var host = waveHost(), fx = document.createElement('div'); fx.className = 'kdw-fx kdw-cyan'; fx.innerHTML = '<i></i><i></i>'; host.appendChild(fx); setTimeout(function () { fx.remove(); }, 2400); }, 6000); } catch (e) {} }
   function resStop() { if (resT) { clearInterval(resT); resT = null; } }   /* nhịp rồng ngâm 60 BPM: chỉ người nhận hạng Thần Thoại (chế độ A, mốc 79) */
   function hapStop() { if (hapT) { clearInterval(hapT); hapT = null; } try { navigator.vibrate && navigator.vibrate(0); } catch (e) {} }
-  function viewSync() { try { root.classList.toggle('god', isGod()); root.classList.toggle('wide', wide()); $('kdr-ttl').textContent = isGod() ? 'Đồng đội Thần Giới' : 'Đồng đội Vũ Trụ'; var n = $('kdr-vn'), g = $('kdr-vg'); n.classList.toggle('on', !isGod()); g.classList.toggle('on', isGod()); g.classList.toggle('lk', !realm()); n.setAttribute('aria-pressed', String(!isGod())); g.setAttribute('aria-pressed', String(isGod())); } catch (e) {} }
+  function viewSync() { try { root.classList.toggle('god', isGod()); root.classList.toggle('wide', wide()); $('kdr-ttl').textContent = isGod() ? 'Đồng đội Thần Giới' : 'Đồng đội Vũ Trụ'; var n = $('kdr-vn'), g = $('kdr-vg'); n.classList.toggle('on', !isGod()); g.classList.toggle('on', isGod()); n.setAttribute('aria-pressed', String(!isGod()));  } catch (e) {} }
+  /* Đấu Trường thẻ bài (thay nút Thần Linh). Có tcg/index.html thì vào thẳng; chưa có thì báo sắp khai màn. */
+  function openArena() {
+    sfx('tap');
+    var soon = function () { try { if (window.KDConfirm && KDConfirm.info) { KDConfirm.info({ title: 'Đấu Trường', body: 'Giải đấu thẻ bài toàn vũ trụ sắp khai màn.', ok: 'Đã hiểu' }); return; } } catch (e) {} toast('Giải đấu thẻ bài sắp khai màn'); };
+    try { fetch('tcg/index.html', { method: 'HEAD', cache: 'no-store' }).then(function (r) { if (r && r.ok) enterArena(); else soon(); }, soon); } catch (e) { soon(); }
+  }
+  /* Vào game trong khung phủ màn hình (shared/kd_tcg.js, tải khi cần) để app gửi dữ liệu nội tại; lỗi thì mở thẳng trang game */
+  function enterArena() {
+    var direct = function () { location.href = 'tcg/index.html'; };
+    var run = function () { try { if (window.KDTcg && KDTcg.open()) return; } catch (e) {} direct(); };
+    if (window.KDTcg) { run(); return; }
+    try { var s = document.createElement('script'); s.src = 'shared/kd_tcg.js'; s.onload = run; s.onerror = direct; document.head.appendChild(s); } catch (e) { direct(); }
+  }
   function setView(v) {
     if (v === 'god' && !realm()) { sfx('tap'); toast('Đồng đội Thần Linh mở khi bạn nhận Hắc Long Thần (' + ((window.KDriveCore && KDriveCore.LV_HL) || 79) + ' ngày Vô Ngã)'); return; }
     if ((v === 'god') === isGod()) return;
@@ -1403,6 +1425,8 @@
     var cid = 'pig'; try { if (window.KDCompanion) cid = KDCompanion.current(); } catch (e) {}
     sfx('companion', cid);
     if (window.KD_LOCK) lockOn();
+    try { if (sessionStorage.getItem('kd_arena_go')) { sessionStorage.removeItem('kd_arena_go'); if (!window.KD_LOCK && !window.KD_FILM) later(openArena, 700); } } catch (e) {}
+    try { if (sessionStorage.getItem('kd_inbox_go') === 'mail') { sessionStorage.removeItem('kd_inbox_go'); if (!window.KD_LOCK && !window.KD_FILM) later(function () { var t = $('kdr-team'); if (t && !listOpen) t.click(); }, 700); } } catch (e) {}
   }
   /* Radar khóa (chưa đạt Vô Ngã hôm nay): nền vẫn là Radar thật, quét và có vài người mô phỏng; một bảng hologram chặn phía trên, chạm đâu cũng chỉ rung bảng, chỉ nút ✕ thoát được */
   function lockOn() {

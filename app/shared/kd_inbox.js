@@ -1,0 +1,214 @@
+/* ===== kd_inbox.js: ICON THƯ VÀ LỜI MỜI ĐẤU BÀI Ở MỌI TRANG =====
+   Hai icon nhỏ sát mép phải, ngay dưới nút Radar: bức thư (lời mời kết bạn + tin chưa đọc) và thẻ bài (lời mời đấu TCG).
+   Chỉ hiện khi có việc, kèm số nhỏ. Đây là chỗ DUY NHẤT hỏi máy chủ /v1/social/pulse (kd_presence.js không hỏi nữa).
+   Nhịp hỏi: 30 giây (app đang mở); 8 giây ở trang Radar; 5 giây khi mình vừa gửi lời mời. Trang không có KDSync chỉ hiện số đã lưu.
+   Lời mời đấu chỉ gửi được cho bạn bè, sống 90 giây. Việc vào trận thật chờ game có chế độ đấu người (xem KDTcgPvp bên dưới). */
+(function () {
+  'use strict';
+  if (window.KDInbox) return;
+  var K_STATE = 'kd_inbox_state', K_TOP = 'kdi_top';
+  var SLOW = 30000, RADAR = 8000, FAST = 5000;
+  var st = { unread: 0, incoming: 0, duel: 0, t: 0 }, root = null, bMail = null, bDuel = null, timer = null, mine = null, dlg = null, tt = null, placeQ = 0, wKey = '';
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) {} return null; }
+  function real() {
+    try {
+      if (window.KD_LOCK) return false;
+      var g = ls('kdrive_guest'); if (g === 'true' || g === '1') return false;
+      return !!(window.KDSync && KDSync.enabled && KDSync.enabled() && KDSync.api && ls('kdrive_session') === 'active');
+    } catch (e) { return false; }
+  }
+  function visible() { return !document.visibilityState || document.visibilityState === 'visible'; }
+  function api(p, b) { return KDSync.api('POST', '/v1/social/' + p, b || {}); }
+  function onRadar() { return /radar\.html/.test(location.pathname); }
+
+  /* ---- hiển thị ---- */
+  function css() {
+    if (document.getElementById('kdi-css')) return;
+    var s = document.createElement('style'); s.id = 'kdi-css';
+    s.textContent =
+      '#kdi{position:fixed;z-index:9600;right:max(6px,env(safe-area-inset-right,0px));display:none;flex-direction:column;gap:8px;align-items:center;pointer-events:none}' +
+      '#kdi.on{display:flex}' +
+      '#kdi .kdi-b{pointer-events:auto;position:relative;width:32px;height:32px;padding:0;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(20,14,52,.8);box-shadow:0 3px 10px rgba(10,6,40,.5);display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+      '#kdi .kdi-b.on{display:flex}' +
+      '#kdi .kdi-b.duel{border-color:#ffd27a;background:linear-gradient(135deg,#ff5a36,#ff3d7f)}' +
+      '#kdi .kdi-b svg{width:17px;height:17px;display:block}' +
+      '#kdi .kdi-b.pop{animation:kdiPop .7s ease 2}' +
+      '@keyframes kdiPop{0%,100%{transform:scale(1)}40%{transform:scale(1.22)}}' +
+      '#kdi .kdi-n{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#ff4d6d;color:#fff;border:1.5px solid #fff;font:800 10px/14px "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;text-align:center}' +
+      '#kdi .duel .kdi-n{background:#2b0c00;border-color:#ffd27a}' +
+      '#kdi-d{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.78);font-family:"Be Vietnam Pro",system-ui,sans-serif}' +
+      '#kdi-d .c{width:min(100%,320px);box-sizing:border-box;padding:18px 16px 14px;border-radius:18px;background:#140f33;border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}' +
+      '#kdi-d h3{margin:0 0 6px;font:800 16px/1.3 inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#kdi-d p{margin:0 0 14px;font:500 12.5px/1.45 inherit;color:#c9c2ee;text-wrap:balance}' +
+      '#kdi-d .r{display:flex;gap:8px}' +
+      '#kdi-d button{flex:1;min-height:42px;border-radius:12px;border:0;font:700 14px inherit;cursor:pointer}' +
+      '#kdi-d .y{background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
+      '#kdi-d .n{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}' +
+      '#kdi-t{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);z-index:9995;max-width:86vw;padding:9px 14px;border-radius:999px;background:rgba(20,14,52,.94);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
+    document.head.appendChild(s);
+  }
+  function badge(btn, n) {
+    var b = btn.querySelector('.kdi-n');
+    if (!n) { btn.classList.remove('on'); if (b) b.remove(); return; }
+    if (!b) { b = document.createElement('i'); b.className = 'kdi-n'; b.setAttribute('aria-hidden', 'true'); btn.appendChild(b); }
+    b.textContent = n > 9 ? '9+' : String(n); btn.classList.add('on');
+  }
+  function build() {
+    if (root || !document.body) return;
+    css();
+    root = document.createElement('div'); root.id = 'kdi';
+    bMail = document.createElement('button'); bMail.type = 'button'; bMail.className = 'kdi-b mail'; bMail.setAttribute('aria-label', 'Thư và lời mời kết bạn');
+    bMail.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7l8 6 8-6"/></svg>';
+    bDuel = document.createElement('button'); bDuel.type = 'button'; bDuel.className = 'kdi-b duel'; bDuel.setAttribute('aria-label', 'Lời mời đấu bài');
+    bDuel.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="10" height="14" rx="2" transform="rotate(-10 9 10.5)"/><rect x="10" y="6.5" width="10" height="14" rx="2" transform="rotate(8 15 13.5)"/></svg>';
+    bMail.onclick = openMail; bDuel.onclick = openDuel;
+    root.appendChild(bMail); root.appendChild(bDuel); document.body.appendChild(root);
+    paint(); place();
+  }
+  function paint() {
+    if (!root) return;
+    var mail = (st.unread || 0) + (st.incoming || 0), duel = st.duel || 0;
+    badge(bMail, mail); badge(bDuel, duel);
+    var hide = !(mail || duel) || (document.body && document.body.classList.contains('night-sleep'));
+    root.classList.toggle('on', !hide);
+    if (!hide) place();
+  }
+  /* đặt ngay dưới nút Radar ở Trạm; trang khác dùng vị trí Trạm đã lưu */
+  function place() {
+    if (!root) return;
+    var top = null;
+    try {
+      var c = document.querySelector('.radar-chip.show') || (document.querySelector('.radar-chip') && document.querySelector('.radar-chip').offsetParent ? document.querySelector('.radar-chip') : null);
+      if (c) { var r = c.getBoundingClientRect(); if (r.width > 0 && r.bottom > 40 && r.bottom < innerHeight - 140) { top = Math.round(r.bottom + 8); ls(K_TOP, String(top)); } }
+    } catch (e) {}
+    if (top == null) { top = parseInt(ls(K_TOP) || '0', 10) || 0; }
+    if (top < 60 || top > innerHeight - 140) top = Math.round(innerHeight * 0.3);
+    root.style.top = top + 'px';
+  }
+  function placeSoon() { if (placeQ) return; placeQ = requestAnimationFrame(function () { placeQ = 0; place(); }); }
+
+  function setState(s) {
+    var more = (s.duel || 0) > (st.duel || 0), moreM = ((s.unread || 0) + (s.incoming || 0)) > ((st.unread || 0) + (st.incoming || 0));
+    st = { unread: s.unread || 0, incoming: s.incoming || 0, duel: s.duel || 0, t: Date.now() };
+    ls(K_STATE, JSON.stringify(st)); paint();
+    /* widget Android (mức A: cập nhật mỗi lần app hỏi máy chủ, app đang mở) */
+    try { var key = (st.unread + st.incoming) + ':' + st.duel; if (key !== wKey) { wKey = key; var w = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.KDWidget; if (w && w.inboxState) w.inboxState({ mail: st.unread + st.incoming, duel: st.duel }); } } catch (e) {}
+    var b = more ? bDuel : (moreM ? bMail : null);
+    if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
+  }
+
+  /* ---- hỏi máy chủ ---- */
+  function pulse() {
+    if (!real() || !visible()) return Promise.resolve();
+    return api('pulse').then(function (r) {
+      if (r && r.status === 200 && r.json && typeof r.json.unread === 'number') setState({ unread: r.json.unread, incoming: r.json.incoming, duel: r.json.duel });
+    }, function () {});
+  }
+  function watchMine() {
+    if (!mine || !real()) return Promise.resolve();
+    if (Date.now() > mine.until + 6000) { mine = null; return Promise.resolve(); }
+    return api('duel_box').then(function (r) {
+      var m = r && r.status === 200 && r.json && r.json.mine;
+      if (!m || !mine || m.id !== mine.id || m.status === 'pending') return;
+      var nm = m.name || 'Bạn ấy', id = mine.id; mine = null;
+      if (m.status === 'accepted') { info(nm + ' đã nhận lời', 'Đấu người sắp mở.', id, 'host'); }
+      else if (m.status === 'declined') toast(nm + ' chưa muốn đấu lúc này');
+      else if (m.status === 'expired') toast(nm + ' chưa trả lời');
+    }, function () {});
+  }
+  function tick() {
+    timer = null;
+    if (!visible()) return;
+    pulse().then(watchMine).then(function () { loop(); });
+  }
+  function loop() {
+    if (timer) clearTimeout(timer);
+    var ms = mine ? FAST : (onRadar() ? RADAR : SLOW);
+    timer = setTimeout(tick, ms);
+  }
+
+  /* ---- bấm vào icon ---- */
+  function openMail() {
+    try {
+      var l = document.getElementById('kdr-list'), t = document.getElementById('kdr-team');
+      if (t && t.offsetParent !== null) { if (!(l && l.classList.contains('on'))) t.click(); return; }
+      sessionStorage.setItem('kd_inbox_go', 'mail');
+    } catch (e) {}
+    if (window.KDRadarChip && KDRadarChip.open) KDRadarChip.open(); else location.href = 'radar.html';
+  }
+  function closeDlg() { if (dlg && dlg.parentNode) dlg.parentNode.removeChild(dlg); dlg = null; }
+  function dialog(title, body, yes, no, onYes, onNo) {
+    closeDlg();
+    dlg = document.createElement('div'); dlg.id = 'kdi-d'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
+    var c = document.createElement('div'); c.className = 'c';
+    var h = document.createElement('h3'); h.textContent = title; var p = document.createElement('p'); p.textContent = body;
+    var r = document.createElement('div'); r.className = 'r';
+    if (no) { var bn = document.createElement('button'); bn.type = 'button'; bn.className = 'n'; bn.textContent = no; bn.onclick = function () { closeDlg(); if (onNo) onNo(); }; r.appendChild(bn); }
+    var by = document.createElement('button'); by.type = 'button'; by.className = 'y'; by.textContent = yes; by.onclick = function () { closeDlg(); if (onYes) onYes(); }; r.appendChild(by);
+    c.appendChild(h); c.appendChild(p); c.appendChild(r); dlg.appendChild(c); document.body.appendChild(dlg);
+  }
+  function toast(t) {
+    if (!document.body) return;
+    var o = document.getElementById('kdi-t'); if (o) o.remove();
+    css(); var e = document.createElement('div'); e.id = 'kdi-t'; e.textContent = t; document.body.appendChild(e);
+    clearTimeout(tt); tt = setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 2600);
+  }
+  /* vào trận thật: game đấu người sẽ gắn window.KDTcgPvp = { start: function (o) {...} }; chưa có thì báo "sắp mở" */
+  function info(title, body, inv, role) {
+    try { if (window.KDTcgPvp && KDTcgPvp.start) { KDTcgPvp.start({ invite: inv, role: role }); return; } } catch (e) {}
+    dialog(title, body, 'Đã hiểu');
+  }
+  function openDuel() {
+    if (!real()) {   /* trang này không có kết nối máy chủ: sang Radar rồi mở hộp lời mời */
+      try { sessionStorage.setItem('kd_inbox_go', 'duel'); } catch (e) {}
+      location.href = 'radar.html'; return;
+    }
+    api('duel_box').then(function (r) {
+      var inc = (r && r.status === 200 && r.json && r.json.incoming) || [];
+      if (!inc.length) { toast('Lời mời đã hết hạn'); pulse(); return; }
+      var d = inc[0], nm = d.name || 'Một người bạn';
+      dialog(nm + ' mời bạn đấu bài', 'Đấu Trường K-DRIVE TCG', 'Nhận', 'Từ chối', function () { answer(d, true); }, function () { answer(d, false); });
+    }, function () { toast('Chưa tải được lời mời'); });
+  }
+  function answer(d, ok) {
+    api('duel_respond', { id: d.id, accept: ok }).then(function (r) {
+      if (r && r.status === 200) {
+        if (ok) info('Đã nhận lời ' + (d.name || ''), 'Đấu người sắp mở.', d.id, 'guest');
+        else toast('Đã từ chối');
+      } else if (r && r.status === 410) toast('Lời mời đã hết hạn');
+      else toast('Chưa trả lời được, thử lại sau');
+      pulse();
+    }, function () { toast('Chưa trả lời được, thử lại sau'); });
+  }
+  /* gửi lời mời (gọi từ Radar và bảng Tri kỷ) */
+  function invite(code, nick) {
+    if (!real()) { toast('Cần đăng nhập để mời bạn bè'); return; }
+    api('duel_invite', { code: code }).then(function (r) {
+      var j = r && r.json || {};
+      if (r && r.status === 200 && j.ok) {
+        mine = { id: j.id, until: Date.now() + (j.ttl || 90) * 1000 };
+        toast('Đã mời ' + (nick || 'bạn ấy') + ' đấu bài'); loop();
+      } else if (r && r.status === 429 && j.error === 'cooldown') toast((nick || 'Bạn ấy') + ' vừa từ chối, thử lại sau ít phút');
+      else if (r && r.status === 429) toast('Mời hơi nhanh, đợi một chút');
+      else if (r && r.status === 403 && j.error === 'not_friends') toast('Chỉ mời được bạn bè');
+      else toast('Chưa gửi được lời mời');
+    }, function () { toast('Chưa gửi được lời mời'); });
+  }
+
+  function start() {
+    try { var o = JSON.parse(ls(K_STATE) || 'null'); if (o && Date.now() - o.t < 10 * 60000) st = o; else st = { unread: 0, incoming: 0, duel: 0, t: 0 }; } catch (e) {}
+    build(); paint();
+    var tries = 0;   /* KDSync có thể nạp muộn: thử lại vài lần */
+    (function wait() {
+      if (real()) { tick(); try { if (sessionStorage.getItem('kd_inbox_go') === 'duel') { sessionStorage.removeItem('kd_inbox_go'); setTimeout(openDuel, 500); } } catch (e) {} return; }
+      if (++tries < 8) setTimeout(wait, 1500);
+    })();
+  }
+  document.addEventListener('visibilitychange', function () { if (visible()) { place(); if (real()) tick(); } else if (timer) { clearTimeout(timer); timer = null; } });
+  window.addEventListener('resize', placeSoon);
+  window.addEventListener('scroll', placeSoon, true);
+  setInterval(function () { if (visible()) paint(); }, 2000);   /* giữ đúng chỗ dưới nút Radar và ẩn khi ngủ đêm */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 400);
+  window.KDInbox = { refresh: function () { return pulse(); }, invite: invite, state: function () { return st; } };
+})();

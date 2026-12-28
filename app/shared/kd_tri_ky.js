@@ -368,6 +368,7 @@
       if (c.canGreet && !c.canGreet(f.code)) go.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:4px"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>' + go.textContent;
       go.onclick = function () { sfx('tap'); if (c.canGreet && !c.canGreet(f.code)) { c.memberGate(); return; } openChat(f); };
       card.querySelector('.tk-r1').appendChild(go);
+      if (window.KDInbox && KDInbox.invite) { var dv = el('button', 'tk-btn', 'Đấu'); dv.type = 'button'; dv.style.marginLeft = '6px'; dv.onclick = function (e) { e.stopPropagation(); sfx('tap'); KDInbox.invite(f.code, nameOf(f)); }; card.querySelector('.tk-r1').appendChild(dv); }
       var edb = card.querySelector('.tk-ed'); if (edb) edb.onclick = function (e) { e.stopPropagation(); sfx('tap'); renameDlg(f, function () { list(box); }); };
       if (un) { var nw = el('div', 'tk-msg', nameOf(f) + ' vừa nhắn cho bạn' + (un > 1 ? ' (' + un + ' tin)' : '')); card.insertBefore(nw, card.children[1]); go.textContent = 'Xem tin'; go.classList.add('pink'); }
       if (f.ready > 0) {
