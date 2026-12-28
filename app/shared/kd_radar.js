@@ -7,6 +7,10 @@
   'use strict';
   if (window.KDRadar) return;
   var DEMO = window.KD_RADAR_DEMO !== false;   /* cờ thật nằm ở shared/kd_radar_chip.js */
+  /* trên web (Chrome điện thoại) 1vh tính theo màn hình đã thu thanh địa chỉ, nên thanh nút dưới bị đẩy xuống: dùng chiều cao nhìn thấy thật, --kdh = 1% chiều cao đó */
+  function fitVh() { try { document.documentElement.style.setProperty('--kdh', ((window.visualViewport && visualViewport.height) || window.innerHeight) / 100 + 'px'); } catch (e) {} }
+  fitVh(); window.addEventListener('resize', fitVh); window.addEventListener('orientationchange', fitVh);
+  try { if (window.visualViewport) visualViewport.addEventListener('resize', fitVh); } catch (e) {}
 
   var RINGS = [
     { k: 'near', label: 'Trong 10 km', km: 10, f: 0.28 },
@@ -136,7 +140,7 @@
     '@media(prefers-reduced-motion:reduce){.kdr-vsb.kdr-arena,.kdr-vsb.kdr-arena:after{animation:none}}' +
     '.kdr.god .kdr-vsb.on{filter:grayscale(1) brightness(1.12);color:#10121c}' +
     '.kdr-top{padding-right:40px;box-sizing:border-box}' +
-    '.kdr .kdr-stage{width:min(94vw,58vh,430px);margin:auto}.kdr .kdr-dock{margin-top:0;z-index:3}.kdr-nm{display:none}' +
+    '.kdr .kdr-stage{width:min(94vw,calc(var(--kdh,1vh)*58),430px);margin:auto}.kdr .kdr-dock{margin-top:0;z-index:3}.kdr-nm{display:none}' +
     '.kdr-ping{position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:2px solid rgba(255,225,140,.85);box-shadow:0 0 22px rgba(255,200,70,.5);transform:translate(-50%,-50%) scale(.05);opacity:0;pointer-events:none;z-index:4}' +
     '.kdr-ping.go{animation:kdrPing .9s ease-out}@keyframes kdrPing{0%{opacity:.95;transform:translate(-50%,-50%) scale(.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}' +
     '.kdr-dock{position:relative;z-index:1;margin-top:auto;width:100%;max-width:400px;display:flex;justify-content:space-around;align-items:flex-end;padding:26px 6px 8px;border-radius:30px 30px 18px 18px;background:linear-gradient(180deg,rgba(40,30,100,.78),rgba(18,12,52,.92));border:1px solid rgba(190,170,255,.35);box-shadow:0 -6px 28px rgba(120,90,255,.18),inset 0 1px 0 rgba(255,255,255,.12)}' +
@@ -161,7 +165,7 @@
     '.kdr-team b{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ffd54a;color:#2a2150;font:800 10.5px/18px "Be Vietnam Pro",system-ui,sans-serif;text-align:center;box-sizing:border-box}' +
     '.kdr-team b:empty{display:none}' +
     '.kdr-demo{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,213,74,.16);border:1px solid rgba(255,213,74,.6);color:#ffe6a8}' +
-    '.kdr-stage{position:relative;width:min(92vw,52vh,400px);aspect-ratio:1;margin:10px auto 0;flex:none}' +
+    '.kdr-stage{position:relative;width:min(92vw,calc(var(--kdh,1vh)*52),400px);aspect-ratio:1;margin:10px auto 0;flex:none}' +
     '.kdw-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none;z-index:3}' +
     '.kdr-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(190,170,255,.32);transform:translate(-50%,-50%);box-shadow:inset 0 0 22px rgba(150,120,255,.07)}' +
     '.kdr-ring i{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font:600 9.5px/1 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;letter-spacing:.03em;color:rgba(222,212,255,.72);background:#171039;padding:2px 7px;border-radius:999px;white-space:nowrap}' +
@@ -221,7 +225,7 @@
     '.kdr-sh-name{font-weight:800;font-size:17px}.kdr-sh-meta{font-size:12px;color:#6b5fa3;margin:2px 0 12px}' +
     '.kdr-code{display:inline-block;max-width:100%;margin:5px 0 12px;padding:5px 11px;border-radius:12px;background:rgba(80,60,160,.09);color:#4a3b8a;font:600 11.5px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;letter-spacing:.01em}' +
     '.kdr-list-h{font-weight:800;font-size:17px;margin:0 36px 2px}.kdr-list-s{font-size:12px;color:#6b5fa3;margin:0 0 10px}' +
-    '.kdr-rows{display:flex;flex-direction:column;gap:8px;max-height:min(46vh,340px);overflow-y:auto;text-align:left;padding:2px 2px 4px}' +
+    '.kdr-rows{display:flex;flex-direction:column;gap:8px;max-height:min(calc(var(--kdh,1vh)*46),340px);overflow-y:auto;text-align:left;padding:2px 2px 4px}' +
     '.kdr-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(80,60,160,.07)}' +
     '.kdr-row .kdr-av{flex:none;width:42px;height:42px;background:rgba(120,90,220,.12);border-color:rgba(120,90,220,.35);box-shadow:none}' +
     '.kdr-row-t{flex:1;min-width:0}.kdr-row-n{font-weight:700;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +

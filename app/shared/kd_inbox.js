@@ -70,7 +70,7 @@
     if (!root) return;
     var mail = (st.unread || 0) + (st.incoming || 0), duel = st.duel || 0;
     badge(bMail, mail); badge(bDuel, duel);
-    var hide = !(mail || duel) || (document.body && document.body.classList.contains('night-sleep'));
+    var hide = !(mail || duel) || (document.body && document.body.classList.contains('night-quiet'))   /* 0:00 đến 5:00 app tắt mọi thông báo đỏ; giờ ngủ thường vẫn hiện */;
     root.classList.toggle('on', !hide);
     if (!hide) place();
   }
@@ -199,6 +199,8 @@
   function start() {
     try { var o = JSON.parse(ls(K_STATE) || 'null'); if (o && Date.now() - o.t < 10 * 60000) st = o; else st = { unread: 0, incoming: 0, duel: 0, t: 0 }; } catch (e) {}
     build(); paint();
+    /* thử nhanh không cần dữ liệu thật: thêm ?inbox=demo sau địa chỉ trang (chỉ trên web) -> hiện thư 2, đấu bài 1, không hỏi máy chủ */
+    if (/[?&]inbox=demo/.test(location.search)) { setState({ unread: 2, incoming: 0, duel: 1 }); return; }
     var tries = 0;   /* KDSync có thể nạp muộn: thử lại vài lần */
     (function wait() {
       if (real()) { tick(); try { if (sessionStorage.getItem('kd_inbox_go') === 'duel') { sessionStorage.removeItem('kd_inbox_go'); setTimeout(openDuel, 500); } } catch (e) {} return; }
@@ -208,7 +210,7 @@
   document.addEventListener('visibilitychange', function () { if (visible()) { place(); if (real()) tick(); } else if (timer) { clearTimeout(timer); timer = null; } });
   window.addEventListener('resize', placeSoon);
   window.addEventListener('scroll', placeSoon, true);
-  setInterval(function () { if (visible()) paint(); }, 2000);   /* giữ đúng chỗ dưới nút Radar và ẩn khi ngủ đêm */
+  setInterval(function () { if (visible()) paint(); }, 2000);   /* giữ đúng chỗ dưới nút Radar */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 400);
   window.KDInbox = { refresh: function () { return pulse(); }, invite: invite, state: function () { return st; } };
 })();

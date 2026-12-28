@@ -53,13 +53,17 @@
   function setBadge(n) {
     var c = document.querySelector('.radar-chip'); if (!c) return;
     var b = c.querySelector('.kdp-n');
+    if (b) b.remove();
+    return;   /* bỏ số trên nút Radar: thư và lời mời đã có icon riêng (kd_inbox.js) */
     if (!n) { if (b) b.remove(); return; }
     if (!b) { b = document.createElement('i'); b.className = 'kdp-n'; b.setAttribute('aria-hidden', 'true'); c.appendChild(b); }
     b.textContent = n > 9 ? '9+' : String(n);
     c.setAttribute('aria-label', 'Radar, có ' + n + ' thông báo');
   }
   function pulse() {
+    setBadge(0);   /* xóa số cũ nếu còn */
     if (window.KDInbox) return;   /* kd_inbox.js lo việc hỏi thông báo và vẽ icon */
+    return;
     if (!real() || !visible()) return;
     try {
       KDSync.api('POST', '/v1/social/pulse', {}).then(function (r) {
