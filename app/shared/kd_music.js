@@ -260,7 +260,7 @@
   }
   var lastNight = null;
   function nat() { try { return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.KDWidget; } catch (e) { return null; } }
-  function bgOK() { var P = nat(); return !!(P && P.musicStart); }
+  function bgOK() { return false; }   /* nhạc chỉ phát khi đang ở trong app: thoát ra màn hình là tạm dừng, vào lại là phát tiếp (không còn dịch vụ nền) */
   function hourKey(d) { return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate() + '-' + d.getHours(); }
   function lastLyric() { try { return JSON.parse(ls('kd_bgm_lyric', '')) || null; } catch (e) { return null; } }
   function lyricAllowed(t) { if (!LYRICS_ON && t !== NIGHT) return false; var l = lastLyric(), d = l ? Date.now() - l.at : -1; return !(l && l.track === t && d >= 0 && d < COOLDOWN); }
@@ -467,7 +467,7 @@
       au = new Audio(); au.preload = 'auto'; au.volume = 0;
       /* app Android: nhạc chạy nền được nhờ dịch vụ nhỏ có thông báo; thoát hẳn app thì dịch vụ dừng, nhạc dừng */
       var svcT = 0;
-      au.addEventListener('play', function () { clearTimeout(svcT); var P = nat(); if (P && P.musicStart) { try { P.musicStart(); } catch (e) {} } });
+      au.addEventListener('play', function () { clearTimeout(svcT); });
       au.addEventListener('pause', function () { clearTimeout(svcT); svcT = setTimeout(function () { var P = nat(); if (au && au.paused && P && P.musicStop) { try { P.musicStop(); } catch (e) {} } }, 2500); });
       au.addEventListener('error', function () {
         if (curKind === 'list') { bad[cur] = 1; startList(); return; }   /* bài trong danh sách hỏng hoặc thiếu: bỏ qua, sang bài kế */
