@@ -94,7 +94,8 @@
 
   /* tiếng báo: thư mới = sfx_mail, lời thách đấu = sfx_duel (thách đấu ưu tiên) */
   function ding(name) {
-    var go = function () { try { window.KDSfx && KDSfx.play(name); } catch (e) {} };
+    /* kêu 3 lần, cách nhau 1,6 giây (tiếng dài khoảng 1,4 giây) */
+    var go = function () { for (var i = 0; i < 3; i++) setTimeout(function () { try { window.KDSfx && KDSfx.play(name); } catch (e) {} }, i * 1600); };
     if (window.KDSfx) { go(); return; }
     try { var sc = document.createElement('script'); sc.src = 'shared/kd_sfx.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
   }
