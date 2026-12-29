@@ -192,8 +192,8 @@
     }, 2600 + Math.random() * 2600);
   })();
   /* ===== Thẻ Baby Boo đầu tiên: nhân vật dùng ngay, THẺ chỉ mở khi xong hết việc đĩa bay =====
-     Dòng chữ chạy nằm trong khoảng trống GIỮA đĩa bay (trái) và nút Chrono Boo (phải), cắt gọn trong khung nên không đè lên hai nút. */
-  var HAS = null, hasLoading = false, claiming = false, claimAt = 0, news = null;
+     Tin báo chạy ở dải thông báo dưới Trạm (kd_arena.js), không còn nằm cạnh đĩa bay. */
+  var HAS = null, hasLoading = false, claiming = false, claimAt = 0;
   var NEWS_TXT = 'Xong hết nhiệm vụ đĩa bay để tạo nhân vật độc quyền đầu tiên';
   function loadHas() {
     if (HAS !== null || hasLoading || !window.KDSync || !KDSync.api) return;
@@ -215,29 +215,13 @@
   }
   function paintNews() {
     try {
-      var u = document.getElementById('mg-btn');
-      var show = HAS === false && hubActive() && u && u.style.display !== 'none';
+      var show = HAS === false && hubActive();
       if (show) { try { if (window.kdSetupOn && kdSetupOn()) show = false; } catch (e) {} }
-      if (!show) { if (news) news.style.display = 'none'; return; }
-      css();
-      if (!document.getElementById('boo-news-css')) {
-        var st = document.createElement('style'); st.id = 'boo-news-css';
-        st.textContent = '#boo-news{position:fixed;z-index:6;height:28px;overflow:hidden;border-radius:14px;box-sizing:border-box;background:rgba(20,12,56,.62);border:1px solid rgba(245,199,107,.45);color:#f5c76b;font:700 12px/26px "Be Vietnam Pro",system-ui,sans-serif;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}' +
-          '#boo-news span{display:inline-block;white-space:nowrap;padding-left:100%;animation:booNews 14s linear infinite}' +
-          '@keyframes booNews{from{transform:translateX(0)}to{transform:translateX(-100%)}}' +
-          '@media (prefers-reduced-motion: reduce){#boo-news span{animation:none;padding-left:10px}}';
-        document.head.appendChild(st);
-      }
-      if (!news) { news = document.createElement('div'); news.id = 'boo-news'; news.setAttribute('role', 'status'); news.innerHTML = '<span></span>'; news.firstChild.textContent = NEWS_TXT; document.body.appendChild(news); }
-      var a = u.getBoundingClientRect(), W = window.innerWidth || document.documentElement.clientWidth;
-      var left = Math.round(a.right + 8), right = W - 12;
-      if (btn && btn.style.display !== 'none') { var b2 = btn.getBoundingClientRect(); if (b2.width > 0) right = Math.round(b2.left - 8); }
-      var w = right - left;
-      if (w < 70) { news.style.display = 'none'; return; }   /* hết chỗ thì thôi, không đè lên nút nào */
-      news.style.cssText = 'display:block;left:' + left + 'px;width:' + w + 'px;top:' + Math.round(a.top + (a.height - 28) / 2) + 'px';
+      var m = window.__kdMsgs = window.__kdMsgs || {};
+      if (show) m.boo_first = NEWS_TXT; else delete m.boo_first;
+      if (window.KDArena && KDArena.msg) KDArena.msg('boo_first', show ? NEWS_TXT : null);
     } catch (e) {}
   }
-  try { window.addEventListener('resize', function () { paintNews(); }); } catch (e) {}
 
   window.KDBoo = { tick: tick, refresh: function () { return fetchStatus(true); }, open: openSheet };
 })();

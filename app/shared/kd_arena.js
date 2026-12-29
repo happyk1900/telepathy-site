@@ -1,10 +1,12 @@
-/* Dải chữ chạy quảng cáo Đấu Trường thẻ bài, nằm ngay trên thẻ việc ở nửa dưới Trạm. Chạm vào: mở Radar, tự hiện Đấu Trường.
+/* Dải thông báo chạy chữ, nằm ngay trên thẻ việc ở nửa dưới Trạm: chỗ báo những gì người chơi cần biết.
+   Nơi nào có tin thì gọi KDArena.msg('khóa', 'nội dung'); hết cần thì KDArena.msg('khóa', null). Không có tin nào thì dải tự ẩn.
    Tắt cả dải: đặt SHOW = false (hoặc xóa thẻ script trong tram_dieu_phoi.html). */
 (function () {
   'use strict';
   if (window.KDArena) return;
   var SHOW = true;
-  var TEXT = 'Đấu Trường đã mở tại Radar. Giải đấu thẻ bài toàn vũ trụ sắp diễn ra.';
+  var MSGS = window.__kdMsgs = window.__kdMsgs || {};   /* khóa -> nội dung; kd_boo.js... có thể ghi trước khi dải được dựng */
+  function texts() { return Object.keys(MSGS).map(function (k) { return MSGS[k]; }).filter(function (t) { return t; }); }
   function css() {
     if (document.getElementById('kda-css')) return;
     var st = document.createElement('style'); st.id = 'kda-css';
@@ -22,17 +24,11 @@
       '@media(prefers-reduced-motion:reduce){.kda-trk{animation:none}}';
     document.head.appendChild(st);
   }
-  function go() {
-    try { if (window.KDSfx) KDSfx.play('tap'); } catch (e) {}
-    try { sessionStorage.setItem('kd_arena_go', '1'); } catch (e) {}
-    try { if (window.KDRadarChip && KDRadarChip.open) { KDRadarChip.open(); return; } } catch (e) {}
-    location.href = 'radar.html';
-  }
   /* Đặt dải ngay trên thẻ việc ở nửa dưới Trạm (Xưởng Đồng Hồ Chrono...): đo thẻ đang hiện rồi đặt dải cách mép trên thẻ 14px. Không ở màn Trạm thì ẩn. */
   function place() {
     var b = document.getElementById('kda'); if (!b) return;
     var hub = document.getElementById('view-hub');
-    if (!hub || !hub.classList.contains('active')) { b.classList.add('off'); return; }
+    if (!hub || !hub.classList.contains('active') || !texts().length) { b.classList.add('off'); return; }
     b.classList.remove('off');
     /* Chỉ lấy độ cao (top) từ thẻ đang nằm trong màn hình. Hai bên trái phải đặt cố định: trước đây lấy theo mép thẻ nên dải bị kéo qua lại khi vuốt hoặc bấm nút trái phải của thẻ việc. */
     var top = Infinity, SIDE = 20, w = window.innerWidth;
@@ -47,22 +43,36 @@
     b.style.left = SIDE + 'px'; b.style.right = SIDE + 'px';
     b.style.top = Math.max(60, Math.round(top - 30 - 14)) + 'px'; b.style.bottom = 'auto';
   }
+  var last = '';
+  /* dựng lại chữ chạy khi tin đổi; tốc độ cố định khoảng 38 px/giây theo chiều dài chữ */
+  function render() {
+    var b = document.getElementById('kda'); if (!b) return;
+    var t = texts(), key = t.join('\u0001');
+    if (key !== last) {
+      last = key;
+      var trk = b.querySelector('.kda-trk'); if (!trk) return;
+      var item = '<span>' + t.map(function (x) { return String(x).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }).join('</span><span>') + '</span>';
+      trk.innerHTML = item + item + item + item;
+      try { var w = trk.scrollWidth / 4; if (w > 0) trk.style.setProperty('--kda-d', Math.max(10, Math.round(w * 2 / 38)) + 's'); } catch (e) {}
+      b.setAttribute('aria-label', t.join('. '));
+    }
+    place();
+  }
+  function msg(key, text) { if (text) MSGS[key] = String(text); else delete MSGS[key]; render(); }
   function mount() {
     if (!SHOW || document.getElementById('kda')) return true;
     if (!document.getElementById('view-hub') || !document.body) return false;
     css();
-    var b = document.createElement('button'); b.type = 'button'; b.id = 'kda'; b.className = 'kda off'; b.setAttribute('aria-label', TEXT + ' Chạm để mở Radar.');
-    var item = '<span>' + TEXT + '</span>';
-    b.innerHTML = '<i class="kda-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l10 10M20 4L10 14"/><path d="M3 15l4 4M21 15l-4 4M7 19l-3 2M17 19l3 2"/></svg></i>' +
-      '<div class="kda-win" aria-hidden="true"><div class="kda-trk">' + item + item + item + item + '</div></div>';
-    b.onclick = go;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'kda'; b.className = 'kda off';
+    b.innerHTML = '<i class="kda-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 00-6 6c0 5-2 6-2 6h16s-2-1-2-6a6 6 0 00-6-6z"/><path d="M10 19a2 2 0 004 0"/></svg></i>' +
+      '<div class="kda-win" role="status"><div class="kda-trk"></div></div>';
+    b.style.cursor = 'default';
     document.body.appendChild(b);
-    /* tốc độ chạy cố định (khoảng 38 px/giây) theo chiều dài một đoạn chữ */
-    try { var t = b.querySelector('.kda-trk'), w = t.scrollWidth / 4; if (w > 0) t.style.setProperty('--kda-d', Math.max(10, Math.round(w * 2 / 38)) + 's'); } catch (e) {}
+    render();
     place(); setInterval(function () { if (!document.hidden) place(); }, 700); window.addEventListener('resize', place);
     return true;
   }
   function boot() { if (!mount()) setTimeout(boot, 400); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.KDArena = { mount: mount };
+  window.KDArena = { mount: mount, msg: msg };
 })();
