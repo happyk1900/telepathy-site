@@ -17,6 +17,8 @@
   var EXT = ['.mp3', '.wav'];
   var CFG = {
     tap: { vol: 0.75 },
+    mail: { vol: 1 },
+    duel: { vol: 1 },
     coin: { vol: 0.9 },
     victory: { vol: 1 },
     companion: { vol: 0.9 },
@@ -133,6 +135,12 @@
     ufo_fall: function (t) {                          /* rơi: tiếng hú rớt dần xuống */
       tone('sine', 1100, 220, t, 1.3, 0.09, 6); tone('triangle', 550, 110, t, 1.3, 0.04);
     },
+    mail: function (t) {                              /* có thư mới (dự phòng khi chưa có sfx_mail): hai nốt chuông vui */
+      tone('triangle', 988, 988, t, 0.16, 0.14); tone('triangle', 1319, 1319, t + 0.12, 0.3, 0.14); tone('sine', 2638, 2638, t + 0.12, 0.2, 0.03);
+    },
+    duel: function (t) {                              /* có lời thách đấu (dự phòng khi chưa có sfx_duel): ba nốt dồn lên */
+      tone('sawtooth', 392, 392, t, 0.1, 0.07); tone('sawtooth', 523, 523, t + 0.09, 0.1, 0.07); tone('sawtooth', 784, 784, t + 0.18, 0.28, 0.08); tone('sine', 1568, 1568, t + 0.18, 0.28, 0.04);
+    },
     tap: function (t) {                               /* "póc" nảy: hai nốt ngắn đi lên */
       tone('triangle', 740, 1100, t, 0.07, 0.16); tone('sine', 1480, 1480, t + 0.035, 0.06, 0.07);
     },
@@ -221,7 +229,7 @@
   }
 
   /* nạp sẵn các file sau khi trang yên, để lần chạm đầu tiên có tiếng liền */
-  function preload() { var all = ['sfx_tap', 'sfx_coin', 'sfx_victory', 'sfx_companion', 'sfx_companion_pig', 'sfx_unlock_pig', 'sfx_companion_kairos', 'sfx_unlock_kairos', 'sfx_companion_lumina', 'sfx_unlock_lumina', 'sfx_companion_aether', 'sfx_unlock_aether', 'sfx_companion_cat_mecha', 'sfx_unlock_cat_mecha', 'sfx_companion_kuro', 'sfx_unlock_kuro', 'sfx_companion_fox_quantum', 'sfx_unlock_fox_quantum', 'sfx_companion_lion_zen', 'sfx_unlock_lion_zen', 'sfx_companion_hac_long', 'sfx_unlock_hac_long', 'sfx_companion_tam_long', 'sfx_companion_thu_ho', 'sfx_companion_long_vuong', 'sfx_companion_dragon_gold', 'sfx_unlock_dragon_gold', 'sfx_companion_chrono_boo', 'sfx_unlock_chrono_boo', ].concat(heroKey() === 'hero_x' ? [] : ['sfx_companion_' + heroKey(), 'sfx_unlock_' + heroKey()]).concat(['ha_vy', 'tieu_long', 'mai_anh', 'binh_minh', 'sao_mai', 'quang_huy'].map(function (n) { return 'sfx_companion_hero_' + n; })); var core = all.slice(0, 4); core.forEach(load); setTimeout(function () { all.slice(4).forEach(load); }, 1200); }
+  function preload() { var all = ['sfx_tap', 'sfx_coin', 'sfx_mail', 'sfx_duel', 'sfx_victory', 'sfx_companion', 'sfx_companion_pig', 'sfx_unlock_pig', 'sfx_companion_kairos', 'sfx_unlock_kairos', 'sfx_companion_lumina', 'sfx_unlock_lumina', 'sfx_companion_aether', 'sfx_unlock_aether', 'sfx_companion_cat_mecha', 'sfx_unlock_cat_mecha', 'sfx_companion_kuro', 'sfx_unlock_kuro', 'sfx_companion_fox_quantum', 'sfx_unlock_fox_quantum', 'sfx_companion_lion_zen', 'sfx_unlock_lion_zen', 'sfx_companion_hac_long', 'sfx_unlock_hac_long', 'sfx_companion_tam_long', 'sfx_companion_thu_ho', 'sfx_companion_long_vuong', 'sfx_companion_dragon_gold', 'sfx_unlock_dragon_gold', 'sfx_companion_chrono_boo', 'sfx_unlock_chrono_boo', ].concat(heroKey() === 'hero_x' ? [] : ['sfx_companion_' + heroKey(), 'sfx_unlock_' + heroKey()]).concat(['ha_vy', 'tieu_long', 'mai_anh', 'binh_minh', 'sao_mai', 'quang_huy'].map(function (n) { return 'sfx_companion_hero_' + n; })); var core = all.slice(0, 5); core.forEach(load); setTimeout(function () { all.slice(4).forEach(load); }, 1200); }
   if (document.readyState === 'complete') setTimeout(preload, 300); else window.addEventListener('load', function () { setTimeout(preload, 300); });
 
   /* Tiếng riêng của từng bạn khi chạm vào bạn ấy: chỉ phát khi có file sfx_companion_<id>, không có thì im (không dùng tiếng chung). Trả về độ dài (giây) của tiếng đã phát, 0 nếu không phát. */

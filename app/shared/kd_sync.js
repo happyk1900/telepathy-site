@@ -815,7 +815,7 @@
 
   try { checkReplacedAtStart(); } catch (e) {}
   try { checkVersionAtStart(); } catch (e) {}
-  window.KDSync = { fixVayRule: fixVayRule, pushProgress: pushProgress, sync: sync, login: login, loginEx: loginEx, release: release, deviceId: deviceId, bootstrap: bootstrap, state: state, claim: claim, buyItem: buyItem, exchange: exchange, flush: flush, syncDays: syncDays, api: api, remove: remove, enabled: function () { return !!API_URL; } };
+  window.KDSync = { appVer: APP_VER, apiUrl: API_URL, fixVayRule: fixVayRule, pushProgress: pushProgress, sync: sync, login: login, loginEx: loginEx, release: release, deviceId: deviceId, bootstrap: bootstrap, state: state, claim: claim, buyItem: buyItem, exchange: exchange, flush: flush, syncDays: syncDays, api: api, remove: remove, enabled: function () { return !!API_URL; } };
   /* không còn gọi định kỳ 6 giờ một lần. Chỉ gửi bù việc đang chờ (nếu có) sau khi mở app. */
   if (API_URL) { setTimeout(function () { if (!loggedIn()) return; flush().then(function () { return bootstrap(); }).then(syncDays); }, document.readyState === 'complete' ? 1500 : 4000); document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(function () { flush().then(syncDays); }, 1500); }); }
 })();

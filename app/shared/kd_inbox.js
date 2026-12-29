@@ -92,6 +92,13 @@
   }
   function placeSoon() { if (placeQ) return; placeQ = requestAnimationFrame(function () { placeQ = 0; place(); }); }
 
+  /* tiếng báo: thư mới = sfx_mail, lời thách đấu = sfx_duel (thách đấu ưu tiên) */
+  function ding(name) {
+    var go = function () { try { window.KDSfx && KDSfx.play(name); } catch (e) {} };
+    if (window.KDSfx) { go(); return; }
+    try { var sc = document.createElement('script'); sc.src = 'shared/kd_sfx.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
+  }
+
   function setState(s) {
     var more = (s.duel || 0) > (st.duel || 0), moreM = ((s.unread || 0) + (s.incoming || 0)) > ((st.unread || 0) + (st.incoming || 0));
     st = { unread: s.unread || 0, incoming: s.incoming || 0, duel: s.duel || 0, t: Date.now() };
@@ -99,6 +106,7 @@
     /* widget Android (mức A: cập nhật mỗi lần app hỏi máy chủ, app đang mở) */
     try { var key = (st.unread + st.incoming) + ':' + st.duel; if (key !== wKey) { wKey = key; var w = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.KDWidget; if (w && w.inboxState) w.inboxState({ mail: st.unread + st.incoming, duel: st.duel }); } } catch (e) {}
     var b = more ? bDuel : (moreM ? bMail : null);
+    if (b) ding(more ? 'duel' : 'mail');
     if (b) { b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); }
   }
 
@@ -123,9 +131,31 @@
       else if (m.status === 'expired') dialog('Lời mời đấu bài', nm + ' chưa trả lời.', 'Đã hiểu');
     }, function () {});
   }
+  /* ---- PUSH (Android): báo thư / lời thách đấu khi đóng app, widget tự đổi số ----
+     Đưa thẻ phiên xuống phần Android (dự phòng hỏi nền 15 phút/lần) và đăng ký mã FCM với máy chủ. */
+  var pushAt = 0;
+  function pushInit() {
+    try {
+      if (Date.now() - pushAt < 20 * 60000) return; pushAt = Date.now();
+      var w = window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.KDWidget;
+      if (!w || !w.pushAuth || !real()) return;
+      var K = window.KDSync || {};
+      w.pushAuth({ token: ls('kd_srv_tok') || '', api: K.apiUrl || '', ver: typeof K.appVer === 'number' ? K.appVer : 2 });
+      var first = !ls('kd_push_asked'); if (first) ls('kd_push_asked', '1');
+      if (w.pushPerm) w.pushPerm({ ask: first });
+      if (!w.pushToken) return;
+      w.pushToken().then(function (r) {
+        var t = r && r.token; if (!t) return;
+        var d = new Date(), key = t + '@' + d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate();
+        if (ls('kd_push_reg') === key) return;
+        KDSync.api('POST', '/v1/push/register', { token: t }).then(function (x) { if (x && x.status === 200) ls('kd_push_reg', key); }, function () {});
+      }, function () {});
+    } catch (e) {}
+  }
   function tick() {
     timer = null;
     if (!visible()) return;
+    pushInit();
     pulse().then(watchMine).then(function () { loop(); });
   }
   function loop() {
