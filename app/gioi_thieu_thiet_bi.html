@@ -455,6 +455,15 @@ body #s8 #tgo{background:linear-gradient(90deg,#FF9900,#FFD000);color:#2A1400;fo
 @media (prefers-reduced-motion:reduce){#tgw .tgw-c{animation:none}#s8 .tg-arc,#s8 .tg-bd,#s8 .tg-cd{animation-duration:.01s!important;animation-delay:0s!important}#s8 .tg-disc:after,#s8 .tg-disc .tg-al{animation:none}}
 </style>
 <link rel="stylesheet" href="shared/kd_space.css">
+<style id="kd-emboss">
+/* Nút chính ở các màn đầu: nổi khối 3D (viền sáng trên, gờ tối dưới), nhấn thì lún xuống */
+body .btn,body #s7 .btn,body #slp .go{position:relative;border:0!important;color:#2a1400!important;font-weight:800;text-shadow:0 1px 0 rgba(255,255,255,.45);margin-bottom:6px;transition:transform .08s ease,box-shadow .08s ease}
+body .btn:not(:disabled),body #s7 .btn:not(:disabled),body #slp .go:not(:disabled){background:linear-gradient(180deg,#ffe27a 0%,#ffbc2a 52%,#f29a00 100%)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 -3px 0 rgba(160,80,0,.32),0 6px 0 #b86a00,0 12px 20px rgba(0,0,0,.38)!important;opacity:1}
+body .btn:not(:disabled):active,body #s7 .btn:not(:disabled):active,body #slp .go:not(:disabled):active{transform:translateY(5px)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -2px 0 rgba(160,80,0,.3),0 1px 0 #b86a00,0 4px 8px rgba(0,0,0,.35)!important}
+body .btn:disabled,body #s7 .btn:disabled{background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.1))!important;color:rgba(255,255,255,.5)!important;text-shadow:none;box-shadow:inset 0 2px 0 rgba(255,255,255,.22),0 5px 0 rgba(0,0,0,.35)!important;opacity:1}
+body .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){body .btn,body #slp .go{transition:none}}
+</style>
 </head>
 <body class="dark kd-space" oncontextmenu="return false;">
 <div id="tgw" role="dialog" aria-modal="true" aria-labelledby="tgw-t"><div class="tgw-c" id="tgw-c"></div></div>

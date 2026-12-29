@@ -7,6 +7,7 @@
   if (window.KDBoo) return;
   var KEY_OK = 'kd_boo_ok2';   /* khóa mới: bỏ qua cờ cũ đã bị mở nhầm */
   var ST = null, reserving = false, loading = false, lastAt = 0, btn = null, ov = null, ticking = false;
+  var DBG = {};   /* TẠM: dòng chẩn đoán nhỏ ở góc Trạm, xóa sau khi tìm ra lỗi */
   var BANKS = { '970416': 'ACB' };
 
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
@@ -57,7 +58,7 @@
     if (loading || !window.KDSync || !KDSync.api) return Promise.resolve();
     if (!force && Date.now() - lastAt < 60000) return Promise.resolve();
     loading = true;
-    return KDSync.api('GET', '/v1/boo/status').then(function (r) {
+    return KDSync.api('GET', '/v1/boo/status').then(function (r) { DBG.s = r ? (r.status + (r.json && r.json.error ? ':' + r.json.error : '')) : 'null'; if (r && r.json) DBG.e = r.json.eligible + '/' + r.json.owned;
       if (r && r.status === 200 && r.json) { ST = r.json; lastAt = Date.now(); }
     }).catch(function () {}).then(function () { loading = false; paint(); paintNews(); });
   }
@@ -198,7 +199,7 @@
   function loadHas() {
     if (HAS !== null || hasLoading || !window.KDSync || !KDSync.api) return;
     hasLoading = true;
-    KDSync.api('GET', '/v1/cards/mine').then(function (r) {
+    KDSync.api('GET', '/v1/cards/mine').then(function (r) { DBG.c = r ? (r.status + (r.json && r.json.error ? ':' + r.json.error : '')) : 'null';
       if (r && r.status === 200 && r.json && r.json.cards) HAS = r.json.cards.some(function (c) { return c && c.char_id === 'pig'; });
     }).catch(function () {}).then(function () { hasLoading = false; paintNews(); });
   }
@@ -225,6 +226,16 @@
 
   /* Tin báo không được phụ thuộc vào nhịp vẽ lại đĩa bay: lần hỏi máy chủ đầu tiên có thể rơi vào lúc chưa có phiên (HAS còn null mãi).
      Tự hỏi lại mỗi 3 giây cho tới khi biết, và vẽ lại tin khi chuyển màn. */
+  setInterval(function () {
+    try {
+      if (!hubActive()) { var o0 = document.getElementById('boo-dbg'); if (o0) o0.style.display = 'none'; return; }
+      var d = document.getElementById('boo-dbg');
+      if (!d) { d = document.createElement('div'); d.id = 'boo-dbg'; d.style.cssText = 'position:fixed;left:6px;top:64px;z-index:9;font:600 10px/1.3 monospace;color:#8ee6f0;background:rgba(0,0,0,.55);padding:2px 5px;border-radius:6px;pointer-events:none'; document.body.appendChild(d); }
+      d.style.display = '';
+      var sd = false; try { sd = !!(window.kdSetupOn && kdSetupOn()); } catch (e) {}
+      d.textContent = 'boo ' + (DBG.s || '-') + ' el/own ' + (DBG.e || '-') + ' cards ' + (DBG.c || '-') + ' HAS ' + HAS + ' ST ' + !!ST + ' setup ' + sd + ' api ' + !!(window.KDSync && KDSync.api);
+    } catch (e) {}
+  }, 1000);
   setInterval(function () { try { if (document.hidden) return; if (HAS === null) loadHas(); if (!ST) fetchStatus(false); else paint(); paintNews(); } catch (e) {} }, 3000);
 
   window.KDBoo = { tick: tick, refresh: function () { return fetchStatus(true); }, open: openSheet };
