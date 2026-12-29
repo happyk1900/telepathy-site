@@ -38,12 +38,15 @@
       '#kdi .kdi-n{position:absolute;top:-6px;right:-6px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:999px;background:#ff4d6d;color:#fff;border:1.5px solid #fff;font:800 10px/14px "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;text-align:center}' +
       '#kdi .duel .kdi-n{background:#2b0c00;border-color:#ffd27a}' +
       '#kdi-d{position:fixed;left:0;top:0;right:0;bottom:0;z-index:9990;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.78);font-family:"Be Vietnam Pro",system-ui,sans-serif}' +
-      '#kdi-d .c{width:min(100%,320px);box-sizing:border-box;padding:18px 16px 14px;border-radius:18px;background:#140f33;border:1px solid rgba(255,255,255,.18);color:#fff;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}' +
-      '#kdi-d h3{margin:0 0 6px;font:800 16px/1.3 inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-      '#kdi-d p{margin:0 0 14px;font:500 12.5px/1.45 inherit;color:#c9c2ee;text-wrap:balance}' +
+      '#kdi-d .c{width:min(100%,340px);box-sizing:border-box;padding:20px 18px 18px;border-radius:24px;background:radial-gradient(120% 70% at 50% -10%,#8f2547,rgba(143,37,71,0) 70%),linear-gradient(180deg,#3d1834,#1b1f4a);border:2px solid #ffb02e;color:#fff;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.6);animation:kdiIn .28s cubic-bezier(.2,1.3,.4,1)}' +
+      '@keyframes kdiIn{0%{transform:scale(.86);opacity:0}}' +
+      '#kdi-d .ic{position:relative;width:96px;height:74px;margin:0 auto 12px}#kdi-d .ic i{position:absolute;top:4px;width:46px;height:64px;border-radius:8px;border:3px solid #f7efe2;background:linear-gradient(160deg,#ff8a66,#8f2547);box-shadow:0 6px 14px rgba(0,0,0,.45)}#kdi-d .ic i:first-child{left:8px;transform:rotate(-14deg)}#kdi-d .ic i:last-child{right:8px;transform:rotate(14deg);background:linear-gradient(160deg,#5fb0ff,#26306a)}#kdi-d .ic.w i{animation:kdiW 1.4s ease-in-out infinite alternate}#kdi-d .ic.w i:last-child{animation-name:kdiV}@keyframes kdiW{to{transform:rotate(-22deg) translateY(-4px)}}@keyframes kdiV{to{transform:rotate(22deg) translateY(-4px)}}' +
+      '#kdi-d .bar{height:6px;margin:0 0 16px;border-radius:9px;background:rgba(255,255,255,.16);overflow:hidden}#kdi-d .bar i{display:block;height:100%;background:#ffd76a;transform-origin:0 50%;animation:kdiB linear forwards}@keyframes kdiB{to{transform:scaleX(0)}}' +
+      '#kdi-d h3{margin:0 0 6px;font:800 21px/1.25 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#kdi-d p{margin:0 0 16px;font:500 15px/1.4 "Be Vietnam Pro",system-ui,sans-serif;color:#f0dfe6;text-wrap:balance}' +
       '#kdi-d .r{display:flex;gap:8px}' +
-      '#kdi-d button{flex:1;min-height:42px;border-radius:12px;border:0;font:700 14px inherit;cursor:pointer}' +
-      '#kdi-d .y{background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
+      '#kdi-d button{flex:1;min-height:50px;border-radius:15px;border:0;font:800 17px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 3px 0 rgba(0,0,0,.35)}' +
+      '#kdi-d .y{background:linear-gradient(180deg,#ff8a66,#ee5b3b 58%,#d94a2c);color:#fff}' +
       '#kdi-d .n{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}' +
       '#kdi-t{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);z-index:9995;max-width:86vw;padding:9px 14px;border-radius:999px;background:rgba(20,14,52,.94);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
     document.head.appendChild(s);
@@ -105,13 +108,15 @@
       if (r && r.status === 200 && r.json && typeof r.json.unread === 'number') setState({ unread: r.json.unread, incoming: r.json.incoming, duel: r.json.duel });
     }, function () {});
   }
+  /* đang chờ trả lời mà chuyển trang thì vẫn nhớ, không thì bạn ấy vào phòng một mình */
+  function keepMine() { try { if (mine) sessionStorage.setItem('kd_duel_mine', JSON.stringify(mine)); else sessionStorage.removeItem('kd_duel_mine'); } catch (e) {} }
   function watchMine() {
     if (!mine || !real()) return Promise.resolve();
-    if (Date.now() > mine.until + 6000) { mine = null; return Promise.resolve(); }
+    if (Date.now() > mine.until + 6000) { mine = null; keepMine(); return Promise.resolve(); }
     return api('duel_box').then(function (r) {
       var m = r && r.status === 200 && r.json && r.json.mine;
       if (!m || !mine || m.id !== mine.id || m.status === 'pending') return;
-      var nm = m.name || 'Bạn ấy', id = mine.id; mine = null;
+      var nm = m.name || 'Bạn ấy', id = mine.id; mine = null; keepMine();
       if (m.status === 'accepted') { info(nm + ' đã nhận lời', 'Đấu người sắp mở.', id, 'host'); }
       else if (m.status === 'declined') dialog('Lời mời đấu bài', nm + ' chưa muốn đấu lúc này.', 'Đã hiểu');
       else if (m.status === 'expired') dialog('Lời mời đấu bài', nm + ' chưa trả lời.', 'Đã hiểu');
@@ -138,7 +143,7 @@
     if (window.KDRadarChip && KDRadarChip.open) KDRadarChip.open(); else location.href = 'radar.html';
   }
   function closeDlg() { if (dlg && dlg.parentNode) dlg.parentNode.removeChild(dlg); dlg = null; }
-  function dialog(title, body, yes, no, onYes, onNo) {
+  function dialog(title, body, yes, no, onYes, onNo, sec) {   /* sec: còn chờ bao nhiêu giây, có thì hiện thanh chạy */
     closeDlg();
     dlg = document.createElement('div'); dlg.id = 'kdi-d'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true');
     var c = document.createElement('div'); c.className = 'c';
@@ -146,7 +151,10 @@
     var r = document.createElement('div'); r.className = 'r';
     if (no) { var bn = document.createElement('button'); bn.type = 'button'; bn.className = 'n'; bn.textContent = no; bn.onclick = function () { closeDlg(); if (onNo) onNo(); }; r.appendChild(bn); }
     var by = document.createElement('button'); by.type = 'button'; by.className = 'y'; by.textContent = yes; by.onclick = function () { closeDlg(); if (onYes) onYes(); }; r.appendChild(by);
-    c.appendChild(h); c.appendChild(p); c.appendChild(r); dlg.appendChild(c); document.body.appendChild(dlg);
+    var ic = document.createElement('div'); ic.className = 'ic' + (sec || no ? ' w' : ''); ic.setAttribute('aria-hidden', 'true'); ic.innerHTML = '<i></i><i></i>'; c.appendChild(ic);
+    c.appendChild(h); c.appendChild(p);
+    if (sec) { var bar = document.createElement('div'); bar.className = 'bar'; bar.innerHTML = '<i style="animation-duration:' + Number(sec) + 's"></i>'; c.appendChild(bar); }
+    c.appendChild(r); dlg.appendChild(c); document.body.appendChild(dlg);
   }
   function toast(t) {
     if (!document.body) return;
@@ -157,7 +165,7 @@
   /* vào phòng đấu thật: shared/kd_tcg_net.js (tải khi cần) gắn window.KDTcgPvp; lỗi tải thì báo "sắp mở" */
   function info(title, body, inv, role) {
     var fallback = function () { dialog(title, body, 'Đã hiểu'); };
-    var go = function () { try { KDTcgPvp.start({ invite: inv, role: role }); } catch (e) { fallback(); } };
+    var go = function () { closeDlg(); try { KDTcgPvp.start({ invite: inv, role: role }); } catch (e) { fallback(); } };
     if (window.KDTcgPvp && KDTcgPvp.start) { go(); return; }
     try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; sc.onload = function () { if (window.KDTcgPvp) go(); else fallback(); }; sc.onerror = fallback; document.head.appendChild(sc); } catch (e) { fallback(); }
   }
@@ -170,7 +178,7 @@
       var inc = (r && r.status === 200 && r.json && r.json.incoming) || [];
       if (!inc.length) { toast('Lời mời đã hết hạn'); pulse(); return; }
       var d = inc[0], nm = d.name || 'Một người bạn';
-      dialog(nm + ' mời bạn đấu bài', 'Đấu Trường K-DRIVE TCG', 'Nhận', 'Từ chối', function () { answer(d, true); }, function () { answer(d, false); });
+      dialog(nm + ' mời đấu bài', 'Giao hữu, mỗi lượt 30 giây', 'Nhận lời', 'Để sau', function () { answer(d, true); }, function () { answer(d, false); });
     }, function () { toast('Chưa tải được lời mời'); });
   }
   function answer(d, ok) {
@@ -190,8 +198,8 @@
     api('duel_invite', { code: code }).then(function (r) {
       var j = (r && r.json) || {}, c = r ? r.status : 0;
       if (c === 200 && j.ok) {
-        mine = { id: j.id, until: Date.now() + (j.ttl || 90) * 1000 };
-        ok('Đã gửi lời mời', nm + ' có ' + (j.ttl || 90) + ' giây để nhận lời.'); loop();
+        mine = { id: j.id, until: Date.now() + (j.ttl || 90) * 1000 }; keepMine();
+        dialog('Đang chờ ' + nm, 'Nhận lời là vào phòng luôn', 'Ẩn đi', null, null, null, j.ttl || 90); loop();
       } else if (c === 429 && j.error === 'cooldown') ok('Chưa mời được', nm + ' vừa từ chối, thử lại sau ít phút.');
       else if (c === 429) ok('Mời hơi nhanh', 'Đợi một chút rồi mời lại.');
       else if (c === 403 && j.error === 'not_friends') ok('Chưa mời được', 'Chỉ mời được bạn bè.');
@@ -203,6 +211,7 @@
 
   function start() {
     try { var o = JSON.parse(ls(K_STATE) || 'null'); if (o && Date.now() - o.t < 10 * 60000) st = o; else st = { unread: 0, incoming: 0, duel: 0, t: 0 }; } catch (e) {}
+    try { var o2 = JSON.parse(sessionStorage.getItem('kd_duel_mine') || 'null'); if (o2 && o2.id && Date.now() < o2.until + 6000) mine = o2; } catch (e) {}
     build(); paint();
     /* thử nhanh không cần dữ liệu thật: thêm ?inbox=demo sau địa chỉ trang (chỉ trên web) -> hiện thư 2, đấu bài 1, không hỏi máy chủ */
     if (/[?&]inbox=demo/.test(location.search)) { setState({ unread: 2, incoming: 0, duel: 1 }); return; }

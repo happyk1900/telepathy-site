@@ -9,7 +9,7 @@
   if (window.KDTcg) return;
   var SRC = 'tcg/index.html';
   var SLEEP_OK_H = 6;   /* ngủ đủ giấc = từ 6 giờ trở lên (app chưa có mốc riêng). Nhập tay "6 đến 7 giờ" trở lên cũng tính. */
-  var wrap = null, fr = null, tmr = null, last = '', pushed = false;
+  var wrap = null, fr = null, xb = null, tmr = null, last = '', pushed = false;
 
   function today() { var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function flags() {
@@ -36,17 +36,22 @@
   function onMsg(e) {
     if (!fr || e.source !== fr.contentWindow) return;
     if (e.data && e.data.type === 'kdtcg:ready') send();
+    if (e.data && e.data.type === 'kdtcg:man' && xb) xb.style.display = e.data.at === 'home' ? 'flex' : 'none';   /* nút thoát chỉ hiện ở sảnh, không đè lên bàn đấu */
+    if (e.data && e.data.type === 'kdtcg:exit') close();
   }
   function hide() {
     window.removeEventListener('message', onMsg);
     window.removeEventListener('popstate', onPop);
     if (tmr) { clearInterval(tmr); tmr = null; }
     if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
-    wrap = fr = null; pushed = false;
+    wrap = fr = xb = null; pushed = false;
   }
-  function onPop() { if (wrap) hide(); }
+  function inRoom() { return !!(window.KDTcgPvp && KDTcgPvp.busy && KDTcgPvp.busy()); }
+  /* đang ở phòng đấu: Back hỏi game trước, không đóng ngang */
+  function onPop() { if (!wrap) return; if (inRoom()) { try { history.pushState({ kdtcg: 1 }, ''); } catch (e) {} KDTcgPvp.back(); return; } hide(); }
   function close() {
     if (!wrap) return;
+    if (inRoom()) { KDTcgPvp.back(); return; }
     var h = pushed && history.state && history.state.kdtcg;
     hide();
     if (h) { try { history.back(); } catch (e) {} }
@@ -65,15 +70,9 @@
       x.style.cssText = 'position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 6px);left:max(6px,env(safe-area-inset-left,0px));width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(8,8,22,.6);display:flex;align-items:center;justify-content:center;cursor:pointer';
       x.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
       x.onclick = close;
-      var m = document.createElement('button');
-      m.type = 'button'; m.setAttribute('aria-label', 'Đấu bằng mã phòng'); m.textContent = 'Đấu mã';
-      m.style.cssText = 'position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 6px);right:max(6px,env(safe-area-inset-right,0px));height:34px;padding:0 12px;border-radius:17px;border:1px solid rgba(255,255,255,.35);background:rgba(8,8,22,.6);color:#fff;font:700 13px/1 system-ui,sans-serif;white-space:nowrap;cursor:pointer';
-      m.onclick = function () {
-        var go = function () { try { KDTcgPvp.menu(); } catch (e) {} };
-        if (window.KDTcgPvp) { go(); return; }
-        try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
-      };
-      wrap.appendChild(fr); wrap.appendChild(x); wrap.appendChild(m);
+      xb = x;
+      if (!window.KDTcgPvp) { try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; document.head.appendChild(sc); } catch (e) {} }   /* nút "Đấu với bạn" nằm trong sảnh game */
+      wrap.appendChild(fr); wrap.appendChild(x);
       document.body.appendChild(wrap);
       window.addEventListener('message', onMsg);
       try { history.pushState({ kdtcg: 1 }, ''); pushed = true; window.addEventListener('popstate', onPop); } catch (e) {}

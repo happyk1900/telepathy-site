@@ -36,27 +36,27 @@
       '#kdpvp,#kdpvp-d{font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#fff;box-sizing:border-box}' +
       '#kdpvp{position:fixed;z-index:2147483600;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 10px);width:min(calc(100% - 16px),360px);padding:10px 12px 10px;border-radius:16px;background:rgba(20,15,51,.97);border:1px solid rgba(255,255,255,.2);box-shadow:0 14px 40px rgba(0,0,0,.55)}' +
       '#kdpvp .h{display:flex;align-items:center;gap:8px;margin-bottom:6px}' +
-      '#kdpvp .h b{flex:1;font:800 15px/1.2 inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-      '#kdpvp .cd{font:800 15px/1 inherit;letter-spacing:3px;padding:5px 9px;border-radius:9px;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
-      '#kdpvp .x{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 13px/1 inherit;cursor:pointer}' +
+      '#kdpvp .h b{flex:1;font:800 15px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#kdpvp .cd{font:800 15px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:3px;padding:5px 9px;border-radius:9px;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
+      '#kdpvp .x{width:28px;height:28px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
       '#kdpvp .s{display:flex;gap:6px;margin-bottom:6px}' +
-      '#kdpvp .p{flex:1;min-width:0;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.07);font:600 12.5px/1.2 inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '#kdpvp .p{flex:1;min-width:0;padding:6px 8px;border-radius:10px;background:rgba(255,255,255,.07);font:600 12.5px/1.2 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '#kdpvp .p i{font-style:normal;margin-right:5px}' +
       '#kdpvp .p.on i{color:#6cf59a}#kdpvp .p.off i{color:#8a84b8}#kdpvp .p.wait{color:#a9a2d6}' +
-      '#kdpvp .m{font:500 12.5px/1.3 inherit;color:#d8d2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}' +
-      '#kdpvp .l{font:500 12px/1.35 inherit;color:#c9c2ee;max-height:72px;overflow:auto;margin-bottom:6px}' +
+      '#kdpvp .m{font:500 12.5px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:#d8d2f7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:6px}' +
+      '#kdpvp .l{font:500 12px/1.35 "Be Vietnam Pro",system-ui,sans-serif;color:#c9c2ee;max-height:72px;overflow:auto;margin-bottom:6px}' +
       '#kdpvp .l div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#kdpvp .l .me{color:#ffd27a}' +
       '#kdpvp .q{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}' +
-      '#kdpvp .q button{flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 12px/1 inherit;cursor:pointer;white-space:nowrap}' +
-      '#kdpvp .t{display:flex;gap:6px;margin-top:6px}#kdpvp .t input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:500 13px inherit}' +
-      '#kdpvp .t button{height:34px;padding:0 12px;border-radius:10px;border:0;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00;font:700 13px inherit;cursor:pointer}' +
+      '#kdpvp .q button{flex:0 0 auto;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 12px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap}' +
+      '#kdpvp .t{display:flex;gap:6px;margin-top:6px}#kdpvp .t input{flex:1;min-width:0;height:34px;padding:0 10px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:500 13px "Be Vietnam Pro",system-ui,sans-serif}' +
+      '#kdpvp .t button{height:34px;padding:0 12px;border-radius:10px;border:0;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00;font:700 13px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
       '#kdpvp-d{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.78)}' +
       '#kdpvp-d .c{width:min(100%,320px);padding:18px 16px 14px;border-radius:18px;background:#140f33;border:1px solid rgba(255,255,255,.18);text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55)}' +
-      '#kdpvp-d h3{margin:0 0 12px;font:800 16px/1.3 inherit;white-space:nowrap}' +
-      '#kdpvp-d .b{display:block;width:100%;min-height:42px;margin-bottom:10px;border-radius:12px;border:0;font:700 14px inherit;cursor:pointer;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
+      '#kdpvp-d h3{margin:0 0 12px;font:800 16px/1.3 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap}' +
+      '#kdpvp-d .b{display:block;width:100%;min-height:42px;margin-bottom:10px;border-radius:12px;border:0;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
       '#kdpvp-d .b.g{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);margin:0}' +
-      '#kdpvp-d .r{display:flex;gap:8px;margin-bottom:10px}#kdpvp-d .r input{flex:1;min-width:0;height:42px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:800 20px inherit;letter-spacing:6px;text-align:center}' +
-      '#kdpvp-d .r button{width:84px;border-radius:12px;border:0;font:700 14px inherit;cursor:pointer;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
+      '#kdpvp-d .r{display:flex;gap:8px;margin-bottom:10px}#kdpvp-d .r input{flex:1;min-width:0;height:42px;padding:0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font:800 20px "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:6px;text-align:center}' +
+      '#kdpvp-d .r button{width:84px;border-radius:12px;border:0;font:700 14px "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;background:linear-gradient(120deg,#ff5a36,#ffb02e 52%,#ff3d7f);color:#2b0c00}' +
       '#kdpvp-t{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);z-index:2147483645;max-width:86vw;padding:9px 14px;border-radius:999px;background:rgba(20,14,52,.94);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 13px/1.3 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
     document.head.appendChild(s);
   }
@@ -77,8 +77,17 @@
     if (ph === 'over') return 'Hết ván';
     return '';
   }
+  /* mở khung game trước khi vào phòng: không có khung thì không có màn đấu người */
+  function openGame() {
+    if (frame()) return;
+    gameReady = false;
+    var go = function () { try { KDTcg.open(); } catch (e) {} };
+    if (window.KDTcg) { go(); return; }
+    try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
+  }
   function render() {
     if (!R) return;
+    if (gameReady && frame()) { removePanel(); return; }   /* game tự vẽ phòng, chat, đồng hồ */
     css();
     if (!panel) { panel = el('div'); panel.id = 'kdpvp'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Phòng đấu'); document.body.appendChild(panel); }
     var keep = panel.querySelector('input'), val = keep ? keep.value : '', hadFocus = keep && document.activeElement === keep;
@@ -149,7 +158,7 @@
     if (m.t === 's') {
       info = m.room || info; render();
       if (info && info.ph === 'team' && !gameReady && !closeT) {   /* chưa có màn đấu người trong game: cho thấy đã nối, rồi đóng phòng */
-        closeT = setTimeout(function () { closeT = null; if (R && !gameReady) { send({ c: 'leave' }); setTimeout(function () { toast('Màn đấu người sắp mở. Hai máy đã nối được'); finish(); }, 400); } }, 6000);
+        closeT = setTimeout(function () { closeT = null; if (R && !gameReady) { send({ c: 'leave' }); setTimeout(function () { toast('Màn đấu người sắp mở. Hai máy đã nối được'); finish(); }, 400); } }, 30000);
       }
     } else if (m.t === 'chat') {
       var other = info && info.seats && info.seats[1 - info.me]; chat.push({ from: m.from, text: String(m.text || ''), name: other && other.name }); render();
@@ -165,7 +174,7 @@
   function begin(room, c) {
     if (!okSession()) { toast('Cần đăng nhập để đấu người'); return false; }
     stop(); leaving = false; R = room; code = c || ''; info = null; chat = []; tries = 0; closeT = null;
-    gameReady = false; closeDlg(); render(); open(); return true;
+    if (!frame()) gameReady = false; closeDlg(); openGame(); render(); open(); return true;
   }
 
   /* ---- vào phòng ---- */
@@ -208,14 +217,16 @@
   window.addEventListener('message', function (e) {
     var w = frame(); if (!w || e.source !== w) return;
     var d = e.data; if (!d || typeof d.type !== 'string') return;
-    if (d.type === 'kdtcg:pvp-ready') { gameReady = true; clearTimeout(closeT); closeT = null; render(); if (R) { toGame({ status: sock && sock.readyState === 1 ? 'open' : 'closed', room: R }); if (info) toGame({ msg: { t: 's', room: info } }); } }
+    if (d.type === 'kdtcg:pvp-ready') { gameReady = true; toGame({ cap: 1 }); clearTimeout(closeT); closeT = null; render(); if (R) { toGame({ status: sock && sock.readyState === 1 ? 'open' : 'closed', room: R }); if (info) toGame({ msg: { t: 's', room: info } }); } }
     else if (d.type === 'kdtcg:send' && d.msg && typeof d.msg === 'object') send(d.msg);
     else if (d.type === 'kdtcg:leave') leave();
+    else if (d.type === 'kdtcg:create') create();
+    else if (d.type === 'kdtcg:join') join(d.code);
   });
   /* điện thoại ngủ rồi mở lại: nối lại ngay */
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible' && R && !leaving && (!sock || sock.readyState > 1)) { tries = 0; open(); }
   });
 
-  window.KDTcgPvp = { start: start, create: create, join: join, menu: menu, leave: leave, state: function () { return { room: R, info: info }; } };
+  window.KDTcgPvp = { busy: function () { return !!(R && gameReady && frame()); }, back: function () { toGame({ back: 1 }); }, start: start, create: create, join: join, menu: menu, leave: leave, state: function () { return { room: R, info: info }; } };
 })();
