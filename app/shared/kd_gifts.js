@@ -53,6 +53,7 @@
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   /* tên người gửi: bạn số mấy trong danh sách bạn bè của mình (Bạn 01, Bạn 02…), không có thì lấy biệt danh */
   function whoOf(code, nick) {
+    try { var al = JSON.parse(localStorage.getItem('kd_alias') || '{}')[code]; if (typeof al === 'string' && al) return al; } catch (e) {}   /* tên bạn tự đặt */
     try { var al = JSON.parse(localStorage.getItem('kd_alias') || '{}')[code]; if (typeof al === 'string' && al) return al; } catch (e) {}   /* tên bạn tự đặt (chỉ trên máy này) */
     try { var f = window.KDRadarCtx && KDRadarCtx.SOC && KDRadarCtx.SOC.friends || []; for (var i = 0; i < f.length; i++) if (f[i].code === code && f[i].n) return 'Bạn ' + pad2(f[i].n); } catch (e) {}
     return nickOf(nick);

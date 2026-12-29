@@ -527,6 +527,7 @@
   function closeCity() { var o = $('kdr-cy'); if (o) o.remove(); }
   function pickCity(c, n) {
     sfx('tap'); closeCity();
+    if (c !== 'near' && !locOk()) { askLoc(function () { pickCity(c, n); }, function () { toast('Cần bật vị trí để quét'); }); return; }
     if (c === 'near') { citySet(null); } else citySet(c, n);
     people = []; paint(); scanning = false; lastPulse = null;
     if (c === 'near') { toast('Quét quanh đây'); startReal(); } else { toast(c === 'all' ? 'Xem cả nước' : 'Bạn đang ghé thăm ' + n + ' trong 30 phút'); realScan(); }
@@ -590,13 +591,22 @@
       navigator.geolocation.getCurrentPosition(function (p) { try { localStorage.setItem('kd_sky_pos', JSON.stringify({ lat: p.coords.latitude, lng: p.coords.longitude })); } catch (e) {} cb({ lat: p.coords.latitude, lng: p.coords.longitude }); }, function () { cb(null); }, { enableHighAccuracy: false, timeout: 12000, maximumAge: 120000 });
     } catch (e) { cb(null); }
   }
+  /* Quét kiểu thành phố vẫn phải có vị trí thật: báo chấm Ở NHÀ của mình (10 phút một lần) để người ở quê mình vẫn thấy mình khi mình đi ghé thăm nơi khác */
+  var K_HP = 'kd_radar_hp';
+  function homePing(p, done) {
+    var last = 0; try { last = +localStorage.getItem(K_HP) || 0; } catch (e) {}
+    if (Date.now() - last < 10 * 60 * 1000) { done(); return; }
+    try { localStorage.setItem(K_HP, String(Date.now())); } catch (e) {}
+    var m = me(), fin = function () { done(); };
+    try { KDSync.api('POST', '/v1/radar/ping', { lat: p.lat, lng: p.lng, radius_km: 30, mascot: m.mascot, look: myLoadout() }).then(fin, fin); } catch (e) { done(); }
+  }
   var scanning = false, dbg = 'Đồng đội v3 · chờ quét';   /* dbg: dòng chẩn đoán, chỉ hiện khi KD_RADAR_DEMO = true */
   function realScan(quiet) {
     var cg = cityGet();
     if (cityLapsed) { cityLapsed = false; if (quiet !== true) toast('Đã về quét quanh đây'); }
-    if (scanning || hidden || (!locOk() && !cg)) return; scanning = true; if (quiet !== true) { lastPulse = null; notifyNew(); }
+    if (scanning || hidden || !locOk()) return; scanning = true; if (quiet !== true) { lastPulse = null; notifyNew(); }
     if (quiet !== true) $('kdr-status').textContent = 'Đang lắng nghe…';
-    (cg ? function (cb) { cb({ city: cg.c }); } : getPos)(function (pos) {
+    (cg ? function (cb) { getPos(function (p) { if (!p) { cb(null); return; } homePing(p, function () { cb({ city: cg.c }); }); }); } : getPos)(function (pos) {
       if (!pos) { scanning = false; dbg = 'không lấy được vị trí · ' + new Date().toTimeString().slice(0, 8); if (quiet === true) { status(); return; } people = []; paint(); $('kdr-status').textContent = 'Chưa lấy được vị trí. Hãy bật vị trí và cho phép ứng dụng, rồi bấm Quét.'; toast('Chưa lấy được vị trí'); return; }
       var m = me(), t0 = new Date(), lk = myLoadout();
       try { localStorage.setItem('kd_radar_look', JSON.stringify(lk)); } catch (e) {}   /* Trạm dùng bản này khi báo vị trí (kd_presence.js) */
@@ -607,7 +617,7 @@
         if (r.status !== 200 || !r.json) { if (quiet === true) { status(); return; } people = []; paint(); $('kdr-status').textContent = r.status === 0 ? 'Chưa có mạng. Thử lại sau nhé.' : 'Máy chủ đang bận. Thử lại sau nhé.'; return; }
         people = (r.json.nearby || []).map(function (n) {
           var cm = n.distance_km == null, km = cm ? 0 : Math.max(2, Number(n.distance_km) || 2);   /* không có km (khách ghé thăm / quét theo thành phố): xếp vòng giữa, không hiện số */
-          var tag = n.visit === 1 ? (n.city ? n.city + ' · Ghé thăm' : 'Ghé thăm') : (n.city || '');
+          var tag = n.visit === 1 ? (n.city ? n.city + ' · Ghé thăm' : (n.from_n ? 'Ghé thăm từ ' + n.from_n : 'Ghé thăm')) : (n.city || '');
           var dt = (n.dot && typeof n.dot === 'object') ? n.dot : null, fr0 = dt && dt.frame ? lookIt(dt.frame) : null;
           return { real: true, dot: dt, mode: (dt && MODE[dt.md]) ? dt.md : '', sex: (dt && (dt.sx === 'm' || dt.sx === 'f')) ? dt.sx : '', frame: (fr0 && fr0.cls) || '', id: (n.mascot && window.KD_MASCOTS && KD_MASCOTS[n.mascot]) ? n.mascot : 'pig', lv: 3, ring: cm ? 1 : ringOf(km), ang: hashDeg(n.radar_code), nick: n.nick || 'Người bạn chưa biết tên', mn: (dt && Number(dt.mn) > 0) ? Math.floor(Number(dt.mn)) : 0, km: km, tag: tag, code: n.radar_code, vn: n.vn === 1, linked: false, sent: 0, log: [], gone: false, streak: 0, bond: 0 };
         });
@@ -661,7 +671,7 @@
     document.addEventListener('pointerdown', function () { var idle = performance.now() - lastTouch > 180000; lastTouch = performance.now(); if (idle && root && root.classList.contains('on') && real() && !pulsing) { pulsing = true; notifyNew(function () { pulsing = false; }); } }, true);
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible' && root && root.classList.contains('on') && real() && !pulsing) { pulsing = true; notifyNew(function () { pulsing = false; }); } });
   } catch (e) {}
-  function startReal() { autoStart(); if (cityGet()) { realScan(); return; } if (locOk()) { var bg = null; try { bg = localStorage.getItem(K_BG); } catch (e) {} if (bg === null) askBg(realScan); else realScan(); } else askLoc(realScan, function () { close(); }); }
+  function startReal() { autoStart(); if (cityGet() && locOk()) { realScan(); return; } if (locOk()) { var bg = null; try { bg = localStorage.getItem(K_BG); } catch (e) {} if (bg === null) askBg(realScan); else realScan(); } else askLoc(realScan, function () { close(); }); }
 
 
   /* ===== BẠN BÈ THẬT: kết bạn, lời chào soạn sẵn (chỉ gửi mã câu), chặn, báo cáo, hộp thư ===== */
@@ -723,6 +733,9 @@
     (g.lines || []).forEach(function (l, i) { var t = typeof l === 'string' ? l : l.t, nightOnly = typeof l !== 'string' && l.night; if (typeof l !== 'string' && l.r) return; if (!nightOnly || night) out.push({ k: g.id + ':' + i, t: t }); });
     return out;
   }
+  /* tên hiển thị của một người: tên bạn tự đặt (kd_alias, dùng chung với bảng Tri kỷ) > 'Bạn NN' nếu đã là bạn > tên công khai */
+  function friendNo(code) { try { for (var i = 0; i < SOC.friends.length; i++) { var f = SOC.friends[i]; if (f.code === code && f.n) return 'Bạn ' + (f.n < 10 ? '0' + f.n : f.n); } } catch (e) {} return ''; }
+  function dispName(p) { return aliasOf(p.code) || friendNo(p.code) || (p.nick && p.nick !== 'Người bạn chưa biết tên' ? p.nick : '') || 'Người bạn chưa biết tên'; }
   function aliasOf(code) { try { var v = JSON.parse(localStorage.getItem('kd_alias') || '{}')[code]; return typeof v === 'string' ? v : ''; } catch (e) { return ''; } }   /* tên bạn tự đặt cho người bạn, chỉ trên máy này */
   function openPicker(code, nick, left, after) {
     nick = aliasOf(code) || nick;
@@ -795,7 +808,7 @@
     var ti = lookIt(lk.title), tt = $('kdr-sh-title'); if (tt) { tt.innerHTML = ti ? '<span class="kdr-ttl" style="margin-left:0"></span>' : ''; if (ti) tt.firstChild.textContent = ti.name; }
     var shc = $('kdr-sheet') && $('kdr-sheet').querySelector('.kdr-card'); if (shc) { var pc = lookIt(lk.pcard); shc.className = 'kdr-card' + (pc && pc.cls ? ' ' + pc.cls : ''); }
     if (av && (lk.hat || lk.glass || lk.aura || lk.sticker)) { av.style.overflow = 'visible'; av.innerHTML = wornMascot(lk); }
-    if (nick) $('kdr-sh-name').textContent = nick;
+    if (nick) { var ne = $('kdr-sh-name'); if (ne && !ne.querySelector('#kdr-sh-rn')) ne.textContent = nick; }   /* bạn bè: giữ tên mình đặt + nút bút, không đè bằng tên công khai */
   }
   /* Chế độ đi thăm: dựng đúng trang Trạm thật nhưng bằng dữ liệu trang trí của bạn, chỉ xem.
      Mã chèn vào trang (trong khung riêng): thay dữ liệu máy bằng dữ liệu của bạn, chặn mọi ghi và gọi mạng, tắt cảm ứng, ẩn phần riêng tư (lịch làm, số check-in, thời tiết). */
@@ -962,6 +975,16 @@
       if ($('kdr-chat')) $('kdr-chat').onclick = function () { sfx('tap'); KDTriKy.openChat(fr); };
       if ($('kdr-duel')) $('kdr-duel').onclick = function () { sfx('tap'); KDInbox.invite(fr.code, aliasOf(fr.code) || fr.nick); };   /* mở thẳng khung nhắn tin, không cần vào mục Bạn bè */
       profileInto($('kdr-prof'), p.code, rel, p.nick);
+      try {   /* đổi tên ngay trong thẻ: cùng một kho tên với bảng Tri kỷ, đổi một nơi là đổi mọi nơi */
+        var nmEl = $('kdr-sh-name');
+        if (nmEl && fr && window.KDTriKy && KDTriKy.alias && KDTriKy.alias.edit) {
+          nmEl.textContent = dispName(p);
+          var rb = document.createElement('button'); rb.type = 'button'; rb.id = 'kdr-sh-rn'; rb.setAttribute('aria-label', 'Đổi tên'); rb.textContent = '✎';
+          rb.style.cssText = 'margin-left:8px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(120,90,220,.14);color:#4a3a9a;font-size:14px;line-height:1;cursor:pointer;vertical-align:middle';
+          rb.onclick = function () { sfx('tap'); KDTriKy.alias.edit(fr, function () { var n2 = $('kdr-sh-name'); if (n2) { n2.textContent = dispName(p); bodyReal(p); } try { renderRealList(); } catch (e) {} }); };
+          nmEl.appendChild(rb);
+        }
+      } catch (e) {}
     }
     try { if (p.mode && window.KDTriKy && KDTriKy.boxOf) { readMe(); var bx0 = KDTriKy.boxOf(MYMODE, p.mode); h.insertAdjacentHTML('beforeend', '<p class="kdr-bxn">Bạn ' + MYMODE + ', bạn ấy ' + p.mode + ': hai bạn sẽ mở <b>Hộp ' + bx0 + '</b></p>'); } } catch (e) {}
     h.insertAdjacentHTML('beforeend', '<div class="kdr-safe"><button type="button" id="kdr-rb">Chặn</button><button type="button" id="kdr-rr">Báo cáo</button></div>');
@@ -1106,7 +1129,7 @@
   function openSheet(i) {
     var p = people[i]; if (!p || p.gone) return; cur = i; var om0 = document.querySelector('.kdr-sh-avw .kdr-mini'); if (om0) om0.remove(); var ox0 = document.querySelector('.kdr-sh-avw .kdx'); if (ox0) ox0.remove();
     var shc = $('kdr-sheet') && $('kdr-sheet').querySelector('.kdr-card'); if (shc) shc.className = 'kdr-card' + (p.pcard ? ' ' + p.pcard : '');
-    var av = $('kdr-sh-av'); av.className = 'kdr-sh-av ' + (p.frame || ''); av.innerHTML = avOf(p, true); var mnx = miniOf(p) + fxOf(p); if (mnx) { var avw0 = document.querySelector('.kdr-sh-avw'); if (avw0) avw0.insertAdjacentHTML('beforeend', mnx); } try { var avw1 = document.querySelector('.kdr-sh-avw'); if (avw1) { Array.prototype.forEach.call(avw1.querySelectorAll('.tkw'), function (x) { x.remove(); }); var tws = TW(p, 'sheet'); if (tws.b) avw1.insertAdjacentHTML('afterbegin', tws.b); if (tws.f) avw1.insertAdjacentHTML('beforeend', tws.f); } } catch (e) {} $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = mBadge(modeOf(p)); $('kdr-sh-name').textContent = p.nick;
+    var av = $('kdr-sh-av'); av.className = 'kdr-sh-av ' + (p.frame || ''); av.innerHTML = avOf(p, true); var mnx = miniOf(p) + fxOf(p); if (mnx) { var avw0 = document.querySelector('.kdr-sh-avw'); if (avw0) avw0.insertAdjacentHTML('beforeend', mnx); } try { var avw1 = document.querySelector('.kdr-sh-avw'); if (avw1) { Array.prototype.forEach.call(avw1.querySelectorAll('.tkw'), function (x) { x.remove(); }); var tws = TW(p, 'sheet'); if (tws.b) avw1.insertAdjacentHTML('afterbegin', tws.b); if (tws.f) avw1.insertAdjacentHTML('beforeend', tws.f); } } catch (e) {} $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = mBadge(modeOf(p)); $('kdr-sh-name').textContent = dispName(p);
     var tt = $('kdr-sh-title'); tt.innerHTML = p.title ? '<span class="kdr-ttl" style="margin-left:0"></span>' : ''; if (p.title) tt.firstChild.textContent = p.title;
     if (p.real) { $('kdr-sh-sx').innerHTML = sexBadge(p.sex); $('kdr-sh-vb').innerHTML = p.mode ? mBadge(p.mode) : ''; $('kdr-sh-meta').innerHTML = '<span class="kdr-code"></span>' + (p.vn ? '<br><span class="kdr-vnt">Đã đạt Vô Ngã hôm nay</span>' : ''); $('kdr-sh-meta').firstChild.textContent = p.km ? 'Cách bạn khoảng ' + p.km + ' km' : (p.tag || 'Cùng thành phố'); if (p.mode) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:6px">' + mTag(p.mode) + '</div>'); if (p.mn) $('kdr-sh-meta').insertAdjacentHTML('beforeend', '<div style="margin-top:8px">' + memberBadge(p.mn, 52) + '</div>'); var sf = document.querySelector('.kdr-safe'); if (sf) sf.style.display = 'none'; closeList(); body(p); var s0 = $('kdr-sheet'); s0.classList.add('on'); s0.setAttribute('aria-hidden', 'false'); return; }
     var sf2 = document.querySelector('.kdr-safe'); if (sf2) sf2.style.display = '';
@@ -1307,7 +1330,7 @@
   function scan() {
     if (scanCool || hidden) return; scanCool = true; sfx('scan_sweep'); closeSheet(); closeGrp();
     var pg = $('kdr-ping'), bt = $('kdr-scan'); if (pg) { pg.classList.remove('go'); void pg.offsetWidth; pg.classList.add('go'); } if (bt) bt.classList.add('cool');
-    if (real()) { later(function () { if (locOk() || cityGet()) realScan(); else startReal(); }, 650); }
+    if (real()) { later(function () { if (locOk()) realScan(); else startReal(); }, 650); }
     else later(function () { gen(); paint(); var n = people.filter(function (p) { return !p.gone && !p.off; }).length; toast(n + ' tín hiệu'); scanSound(n); }, 650);
     later(function () { scanCool = false; if (bt) bt.classList.remove('cool'); }, 10000);
   }

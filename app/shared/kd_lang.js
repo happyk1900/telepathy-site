@@ -97,3 +97,71 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+/* ===== CHẾ ĐỘ TEST (người mới tinh, không gọi máy chủ) =====
+   Vào: bấm dòng khẩu hiệu ở màn đăng nhập 7 lần, nhập mã. Dữ liệu thật trên máy được CẤT vào IndexedDB 'kdrive_testbk', máy chạy như người mới.
+   Thoát: nút nhỏ "TEST" góc trên trái → chép trả đúng dữ liệu cũ. Không đụng tới máy chủ: cờ kdrive_guest=1 tắt toàn bộ đồng bộ. */
+(function () {
+  'use strict';
+  if (window.kdTestEnter) return;
+  var DBN = 'kdrive_testbk', KEEP = ['kdrive_lang', 'kd_boss_seed', 'kd_fresh_2611', 'kd_device_id'];
+  function isTest() { try { return localStorage.getItem('kd_test_mode') === '1'; } catch (e) { return false; } }
+  function idb() { return new Promise(function (res) { try { var q = indexedDB.open(DBN, 1); q.onupgradeneeded = function () { q.result.createObjectStore('s'); }; q.onsuccess = function () { res(q.result); }; q.onerror = function () { res(null); }; q.onblocked = function () { res(null); }; } catch (e) { res(null); } }); }
+  function idbGet(db) { return new Promise(function (res) { try { var r = db.transaction('s', 'readonly').objectStore('s').get('bk'); r.onsuccess = function () { res(r.result || null); }; r.onerror = function () { res(null); }; } catch (e) { res(null); } }); }
+  function idbPut(db, v) { return new Promise(function (res) { try { var tx = db.transaction('s', 'readwrite'); tx.objectStore('s').put(v, 'bk'); tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; tx.onabort = function () { res(false); }; } catch (e) { res(false); } }); }
+  function idbDel(db) { return new Promise(function (res) { try { var tx = db.transaction('s', 'readwrite'); tx.objectStore('s').delete('bk'); tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; } catch (e) { res(false); } }); }
+
+  /* vào test: cất dữ liệu thật (một lần), xóa sạch, đặt cờ khách để không gọi máy chủ */
+  window.kdTestEnter = async function () {
+    try {
+      var db = await idb(); if (!db) return false;
+      if (!isTest()) {   /* đang ở test rồi thì KHÔNG cất lại: dữ liệu hiện tại là dữ liệu test, bản cất cũ mới là dữ liệu thật */
+        var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o[k] = localStorage.getItem(k); }
+        var okp = await idbPut(db, { t: Date.now(), d: o });
+        if (!okp) { db.close(); return false; }
+        var chk = await idbGet(db); if (!chk || !chk.d) { db.close(); return false; }   /* đọc lại cho chắc rồi mới xóa */
+      }
+      db.close();
+      var keep = {}; KEEP.forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) keep[k] = v; } catch (e) {} });
+      try { localStorage.clear(); } catch (e) {} try { sessionStorage.clear(); } catch (e) {}
+      Object.keys(keep).forEach(function (k) { try { localStorage.setItem(k, keep[k]); } catch (e) {} });
+      localStorage.setItem('kd_test_mode', '1');
+      localStorage.setItem('kdrive_guest', '1');
+      localStorage.setItem('kdrive_session', 'active');
+      localStorage.setItem('kdrive_terms_agreed', 'true');
+      localStorage.setItem('kdrive_logged_in_user', 'TEST');
+      localStorage.setItem('kdrive_user_email', 'test');
+      return true;
+    } catch (e) { return false; }
+  };
+  /* thoát test: chép trả dữ liệu thật */
+  window.kdTestExit = async function () {
+    try {
+      var db = await idb(), bk = db ? await idbGet(db) : null;
+      if (db && !bk) { db.close(); db = null; }
+      try { localStorage.clear(); } catch (e) {} try { sessionStorage.clear(); } catch (e) {}
+      if (bk && bk.d) { Object.keys(bk.d).forEach(function (k) { if (typeof bk.d[k] === 'string') { try { localStorage.setItem(k, bk.d[k]); } catch (e) {} } }); }
+      else { KEEP.forEach(function () {}); }
+      if (db) { await idbDel(db); db.close(); }
+    } catch (e) {}
+    location.href = 'index.html';
+  };
+  window.kdIsTest = isTest;
+
+  function pill() {
+    if (!isTest() || document.getElementById('kd-test-pill')) return;
+    var b = document.createElement('button'); b.type = 'button'; b.id = 'kd-test-pill'; b.textContent = 'TEST · Thoát';
+    b.style.cssText = 'position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 4px);z-index:2147483000;height:22px;padding:0 9px;border:0;border-radius:11px;background:rgba(220,40,60,.88);color:#fff;font:800 10.5px/22px system-ui,sans-serif;letter-spacing:.3px;opacity:.9;-webkit-tap-highlight-color:transparent';
+    b.onclick = function () {
+      if (document.getElementById('kd-test-ask')) return;
+      var ov = document.createElement('div'); ov.id = 'kd-test-ask';
+      ov.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.8);font-family:system-ui,sans-serif';
+      ov.innerHTML = '<div style="width:min(100%,320px);background:#140f33;border:1px solid rgba(255,120,140,.5);border-radius:20px;padding:18px 16px 14px;color:#fff;text-align:center"><div style="font-size:16px;font-weight:800">Thoát chế độ test?</div><div style="margin:8px 0 14px;font-size:13px;line-height:1.5;opacity:.85">Dữ liệu thật của bạn sẽ được trả lại.</div><div style="display:flex;gap:8px"><button data-n style="flex:1;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font:700 14px system-ui">Ở lại</button><button data-y style="flex:1;height:42px;border-radius:12px;border:0;background:#e0364b;color:#fff;font:800 14px system-ui">Thoát</button></div></div>';
+      ov.querySelector('[data-n]').onclick = function () { ov.remove(); };
+      ov.querySelector('[data-y]').onclick = function () { ov.querySelector('[data-y]').disabled = true; window.kdTestExit(); };
+      document.body.appendChild(ov);
+    };
+    document.body.appendChild(b);
+  }
+  if (isTest()) { if (document.body) pill(); else document.addEventListener('DOMContentLoaded', pill); }
+})();
