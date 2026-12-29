@@ -1,3 +1,22 @@
+/* ===== CỔNG QUÀ (chỉ ở Trạm điều phối): quà 1000 người đầu phải hiện TRƯỚC, Trạm không được lộ ra rồi mới chớp quà lên =====
+   Người chơi đã đăng nhập mà chưa kiểm tra quà (hoặc có quà đang chờ mở): giấu Trạm ngay từ khung hình đầu, chỉ chừa màn quà và hai màn mở đầu.
+   kd_sync.js gọi kdGateOpen() khi quà đã hiện, hoặc khi chắc chắn không có quà (hết mạng cũng mở). Chốt an toàn: tối đa 6 giây rồi mở, trừ khi đang có màn mở đầu/quà. ===== */
+(function(){try{
+  if(!/tram_dieu_phoi\.html/.test(location.pathname))return;
+  var L=localStorage,sess=L.getItem('kdrive_session')==='active',g=L.getItem('kdrive_guest');
+  if(!sess||g==='1'||g==='true')return;
+  var who=L.getItem('kdrive_user_email')||'1';
+  if(!L.getItem('kd_gift_pending')&&L.getItem('kd_gift_checked')===who)return;
+  var de=document.documentElement;de.classList.add('kd-gate');
+  var st=document.createElement('style');st.id='kd-gate-css';
+  st.textContent='html.kd-gate,html.kd-gate body{background:#0d0830!important}html.kd-gate body>:not(#kd-gift):not(#kd-snd-choice):not(#kd-open){visibility:hidden!important}';
+  (document.head||de).appendChild(st);
+  window.kdGateOpen=function(){de.classList.remove('kd-gate')};
+  var n=0;(function tick(){if(!de.classList.contains('kd-gate'))return;n++;
+    if(n<90&&(document.getElementById('kd-snd-choice')||document.getElementById('kd-open')||document.getElementById('kd-gift'))){setTimeout(tick,1000);return}
+    if(n<6){setTimeout(tick,1000);return}
+    window.kdGateOpen()})();
+}catch(e){}})();
 /* ===== LÀM MỚI HOÀN TOÀN (bản test): lần mở đầu tiên sau bản này xóa sạch dữ liệu cũ (điểm, coin, lịch sử, nhân vật, đăng nhập) như người mới.
    Chỉ chạy MỘT LẦN trên mỗi máy nhờ cờ 'kd_fresh_2611'. Giữ ngôn ngữ đã chọn và cờ 'kd_boss_seed' để tài khoản thử không tự nhận lại 1.000.000 Coin + 99 ngày ảo.
    TRƯỚC KHI PHÁT HÀNH: xóa khối này. ===== */

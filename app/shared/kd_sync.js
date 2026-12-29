@@ -342,6 +342,9 @@
   }
   /* QUÀ RA MẮT (1000 người đầu): máy chủ báo đúng một lần. Lưu lại, hiện ở Trạm điều phối khi người chơi vào tới đó. */
   var K_GIFT = 'kd_gift_pending';
+  function gateOpen() { try { if (window.kdGateOpen) kdGateOpen(); } catch (e) {} }
+  function gateCheck() { try { if (!ls(K_GIFT)) gateOpen(); } catch (e) {} }   /* không có quà chờ: mở Trạm */
+  function gateOn() { try { return document.documentElement.classList.contains('kd-gate'); } catch (e) { return false; } }
   function noteGift(g) {
     try { if (g && (g.gold || g.bonus)) ls(K_GIFT, JSON.stringify({ gold: g.gold || 0, items: g.items || [], bonus: g.bonus || null, odds: g.odds || null, tier: g.tier || '', end: g.end || '', bonusOnly: g.bonusOnly ? 1 : 0 })); } catch (e) {}
     showGift();
@@ -428,14 +431,21 @@
           + '#kd-gift .kdg-mark:before,#kd-gift .kdg-mark:after{content:"";position:absolute;left:-6px;border:7.5px solid transparent}'
           + '#kd-gift .kdg-mark:before{top:0;border-top-color:#ffe596;border-bottom:0}'
           + '#kd-gift .kdg-mark:after{bottom:0;border-bottom-color:#ffe596;border-top:0}'
+          + '#kd-gift.kdg-tight .kdg-view{height:96px}#kd-gift.kdg-tight .kdg-strip{top:8px}#kd-gift.kdg-tight .kdg-t{height:80px}#kd-gift.kdg-tight .kdg-t img{width:58px;height:58px}'
+          + '#kd-gift.kdg-tight .kdg-card{padding:5px 10px 5px 6px;gap:10px}#kd-gift.kdg-tight .kdg-card b{font-size:13px}#kd-gift.kdg-tight .kdg-card span.s{font-size:12px;margin-top:1px;line-height:1.25}'
+          + '#kd-gift.kdg-tight .kdg-odds{display:none}#kd-gift.kdg-tight .kdg-h{margin:8px 0 4px!important}#kd-gift.kdg-tight .kdg-grid{gap:4px!important}#kd-gift.kdg-tight .kdg-ok{margin-top:8px!important;min-height:44px!important}#kd-gift.kdg-tight #kd-gift-res{margin-top:8px!important}'
+          + '#kd-gift.kdg-tiny .kdg-view{height:84px}#kd-gift.kdg-tiny .kdg-t{height:68px}#kd-gift.kdg-tiny .kdg-t img{width:48px;height:48px}#kd-gift.kdg-tiny .kdg-card span.s{display:none}'
           + '@media (prefers-reduced-motion:reduce){#kd-gift *{animation:none!important;transition:none!important}}';
         document.head.appendChild(st);
       }
 
       var o = document.createElement('div'); o.id = 'kd-gift'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-labelledby', 'kd-gift-t');
-      o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:24px 20px;overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,#2a2062,#0c0824 78%);font-family:' + F + ';color:#fff';
+      o.style.cssText = 'position:fixed;inset:0;z-index:2147482000;display:flex;align-items:center;justify-content:center;padding:max(14px,env(safe-area-inset-top)) 20px max(14px,env(safe-area-inset-bottom));overflow-y:auto;background:radial-gradient(ellipse at 50% 30%,#2a2062,#0c0824 78%);font-family:' + F + ';color:#fff';
       var wrap = document.createElement('div'); wrap.style.cssText = 'max-width:330px;width:100%;box-sizing:border-box;text-align:center;position:relative;margin:auto';
       o.appendChild(wrap);
+      /* co giãn theo chiều cao màn thật: web có thanh địa chỉ thấp hơn app, nên không cài chết kích cỡ */
+      var fitGift = function () { var h = window.innerHeight || 800; o.classList.toggle('kdg-tight', h < 780); o.classList.toggle('kdg-tiny', h < 600); };
+      fitGift(); window.addEventListener('resize', fitGift);
       /* khóa màn hình: chưa nhận quà xong thì không thoát được (nút Back, vuốt kéo, chạm ra ngoài đều vô hiệu) */
       var locked = true;
       function backTrap() { if (locked) { try { history.pushState({ kdg: 1 }, '', location.href); } catch (e) {} } }
@@ -456,6 +466,7 @@
         + '<p style="margin:6px 0 0;font:700 14px ' + F + ';color:#ffe596">' + G('Chạm vào hộp để mở', 'Tap the box to open it') + '</p>';
       wrap.appendChild(s1);
       document.body.appendChild(o);
+      gateOpen();   /* màn quà đã phủ kín: bây giờ mới được lộ Trạm phía sau */
 
       var burstAt = function (el, n, col) {
         var r = el ? el.getBoundingClientRect() : { left: innerWidth / 2, top: innerHeight / 2, width: 0, height: 0 };
@@ -486,11 +497,11 @@
 
       /* ---- bước 2: dải món đồ lướt qua, dừng ở món đã bốc ---- */
       var spin = function () {
-        o.style.alignItems = 'flex-start'; wrap.style.marginTop = '9vh';
+        o.style.alignItems = 'flex-start'; wrap.style.margin = '0 auto';
         var s2 = document.createElement('div');
         s2.innerHTML = '<h2 style="margin:0 0 12px;font:800 20px/1.25 ' + F + ';color:#f4cf7a;text-wrap:balance">' + G('Đang quay món bí ẩn', 'Spinning your mystery item') + '</h2>'
           + '<div class="kdg-view" id="kd-gift-view"><div class="kdg-mark"></div><div class="kdg-strip" id="kd-gift-strip"></div></div>'
-          + '<p style="margin:8px 0 0;font:600 14px/1.4 ' + F + ';color:#d8d0f5;text-wrap:balance">' + oddsTxt + '</p>'
+          + '<p class="kdg-odds" style="margin:8px 0 0;font:600 14px/1.4 ' + F + ';color:#d8d0f5;text-wrap:balance">' + oddsTxt + '</p>'
           + '<div id="kd-gift-res" style="margin-top:14px"></div>';
         wrap.appendChild(s2);
         var strip = document.getElementById('kd-gift-strip'), view = document.getElementById('kd-gift-view');
@@ -518,36 +529,54 @@
           var cardHtml = function (ic, ttl, sub, st2) { if (ic.indexOf('<img') === 0) ic = '<span style="flex:none;width:49px;display:flex;justify-content:center">' + ic + '</span>'; return '<div class="kdg-card" style="' + (st2 || '') + '">' + ic + '<span style="min-width:0"><b>' + ttl + '</b><span class="s">' + sub + '</span></span></div>'; };
           if (win) { var R2 = GIFT_RAR[win.r]; h += '<div class="kdg-card" style="--rc:' + R2.c + ';border:1.5px solid ' + R2.c + ';background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.05));animation:kdgPop .45s both,kdgGlow 1.8s ease-in-out infinite .45s"><img src="' + win.img + '" alt="" width="64" height="64" style="flex:none;width:64px;height:64px;object-fit:contain"><span style="min-width:0"><span style="display:inline-block;margin-bottom:3px;padding:1px 9px;border-radius:99px;background:' + R2.c + ';color:#fff;font:800 11.5px ' + F + '">' + RN(win.r) + '</span><b style="font-size:15.5px">' + win.name + '</b><span class="s">' + G('Đã vào Tủ Tri kỷ của bạn', 'Added to your Soulmate closet') + '</span></span></div>'; }
           if (g.bonusOnly) {
-            h += '<button type="button" id="kd-gift-ok" style="margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Xong', 'Done') + '</button>';
+            h += '<button type="button" id="kd-gift-ok" class="kdg-ok" style="position:sticky;bottom:10px;z-index:2;margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Xong', 'Done') + '</button>';
           } else {
-          h += '<p style="margin:12px 0 6px;font:700 12.5px ' + F + ';color:#ffe596;text-align:left">' + G('Bạn cũng nhận được', 'You also get') + '</p><div style="display:grid;gap:6px">';
+          h += '<p class="kdg-h" style="margin:12px 0 6px;font:700 12.5px ' + F + ';color:#ffe596;text-align:left">' + G('Bạn cũng nhận được', 'You also get') + '</p><div class="kdg-grid" style="display:grid;gap:6px">';
           if (g.tier) h += cardHtml('<img src="assets/gift/qt_tamlong.webp" alt="" width="36" height="36" style="flex:none;width:36px;height:36px;object-fit:contain">', G('Gói ', 'Pack: ') + (en ? 'Dragon Seeker' : 'Tầm Long'), G('Gói hội viên, trị giá 79.000đ. Dùng đến hết ngày ' + end, 'Membership pack, worth 79,000 VND. Active until ' + end), 'padding:5px 10px 5px 6px');
           fixed.forEach(function (id) { var m = GIFT_META[id]; h += cardHtml(giftIcon(id, 36), en ? m.en : m.vn, m.img ? G('Phi thuyền, sẽ gắn sẵn cho bạn', 'A ship, set up for you') : m.rg ? G('Hiệu ứng quanh avatar, sẽ gắn sẵn cho bạn', 'Effect around your avatar, set up for you') : G('Uống trong Tủ đồ', 'Drink it from the Closet'), 'padding:5px 10px 5px 6px'); });
           h += cardHtml('<img src="assets/gift/qt_coin.webp" alt="" width="36" height="36" style="flex:none;width:36px;height:36px;object-fit:contain">', '+' + g.gold + ' Coin', G('Đã vào ví của bạn', 'Already in your wallet'), 'padding:5px 10px 5px 6px') + '</div>';
-          h += '<button type="button" id="kd-gift-ok" style="margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Gắn hết và bắt đầu', 'Set up all and start') + '</button>'
-            + '<button type="button" id="kd-gift-later" style="margin-top:8px;width:100%;min-height:44px;border:0;background:none;color:#d8d0f5;font:700 15px ' + F + ';cursor:pointer">' + G('Để sau', 'Later') + '</button>';
+          h += '<button type="button" id="kd-gift-ok" class="kdg-ok" style="position:sticky;bottom:10px;z-index:2;margin-top:14px;width:100%;min-height:46px;border:0;border-radius:999px;background:linear-gradient(180deg,#ffe596,#f0a93c);color:#2c1c4a;font:800 16px ' + F + ';cursor:pointer;box-shadow:inset 0 2px 0 rgba(255,255,255,.55),0 8px 24px rgba(240,169,60,.35)">' + G('Gắn hết và bắt đầu', 'Set up all and start') + '</button>';
           }
           res.innerHTML = h;
           var ok = document.getElementById('kd-gift-ok');
           var closeGift = function () { unlock(); ls(K_GIFT, null); try { o.parentNode.removeChild(o); } catch (e) {} };
           /* Gắn hết: phi thuyền vào chỗ phi thuyền, hiệu ứng mini vào chỗ hiệu ứng. Ly nước không "gắn", người chơi uống trong Tủ đồ. */
+          var equipping = false;
           ok.onclick = function () {
+            if (equipping) return;
             if (g.bonusOnly) { closeGift(); return; }
+            equipping = true; ok.disabled = true; ok.style.opacity = '.85'; ok.textContent = G('Đang gắn…', 'Setting up…');
+            var saved = false;
+            var applyTo = function (dd) {
+              dd.owned_items = Array.isArray(dd.owned_items) ? dd.owned_items : [];
+              dd.equipped = dd.equipped || {};
+              fixed.forEach(function (id) { if (dd.owned_items.indexOf(id) < 0) dd.owned_items.push(id); });
+              if (fixed.indexOf('ga_s_duck') >= 0) { var u = {}, old = dd.equipped.ufo || {}; Object.keys(old).forEach(function (k) { u[k] = old[k]; }); u.hull = 'ga_s_duck'; dd.equipped.ufo = u; }
+              if (fixed.indexOf('mn_rainbow') >= 0) dd.equipped.mini = 'mn_rainbow';
+              dd.gift_seen = Array.isArray(dd.gift_seen) ? dd.gift_seen : []; fixed.forEach(function (id) { if (dd.gift_seen.indexOf(id) < 0) dd.gift_seen.push(id); });
+            };
             try {
               var dd = window.KD && KD.data;
-              if (dd) {
-                dd.owned_items = Array.isArray(dd.owned_items) ? dd.owned_items : [];
-                dd.equipped = dd.equipped || {};
-                fixed.forEach(function (id) { if (dd.owned_items.indexOf(id) < 0) dd.owned_items.push(id); });
-                if (fixed.indexOf('ga_s_duck') >= 0) { var u = {}, old = dd.equipped.ufo || {}; Object.keys(old).forEach(function (k) { u[k] = old[k]; }); u.hull = 'ga_s_duck'; dd.equipped.ufo = u; }
-                if (fixed.indexOf('mn_rainbow') >= 0) dd.equipped.mini = 'mn_rainbow';
-                dd.gift_seen = Array.isArray(dd.gift_seen) ? dd.gift_seen : []; fixed.forEach(function (id) { if (dd.gift_seen.indexOf(id) < 0) dd.gift_seen.push(id); });
-                try { KD.save(); } catch (e) {}
+              if (dd && !window.__kdFrozen) { applyTo(dd); KD.save(); saved = true; }
+              else if (window.KD && KD.guard && KD.guard.KEYS) {
+                /* Trạm đang bị khóa ghi (khung ẩn vừa cấp dữ liệu, chờ nạp lại): KD.save() sẽ lặng lẽ bỏ qua, nên ghi thẳng vào bản đã lưu rồi nạp lại */
+                var K = KD.guard.KEYS, d2 = JSON.parse(localStorage.getItem(K.data) || 'null');
+                if (d2 && typeof d2 === 'object') {
+                  applyTo(d2); var raw2 = JSON.stringify(d2), sg2 = KD.guard.sign(raw2);
+                  localStorage.setItem(K.data, raw2); localStorage.setItem(K.sig, sg2); localStorage.setItem(K.backup, JSON.stringify({ raw: raw2, sig: sg2 }));
+                  saved = true;
+                }
               }
             } catch (e) {}
-            closeGift();
+            /* gắn xong thật rồi mới đi tiếp: lưu máy, đẩy lên máy chủ, rồi nạp lại Trạm để phi thuyền/hiệu ứng hiện đúng ngay */
+            var finish = function () {
+              ok.textContent = G('Đã gắn ✓', 'Done ✓');
+              setTimeout(function () { closeGift(); if (saved) { try { location.reload(); } catch (e) {} } }, calm ? 0 : 450);
+            };
+            var fin = false, once = function () { if (fin) return; fin = true; finish(); };
+            setTimeout(once, 2500);   /* mạng chậm thì vẫn đi tiếp, dữ liệu đã nằm trong máy và sẽ đồng bộ sau */
+            try { flush().then(once, once); } catch (e) { once(); }
           };
-          var later = document.getElementById('kd-gift-later'); if (later) later.onclick = closeGift;
           try { ok.focus(); } catch (e) {}
         };
         if (calm || !win) { strip.style.transform = 'translateX(' + finalX + 'px)'; showResult(); return; }
@@ -566,7 +595,7 @@
       };
     } catch (e) {}
   }
-  try { setTimeout(showGift, 1600); } catch (e) {}
+  try { if (gateOn()) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showGift); else showGift(); } setTimeout(showGift, 1600); } catch (e) {}
 
   /* Tài khoản đã chơi (máy chủ có ngày hoạt động hoặc mốc Vô Ngã) đăng nhập trên máy chưa từng chạy hướng dẫn người mới (đổi máy, cài lại app):
      đánh dấu xong phần hướng dẫn để app không dẫn lại từng bước như người mới. Hồ sơ cơ thể và thiết bị vẫn nằm trong máy nên chỉ hỏi lại hai màn đó. */
@@ -586,14 +615,15 @@
   function tryBonus(mno) {
     try {
       var key = 'kd_lgb_' + (mno > 0 ? mno : 'x');
-      if (bonusTried || ls(key) === '1') return;
+      if (bonusTried || ls(key) === '1') return false;
       bonusTried = true;
       api('POST', '/v1/gift/bonus', {}).then(function (g) {
         if (!g || g.status !== 200 || !g.json) return;
         ls(key, '1');
         if (g.json.bonus) { noteGift({ gold: 0, items: [], bonus: g.json.bonus, odds: g.json.odds || null, tier: '', end: '', bonusOnly: 1 }); try { bootstrap(); } catch (e) {} }
-      });
-    } catch (e) {}
+      }).catch(function () {}).then(gateCheck);
+      return true;
+    } catch (e) { return false; }
   }
   function bootstrap() {
     return api('POST', '/v1/bootstrap', {}).then(function (r) {
@@ -603,7 +633,10 @@
         { var mno = Math.floor(Number(r.json.member_no)); if (mno > 0) ls('kd_member_no', String(mno)); }   /* số thành viên cố định: nhớ trên máy để trang đăng nhập hiện lại */
         if (r.json.subscription && r.json.subscription.tier) ls('kd_plan_tier', r.json.subscription.tier);
         applySub(r.json.subscription);
-        if (r.json.launch_gift) noteGift(r.json.launch_gift); else tryBonus(Math.floor(Number(r.json.member_no)));
+        var gotGift = !!r.json.launch_gift, willWelcome = r.json.welcome_gift_claimed === false && !giftTried;
+        if (gotGift) noteGift(r.json.launch_gift);
+        var bonusGo = gotGift ? false : tryBonus(Math.floor(Number(r.json.member_no)));
+        if (!willWelcome) { ls('kd_gift_checked', ls('kdrive_user_email') || '1'); if (!gotGift && !bonusGo) gateCheck(); }   /* đã biết chắc có quà hay không: quà hiện thì tự mở cổng, không có thì mở Trạm */
         mirror(r.json.coins, invItems(r.json));
         restoreDays(r.json.vonga);
         if (ls(K_GRS) !== '1') restoreGameKeys(r.json.progress && r.json.progress.game);
@@ -617,8 +650,8 @@
         }
         return r.json;
       }
-      return null;
-    });
+      gateCheck(); return null;
+    }, function () { gateCheck(); return null; });
   }
   /* chép Coin và đồ của máy chủ về máy. Chỉ chép khi không còn việc nào đang chờ gửi, để không làm số Coin nhảy lùi. */
   var pending = 0;
@@ -817,5 +850,5 @@
   try { checkVersionAtStart(); } catch (e) {}
   window.KDSync = { appVer: APP_VER, apiUrl: API_URL, fixVayRule: fixVayRule, pushProgress: pushProgress, sync: sync, login: login, loginEx: loginEx, release: release, deviceId: deviceId, bootstrap: bootstrap, state: state, claim: claim, buyItem: buyItem, exchange: exchange, flush: flush, syncDays: syncDays, api: api, remove: remove, enabled: function () { return !!API_URL; } };
   /* không còn gọi định kỳ 6 giờ một lần. Chỉ gửi bù việc đang chờ (nếu có) sau khi mở app. */
-  if (API_URL) { setTimeout(function () { if (!loggedIn()) return; flush().then(function () { return bootstrap(); }).then(syncDays); }, document.readyState === 'complete' ? 1500 : 4000); document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(function () { flush().then(syncDays); }, 1500); }); }
+  if (API_URL) { setTimeout(function () { if (!loggedIn()) { gateOpen(); return; } (gateOn() ? bootstrap().then(function () { return flush(); }) : flush().then(function () { return bootstrap(); })).then(syncDays); }, gateOn() ? 0 : (document.readyState === 'complete' ? 1500 : 4000)); document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(function () { flush().then(syncDays); }, 1500); }); }
 })();

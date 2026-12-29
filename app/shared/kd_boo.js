@@ -223,5 +223,9 @@
     } catch (e) {}
   }
 
+  /* Tin báo không được phụ thuộc vào nhịp vẽ lại đĩa bay: lần hỏi máy chủ đầu tiên có thể rơi vào lúc chưa có phiên (HAS còn null mãi).
+     Tự hỏi lại mỗi 3 giây cho tới khi biết, và vẽ lại tin khi chuyển màn. */
+  setInterval(function () { try { if (document.hidden) return; if (HAS === null) loadHas(); if (!ST) fetchStatus(false); else paint(); paintNews(); } catch (e) {} }, 3000);
+
   window.KDBoo = { tick: tick, refresh: function () { return fetchStatus(true); }, open: openSheet };
 })();
