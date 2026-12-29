@@ -11,10 +11,9 @@
   var listeners = [];
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function loggedIn() { return ls('kd_test_mode') !== '1' && ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
+  function loggedIn() { return ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
 
   function readCache() {
-    if (ls('kd_test_mode') === '1') { cache = null; return null; }   /* test: không có thẻ nào cho tới khi tự nhận */
     if (cache) return cache;
     try { cache = JSON.parse(ls(CACHE_KEY) || 'null'); } catch (e) { cache = null; }
     return cache;

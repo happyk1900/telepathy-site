@@ -1,3 +1,24 @@
+/* ===== NGĂN LƯU TRỮ RIÊNG CHO CHẾ ĐỘ TEST =====
+   Khi sessionStorage.kd_ns === 't' (đang test), mọi localStorage.getItem/setItem/removeItem/key/length/clear đều tự gắn tiền tố "T:".
+   Dữ liệu thật của người chơi nằm ở khóa không có tiền tố nên KHÔNG BAO GIỜ bị đọc, ghi hay xóa trong lúc test.
+   Phải là file nạp đầu tiên ở mọi trang. Thoát app thì sessionStorage mất, lần mở sau tự về dữ liệu thật. ===== */
+(function(){try{
+  var P=Storage.prototype,LS=window.localStorage,NS='T:';
+  var og=P.getItem,os=P.setItem,orm=P.removeItem,ok=P.key,oc=P.clear;
+  var lenD=Object.getOwnPropertyDescriptor(P,'length');
+  function olen(){return lenD&&lenD.get?lenD.get.call(LS):0}
+  window.__kdRaw={get:function(k){return og.call(LS,k)},set:function(k,v){os.call(LS,k,v)},rem:function(k){orm.call(LS,k)},key:function(i){return ok.call(LS,i)},len:olen};
+  var on=false;try{on=sessionStorage.getItem('kd_ns')==='t'}catch(e){}
+  if(!on)return;
+  function tkeys(){var a=[],n=olen(),i,k;for(i=0;i<n;i++){k=ok.call(LS,i);if(k&&k.indexOf(NS)===0)a.push(k.slice(NS.length))}return a}
+  P.getItem=function(k){return this===LS?og.call(this,NS+k):og.call(this,k)};
+  P.setItem=function(k,v){return this===LS?os.call(this,NS+k,v):os.call(this,k,v)};
+  P.removeItem=function(k){return this===LS?orm.call(this,NS+k):orm.call(this,k)};
+  P.key=function(i){if(this!==LS)return ok.call(this,i);var a=tkeys();return a[i]===undefined?null:a[i]};
+  P.clear=function(){if(this===LS){tkeys().forEach(function(k){orm.call(LS,NS+k)})}else oc.call(this)};
+  if(lenD&&lenD.get)Object.defineProperty(P,'length',{configurable:true,get:function(){return this===LS?tkeys().length:lenD.get.call(this)}});
+  window.__kdNS=true;
+}catch(e){}})();
 /* ===== LÀM MỚI HOÀN TOÀN (bản test): lần mở đầu tiên sau bản này xóa sạch dữ liệu cũ (điểm, coin, lịch sử, nhân vật, đăng nhập) như người mới.
    Chỉ chạy MỘT LẦN trên mỗi máy nhờ cờ 'kd_fresh_2611'. Giữ ngôn ngữ đã chọn và cờ 'kd_boss_seed' để tài khoản thử không tự nhận lại 1.000.000 Coin + 99 ngày ảo.
    TRƯỚC KHI PHÁT HÀNH: xóa khối này. ===== */
@@ -98,57 +119,38 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 
-/* ===== CHẾ ĐỘ TEST (người mới tinh, không gọi máy chủ) =====
-   Vào: bấm dòng khẩu hiệu ở màn đăng nhập 7 lần, nhập mã. Dữ liệu thật trên máy được CẤT vào IndexedDB 'kdrive_testbk', máy chạy như người mới.
-   Thoát: nút nhỏ "TEST" góc trên trái → chép trả đúng dữ liệu cũ. Không đụng tới máy chủ: cờ kdrive_guest=1 tắt toàn bộ đồng bộ. */
+/* ===== CHẾ ĐỘ TEST (người mới tinh, ngăn lưu trữ riêng, không gọi máy chủ) =====
+   Vào: bấm 7 lần vào vùng tiêu đề ở màn đăng nhập, nhập mã. Từ đó localStorage chuyển sang ngăn "T:" (xem đầu file); dữ liệu thật không bị đụng tới, không cần cất hay chép trả.
+   Mỗi lần vào là xóa ngăn T: rồi dựng lại từ đầu. Thoát: nút nhỏ "TEST" góc trên trái, hoặc tắt hẳn app. Không có thẻ phiên nên không gọi được máy chủ. ===== */
 (function () {
   'use strict';
   if (window.kdTestEnter) return;
-  var DBN = 'kdrive_testbk', KEEP = ['kdrive_lang', 'kd_boss_seed', 'kd_fresh_2611', 'kd_device_id'];
-  function isTest() { try { return localStorage.getItem('kd_test_mode') === '1'; } catch (e) { return false; } }
-  function idb() { return new Promise(function (res) { try { var q = indexedDB.open(DBN, 1); q.onupgradeneeded = function () { q.result.createObjectStore('s'); }; q.onsuccess = function () { res(q.result); }; q.onerror = function () { res(null); }; q.onblocked = function () { res(null); }; } catch (e) { res(null); } }); }
-  function idbGet(db) { return new Promise(function (res) { try { var r = db.transaction('s', 'readonly').objectStore('s').get('bk'); r.onsuccess = function () { res(r.result || null); }; r.onerror = function () { res(null); }; } catch (e) { res(null); } }); }
-  function idbPut(db, v) { return new Promise(function (res) { try { var tx = db.transaction('s', 'readwrite'); tx.objectStore('s').put(v, 'bk'); tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; tx.onabort = function () { res(false); }; } catch (e) { res(false); } }); }
-  function idbDel(db) { return new Promise(function (res) { try { var tx = db.transaction('s', 'readwrite'); tx.objectStore('s').delete('bk'); tx.oncomplete = function () { res(true); }; tx.onerror = function () { res(false); }; } catch (e) { res(false); } }); }
-
-  /* vào test: cất dữ liệu thật (một lần), xóa sạch, đặt cờ khách để không gọi máy chủ */
+  var NS = 'T:';
+  function isTest() { try { return window.__kdNS === true && localStorage.getItem('kd_test_mode') === '1'; } catch (e) { return false; } }
+  function wipeT() {
+    var R = window.__kdRaw; if (!R) return;
+    var del = [], n = R.len(), i, k;
+    for (i = 0; i < n; i++) { k = R.key(i); if (k && k.indexOf(NS) === 0) del.push(k); }
+    del.forEach(function (x) { R.rem(x); });
+  }
   window.kdTestEnter = async function () {
     try {
-      var db = await idb(); if (!db) return false;
-      if (!isTest()) {   /* đang ở test rồi thì KHÔNG cất lại: dữ liệu hiện tại là dữ liệu test, bản cất cũ mới là dữ liệu thật */
-        var o = {}; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); o[k] = localStorage.getItem(k); }
-        var okp = await idbPut(db, { t: Date.now(), d: o });
-        if (!okp) { db.close(); return false; }
-        var chk = await idbGet(db); if (!chk || !chk.d) { db.close(); return false; }   /* đọc lại cho chắc rồi mới xóa */
-      }
-      db.close();
-      var keep = {}; KEEP.forEach(function (k) { try { var v = localStorage.getItem(k); if (v != null) keep[k] = v; } catch (e) {} });
-      try { localStorage.clear(); } catch (e) {} try { sessionStorage.clear(); } catch (e) {}
-      Object.keys(keep).forEach(function (k) { try { localStorage.setItem(k, keep[k]); } catch (e) {} });
-      localStorage.setItem('kd_test_mode', '1');
-      localStorage.setItem('kdrive_guest', '1');
-      localStorage.setItem('kdrive_session', 'active');
-      localStorage.setItem('kdrive_terms_agreed', 'true');
-      localStorage.setItem('kdrive_logged_in_user', 'TEST');
-      localStorage.setItem('kdrive_user_email', 'test');
+      var R = window.__kdRaw; if (!R) return false;
+      var lang = R.get('kdrive_lang');   /* luôn đọc khóa thật, kể cả khi đã ở ngăn T: */
+      wipeT();
+      if (lang) R.set(NS + 'kdrive_lang', lang);
+      R.set(NS + 'kd_boss_seed', '1'); R.set(NS + 'kd_fresh_2611', '1');
+      R.set(NS + 'kd_test_mode', '1'); R.set(NS + 'kdrive_guest', '1'); R.set(NS + 'kdrive_session', 'active');
+      R.set(NS + 'kdrive_terms_agreed', 'true'); R.set(NS + 'kdrive_logged_in_user', 'TEST'); R.set(NS + 'kdrive_user_email', 'test');
+      sessionStorage.setItem('kd_ns', 't');
       return true;
     } catch (e) { return false; }
   };
-  /* thoát test: chép trả dữ liệu thật */
   window.kdTestExit = async function () {
-    try {
-      var db = await idb(), bk = db ? await idbGet(db) : null;
-      if (db && !bk) { db.close(); db = null; }
-      try { localStorage.clear(); } catch (e) {} try { sessionStorage.clear(); } catch (e) {}
-      if (bk && bk.d) { Object.keys(bk.d).forEach(function (k) { if (typeof bk.d[k] === 'string') { try { localStorage.setItem(k, bk.d[k]); } catch (e) {} } }); }
-      else { KEEP.forEach(function () {}); }
-      if (db) { await idbDel(db); db.close(); }
-    } catch (e) {}
+    try { wipeT(); sessionStorage.removeItem('kd_ns'); } catch (e) {}
     location.href = 'index.html';
   };
   window.kdIsTest = isTest;
-  /* đang ở test thì mỗi trang đều dọn lại: không có thẻ phiên, không thẻ cũ, luôn là khách */
-  if (isTest()) { try { ['kd_srv_tok','kd_srv_exp','kd_srv_state','kd_srv_replaced','kd_cards_cache','kd_srv_q','kd_srv_xq'].forEach(function (k) { localStorage.removeItem(k); }); localStorage.setItem('kdrive_guest', '1'); localStorage.setItem('kdrive_session', 'active'); } catch (e) {} }
 
   function pill() {
     if (!isTest() || document.getElementById('kd-test-pill')) return;

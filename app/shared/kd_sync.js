@@ -14,8 +14,7 @@
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function plugin() { try { return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.GoogleAuth; } catch (e) { return null; } }
-  function isTest() { try { return localStorage.getItem('kd_test_mode') === '1'; } catch (e) { return false; } }   /* chế độ test: tuyệt đối không đụng máy chủ */
-  function loggedIn() { return !isTest() && ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
+  function loggedIn() { return ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
   function timeout(ms, val) { return new Promise(function (r) { setTimeout(function () { r(val === undefined ? null : val); }, ms); }); }
   function jparse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
 
@@ -125,7 +124,7 @@
 
   /* gọi API có thẻ phiên; thẻ hỏng hoặc hết hạn thì đăng nhập lại đúng một lần */
   function api(method, path, body) {
-    if (!API_URL || isTest()) return Promise.resolve({ status: 0, json: null });
+    if (!API_URL) return Promise.resolve({ status: 0, json: null });
     return sessionToken(false).then(function (tok) {
       if (!tok) return { status: 0, json: null };
       return http(method, path, body, tok).then(function (r) {
