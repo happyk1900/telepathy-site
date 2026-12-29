@@ -1389,9 +1389,9 @@ var area=W*H/(390*800);put(Math.round(5*area),true);put(Math.round(34*area),fals
 <script>
 /* Lối vào chế độ test (ẩn): bấm dòng khẩu hiệu 7 lần, nhập mã. Mã chỉ lưu dạng băm SHA-256. Không gọi máy chủ. */
 (function(){
-  var tag=document.getElementById('t-tag');if(!tag)return;
   var HASH='86c6d8a60a082948071c657a5e3d7fcc1c0b461a7dee37869a1056794e525658',n=0,t=0;
-  tag.addEventListener('click',function(){var now=Date.now();if(now-t>1500)n=0;t=now;n++;if(n>=7){n=0;ask()}});
+  /* dòng khẩu hiệu bị ẩn ở màn này: chạm 7 lần vào vùng tiêu đề (30% trên cùng, không phải nút/ô nhập) */
+  document.addEventListener('click',function(e){var el=e.target;if(el&&el.closest&&el.closest('button,a,input,textarea,select,[role=button],#kd-tm-ask'))return;if(e.clientY>window.innerHeight*0.3)return;var now=Date.now();if(now-t>1500)n=0;t=now;n++;if(n>=7){n=0;ask()}},true);
   function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
   function ask(){
     if(document.getElementById('kd-tm-ask')||!window.kdTestEnter||!window.crypto||!crypto.subtle)return;
