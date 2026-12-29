@@ -1386,33 +1386,5 @@ var area=W*H/(390*800);put(Math.round(5*area),true);put(Math.round(34*area),fals
     var w=Date.now()-t0;if((!window.__kdCrashRan&&w>3000)||w>45000){clearInterval(iv);window.kdLoginUnlock()}},500);
 })();
 </script>
-<script>
-/* Lối vào chế độ test (ẩn): bấm dòng khẩu hiệu 7 lần, nhập mã. Mã chỉ lưu dạng băm SHA-256. Không gọi máy chủ. */
-(function(){
-  var HASH='86c6d8a60a082948071c657a5e3d7fcc1c0b461a7dee37869a1056794e525658',n=0,t=0;
-  /* dòng khẩu hiệu bị ẩn ở màn này: chạm 7 lần vào vùng tiêu đề (30% trên cùng, không phải nút/ô nhập) */
-  document.addEventListener('click',function(e){var el=e.target;if(el&&el.closest&&el.closest('button,a,input,textarea,select,[role=button],#kd-tm-ask'))return;if(e.clientY>window.innerHeight*0.3)return;var now=Date.now();if(now-t>1500)n=0;t=now;n++;if(n>=7){n=0;ask()}},true);
-  function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
-  function ask(){
-    if(document.getElementById('kd-tm-ask')||!window.kdTestEnter||!window.crypto||!crypto.subtle)return;
-    var ov=document.createElement('div');ov.id='kd-tm-ask';
-    ov.style.cssText='position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(6,4,20,.82);font-family:"Be Vietnam Pro",system-ui,sans-serif';
-    ov.innerHTML='<div style="width:min(100%,320px);background:#140f33;border:1px solid rgba(150,255,214,.35);border-radius:20px;padding:18px 16px 14px;color:#fff;text-align:center"><div style="font-size:16px;font-weight:800">Chế độ test</div><input type="password" autocomplete="off" style="width:100%;box-sizing:border-box;margin:12px 0 6px;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:16px;text-align:center"><div data-m style="min-height:18px;font-size:12.5px;color:#ffb3bd"></div><div style="display:flex;gap:8px;margin-top:8px"><button data-n style="flex:1;height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;font-weight:700;font-size:14px">Thôi</button><button data-y style="flex:1;height:42px;border-radius:12px;border:0;background:#3ecf8e;color:#06241a;font-weight:800;font-size:14px">Vào</button></div></div>';
-    var inp=ov.querySelector('input'),msg=ov.querySelector('[data-m]'),go=ov.querySelector('[data-y]');
-    ov.querySelector('[data-n]').onclick=function(){ov.remove()};
-    go.onclick=function(){
-      go.disabled=true;msg.textContent='';
-      sha(inp.value||'').then(function(h){
-        if(h!==HASH){msg.textContent='Sai mã';go.disabled=false;return}
-        return window.kdTestEnter().then(function(ok){
-          if(!ok){msg.textContent='Không cất được dữ liệu thật, đã hủy';go.disabled=false;return}
-          document.body.classList.add('leaving');setTimeout(function(){location.href='gioi_thieu_thiet_bi.html'},500);
-        });
-      }).catch(function(){msg.textContent='Lỗi, thử lại';go.disabled=false});
-    };
-    document.body.appendChild(ov);setTimeout(function(){try{inp.focus()}catch(e){}},50);
-  }
-})();
-</script>
 </body>
 </html>

@@ -11,7 +11,7 @@
   var listeners = [];
 
   function ls(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-  function loggedIn() { return window.__kdNS === true || ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
+  function loggedIn() { return ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
 
   function readCache() {
     if (cache) return cache;
@@ -38,7 +38,7 @@
   function refresh(cb) {
     if (!loggedIn()) { cb && cb(readCache()); return; }
     if (pending) { pending.then(function () { cb && cb(readCache()); }); return; }
-    var call = (window.KDSync && (window.__kdNS === true || KDSync.enabled())) ? KDSync.api('GET', '/v1/cards/mine') : rawFetch('/v1/cards/mine');
+    var call = (window.KDSync && KDSync.enabled()) ? KDSync.api('GET', '/v1/cards/mine') : rawFetch('/v1/cards/mine');
     pending = call.then(function (r) {
       pending = null;
       if (r.status === 200 && r.json && r.json.ok) { writeCache(r.json); fire(); }

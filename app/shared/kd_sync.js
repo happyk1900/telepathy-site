@@ -14,20 +14,7 @@
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} return null; }
   function plugin() { try { return window.Capacitor && Capacitor.Plugins && Capacitor.Plugins.GoogleAuth; } catch (e) { return null; } }
-  /* ===== MÁY CHỦ GIẢ cho chế độ test (ngăn lưu trữ T:). Tuyệt đối không gọi máy chủ thật, không đăng nhập Google. =====
-     Chỉ giả những đường người mới cần: kho thẻ và thẻ đầu tiên (Baby Boo, số phát hành 1). Đường khác trả status 0 như chưa có mạng. */
-  function testApi(method, path) {
-    function rd() { try { return JSON.parse(localStorage.getItem('kd_test_cards') || '[]'); } catch (e) { return []; } }
-    function mine(cards) { return { status: 200, json: { ok: true, cards: cards, radar_code: 'KD-TEST01', player_id_last6: 'TEST01', member_no: null } }; }
-    if (path === '/v1/cards/mine') return mine(rd());
-    if (path === '/v1/card/first') {
-      var c = rd(), have = c.filter(function (x) { return x.char_id === 'pig'; })[0];
-      if (!have) { have = { char_id: 'pig', edition_no: 1, created_at: new Date().toISOString() }; c.push(have); try { localStorage.setItem('kd_test_cards', JSON.stringify(c)); } catch (e) {} }
-      return { status: 200, json: { ok: true, card: have, already: false } };
-    }
-    return { status: 0, json: null };
-  }
-  function loggedIn() { return !window.__kdNS && ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
+  function loggedIn() { return ls('kdrive_session') === 'active' && ls('kdrive_guest') !== 'true' && ls('kdrive_guest') !== '1'; }
   function timeout(ms, val) { return new Promise(function (r) { setTimeout(function () { r(val === undefined ? null : val); }, ms); }); }
   function jparse(s) { try { return JSON.parse(s); } catch (e) { return null; } }
 
@@ -137,7 +124,6 @@
 
   /* gọi API có thẻ phiên; thẻ hỏng hoặc hết hạn thì đăng nhập lại đúng một lần */
   function api(method, path, body) {
-    if (window.__kdNS === true) return Promise.resolve(testApi(method, path));   /* đang test: máy chủ giả, không đụng máy chủ thật */
     if (!API_URL) return Promise.resolve({ status: 0, json: null });
     return sessionToken(false).then(function (tok) {
       if (!tok) return { status: 0, json: null };
