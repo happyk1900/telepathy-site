@@ -625,9 +625,32 @@
       return true;
     } catch (e) { return false; }
   }
+  /* ĐỢT RESET: máy chủ gửi kèm "mã đợt" (epoch). Máy chủ vừa reset mà máy này còn dữ liệu cũ của lần chơi trước
+     (tài khoản trên máy chủ còn trống, máy lại có tiến trình) thì xóa sạch dữ liệu cũ trên máy rồi nạp lại từ đầu,
+     để không đẩy đồ cũ lên máy chủ mới. Tài khoản đã chơi trên máy chủ mới thì không bao giờ bị xóa. */
+  var K_EPOCH = 'kd_epoch';
+  function epochCheck(j) {
+    try {
+      var e = j && typeof j.epoch === 'string' ? j.epoch : '';
+      if (!e || ls(K_EPOCH) === e) return false;
+      var nd = j.vonga && Array.isArray(j.vonga.days) ? j.vonga.days.length : 0;
+      var srvFresh = !(Number(j.act_days) >= 1 || nd >= 1);
+      var D = kdData();
+      var hasLocal = ls('kdrive_flow') === 'done' || !!(D && Number(D.act_days) >= 1);
+      if (!(srvFresh && hasLocal)) { ls(K_EPOCH, e); return false; }
+      var dev = ls('kd_device_id');
+      try { localStorage.clear(); } catch (x) {}
+      try { sessionStorage.clear(); } catch (x) {}
+      if (dev) ls('kd_device_id', dev);
+      ls(K_EPOCH, e);
+      try { location.reload(); } catch (x) {}
+      return true;
+    } catch (x) { return false; }
+  }
   function bootstrap() {
     return api('POST', '/v1/bootstrap', {}).then(function (r) {
       if (r.status === 200 && r.json) {
+        if (epochCheck(r.json)) return null;   /* máy chủ vừa reset: đã xóa dữ liệu cũ trên máy, trang đang nạp lại */
         ls(K_STATE, JSON.stringify(r.json));
         if (r.json.radar_code) ls('kd_radar_code', r.json.radar_code);
         { var mno = Math.floor(Number(r.json.member_no)); if (mno > 0) ls('kd_member_no', String(mno)); }   /* số thành viên cố định: nhớ trên máy để trang đăng nhập hiện lại */
