@@ -48,6 +48,7 @@
       '#kdi-d button{flex:1;min-height:50px;border-radius:15px;border:0;font:800 17px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 3px 0 rgba(0,0,0,.35)}' +
       '#kdi-d .y{background:linear-gradient(180deg,#ff8a66,#ee5b3b 58%,#d94a2c);color:#fff}' +
       '#kdi-d .n{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}' +
+      '#kdi-l{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:9700;min-height:52px;padding:0 24px;border:2px solid #ffd76a;border-radius:26px;background:linear-gradient(180deg,#ff8a66,#ee5b3b 58%,#d94a2c);color:#fff;font:800 17px/1 "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;box-shadow:0 8px 24px rgba(0,0,0,.45);cursor:pointer;animation:kdiL 1.2s ease-in-out infinite alternate}@keyframes kdiL{to{box-shadow:0 8px 30px rgba(255,120,70,.85)}}' +
       '#kdi-t{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 90px);transform:translateX(-50%);z-index:9995;max-width:86vw;padding:9px 14px;border-radius:999px;background:rgba(20,14,52,.94);border:1px solid rgba(255,255,255,.25);color:#fff;font:600 12.5px "Be Vietnam Pro",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}';
     document.head.appendChild(s);
   }
@@ -169,6 +170,26 @@
     if (window.KDTcgPvp && KDTcgPvp.start) { go(); return; }
     try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; sc.onload = function () { if (window.KDTcgPvp) go(); else fallback(); }; sc.onerror = fallback; document.head.appendChild(sc); } catch (e) { fallback(); }
   }
+  /* ---- lỡ thoát giữa trận: nút vào lại, hiện ở mọi trang ---- */
+  var bLai = null;
+  function conTran() {
+    if (document.getElementById('kdtcg')) return false;
+    try { if (window.KDTcgPvp && KDTcgPvp.state().room) return false; } catch (e) {}
+    try { var o = JSON.parse(ls('kd_tcg_room') || 'null'); return !!(o && o.r && Date.now() - o.t < 12 * 60000); } catch (e) { return false; }
+  }
+  function veLai() {
+    var co = conTran();
+    if (!co) { if (bLai) { bLai.remove(); bLai = null; } return; }
+    if (bLai || !document.body) return;
+    css(); bLai = document.createElement('button'); bLai.type = 'button'; bLai.id = 'kdi-l'; bLai.textContent = 'Vào lại trận đang đấu'; bLai.onclick = vaoLai; document.body.appendChild(bLai);
+  }
+  function vaoLai() {
+    if (bLai) { bLai.remove(); bLai = null; }
+    if (!real()) { try { sessionStorage.setItem('kd_inbox_go', 'lai'); } catch (e) {} location.href = 'radar.html'; return; }
+    var go = function () { try { KDTcgPvp.resume(); } catch (e) { toast('Chưa vào lại được'); } };
+    if (window.KDTcgPvp && KDTcgPvp.resume) { go(); return; }
+    var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; sc.onload = go; sc.onerror = function () { toast('Chưa vào lại được'); }; document.head.appendChild(sc);
+  }
   function openDuel() {
     if (!real()) {   /* trang này không có kết nối máy chủ: sang Radar rồi mở hộp lời mời */
       try { sessionStorage.setItem('kd_inbox_go', 'duel'); } catch (e) {}
@@ -217,14 +238,14 @@
     if (/[?&]inbox=demo/.test(location.search)) { setState({ unread: 2, incoming: 0, duel: 1 }); return; }
     var tries = 0;   /* KDSync có thể nạp muộn: thử lại vài lần */
     (function wait() {
-      if (real()) { tick(); try { if (sessionStorage.getItem('kd_inbox_go') === 'duel') { sessionStorage.removeItem('kd_inbox_go'); setTimeout(openDuel, 500); } } catch (e) {} return; }
+      if (real()) { tick(); try { if (sessionStorage.getItem('kd_inbox_go') === 'duel') { sessionStorage.removeItem('kd_inbox_go'); setTimeout(openDuel, 500); } else if (sessionStorage.getItem('kd_inbox_go') === 'lai') { sessionStorage.removeItem('kd_inbox_go'); setTimeout(vaoLai, 300); } } catch (e) {} return; }
       if (++tries < 8) setTimeout(wait, 1500);
     })();
   }
   document.addEventListener('visibilitychange', function () { if (visible()) { place(); if (real()) tick(); } else if (timer) { clearTimeout(timer); timer = null; } });
   window.addEventListener('resize', placeSoon);
   window.addEventListener('scroll', placeSoon, true);
-  setInterval(function () { if (visible()) paint(); }, 2000);   /* giữ đúng chỗ dưới nút Radar */
+  setInterval(function () { if (visible()) { paint(); veLai(); } }, 2000);   /* giữ đúng chỗ dưới nút Radar */
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else setTimeout(start, 400);
   window.KDInbox = { refresh: function () { return pulse(); }, invite: invite, state: function () { return st; } };
 })();

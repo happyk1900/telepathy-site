@@ -126,13 +126,21 @@
   }
   function removePanel() { if (panel && panel.parentNode) panel.parentNode.removeChild(panel); panel = null; }
 
+  /* ---- nhớ phòng đang ở, để lỡ thoát thì vào lại được ---- */
+  var K_PHONG = 'kd_tcg_room', GIU_MS = 12 * 60 * 1000, vaoLai = false;
+  function nho() { try { if (R) localStorage.setItem(K_PHONG, JSON.stringify({ r: R, c: code, t: Date.now() })); } catch (e) {} }
+  function quen() { try { localStorage.removeItem(K_PHONG); } catch (e) {} }
+  function phongCu() { try { var o = JSON.parse(localStorage.getItem(K_PHONG) || 'null'); if (o && o.r && Date.now() - o.t < GIU_MS) return o; } catch (e) {} return null; }
+  function baoCap() { toGame({ cap: 1, lai: !R && phongCu() ? 1 : 0 }); }
+  function resume() { var o = phongCu(); if (!o) { toast('Trận đã kết thúc'); baoCap(); return; } vaoLai = begin(o.r, o.c || ''); }
+
   /* ---- kết nối ---- */
   function send(o) { try { if (sock && sock.readyState === 1) { sock.send(JSON.stringify(o)); return true; } } catch (e) {} return false; }
   function token() {
     return KDSync.api('POST', '/v1/social/pulse', {}).then(function () { return ls('kd_srv_tok'); }, function () { return ls('kd_srv_tok'); });
   }
   function stop() { leaving = true; clearTimeout(retryT); clearTimeout(closeT); var s = sock; sock = null; if (s) { try { s.close(); } catch (e) {} } }
-  function fail(msg) { stop(); R = ''; code = ''; info = null; removePanel(); toast(msg); toGame({ status: 'closed', room: '' }); }
+  function fail(msg, giu) { if (!giu) quen(); stop(); R = ''; code = ''; info = null; removePanel(); toast(msg); toGame({ status: 'closed', room: '' }); baoCap(); }
   function open() {
     clearTimeout(retryT);
     token().then(function (tok) {
@@ -148,7 +156,7 @@
         if (leaving || !R) return;
         toGame({ status: 'closed', room: R });
         if (!opened && tries >= 2) { fail('Không vào được phòng. Mã sai, hết hạn hoặc phòng đã đầy'); return; }
-        if (tries >= 7) { fail('Mất kết nối phòng đấu'); return; }
+        if (tries >= 7) { fail('Mất kết nối phòng đấu', true); return; }
         tries++; render(); retryT = setTimeout(open, Math.min(1500 * tries, 6000));
       };
     });
@@ -156,7 +164,10 @@
   function onMsg(m) {
     if (!m || typeof m !== 'object') return;
     if (m.t === 's') {
-      info = m.room || info; render();
+      info = m.room || info;
+      if (vaoLai && info) { vaoLai = false; if (info.ph === 'wait' && !code) { toast('Trận đã kết thúc'); leave(); return; } }
+      if (info) { if (info.ph === 'play' || info.ph === 'team' || (info.ph === 'wait' && code && !info.n)) nho(); else quen(); }
+      render();
       if (info && info.ph === 'team' && !gameReady && !closeT) {   /* chưa có màn đấu người trong game: cho thấy đã nối, rồi đóng phòng */
         closeT = setTimeout(function () { closeT = null; if (R && !gameReady) { send({ c: 'leave' }); setTimeout(function () { toast('Màn đấu người sắp mở. Hai máy đã nối được'); finish(); }, 400); } }, 30000);
       }
@@ -169,8 +180,9 @@
     }
     toGame({ msg: m });
   }
-  function finish() { stop(); R = ''; code = ''; info = null; chat = []; tries = 0; removePanel(); toGame({ status: 'closed', room: '' }); }
-  function leave() { send({ c: 'leave' }); setTimeout(finish, 120); }
+  function finish(giu) { if (giu !== true) quen(); stop(); R = ''; code = ''; info = null; chat = []; tries = 0; removePanel(); toGame({ status: 'closed', room: '' }); baoCap(); }
+  /* đang đánh mà rời thì trận vẫn chạy trên máy chủ: giữ phòng để vào lại */
+  function leave() { var giu = !!(info && info.ph === 'play'); send({ c: 'leave' }); setTimeout(function () { finish(giu); }, 120); }
   function begin(room, c) {
     if (!okSession()) { toast('Cần đăng nhập để đấu người'); return false; }
     stop(); leaving = false; R = room; code = c || ''; info = null; chat = []; tries = 0; closeT = null;
@@ -217,9 +229,10 @@
   window.addEventListener('message', function (e) {
     var w = frame(); if (!w || e.source !== w) return;
     var d = e.data; if (!d || typeof d.type !== 'string') return;
-    if (d.type === 'kdtcg:pvp-ready') { gameReady = true; toGame({ cap: 1 }); clearTimeout(closeT); closeT = null; render(); if (R) { toGame({ status: sock && sock.readyState === 1 ? 'open' : 'closed', room: R }); if (info) toGame({ msg: { t: 's', room: info } }); } }
+    if (d.type === 'kdtcg:pvp-ready') { gameReady = true; baoCap(); clearTimeout(closeT); closeT = null; render(); if (R) { toGame({ status: sock && sock.readyState === 1 ? 'open' : 'closed', room: R }); if (info) toGame({ msg: { t: 's', room: info } }); } }
     else if (d.type === 'kdtcg:send' && d.msg && typeof d.msg === 'object') send(d.msg);
     else if (d.type === 'kdtcg:leave') leave();
+    else if (d.type === 'kdtcg:resume') resume();
     else if (d.type === 'kdtcg:create') create();
     else if (d.type === 'kdtcg:join') join(d.code);
   });
@@ -228,5 +241,5 @@
     if (document.visibilityState === 'visible' && R && !leaving && (!sock || sock.readyState > 1)) { tries = 0; open(); }
   });
 
-  window.KDTcgPvp = { busy: function () { return !!(R && gameReady && frame()); }, back: function () { toGame({ back: 1 }); }, start: start, create: create, join: join, menu: menu, leave: leave, state: function () { return { room: R, info: info }; } };
+  window.KDTcgPvp = { resume: resume, busy: function () { return !!(R && gameReady && frame()); }, back: function () { toGame({ back: 1 }); }, start: start, create: create, join: join, menu: menu, leave: leave, state: function () { return { room: R, info: info }; } };
 })();

@@ -33,14 +33,22 @@
     var p = flags(); last = JSON.stringify(p);
     try { fr.contentWindow.postMessage(p, target()); } catch (e) {}
   }
+  /* thanh giờ, pin ở trên và thanh điều hướng ở dưới cao bao nhiêu: khung con không tự đo được nên app đo giúp */
+  function vien() {
+    if (!fr || !fr.contentWindow) return;
+    var p = document.createElement('div');
+    p.style.cssText = 'position:fixed;visibility:hidden;pointer-events:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)';
+    document.body.appendChild(p); var c = getComputedStyle(p), sa = { t: parseFloat(c.paddingTop) || 0, b: parseFloat(c.paddingBottom) || 0 }; p.remove();
+    try { fr.contentWindow.postMessage({ type: 'kdtcg:net', sa: sa }, target()); } catch (e) {}
+  }
   function onMsg(e) {
     if (!fr || e.source !== fr.contentWindow) return;
-    if (e.data && e.data.type === 'kdtcg:ready') send();
+    if (e.data && e.data.type === 'kdtcg:ready') { send(); vien(); }
     if (e.data && e.data.type === 'kdtcg:man' && xb) xb.style.display = e.data.at === 'home' ? 'flex' : 'none';   /* nút thoát chỉ hiện ở sảnh, không đè lên bàn đấu */
     if (e.data && e.data.type === 'kdtcg:exit') close();
   }
   function hide() {
-    window.removeEventListener('message', onMsg);
+    window.removeEventListener('message', onMsg); window.removeEventListener('resize', vien);
     window.removeEventListener('popstate', onPop);
     if (tmr) { clearInterval(tmr); tmr = null; }
     if (wrap && wrap.parentNode) wrap.parentNode.removeChild(wrap);
@@ -74,7 +82,7 @@
       if (!window.KDTcgPvp) { try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; document.head.appendChild(sc); } catch (e) {} }   /* nút "Đấu với bạn" nằm trong sảnh game */
       wrap.appendChild(fr); wrap.appendChild(x);
       document.body.appendChild(wrap);
-      window.addEventListener('message', onMsg);
+      window.addEventListener('message', onMsg); window.addEventListener('resize', vien);
       try { history.pushState({ kdtcg: 1 }, ''); pushed = true; window.addEventListener('popstate', onPop); } catch (e) {}
       tmr = setInterval(function () { if (JSON.stringify(flags()) !== last) send(); }, 15000);
       return true;
