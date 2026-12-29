@@ -11,6 +11,20 @@
   function fitVh() { try { document.documentElement.style.setProperty('--kdh', ((window.visualViewport && visualViewport.height) || window.innerHeight) / 100 + 'px'); } catch (e) {} }
   fitVh(); window.addEventListener('resize', fitVh); window.addEventListener('orientationchange', fitVh);
   try { if (window.visualViewport) visualViewport.addEventListener('resize', fitVh); } catch (e) {}
+  /* Màn thấp (Chrome điện thoại có thanh địa chỉ): nếu nội dung cao hơn khung thì dock bị cắt dưới đáy. Đo phần thừa rồi thu nhỏ vòng Radar đúng bằng phần đó. */
+  function fitStage() {
+    try {
+      var r = document.getElementById('kdr'); if (!r || !r.classList.contains('on')) return;
+      var st = r.querySelector('.kdr-stage'), dk = r.querySelector('.kdr-dock'); if (!st || !dk) return;
+      r.style.removeProperty('--kds');
+      var cs = getComputedStyle(r), pb = parseFloat(cs.paddingBottom) || 0;
+      var over = dk.getBoundingClientRect().bottom + pb - r.getBoundingClientRect().bottom;
+      if (over > 1) { var w = st.getBoundingClientRect().width; r.style.setProperty('--kds', Math.max(190, Math.floor(w - over)) + 'px'); }
+    } catch (e) {}
+  }
+  window.addEventListener('resize', fitStage); window.addEventListener('orientationchange', fitStage);
+  try { if (window.visualViewport) visualViewport.addEventListener('resize', fitStage); } catch (e) {}
+  setInterval(fitStage, 1200);   /* dòng chữ và nút phía dưới đổi cao theo lúc */
 
   var RINGS = [
     { k: 'near', label: 'Trong 10 km', km: 10, f: 0.28 },
@@ -140,7 +154,7 @@
     '@media(prefers-reduced-motion:reduce){.kdr-vsb.kdr-arena,.kdr-vsb.kdr-arena:after{animation:none}}' +
     '.kdr.god .kdr-vsb.on{filter:grayscale(1) brightness(1.12);color:#10121c}' +
     '.kdr-top{padding-right:40px;box-sizing:border-box}' +
-    '.kdr .kdr-stage{width:min(94vw,calc(var(--kdh,1vh)*58),430px);margin:auto}.kdr .kdr-dock{margin-top:0;z-index:3}.kdr-nm{display:none}' +
+    '.kdr .kdr-stage{width:min(94vw,calc(var(--kdh,1vh)*58),430px,var(--kds,999px));margin:auto}.kdr .kdr-dock{margin-top:0;z-index:3}.kdr-nm{display:none}' +
     '.kdr-ping{position:absolute;left:50%;top:50%;width:100%;height:100%;border-radius:50%;border:2px solid rgba(255,225,140,.85);box-shadow:0 0 22px rgba(255,200,70,.5);transform:translate(-50%,-50%) scale(.05);opacity:0;pointer-events:none;z-index:4}' +
     '.kdr-ping.go{animation:kdrPing .9s ease-out}@keyframes kdrPing{0%{opacity:.95;transform:translate(-50%,-50%) scale(.05)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}' +
     '.kdr-dock{position:relative;z-index:1;margin-top:auto;width:100%;max-width:400px;display:flex;justify-content:space-around;align-items:flex-end;padding:26px 6px 8px;border-radius:30px 30px 18px 18px;background:linear-gradient(180deg,rgba(40,30,100,.78),rgba(18,12,52,.92));border:1px solid rgba(190,170,255,.35);box-shadow:0 -6px 28px rgba(120,90,255,.18),inset 0 1px 0 rgba(255,255,255,.12)}' +
@@ -165,7 +179,7 @@
     '.kdr-team b{position:absolute;right:-3px;top:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#ffd54a;color:#2a2150;font:800 10.5px/18px "Be Vietnam Pro",system-ui,sans-serif;text-align:center;box-sizing:border-box}' +
     '.kdr-team b:empty{display:none}' +
     '.kdr-demo{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,213,74,.16);border:1px solid rgba(255,213,74,.6);color:#ffe6a8}' +
-    '.kdr-stage{position:relative;width:min(92vw,calc(var(--kdh,1vh)*52),400px);aspect-ratio:1;margin:10px auto 0;flex:none}' +
+    '.kdr-stage{position:relative;width:min(92vw,calc(var(--kdh,1vh)*52),400px,var(--kds,999px));aspect-ratio:1;margin:10px auto 0;flex:none}' +
     '.kdw-clip{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none;z-index:3}' +
     '.kdr-ring{position:absolute;left:50%;top:50%;border-radius:50%;border:1px solid rgba(190,170,255,.32);transform:translate(-50%,-50%);box-shadow:inset 0 0 22px rgba(150,120,255,.07)}' +
     '.kdr-ring i{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);font:600 9.5px/1 "Be Vietnam Pro",system-ui,sans-serif;font-style:normal;letter-spacing:.03em;color:rgba(222,212,255,.72);background:#171039;padding:2px 7px;border-radius:999px;white-space:nowrap}' +
@@ -1425,7 +1439,7 @@
   function open() {
     readMe(); build(); applySweep(); applyCore(); hapStart(); resStart(); if (RI()) RI().injectCss(); showSex = false; clearTimers(); hidden = false; root.classList.remove('hid'); $('kdr-hide').classList.remove('on'); $('kdr-hide-t').textContent = 'Ẩn'; scanCool = false; { var sb = $('kdr-scan'); if (sb) sb.classList.remove('cool'); }
     var mt = $('kdr-mytrust'); if (mt) mt.innerHTML = 'Chế độ của bạn: ' + mTag(MYMODE) + (MYMODE === 'A' && MYVER ? ' Số liệu từ thiết bị, được tính vào bảng xếp hạng.' : ' Bạn vẫn chơi Đồng đội bình thường, nhưng bảng xếp hạng chỉ dành cho chế độ A (đủ đồng hồ và cân) với số liệu từ thiết bị.');
-    viewSync(); gen(); paint(); paintSxp(); paintTkc(); closeSheet(); closeList(); root.classList.remove('on'); void root.offsetWidth; root.classList.add('on'); if (!window.KD_FILM) { cmpStart(); ssNext(); } if (real()) startReal();
+    viewSync(); gen(); paint(); paintSxp(); paintTkc(); closeSheet(); closeList(); root.classList.remove('on'); void root.offsetWidth; root.classList.add('on'); fitStage(); setTimeout(fitStage, 350); if (!window.KD_FILM) { cmpStart(); ssNext(); } if (real()) startReal();
     var cid = 'pig'; try { if (window.KDCompanion) cid = KDCompanion.current(); } catch (e) {}
     sfx('companion', cid);
     if (window.KD_LOCK) lockOn();

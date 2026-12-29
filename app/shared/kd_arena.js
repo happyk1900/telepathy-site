@@ -34,15 +34,17 @@
     var hub = document.getElementById('view-hub');
     if (!hub || !hub.classList.contains('active')) { b.classList.add('off'); return; }
     b.classList.remove('off');
-    var top = Infinity, l = 18, r = 18, w = window.innerWidth, h = window.innerHeight;
+    /* Chỉ lấy độ cao (top) từ thẻ đang nằm trong màn hình. Hai bên trái phải đặt cố định: trước đây lấy theo mép thẻ nên dải bị kéo qua lại khi vuốt hoặc bấm nút trái phải của thẻ việc. */
+    var top = Infinity, SIDE = 20, w = window.innerWidth;
     try {
       [].slice.call(document.querySelectorAll('#wcar .pc, #wcar .module-card, #wcar .pc-card')).forEach(function (e) {
         var q = e.getBoundingClientRect(); if (q.height < 40 || q.width < 100) return;
-        if (q.top < top) { top = q.top; l = q.left; r = w - q.right; }
+        if (q.right <= 0 || q.left >= w) return;
+        if (q.top < top) top = q.top;
       });
     } catch (e) {}
     if (top === Infinity) { b.style.bottom = '225px'; b.style.top = 'auto'; return; }
-    b.style.left = Math.max(8, Math.round(l)) + 'px'; b.style.right = Math.max(8, Math.round(r)) + 'px';
+    b.style.left = SIDE + 'px'; b.style.right = SIDE + 'px';
     b.style.top = Math.max(60, Math.round(top - 30 - 14)) + 'px'; b.style.bottom = 'auto';
   }
   function mount() {
