@@ -147,6 +147,8 @@
     location.href = 'index.html';
   };
   window.kdIsTest = isTest;
+  /* đang ở test thì mỗi trang đều dọn lại: không có thẻ phiên, không thẻ cũ, luôn là khách */
+  if (isTest()) { try { ['kd_srv_tok','kd_srv_exp','kd_srv_state','kd_srv_replaced','kd_cards_cache','kd_srv_q','kd_srv_xq'].forEach(function (k) { localStorage.removeItem(k); }); localStorage.setItem('kdrive_guest', '1'); localStorage.setItem('kdrive_session', 'active'); } catch (e) {} }
 
   function pill() {
     if (!isTest() || document.getElementById('kd-test-pill')) return;
