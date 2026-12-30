@@ -17,7 +17,7 @@
   var QUICK_FALLBACK = ['Chào bạn!', 'Chơi vui nhé', 'Bài giỏi đấy!', 'Hay quá!', 'Tiếc quá', 'Chờ mình chút', 'Nhanh lên bạn ơi', 'Đấu lại nhé?', 'Cảm ơn bạn'];
   var ERR = {
     need_member: 'Gõ tự do chỉ dành cho hội viên', quick_only: 'Đang đánh chỉ dùng câu có sẵn', chat_banned: 'Bạn đang bị cấm chat',
-    rate_limited: 'Gửi hơi nhanh', chat_blocked_words: 'Tin có từ không được gửi', chat_blocked_link: 'Không gửi link được', chat_blocked_contact: 'Không gửi số liên lạc được'
+    rate_limited: 'Gửi hơi nhanh', chat_blocked_words: 'Tin có từ không được gửi', chat_blocked_link: 'Không gửi link được', chat_blocked_contact: 'Không gửi số liên lạc được', chat_blocked_scam: 'Tin này bị chặn để bảo vệ bạn', chat_restricted: 'Tài khoản đang bị hạn chế chat', chat_age_gap: 'Chỉ dùng câu có sẵn với bạn này'
   };
   var R = '', code = '', sock = null, info = null, chat = [], tries = 0, leaving = false, retryT = null, gameReady = false, closeT = null, tt = null;
   var panel = null, dlg = null;

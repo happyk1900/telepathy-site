@@ -772,6 +772,7 @@
         sb.disabled = false;
         if (r.status === 200 && r.json) { left = r.json.left; S.left[f.code] = left; msgs.push({ mine: true, preset: 'tx:0', text: v, t: new Date().toISOString() }); inp.value = ''; }
         else if (r.status === 400 && r.json && BADMSG[r.json.error]) c.toast(BADMSG[r.json.error]);
+        else if ((r.status === 403 || r.status === 429) && r.json && (r.json.error === 'age_gap' || r.json.error === 'new_account_limit')) c.toast(r.json.error === 'age_gap' ? 'Chỉ dùng câu soạn sẵn với bạn này' : 'Tài khoản mới: 3 ngày nữa mới nhắn tự do');
         else if (r.status === 409 && r.json && r.json.error === 'duplicate') c.toast(BADMSG.duplicate);
         else if (r.status === 403 && r.json && r.json.error === 'chat_banned') c.toast(BADMSG.chat_banned);
         else if (r.status === 403 && r.json && (r.json.error === 'restricted' || r.json.error === 'geo_vn_only')) c.toast(r.json.error === 'restricted' ? 'Tài khoản đang bị hạn chế để an toàn' : 'Chỉ nhắn được khi ở Việt Nam');
