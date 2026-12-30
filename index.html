@@ -340,7 +340,38 @@ function __startChronoBoo(){
   }).catch(function(){ gift(); });
 }
 function __showGiftOnly(){ var f=function(){ try{ window.dispatchEvent(new Event('kd-gift')); }catch(e){} }; if(document.readyState==='complete') f(); else window.addEventListener('load',f); }
-introDiaBay(__showGiftOnly, __showGiftOnly);
+/* MÀN ĐẦU: nói ngay app làm gì + cam kết riêng tư, rồi mới sang màn Công ty Telepathy. Mỗi phiên trình duyệt hiện một lần. */
+function kdPledge(next) {
+  var seen = false; try { seen = sessionStorage.getItem('kd_pledge_seen') === '1'; } catch (e) {}
+  if (seen) { next(); return; }
+  var st = document.createElement('style'); st.id = 'kd-pledge-style';
+  st.textContent = '#kd-pledge{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.4vh,20px);padding:max(14px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:#fbf3e1;color:#4a2f1d;font-family:"Be Vietnam Pro",system-ui,sans-serif;opacity:1;transition:opacity .45s ease;overflow:hidden}'
+    + '#kd-pledge.out{opacity:0;pointer-events:none}'
+    + '#kd-pledge .pl-tag{margin:0;max-width:440px;text-align:center;text-wrap:balance;font-weight:800;font-size:clamp(17px,4.6vw,22px);line-height:1.3;color:#4a2f1d}'
+    + '#kd-pledge .pl-tag span{display:block;margin-top:5px;font-weight:600;font-size:.8em;color:#8a5a2b}'
+    + '#kd-pledge .pl-tag small{display:block;margin-bottom:2px;font-weight:700;font-size:.62em;letter-spacing:.12em;color:#b45f00}'
+    + '#kd-pledge img{display:block;width:auto;max-width:min(100%,440px);max-height:calc(100dvh - 240px);height:auto;border-radius:22px;box-shadow:0 14px 34px rgba(120,80,30,.22)}'
+    + '#kd-pledge .pl-go{min-width:min(100%,280px);min-height:54px;padding:12px 28px;border:0;border-radius:18px;cursor:pointer;font:800 17px/1 "Be Vietnam Pro",system-ui,sans-serif;color:#3a2200;background:linear-gradient(180deg,#ffe08a,#ffbf2e 55%,#f29b00);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),inset 0 -2px 0 rgba(160,90,0,.35),0 6px 0 #b86a00,0 12px 18px rgba(120,70,0,.3);transition:transform .08s,box-shadow .08s}'
+    + '#kd-pledge .pl-go:active{transform:translateY(5px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #b86a00,0 3px 6px rgba(120,70,0,.3)}'
+    + '#kd-pledge .pl-go:focus-visible{outline:3px solid #4b2fc0;outline-offset:3px}'
+    + '@media(prefers-reduced-motion:reduce){#kd-pledge{transition:none}}';
+  document.head.appendChild(st);
+  var o = document.createElement('div'); o.id = 'kd-pledge'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Cam kết của chúng tôi');
+  o.innerHTML = '<p class="pl-tag"><small>K-DRIVE</small>Ứng dụng rèn luyện<br>sức khỏe và kỷ luật cá nhân<span>cùng mini game giải trí bổ ích</span></p>'
+    + '<img src="assets/img/kd-cam-ket.webp" width="1080" height="1260" alt="Cam kết của chúng tôi: không lưu Gmail, không lưu dữ liệu cá nhân, không lưu vị trí của bạn. Bạn cứ yên tâm sử dụng.">'
+    + '<button type="button" class="pl-go">Tiếp tục</button>';
+  document.documentElement.style.overflow = 'hidden';
+  document.body.appendChild(o);
+  var done = false;
+  function go() {
+    if (done) return; done = true;
+    try { sessionStorage.setItem('kd_pledge_seen', '1'); } catch (e) {}
+    o.classList.add('out');
+    setTimeout(function () { try { o.remove(); } catch (e) {} document.documentElement.style.overflow = ''; next(); }, 460);
+  }
+  o.querySelector('.pl-go').addEventListener('click', go);
+}
+kdPledge(function () { introDiaBay(__showGiftOnly, __showGiftOnly); });
 </script>
 </div>
 <section class="sec dark cut-t" id="can-gi" style="margin-top:0">
