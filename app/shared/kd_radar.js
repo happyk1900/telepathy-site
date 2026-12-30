@@ -511,7 +511,7 @@
   function cityGet() {
     try {
       var o = JSON.parse(localStorage.getItem(K_CITY) || 'null');
-      if (o && typeof o.c === 'string' && o.c && o.until > Date.now()) return o;
+      if (o && typeof o.c === 'string' && o.c && o.c !== 'all' && o.until > Date.now()) return o;   /* 'all' (Toàn quốc, bản cũ) không còn: bảng chọn giờ hiện số người từng thành phố */
       if (o) { localStorage.removeItem(K_CITY); cityLapsed = true; }
     } catch (e) {}
     return null;
@@ -539,10 +539,10 @@
     h.textContent = 'Chọn nơi quét'; sub.textContent = 'Ở xa vẫn quét được, bạn hiện là khách 30 phút.'; ls.className = 'ls';
     x.type = 'button'; x.className = 'c'; x.textContent = 'Đóng'; x.onclick = function () { sfx('tap'); closeCity(); };
     var cur = cityGet();
-    function row(c, n, st, label) {
+    function row(c, n, st, label, kk) {
       var r = document.createElement('button'); r.type = 'button'; r.className = 'r' + ((cur ? cur.c : 'near') === c ? ' on' : '');
       var t = document.createElement('span'); t.textContent = label || n; r.appendChild(t);
-      if (st) { var i = document.createElement('i'); i.className = st; i.textContent = st === 'dong' ? 'Đông' : 'Vắng'; r.appendChild(i); }
+      if (typeof kk === 'number') { var i = document.createElement('i'); i.className = kk > 0 ? st : 'vang'; i.textContent = kk > 0 ? kk + ' người' : 'Vắng'; r.appendChild(i); }
       r.onclick = function () { pickCity(c, n); }; return r;
     }
     ls.appendChild(row('near', 'Quanh đây', '', 'Quanh đây'));
@@ -553,8 +553,10 @@
       if (!$('kdr-cy')) return; wait.remove();
       var L = r && r.status === 200 && r.json && Array.isArray(r.json.cities) ? r.json.cities : null;
       if (!L) { var e2 = document.createElement('p'); e2.textContent = 'Chưa tải được danh sách. Thử lại sau.'; ls.appendChild(e2); return; }
-      L.forEach(function (c) { if (c && typeof c.c === 'string' && typeof c.n === 'string') ls.appendChild(row(c.c, c.n, c.s === 'dong' || c.s === 'vang' ? c.s : '')); });
-      ls.appendChild(row('all', 'Toàn quốc', '', 'Toàn quốc (chỉ xem)'));
+      var tot = 0, A = L.filter(function (c) { return c && typeof c.c === 'string' && typeof c.n === 'string'; }).map(function (c, ix) { return { c: c, ix: ix, k: typeof c.k === 'number' ? c.k : 0 }; });
+      A.sort(function (a, b) { return b.k - a.k || a.ix - b.ix; });   /* nơi đang có người lên đầu */
+      A.forEach(function (a) { tot += a.k; ls.appendChild(row(a.c.c, a.c.n, a.c.s === 'dong' ? 'dong' : '', '', a.k)); });
+      var tp = document.createElement('p'); tp.textContent = 'Cả nước đang có ' + tot + ' người'; tp.style.margin = '6px 0 2px'; ls.appendChild(tp);
     }, function () { if (!$('kdr-cy')) return; wait.textContent = 'Chưa tải được danh sách. Thử lại sau.'; });
   }
   function hashDeg(str) { var h = 0, i; str = String(str || ''); for (i = 0; i < str.length; i++) h = (h * 31 + str.charCodeAt(i)) >>> 0; return h % 360; }
