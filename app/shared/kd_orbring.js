@@ -22,8 +22,12 @@
     try {
       var o = orbEl(), w = document.querySelector('.orb-wrapper'); if (!o || !w || !rg || !o.offsetWidth) return;
       var half = parseFloat(rg.getAttribute('width')) / 2; if (!half) return;
-      var cx = o.offsetLeft + o.offsetWidth / 2, cy = o.offsetTop + o.offsetHeight / 2;
-      if (o.offsetParent !== w) { var a = o.getBoundingClientRect(), b = w.getBoundingClientRect(), k = b.width ? w.offsetWidth / b.width : 1; cx = (a.left + a.width / 2 - b.left) * k; cy = (a.top + a.height / 2 - b.top) * k; }
+      /* luôn đo theo khung hình thật (tính cả transform, cuộn trang, đổi cỡ); chỉ ghi khi lệch quá 0,4px để không giật */
+      var a = o.getBoundingClientRect(), b = w.getBoundingClientRect(), k = b.width ? w.offsetWidth / b.width : 1;
+      var cx = (a.left + a.width / 2 - b.left) * k, cy = (a.top + a.height / 2 - b.top) * k;
+      if (!isFinite(cx) || !isFinite(cy)) return;
+      var ox = parseFloat(rg.style.left), oy = parseFloat(rg.style.top);
+      if (ox === ox && oy === oy && Math.abs(ox - cx) < 0.4 && Math.abs(oy - cy) < 0.4) return;
       rg.style.left = cx + 'px'; rg.style.top = cy + 'px'; rg.style.marginLeft = -half + 'px'; rg.style.marginTop = -half + 'px';
     } catch (e) {}
   }
@@ -99,4 +103,6 @@
   try { if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { place(); }); } catch (e) {}
   try { var ro = new ResizeObserver(function () { place(); }), t0 = setInterval(function () { var o = orbEl(), w = document.querySelector('.orb-wrapper'); if (o && w) { ro.observe(o); ro.observe(w); clearInterval(t0); } }, 300); setTimeout(function () { clearInterval(t0); }, 15000); } catch (e) {}
   [400, 1200, 2500, 5000].forEach(function (ms) { setTimeout(place, ms); });
+  /* máy bố cục chốt trễ hoặc đổi sau khi mở (Note 20): đo lại đều đặn, nhẹ vì chỉ ghi khi có lệch */
+  setInterval(function () { if (!document.hidden) place(); }, 700);
 })();
