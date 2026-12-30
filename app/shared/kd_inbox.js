@@ -234,6 +234,7 @@
     }, function () { toast('Chưa tải được lời mời'); });
   }
   function answer(d, ok) {
+    var nm = aliasOf(d.code) || d.name || 'bạn ấy';
     api('duel_respond', { id: d.id, accept: ok }).then(function (r) {
       if (r && r.status === 200) {
         if (ok) info('Đã nhận lời ' + nm, 'Đấu người sắp mở.', d.id, 'guest');
