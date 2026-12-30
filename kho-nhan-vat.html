@@ -45,7 +45,7 @@
 <section class="kv-hero"><div class="wrap">
 <h1>Kho nhân vật</h1>
 <p class="lead">Mỗi nhân vật có một giấy khai sinh riêng: tấm thẻ sưu tập đánh số, không bao giờ trùng.</p>
-<p class="kv-count"><b>3</b> nhân vật <span>·</span> <b id="kv-total">9</b> thẻ đã phát hành</p>
+<p class="kv-count"><b>3</b> nhân vật <span>·</span> <b id="kv-total">0</b> thẻ đã phát hành</p>
 </div></section>
 
 <section class="pg"><div class="wrap">
@@ -56,21 +56,21 @@
 <h2>Baby Boo</h2>
 <ul class="kv-chips"><li>Hạng thẻ Basic</li><li>Phe Nhịp Sống</li></ul>
 <p>Người bạn khởi đầu của mọi người chơi.</p>
-<p class="kv-n" data-char="pig"><b>4</b> thẻ đã phát hành</p>
+<p class="kv-n" data-char="pig"><b>0</b> thẻ đã phát hành</p>
 </article>
 <article class="kv-c">
 <img src="assets/the/kairos.webp" width="560" height="763" alt="Thẻ sưu tập Kairos" loading="lazy">
 <h2>Kairos</h2>
 <ul class="kv-chips"><li>Hạng thẻ Basic</li><li>Phe Cơ Giới</li></ul>
 <p>Mở khoá bằng số ngày Vô Ngã.</p>
-<p class="kv-n" data-char="kairos"><b>2</b> thẻ đã phát hành</p>
+<p class="kv-n" data-char="kairos"><b>0</b> thẻ đã phát hành</p>
 </article>
 <article class="kv-c">
 <img src="assets/the/chrono_boo.webp?v=2" width="560" height="747" alt="Thẻ sưu tập Chrono Boo, ấn bản đầu tiên giới hạn" loading="lazy">
 <h2>Chrono Boo</h2>
 <ul class="kv-chips"><li class="sp">Hạng thẻ Đặc biệt</li><li>Phe Nhịp Sống</li></ul>
 <p>Ấn bản đầu tiên, giới hạn 100 thẻ.</p>
-<p class="kv-n" data-char="chrono_boo"><b>3</b>/100 thẻ đã phát hành</p>
+<p class="kv-n" data-char="chrono_boo"><b>0</b>/100 thẻ đã phát hành</p>
 </article>
 </div>
 
@@ -104,7 +104,7 @@
     if(!d||!d.ok||!d.cards)return;
     document.querySelectorAll('.kv-n[data-char]').forEach(function(p){
       var n=d.cards[p.getAttribute('data-char')];
-      if(typeof n==='number')p.querySelector('b').textContent=n;
+      p.querySelector('b').textContent=(typeof n==='number')?n:0;   /* nhân vật chưa có thẻ nào thì máy chủ không liệt kê: là 0, không giữ số cũ */
     });
     if(typeof d.total==='number')document.getElementById('kv-total').textContent=d.total;
   }).catch(function(){});
