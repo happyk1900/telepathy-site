@@ -553,9 +553,10 @@
       if (!$('kdr-cy')) return; wait.remove();
       var L = r && r.status === 200 && r.json && Array.isArray(r.json.cities) ? r.json.cities : null;
       if (!L) { var e2 = document.createElement('p'); e2.textContent = 'Chưa tải được danh sách. Thử lại sau.'; ls.appendChild(e2); return; }
-      var tot = 0, A = L.filter(function (c) { return c && typeof c.c === 'string' && typeof c.n === 'string'; }).map(function (c, ix) { return { c: c, ix: ix, k: typeof c.k === 'number' ? c.k : 0 }; });
+      var tot = 0, home = r.json && typeof r.json.home === 'string' ? r.json.home : '', A = L.filter(function (c) { return c && typeof c.c === 'string' && typeof c.n === 'string'; }).map(function (c, ix) { return { c: c, ix: ix, k: typeof c.k === 'number' ? c.k : 0 }; });
       A.sort(function (a, b) { return b.k - a.k || a.ix - b.ix; });   /* nơi đang có người lên đầu */
-      A.forEach(function (a) { tot += a.k; ls.appendChild(row(a.c.c, a.c.n, a.c.s === 'dong' ? 'dong' : '', '', a.k)); });
+      A.forEach(function (a) { tot += a.k; if (home && a.c.c === home) return;   /* người đang ở thành phố này chỉ quét Quanh đây */
+        ls.appendChild(row(a.c.c, a.c.n, a.c.s === 'dong' ? 'dong' : '', '', a.k)); });
       var tp = document.createElement('p'); tp.textContent = 'Cả nước đang có ' + tot + ' người'; tp.style.margin = '6px 0 2px'; ls.appendChild(tp);
     }, function () { if (!$('kdr-cy')) return; wait.textContent = 'Chưa tải được danh sách. Thử lại sau.'; });
   }

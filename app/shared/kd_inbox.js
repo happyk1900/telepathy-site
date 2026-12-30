@@ -127,7 +127,7 @@
       var m = r && r.status === 200 && r.json && r.json.mine;
       if (!m || !mine || m.id !== mine.id || m.status === 'pending') return;
       var nm = (mine && aliasOf(mine.code)) || m.name || 'Bạn ấy', id = mine.id; mine = null; keepMine();
-      if (m.status === 'accepted') { info(nm + ' đã nhận lời', 'Đấu người sắp mở.', id, 'host'); }
+      if (m.status === 'accepted') { vaoNhan(id, nm); info(nm + ' đã nhận lời', 'Đấu người sắp mở.', id, 'host'); }
       else if (m.status === 'declined') dialog('Lời mời đấu bài', nm + ' chưa muốn đấu lúc này.', 'Đã hiểu');
       else if (m.status === 'expired') dialog('Lời mời đấu bài', nm + ' chưa trả lời.', 'Đã hiểu');
     }, function () {});
@@ -233,11 +233,13 @@
       dialog(nm + ' mời đấu bài', 'Giao hữu, mỗi lượt 30 giây', 'Nhận lời', 'Để sau', function () { answer(d, true); }, function () { answer(d, false); });
     }, function () { toast('Chưa tải được lời mời'); });
   }
+  /* lời mời được nhận: ghi cho đường vào lại (tcg/vao_lai.js) ở cả hai máy, trước khi mở game */
+  function vaoNhan(id, ten) { try { if (window.KDTcgVao) KDTcgVao.nhan(id, ten); } catch (e) {} }
   function answer(d, ok) {
     var nm = aliasOf(d.code) || d.name || 'bạn ấy';
     api('duel_respond', { id: d.id, accept: ok }).then(function (r) {
       if (r && r.status === 200) {
-        if (ok) info('Đã nhận lời ' + nm, 'Đấu người sắp mở.', d.id, 'guest');
+        if (ok) { vaoNhan(d.id, nm); info('Đã nhận lời ' + nm, 'Đấu người sắp mở.', d.id, 'guest'); }
         else toast('Đã từ chối');
       } else if (r && r.status === 410) toast('Lời mời đã hết hạn');
       else toast('Chưa trả lời được, thử lại sau');
