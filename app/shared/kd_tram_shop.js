@@ -379,10 +379,35 @@ function sfHtml(st, tap, own, worn, gd) {
   var LOCKI = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function isMinor() { var y = myProf().yr; return !(y >= 1900) || (new Date().getFullYear() - y) < 18; }
   /* chỉ những dòng người dùng đã bật; không bật thì không rời khỏi máy */
+  /* thẻ thành tích: chỉ điểm trong game (không có nhịp tim, chiều cao, cân nặng) */
+  function cardNow() {
+    var K = ['thuy_luan', 'hoa_luan', 'phong_luan'], q = [0, 0, 0], t = [0, 0, 0], qn = 0, tn = 0, today = '', i;
+    try { today = (window.kdDayDate ? kdDayDate() : new Date()).toDateString(); } catch (e) {}
+    function num(v) { v = parseFloat(v); return v > 0 && isFinite(v) ? v : 0; }
+    try {
+      var h = JSON.parse(lsGet('kdrive_history') || '[]');
+      if (Array.isArray(h)) h.forEach(function (e) {
+        var b = e && e.brain; if (!b) return;
+        K.forEach(function (n, k) { var v = num(b.quick && b.quick[n]), w = num(b.train && b.train[n]); if (v) { qn++; if (v > q[k]) q[k] = v; } if (w > t[k]) t[k] = w; });
+      });
+    } catch (e) {}
+    K.forEach(function (n, k) {
+      var d1 = lsGet('mod1_' + n + '_score_date') || lsGet(n + '_score_date');
+      if (d1 && d1 === today) { var v = num(lsGet(n + '_score')); if (v) { qn++; if (v > q[k]) q[k] = v; } }
+      if (lsGet('train_' + n + '_score_date') === today) { var w = num(lsGet('train_' + n + '_score')); if (w > t[k]) t[k] = w; }
+    });
+    try {
+      var tl = JSON.parse(lsGet('kdrive_train_log') || '[]');
+      if (Array.isArray(tl)) tl.forEach(function (e) { if (!e || !(num(e.s))) return; tn++; i = K.indexOf(e.k); if (i >= 0 && num(e.s) > t[i]) t[i] = num(e.s); });
+    } catch (e) {}
+    function r1(v) { return Math.max(0, Math.min(1000, Math.round(v * 10) / 10)); }
+    return { q: q.map(r1), t: t.map(r1), qn: Math.min(99999, qn), tn: Math.min(99999, tn), vn: Math.min(99999, vnDays()) };
+  }
   function sharedNow() {
     var sh = shGet(), t = trainNow(), pf = myProf(), minor = isMinor(), out = {}, tr = {}, pr = {};
     tr.lv = t.lv; tr.src = t.src; tr.streak = t.streak; if (t.ai) tr.ai = 1;   /* luôn có trong bảng */
     out.train = tr;
+    try { out.card = cardNow(); } catch (e) {}
     if (!minor && !daysLocked()) {
       if (sh.yr && pf.yr) pr.yr = pf.yr; if (sh.h && pf.h) pr.h = Math.round(pf.h); if (sh.w && pf.w) pr.w = Math.round(pf.w * 10) / 10;
       if (sh.city && pf.city) pr.city = pf.city; if (sh.fb && pf.fb) pr.fb = pf.fb;
@@ -853,5 +878,5 @@ function sfHtml(st, tap, own, worn, gd) {
   }
   function close() { if (!root) return; root.classList.remove('on'); var w = winOf(document.getElementById('kdts-card')); if (w) w.innerHTML = ''; }
 
-  window.KDTramShop = { vnDays: vnDays, FB_NEED: FB_NEED, isMinor: isMinor, trainNow: trainNow, sharedNow: sharedNow, cleanFb: cleanFb, open: open, close: close, mine: mine, valid: valid, empty: empty, paint: paint, winOf: winOf, css: css, ITEMS: ITEMS };
+  window.KDTramShop = { vnDays: vnDays, FB_NEED: FB_NEED, isMinor: isMinor, trainNow: trainNow, sharedNow: sharedNow, cardNow: cardNow, cleanFb: cleanFb, open: open, close: close, mine: mine, valid: valid, empty: empty, paint: paint, winOf: winOf, css: css, ITEMS: ITEMS };
 })();

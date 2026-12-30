@@ -81,7 +81,7 @@
   function openGame() {
     if (frame()) return;
     gameReady = false;
-    var go = function () { try { KDTcg.open(); } catch (e) {} };
+    var go = function () { try { KDTcg.open(true); } catch (e) {} };
     if (window.KDTcg) { go(); return; }
     try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg.js'; sc.onload = go; document.head.appendChild(sc); } catch (e) {}
   }

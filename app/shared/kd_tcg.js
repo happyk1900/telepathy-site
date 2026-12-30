@@ -9,7 +9,7 @@
   if (window.KDTcg) return;
   var SRC = 'tcg/index.html';
   var SLEEP_OK_H = 6;   /* ngủ đủ giấc = từ 6 giờ trở lên (app chưa có mốc riêng). Nhập tay "6 đến 7 giờ" trở lên cũng tính. */
-  var wrap = null, fr = null, xb = null, tmr = null, last = '', pushed = false;
+  var wrap = null, fr = null, xb = null, tmr = null, last = '', pushed = false, cur = null, curT = null;
 
   function today() { var d = new Date(), p = function (n) { return ('0' + n).slice(-2); }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function flags() {
@@ -44,10 +44,14 @@
   function onMsg(e) {
     if (!fr || e.source !== fr.contentWindow) return;
     if (e.data && e.data.type === 'kdtcg:ready') { send(); vien(); }
+    if (e.data && e.data.type === 'kdtcg:man' && e.data.at !== 'home') tanMan();   /* đã tới phòng/bàn đấu: kéo màn che */
     if (e.data && e.data.type === 'kdtcg:man' && xb) xb.style.display = e.data.at === 'home' ? 'flex' : 'none';   /* nút thoát chỉ hiện ở sảnh, không đè lên bàn đấu */
     if (e.data && e.data.type === 'kdtcg:exit') close();
   }
+  /* màn che lúc vào phòng đấu: game dựng sảnh trước rồi mới nhảy vào phòng, che đi cho khỏi thấy cảnh lướt qua */
+  function tanMan() { clearTimeout(curT); curT = null; if (cur) { var c = cur; cur = null; c.style.opacity = '0'; setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 260); } }
   function hide() {
+    tanMan();
     window.removeEventListener('message', onMsg); window.removeEventListener('resize', vien);
     window.removeEventListener('popstate', onPop);
     if (tmr) { clearInterval(tmr); tmr = null; }
@@ -64,7 +68,7 @@
     hide();
     if (h) { try { history.back(); } catch (e) {} }
   }
-  function open() {
+  function open(cho) {
     if (wrap) return true;
     try {
       wrap = document.createElement('div');
@@ -81,6 +85,13 @@
       xb = x;
       if (!window.KDTcgPvp) { try { var sc = document.createElement('script'); sc.src = 'shared/kd_tcg_net.js'; document.head.appendChild(sc); } catch (e) {} }   /* nút "Đấu với bạn" nằm trong sảnh game */
       wrap.appendChild(fr); wrap.appendChild(x);
+      if (cho === true) {
+        cur = document.createElement('div');
+        cur.style.cssText = 'position:absolute;left:0;top:0;right:0;bottom:0;z-index:3;background:#05060f;display:flex;align-items:center;justify-content:center;color:#fff;font:600 16px/1.2 system-ui,sans-serif;white-space:nowrap;transition:opacity .25s';
+        cur.textContent = 'Đang vào phòng đấu…';
+        wrap.appendChild(cur);
+        curT = setTimeout(tanMan, 9000);
+      }
       document.body.appendChild(wrap);
       window.addEventListener('message', onMsg); window.addEventListener('resize', vien);
       try { history.pushState({ kdtcg: 1 }, ''); pushed = true; window.addEventListener('popstate', onPop); } catch (e) {}
