@@ -38,7 +38,7 @@
 <header class="top"><div class="wrap">
 <a class="brand" href="index.html"><img src="assets/img/icon.svg" alt="" width="34" height="34"><span>K-DRIVE</span></a>
 <input type="checkbox" id="mn" class="mn-t" aria-label="Mở menu"><label for="mn" class="mn-b"><i></i><i></i><i></i></label>
-<nav class="nav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="kho-nhan-vat.html">Kho nhân vật</a><a href="quyen-rieng-tu.html">Quyền riêng tư</a><a href="dieu-khoan.html">Điều khoản</a><a href="xoa-du-lieu.html">Xóa dữ liệu</a><a href="lien-he.html">Liên hệ</a></nav>
+<nav class="nav"><a href="index.html">Trang chủ</a><a href="gioi-thieu.html">Giới thiệu</a><a href="kho-nhan-vat.html">Kho nhân vật</a><a href="lien-he.html">Liên hệ</a><a href="tai-app.html" class="navcta">Tải app</a></nav>
 </div></header>
 <main id="main">
 <section class="pg"><div class="xt-wrap">
@@ -89,7 +89,6 @@
           '<div class="xt-row"><span>Số phát hành</span><b>No. ' + String(d.edition_no).padStart(6, '0') + '</b></div>' +
           '<div class="xt-row"><span>Mã tài khoản</span><b>#' + esc(d.player_id_last6) + '</b></div>' +
           '<div class="xt-row"><span>Số thành viên</span><b>#' + esc(d.member_no) + '</b></div>' +
-          '<div class="xt-row"><span>Mã rada</span><b>' + esc(d.radar_code || 'Chưa có') + '</b></div>' +
           '<div class="xt-row"><span>Hạng lúc mở</span><b>' + tierName + '</b></div>' +
           (openedAt ? '<div class="xt-row"><span>Mở lúc</span><b>' + esc(openedAt) + '</b></div>' : '') +
           '<div class="xt-note">So 3 số này với màn hình trong app của người cầm thẻ, và so mã rada ở mặt sau — khớp đúng cả thì thẻ chắc chắn thật.</div>' +

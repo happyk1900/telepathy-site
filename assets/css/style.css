@@ -88,3 +88,5 @@ details[open] summary:after{content:"\2212"}details p{margin:0 0 16px;color:var(
 @media(prefers-reduced-motion:reduce){.deck .dk{animation:none;transition:none}}
 
 .nw{white-space:nowrap}
+
+.nav a.navcta{background:linear-gradient(90deg,#FF9900,#FFD000);color:#1d1000;font-weight:800}.nav a.navcta:hover{filter:brightness(1.05);background:linear-gradient(90deg,#FF9900,#FFD000)}
