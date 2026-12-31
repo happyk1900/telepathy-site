@@ -236,3 +236,15 @@ dialog.bd img{width:min(88vw,520px);height:auto;max-height:86dvh;object-fit:cont
 .hh5 .bdb:nth-child(5){animation-duration:4.6s;animation-delay:-3.2s}
 dialog.bd[open] img{animation:bdfloat 4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.hh5 .bdb,dialog.bd[open] img{animation:none}}
+
+/* DẢI ĐEN TRÊN CÙNG (máy tính): logo trái; menu + TẢI APP + nút nhạc phải; một dòng, co chữ khi hẹp; dính trên cùng */
+.bar{position:sticky;top:0}
+@media(min-width:900px){
+.bar{display:flex;align-items:center;gap:clamp(8px,1.4vw,24px);padding:0 max(clamp(12px,2vw,32px),calc((100% - 1440px)/2))}
+.bar .wrap{display:contents}
+.logo{justify-self:auto;flex:none;margin-right:auto;white-space:nowrap}
+.nav{order:2;flex:0 1 auto;margin:0;justify-self:auto;flex-wrap:nowrap;white-space:nowrap;align-items:center;gap:clamp(0px,.3vw,6px)}
+.nav a{white-space:nowrap;padding:8px clamp(6px,.95vw,14px);font-size:clamp(11px,1.05vw,16px);letter-spacing:clamp(.04em,.45vw,.14em);line-height:1.2}
+.nav a.navcta{margin-left:clamp(2px,.5vw,8px);padding:9px clamp(10px,1.2vw,20px)}
+.bgmw{order:3;flex:none;justify-self:auto}
+}
