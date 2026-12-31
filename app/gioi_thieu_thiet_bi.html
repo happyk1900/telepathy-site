@@ -1511,7 +1511,7 @@ body{height:100dvh;overflow:hidden}
     (function () {
       var run = function () {
         var nextR = function () { cameo(); };
-        var altR = function () { story(nextR, 'kd_return'); };
+        var altR = function () { nextR(); };   /* đã bỏ ảnh giới thiệu: vào thẳng */
         /* TEST: đang cho hiện Màn 1 mỗi lần đăng nhập kể cả tài khoản cũ, để anh tiện xem lại. Trước khi phát hành thật,
            bỏ dòng introDiaBay này đi và gọi thẳng poster(nextR, altR) như cũ (chỉ người MỚI mới thấy Màn 1). */
         /* Màn 1 (introDiaBay, poster Mục tiêu toàn diện) đã tắt theo yêu cầu: vào thẳng poster Chrono Boo. */
@@ -1529,7 +1529,7 @@ body{height:100dvh;overflow:hidden}
   (function () {
     var run = function () {
       var next = function () { cameo(function () { show(2, false); var m = $('s2'); m.classList.remove('stin'); void m.offsetWidth; m.classList.add('stin'); }); };
-      var altFn = function () { story(next, restoredAcct ? 'kd_return' : undefined); };
+      var altFn = function () { next(); };   /* đã bỏ ảnh giới thiệu: đăng nhập xong nhập dữ liệu luôn */
       /* Màn 1 (introDiaBay) đã tắt: vào thẳng poster Chrono Boo. */
       poster(next, altFn);
     };
