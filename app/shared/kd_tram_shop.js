@@ -257,7 +257,7 @@ function sfHtml(st, tap, own, worn, gd) {
     (gd || []).forEach(function (g) { if (g && g.slot >= 0 && g.slot < GS.length && /^gf_(?:[fm](?:0[1-9]|10)|x01)$/.test(g.item)) gdm[g.slot] = g; });
     GS.forEach(function (sl, i) {
       var g = gdm[i];
-      if (g) h += '<span class="kdg-dk' + (own ? ' own' : '') + '" data-s="' + i + '" data-id="' + (g.id || '') + '" style="left:' + sl[0] + '%;width:' + sl[1] + '%;bottom:' + f2(gb + 8) + 'cqw"><img src="assets/qua/' + g.item + '.webp" alt="" draggable="false"></span>';
+      if (g) h += '<span class="kdg-dk' + (own ? ' own' : '') + '" data-s="' + i + '" data-id="' + (g.id | 0 || '') + '" style="left:' + sl[0] + '%;width:' + sl[1] + '%;bottom:' + f2(gb + 8) + 'cqw"><img src="assets/qua/' + g.item + '.webp" alt="" draggable="false"></span>';
       else if (own) h += '<button type="button" class="kdg-plus" data-s="' + i + '" aria-label="Đặt quà lên bàn" style="left:' + sl[0] + '%;width:' + sl[1] + '%;bottom:' + f2(gb + 8) + 'cqw"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i></button>';
     });
     var row = [];
@@ -457,10 +457,10 @@ function sfHtml(st, tap, own, worn, gd) {
       if ((!t || !Object.keys(t).length) && !(pf && Object.keys(pf).length) && !fbv) return '<div class="hn">Bạn ấy chưa chia sẻ thông tin nào.</div>';
       var h = '';
       if (t) {
-        if (TR_LV[t.lv]) h += '<div class="hr"><span>Mức tập</span><b>' + TR_LV[t.lv][0] + '</b></div><div class="hs">' + TR_LV[t.lv][1] + '</div>';
+        if (Object.prototype.hasOwnProperty.call(TR_LV, t.lv)) h += '<div class="hr"><span>Mức tập</span><b>' + TR_LV[t.lv][0] + '</b></div><div class="hs">' + TR_LV[t.lv][1] + '</div>';
         if (t.ai) h += '<div class="hr"><span>Chế độ</span><b class="ai">Theo chỉ thị AI</b></div>';
-        if (t.src) h += '<div class="hr"><span>Cách ghi</span><b>' + (TR_SRC[t.src] || TR_SRC.manual) + '</b></div>';
-        if (t.streak != null) h += '<div class="hr"><span>Tập liên tục</span><b>' + (t.streak > 0 ? t.streak + ' ngày' : 'Bắt đầu từ hôm nay') + '</b></div>';
+        if (t.src) h += '<div class="hr"><span>Cách ghi</span><b>' + (Object.prototype.hasOwnProperty.call(TR_SRC, t.src) ? TR_SRC[t.src] : TR_SRC.manual) + '</b></div>';
+        if (t.streak != null) h += '<div class="hr"><span>Tập liên tục</span><b>' + (t.streak > 0 ? (Math.floor(+t.streak) || 0) + ' ngày' : 'Bắt đầu từ hôm nay') + '</b></div>';
       }
       pf = pf || {};
       if (pf.yr) h += '<div class="hr"><span>Năm sinh</span><b>' + (pf.yr | 0) + '</b></div>';
@@ -479,7 +479,7 @@ function sfHtml(st, tap, own, worn, gd) {
     var sh = shGet(), mi = isMinor(), TL = TR_LV[t.lv] || TR_LV['1'];
     var h2 = '<div class="hr"><span>Mức tập</span><b>' + TL[0] + '</b></div><div class="hs">' + TL[1] + '</div>';
     if (t.ai) h2 += '<div class="hr"><span>Chế độ</span><b class="ai">Theo chỉ thị AI</b></div>';
-    h2 += '<div class="hr"><span>Cách ghi</span><b>' + (TR_SRC[t.src] || TR_SRC.manual) + '</b></div><div class="hr"><span>Tập liên tục</span><b>' + (t.streak > 0 ? t.streak + ' ngày' : 'Bắt đầu từ hôm nay') + '</b></div>';
+    h2 += '<div class="hr"><span>Cách ghi</span><b>' + (Object.prototype.hasOwnProperty.call(TR_SRC, t.src) ? TR_SRC[t.src] : TR_SRC.manual) + '</b></div><div class="hr"><span>Tập liên tục</span><b>' + (t.streak > 0 ? (Math.floor(+t.streak) || 0) + ' ngày' : 'Bắt đầu từ hôm nay') + '</b></div>';
     var jb = myJobs();
     h2 += '<div class="hr"><span>Việc chính</span><b>' + esc2(jb.main || 'Chưa chọn') + '</b></div>';
     if (jb.part) h2 += '<div class="hr"><span>Việc thêm</span><b>' + esc2(jb.part) + '</b></div>';

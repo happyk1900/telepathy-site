@@ -109,7 +109,7 @@
       ov.innerHTML = '<div style="width:min(100%,340px);background:#140f33;border:1px solid rgba(255,201,51,.45);border-radius:22px;padding:20px 16px 16px;color:#fff;text-align:center">' +
         '<div style="font-size:18px;font-weight:800;line-height:1.3;text-wrap:balance">Vui lòng cập nhật K-DRIVE</div>' +
         '<div style="margin:10px 0 16px;font-size:14px;line-height:1.55;color:#d7d0ff;text-wrap:pretty">Bản này đã cũ nên không còn kết nối được với máy chủ. Hãy tải bản mới để tiếp tục.</div>' +
-        '<a id="kd-update-go" href="' + url + '" style="display:block;padding:14px 10px;border-radius:14px;background:linear-gradient(90deg,#FF9900,#FFD000);color:#1d1000;font-weight:800;font-size:15px;text-decoration:none">Tải bản mới</a></div>';
+        '<a id="kd-update-go" href="' + String(url).replace(/[^A-Za-z0-9:\/?&=._~%#+-]/g, '') + '" style="display:block;padding:14px 10px;border-radius:14px;background:linear-gradient(90deg,#FF9900,#FFD000);color:#1d1000;font-weight:800;font-size:15px;text-decoration:none">Tải bản mới</a></div>';
       document.body.appendChild(ov);
     } catch (e) {}
   }
