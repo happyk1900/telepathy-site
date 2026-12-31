@@ -174,6 +174,7 @@
   .bd-foot { margin: 16px 12px 6px; text-align: center; font-size: 12px; line-height: 1.55; color: rgba(255,255,255,.7); text-wrap: balance; }
 .care-drink.zz{opacity:.45;filter:grayscale(.5)}
 </style>
+<link rel="stylesheet" href="shared/kd_ui.css">
 </head>
 <body>
 <div class="pastel-backdrop"><div class="cloud cloud-1"></div><div class="cloud cloud-2"></div><div class="mountain-layer"></div></div>
@@ -381,7 +382,7 @@
           '<div class="care-drinks">' + (ds.length ? ds.map(it => `<button type="button" class="care-drink${zz ? ' zz' : ''}" data-name="${it.name}" onclick="careGive('${it.id}', this)"><svg viewBox="0 0 48 48" aria-hidden="true">${it.svg}</svg></button>`).join('') : '<p class="quest-note">Bạn chưa có đồ uống nào. Ghé Cửa hàng nhé.</p>') + '</div>';
       if (nd && (nd.kind === 'miss' || nd.kind === 'sulk')) h += '<button type="button" class="btn-primary-pill bd-calm" onclick="careCalm()">' + (nd.kind === 'sulk' ? 'Làm lành' : 'Vỗ về') + '</button>';
       h += '</section>';
-      h += '<section class="bd-sec"><div class="bd-plays">' + [['closet', 'tudo', 'Tủ đồ', 'openClosetPage()'], ['bag', 'cuahang', 'Cửa hàng', 'openShop()'], ['swap', 'doiban', 'Đổi bạn', 'goPick()']].map(t =>
+      h += '<section class="bd-sec"><div class="bd-plays">' + [['closet', 'tudo', 'Tủ đồ', 'openClosetPage()'], ['bag', 'cuahang', 'Cửa hàng', 'openShop()'], ['swap', 'doiban', 'Đổi nhân vật', 'goPick()']].map(t =>
           `<button type="button" data-act="${t[0]}" class="bd-play hot" onclick="${t[3]}"><img class="bd3a bd3img" src="assets/art/kd_bd_${t[1]}.webp" alt="" draggable="false"><b>${t[2]}</b></button>`).join('') + '</div></section>';
       h += '<section class="bd-sec">' +
           '<p class="bd-foot">Cho ' + m.name + ' uống đủ ' + DRINK_GOAL + ' ly trong ngày được +' + ((window.KD && KD.economy && KD.economy.care) || 5) + ' Coin. Dỗi hay khát đều không mất Coin hay chuỗi.</p></section>';

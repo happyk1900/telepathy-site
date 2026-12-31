@@ -1,0 +1,38 @@
+/* K-DRIVE · BỘ CHUẨN GIAO DIỆN CHUNG (kd_ui.css) — mọi màn dùng chung các biến và mẫu này.
+   Chữ nhỏ nhất 12px · thân 15px · nhãn nút/tab 14px · vùng chạm >= 44px · 1 phông · 1 kiểu nút thoát · 1 kiểu coin. */
+:root{
+  --kd-font:"Be Vietnam Pro",system-ui,sans-serif;
+  --kd-fs-display:32px;--kd-fs-h1:24px;--kd-fs-h2:18px;--kd-fs-body:15px;--kd-fs-label:14px;--kd-fs-caption:12px;
+  --kd-fw-regular:500;--kd-fw-bold:700;--kd-fw-heavy:800;
+  --kd-lh-tight:1.2;--kd-lh-body:1.4;
+  --kd-tx-main:#ffffff;--kd-tx-sub:#d6d0f0;--kd-tx-mute:#a89fcf;--kd-tx-accent:#ffd66b;--kd-tx-on-cta:#2b1b00;
+  --kd-bg-card:rgba(30,22,70,.88);--kd-bg-panel:rgba(18,28,58,.92);--kd-bd-card:rgba(255,255,255,.14);
+  --kd-cta-from:#ffd54a;--kd-cta-to:#f5a000;--kd-ok:#5be0a8;--kd-warn:#ff9f43;--kd-err:#ff6b6b;
+  --kd-r-chip:999px;--kd-r-btn:999px;--kd-r-card:20px;--kd-r-panel:28px;
+  --kd-h-cta:56px;--kd-h-btn2:48px;--kd-h-tab:44px;--kd-h-chip:36px;--kd-h-row:64px;--kd-tap:44px;
+  --kd-sp-1:4px;--kd-sp-2:8px;--kd-sp-3:12px;--kd-sp-4:16px;--kd-sp-5:24px;--kd-sp-6:32px;--kd-gutter:16px;
+}
+/* chữ không bao giờ để từ lẻ một mình ở dòng cuối */
+h1,h2,h3,.kd-balance,[id^="kdcf"] p,[id^="kdcf"] h2,[class*="kdcf"] p{text-wrap:balance}
+/* nhãn nút / tab / chip luôn một dòng */
+[role="tab"],.kdc-tab,.kd-tab,.kd-coin,.kd-btn-back,.kd-btn-close{white-space:nowrap}
+button{touch-action:manipulation}
+/* mẫu nút thoát: màn con "‹ Trở về" góc trái, hộp thoại ✕ góc phải */
+.kd-btn-back{min-width:var(--kd-tap);height:var(--kd-tap);padding:0 var(--kd-sp-4);border-radius:var(--kd-r-btn);font:var(--kd-fw-bold) var(--kd-fs-label)/1 var(--kd-font)}
+.kd-btn-close{width:var(--kd-tap);height:var(--kd-tap);border-radius:50%}
+/* mẫu coin: icon + số, một kiểu duy nhất */
+.kd-coin{display:inline-flex;align-items:center;gap:var(--kd-sp-2);height:var(--kd-h-chip);padding:0 var(--kd-sp-3);border-radius:var(--kd-r-chip);font:var(--kd-fw-heavy) var(--kd-fs-label)/1 var(--kd-font)}
+/* mẫu tab: tối đa 4 tab, nhãn 1 từ */
+.kd-tabs{display:flex;gap:var(--kd-sp-2)}
+.kd-tab{flex:1;min-width:0;height:var(--kd-h-tab);border-radius:var(--kd-r-chip);font:var(--kd-fw-bold) var(--kd-fs-label)/1 var(--kd-font)}
+/* mẫu hộp thoại */
+.kd-dialog{width:min(92vw,380px);padding:var(--kd-sp-5);border-radius:var(--kd-r-panel);background:var(--kd-bg-card);color:var(--kd-tx-main)}
+.kd-dialog h2{font:var(--kd-fw-heavy) var(--kd-fs-h1)/var(--kd-lh-tight) var(--kd-font)}
+.kd-dialog p{font:var(--kd-fw-regular) var(--kd-fs-body)/var(--kd-lh-body) var(--kd-font);color:var(--kd-tx-sub)}
+.kd-dialog .actions{display:grid;gap:var(--kd-sp-3);margin-top:var(--kd-sp-5)}
+/* mẫu trạng thái rỗng: hình + 1 tiêu đề + 1 dòng + 1 nút */
+.kd-empty{display:grid;justify-items:center;gap:var(--kd-sp-3);padding:var(--kd-sp-6) var(--kd-sp-4);text-align:center}
+.kd-empty img{width:96px;height:96px}
+.kd-empty h3{font:var(--kd-fw-bold) var(--kd-fs-h2)/1.2 var(--kd-font)}
+.kd-empty p{font:var(--kd-fw-regular) var(--kd-fs-body)/1.4 var(--kd-font);color:var(--kd-tx-sub)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}

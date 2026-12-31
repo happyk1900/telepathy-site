@@ -1818,8 +1818,10 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             const go = () => { try { localStorage.setItem(home ? 'kd_mg_paid_home' : 'kd_mg_paid', dayStr()); if (home && partDoneToday()) localStorage.setItem('kd_mg_paid_home2', dayStr()); } catch (e) { kdErr(e); } mgOpen('paid'); };
             let guest = false; try { guest = !!(KD.isGuest && KD.isGuest()); } catch (e) { kdErr(e); }
             if (guest || !window.KDConfirm || !window.KD || !KD.setCoins || !KD.coins) { go(); return; }   /* chơi thử không có coin: không thu */
+            /* tài khoản mới: chuyến đầu tiên miễn phí (không trừ coin, không ghi sổ máy chủ) */
+            if (!home) { let used = false; try { used = localStorage.getItem('kd_mg_free1') === '1'; } catch (e) {} if (!used) { try { localStorage.setItem('kd_mg_free1', '1'); } catch (e) {} try { hubToast('Chuyến đầu miễn phí'); } catch (e) {} go(); return; } }
             const enough = home ? (KD.coins() >= 1 || mgCredit() >= MG_HOME) : KD.coins() >= MG_FEE;
-            if (!enough) { KDConfirm.info({ title: 'Chưa đủ ' + mgNum(home ? 1 : MG_FEE) + ' coin', art: 'broke', ok: 'Đã hiểu' }); return; }
+            if (!enough) { KDConfirm.info({ title: 'Cần ' + mgNum(home ? 1 : MG_FEE) + ' coin', body: '<p>Bạn có ' + mgNum(KD.coins()) + '. Làm 1 việc để nhận coin.</p>', art: 'broke', ok: 'Đã hiểu' }); return; }
             const sale = '<span class="sl">SALE</span>';
             const body = home
                 ? '<p>' + sale + ' <s>' + mgNum(MG_HOME_BASE) + '</s></p><p><b style="color:#7cc8ff;white-space:nowrap">+' + mgNum(MG_HOME * MG_BLUE_RATE) + mgIco() + ' Coin xanh</b></p>'

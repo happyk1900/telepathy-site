@@ -547,6 +547,7 @@ html.kd-full .topbar{right:8px!important;bottom:max(10px,calc(100dvh - (var(--fh
 .card .pledge a{color:#ffd98a}
 .card .status{margin-top:4px;color:#fff}
 </style>
+<link rel="stylesheet" href="shared/kd_ui.css">
 </head>
 <body oncontextmenu="return false;">
 <div id="kin" aria-hidden="true"><div class="kn-glow"></div><div class="kn-grain"></div><div class="kn-st" id="kn-st"></div><div class="kn-flash" id="kn-flash"></div><div class="kn-skip" id="kn-skip"></div></div>
@@ -1094,7 +1095,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   if(window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.GoogleAuth){
     googlePlugin=window.Capacitor.Plugins.GoogleAuth;
     try{googlePlugin.initialize({clientId:'159440914562-t22urib5q48l2orf9pg5fla7npqjj6mt.apps.googleusercontent.com',scopes:['profile','email'],grantOfflineAccess:false})}
-    catch(e){console.error(e);setStatus(I18N[lang].fail,'err')}
+    catch(e){console.error(e)}
   }else if(window.KD_WEB&&window.KDWebLogin){googlePlugin=window.KDWebLogin.plugin}   /* bản web: đăng nhập Google qua nút của Google */
 });
 

@@ -29,9 +29,9 @@
   var IDLE_LINE = 'Chạm một mục để mở danh sách.';
 
   var TABS = [
-    { id: 'char', name: 'Đồ cá nhân', slots: ['glass', 'hat', 'aura', 'sticker', 'mini', 'fx'] },
-    { id: 'the', name: 'Kho thẻ', slots: ['_cards'], cards: true },
-    { id: 'ufo', name: 'Phi thuyền', slots: [] },
+    { id: 'char', name: 'Đồ', slots: ['glass', 'hat', 'aura', 'sticker', 'mini', 'fx'] },
+    { id: 'the', name: 'Thẻ', slots: ['_cards'], cards: true },
+    { id: 'ufo', name: 'Tàu', slots: [] },
     { id: 'radar', name: 'Radar', slots: ['frame', 'sweep', 'core', 'wave', 'greet', 'pcard', 'title'] }
   ];
   /* Kho thẻ: thẻ đã sưu tập, số phát hành lấy thật từ máy chủ qua KDCards */
@@ -196,7 +196,7 @@
     '.kdc-tab{flex:none;border:0;border-radius:999px;padding:9px 15px;font:700 13px/1 "Be Vietnam Pro",system-ui,sans-serif;background:rgba(122,90,224,.12);color:#4c3688;cursor:pointer}' +
     '.kdc-tab.on{background:#7a5ae0;color:#fff}' +
     '.kdc-list{flex:1;min-height:120px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px;padding:2px 0}' +
-    '.kdc-sec{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7b6ca8;margin:8px 2px 0}' +
+    '.kdc-sec{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#7b6ca8;margin:8px 2px 0}' +
     '.kdc-row{display:flex;align-items:center;gap:10px;padding:9px;border-radius:16px;background:#fff;border:1.5px solid rgba(122,90,224,.14)}' +
     '.kdc-row.using{border-color:#7a5ae0;background:#f3eeff}' +
     '.kdc-pv{flex:none;width:56px;height:56px;border-radius:12px;background:#f1ecff;display:grid;place-items:center;overflow:hidden}' +
@@ -215,7 +215,7 @@
     '.kdc-corner{position:absolute;top:-8px;right:-8px;width:36%;height:36%;pointer-events:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3))}.kdc-corner svg{width:100%;height:100%;display:block}' +
     '.kdc-empty{padding:18px 10px;text-align:center;font-size:13px;line-height:1.6;color:#6b5fa3}' +
     '.kdc-foot{padding-top:10px}.kdc-shop{width:100%;border:1.5px solid rgba(122,90,224,.3);background:#fff;color:#4c3688;border-radius:999px;padding:12px;font:800 13.5px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
-    '.kdc-trayb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(76,54,136,.18);background:rgba(139,111,224,.12);color:#4c3688;border-radius:999px;padding:5px 11px;font:800 11.5px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
+    '.kdc-trayb{display:inline-flex;align-items:center;gap:6px;border:1.5px solid rgba(76,54,136,.18);background:rgba(139,111,224,.12);color:#4c3688;border-radius:999px;padding:5px 11px;font:800 12px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}' +
     '.kdc-trayb svg.kdi{width:14px;height:14px}' +
     '.kdc-chip{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid rgba(76,54,136,.18);background:#fff;padding:3px;cursor:pointer}.kdc-chip svg{width:100%;height:100%;display:block}.kdc-chip[disabled]{opacity:.4;cursor:default}' +
     '@media (prefers-reduced-motion:reduce){.kdc-drink{animation:none}.kdc-ov.on{animation:none}}';
@@ -275,9 +275,9 @@
     'html #kdc .kdc-row{padding:8px 4px 7px!important;gap:3px!important;border-radius:14px!important}' +
     'html #kdc .kdc-pv{width:48px!important;height:48px!important}' +
     'html #kdc .kdc-pi,html #kdc .kdc-pm{padding:2px!important}' +
-    'html #kdc .kdc-t b{font-size:11.5px!important;line-height:1.25!important}' +
+    'html #kdc .kdc-t b{font-size:12px!important;line-height:1.25!important}' +
     'html #kdc .kdc-b{padding:7px 4px!important;font-size:12px!important}' +
-    'html #kdc .kdc-sec{margin-top:4px!important;font-size:11px!important}' +
+    'html #kdc .kdc-sec{margin-top:4px!important;font-size:12px!important}' +
     'html:has(#kdc.on) #kd-wallet #kd-red,html:has(#kdc.on) #kd-wallet #kd-snd{display:none!important}';
   function css4() {
     return 'html #kdc.kdc-ov{--W:min(100vw,460px);--u:calc(var(--W)/1408)}' +
@@ -328,14 +328,13 @@
       R + ' .kdc-panel{position:absolute!important;left:calc(var(--u)*110)!important;right:auto!important;width:calc(var(--u)*1156)!important;top:calc(var(--u)*610)!important;bottom:calc(max(var(--navb,56px),env(safe-area-inset-bottom,0px)) + 62px + var(--cyb))!important;height:auto!important;max-height:none!important;box-sizing:border-box;display:flex!important;flex-direction:column;padding:12px!important;border-radius:20px!important;border:1.5px solid rgba(127,240,224,.85)!important;background:linear-gradient(rgba(8,30,52,.86),rgba(12,22,50,.86))!important;box-shadow:0 0 14px rgba(0,240,220,.4),inset 0 0 14px rgba(0,240,220,.16)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:#dffffb;' + LED + ';overflow:hidden;z-index:3}' +
       R + ' .kdc-panel::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(127,240,224,.07) 0 1px,transparent 1px 3px)}' +
       R + ' .kdc-h{display:block!important;position:relative;align-self:auto;max-width:none!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important;text-align:left;background:none!important;border-radius:0!important;font:800 12px/1.2 ' + F + '!important;letter-spacing:.04em;color:#7ff0e0!important;text-transform:uppercase;' + LED + '}' +
-      R + ' .kdc-h::after{content:"";display:inline-block;width:6px;height:12px;margin-left:4px;background:#7ff0e0;box-shadow:0 0 6px #7ff0e0;vertical-align:-1px;animation:kdcBlink 1s steps(2) infinite}@keyframes kdcBlink{50%{opacity:0}}' +
       R + ' .kdc-tabs{position:relative;display:flex!important;gap:6px!important;margin:9px 0 0!important;padding:0!important;border:0!important;overflow:visible!important}' +
-      R + ' .kdc-tab{flex:1!important;height:34px;padding:0 4px!important;display:flex;align-items:center;justify-content:center;border-radius:10px!important;border:1px solid rgba(127,240,224,.6)!important;background:rgba(127,240,224,.06)!important;color:#dffffb!important;font:700 12px/1 ' + F + '!important;box-shadow:none!important;' + LED + '}' +
+      R + ' .kdc-tab{flex:1!important;height:44px;white-space:nowrap;padding:0 4px!important;display:flex;align-items:center;justify-content:center;border-radius:10px!important;border:1px solid rgba(127,240,224,.6)!important;background:rgba(127,240,224,.06)!important;color:#dffffb!important;font:700 14px/1 ' + F + '!important;box-shadow:none!important;' + LED + '}' +
       R + ' .kdc-tab.on{background:rgba(127,240,224,.28)!important;box-shadow:0 0 10px rgba(127,240,224,.7),inset 0 0 8px rgba(127,240,224,.3)!important;color:#fff!important}' +
       R + ' .kdc-list{position:relative;display:none!important;margin-top:4px;flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;padding:0!important;gap:0!important}' +
       R + ' .kdc-list.open{display:block!important}' +
       R + ' .kdc-list.run{animation:kdcRun .3s ease-out}@keyframes kdcRun{from{opacity:0;clip-path:inset(0 0 100% 0)}to{opacity:1;clip-path:inset(0)}}' +
-      R + ' .kdc-sec{margin:9px 0 0!important;font:700 10.5px/1.2 ' + F + '!important;text-transform:none!important;letter-spacing:0!important;color:rgba(223,255,251,.72)!important;opacity:1!important}' +
+      R + ' .kdc-sec{margin:9px 0 0!important;font:700 12px/1.2 ' + F + '!important;text-transform:none!important;letter-spacing:0!important;color:rgba(223,255,251,.72)!important;opacity:1!important}' +
       R + ' .kdc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:5px}' +
       R + ' .kdc-tl{height:128px;min-width:0;padding:6px 4px 5px;border-radius:12px;border:1px solid rgba(127,240,224,.45);background:rgba(127,240,224,.07);color:#dffffb;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;font:800 12px/1.2 ' + F + ';cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent}' +
       R + ' .kdc-tl .kdc-pv{flex:none;width:64px!important;height:64px!important;box-sizing:border-box;display:grid!important;place-items:center;overflow:hidden;padding:4px;border-radius:16px!important;border:1px solid rgba(127,240,224,.55)!important;background:radial-gradient(circle at 50% 40%,rgba(127,240,224,.22),rgba(127,240,224,.06) 70%)!important;box-shadow:0 2px 6px rgba(0,0,0,.28)!important}' +
@@ -348,12 +347,12 @@
       R + ' .kdc-tl .kdc-pv .kdr-card{width:52px;height:34px}' +
       R + ' .kdc-tl .kdc-pv .kdc-pt{font:800 8px/1.15 ' + F + ';text-align:center;text-wrap:balance}' +
       R + ' .kdc-tl>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;max-width:100%;min-height:2.4em;text-align:center;text-wrap:balance;word-break:break-word;font:800 12px/1.2 ' + F + '}' +
-      R + ' .kdc-tl>em{flex:none;height:18px;line-height:18px;font:800 11px/18px ' + F + ';font-style:normal;color:rgba(223,255,251,.78);white-space:nowrap}' +
+      R + ' .kdc-tl>em{flex:none;height:18px;line-height:18px;font:800 12px/18px ' + F + ';font-style:normal;color:rgba(223,255,251,.78);white-space:nowrap}' +
       R + ' .kdc-tl.using>em{color:#7ff0e0}' +
       R + ' .kdc-tl.using{border-color:#7ff0e0;background:rgba(127,240,224,.2)}' +
       R + ' .kdc-tl.sel{border-color:#ffd35a;background:rgba(255,211,90,.18);box-shadow:0 0 10px rgba(255,211,90,.6)}' +
       R + ' .kdc-empty{position:relative;color:rgba(223,255,251,.8)!important;padding:14px 6px!important;font-size:12px!important}' +
-      R + ' .kdc-say{display:block!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;max-width:none!important;margin:8px 0 0!important;padding:0!important;min-height:0!important;background:none!important;border:0!important;border-radius:0!important;font:600 11px/1.35 ' + F + '!important;color:rgba(223,255,251,.88)!important;text-align:center;pointer-events:none}' +
+      R + ' .kdc-say{display:block!important;position:relative!important;left:auto!important;right:auto!important;top:auto!important;max-width:none!important;margin:8px 0 0!important;padding:0!important;min-height:0!important;background:none!important;border:0!important;border-radius:0!important;font:600 12px/1.35 ' + F + '!important;color:rgba(223,255,251,.88)!important;text-align:center;pointer-events:none}' +
       R + ' .kdc-table{position:absolute;left:calc(var(--u)*150);width:calc(var(--u)*1060);top:calc(var(--u)*1740);height:calc(var(--u)*450);display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:2}' +
       R + ' .kdc-table:has(.kdc-tcard){position:fixed;left:0;top:0;right:0;bottom:0;width:auto;height:auto;padding:20px;background:rgba(6,10,24,.66);pointer-events:auto;z-index:60}' +
       R + ' .kdc-table:has(.kdc-tcard) .kdc-pad{display:none}' +
@@ -386,13 +385,13 @@
   function ensure() {
     if (root) return;
     injectCss();
-    root = document.createElement('div'); root.className = 'kdc-ov'; root.id = 'kdc'; root.setAttribute('data-kdbuild','hi103'); (function () { var bt = document.createElement('div'); bt.textContent = 'hi103'; bt.style.cssText = 'position:absolute;right:8px;top:2px;z-index:9;font:600 9px sans-serif;color:rgba(255,255,255,.4);pointer-events:none'; setTimeout(function () { root.appendChild(bt); }, 0); })();
+    root = document.createElement('div'); root.className = 'kdc-ov'; root.id = 'kdc'; 
     root.classList.add('kdc-room');
     root.innerHTML = '<div class="kdc-box" role="dialog" aria-modal="true" aria-labelledby="kdc-h"><button type="button" class="kdc-x" aria-label="Đóng">‹ Trở về</button>' +
       '<div class="kdc-stage"><div class="kdc-av" id="kdc-av"></div></div>' +
       '<div class="kdc-panel"><div class="kdc-h" id="kdc-h"></div><div class="kdc-tabs" id="kdc-tabs" role="tablist"></div><div class="kdc-list" id="kdc-list"></div><div class="kdc-say" id="kdc-say"></div></div>' +
       '<div class="kdc-table" id="kdc-table"></div>' +
-      '<div class="kdc-foot"><button type="button" class="kdc-shop" id="kdc-shop">Cửa hàng</button><button type="button" class="kdc-shop kdc-swap" id="kdc-swap" style="display:none">Đổi bạn</button></div></div>';
+      '<div class="kdc-foot"><button type="button" class="kdc-shop" id="kdc-shop">Cửa hàng</button><button type="button" class="kdc-shop kdc-swap" id="kdc-swap" style="display:none">Đổi nhân vật</button></div></div>';
     if (!document.getElementById('kd3d')) document.body.insertAdjacentHTML('afterbegin', FILTER3D);
     document.body.appendChild(root);
     root.addEventListener('click', function (e) { if (e.target === root) (window.kdNudge||function(o){try{var c=o.firstElementChild;c&&c.animate&&c.animate([{translate:'0 0'},{translate:'-8px 0'},{translate:'7px 0'},{translate:'-4px 0'},{translate:'0 0'}],{duration:280,easing:'ease-out'})}catch(e){}})(root); });

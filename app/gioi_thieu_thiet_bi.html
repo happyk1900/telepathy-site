@@ -469,6 +469,7 @@ body{height:100dvh;overflow:hidden}
 .step{height:100dvh;min-height:0;box-sizing:border-box;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 </style>
 <script>(function(){var o=window.scrollTo;window.scrollTo=function(){try{o.apply(window,arguments)}catch(e){}try{document.querySelectorAll('.step').forEach(function(s){s.scrollTop=0})}catch(e){}}})();</script>
+<link rel="stylesheet" href="shared/kd_ui.css">
 </head>
 <body class="dark kd-space" oncontextmenu="return false;">
 <div id="tgw" role="dialog" aria-modal="true" aria-labelledby="tgw-t"><div class="tgw-c" id="tgw-c"></div></div>
@@ -1229,7 +1230,7 @@ body{height:100dvh;overflow:hidden}
     im.src = src;
   }
   /* Poster nhân vật Chrono Boo: chỉ người mới, sau ảnh kd_intro. Không chạm để bỏ qua, không tự chuyển: chỉ nút "Tiếp tục" mới sang bước chọn thiết bị. */
-  var POSTER_ON = true;   /* poster hiện ở MỖI lần đăng nhập (cũ và mới) cho đến khi bán hết: khi hết suất thì đổi thành false */
+  var POSTER_ON = false;   /* ĐÃ TẮT theo yêu cầu: không còn poster Chrono Boo lúc mới vào (nút khóa nằm bên trong app) */
   /* Màn 1 (chỉ người mới): baby Boo thoát sức ỳ, mời vào nhiệm vụ đĩa bay. Bắt đầu hành trình -> cbStart (thường là mở poster Chrono Boo);
      Bỏ qua giới thiệu -> cbSkip (đi thẳng vào bước cài đặt bắt buộc, KHÔNG nhảy qua Trạm Điều Phối). */
   function introDiaBay(cbStart, cbSkip) {

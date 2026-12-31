@@ -55,7 +55,7 @@
       if (d.owned_mascots.indexOf('hac_long') < 0) d.owned_mascots.push('hac_long');
       if (d.owned_items.indexOf('ti_hl') < 0) d.owned_items.push('ti_hl');
       ch = true; got.push('Hắc Long Thần');
-      try { window.kdAchPush && kdAchPush('hac_long_honor', 'HẮC LONG THẦN THỨC TỈNH', 'Bạn đã đi qua chặng vượt cấp: Hắc Long Thần đã đồng hành cùng bạn. Vào "Đổi bạn" để chọn bạn ấy.', 'core'); } catch (e) {}
+      try { window.kdAchPush && kdAchPush('hac_long_honor', 'HẮC LONG THẦN THỨC TỈNH', 'Bạn đã đi qua chặng vượt cấp: Hắc Long Thần đã đồng hành cùng bạn. Vào "Đổi nhân vật" để chọn bạn ấy.', 'core'); } catch (e) {}
     }
     if (ch) { try { KD.save(); } catch (e) {}  }
     return ch;

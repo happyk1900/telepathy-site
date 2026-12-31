@@ -151,12 +151,12 @@
     B + ' .shop-list{gap:8px!important}' +
     B + ' .shop-list>.shop-item:not(.sh2):not(.hl-vip):not(:has(.pv-q)){padding:8px 4px 7px!important;gap:3px!important;border-radius:14px!important}' +
     B + ' .shop-list>.shop-item:not(.sh2):not(:has(.pv-q)) .pv-ic,' + B + ' .shop-list>.shop-item:not(.sh2):not(:has(.pv-q)) .pv-bg,' + B + ' .shop-list>.shop-item:not(.sh2):not(:has(.pv-q)) .pv-w{width:46px!important;height:46px!important}' +
-    B + ' .shop-list>.shop-item:not(.sh2):not(:has(.pv-q)) .si-t b{font-size:11.5px!important;min-height:2.3em!important}' +
+    B + ' .shop-list>.shop-item:not(.sh2):not(:has(.pv-q)) .si-t b{font-size:12px!important;min-height:2.3em!important}' +
     B + ' .shop-list>.shop-item:not(.sh2):not(:has(.pv-q)) .buy{min-height:30px!important;font-size:12px!important}' +
     B + ' .shop-list>.shop-item.sh2{padding:8px 10px!important;border-radius:14px!important;gap:10px!important}' +
     B + ' .shop-list>.shop-item.sh2 .pv-ic,' + B + ' .shop-list>.shop-item.sh2 .pv-pig,' + B + ' .shop-list>.shop-item.sh2 .pv-bg{width:50px!important;height:50px!important;flex:none}' +
     B + ' .shop-list>.shop-item.sh2 .si-t b{font-size:13px!important}' +
-    B + ' .shop-list>.shop-item.sh2 .si-t span{font-size:11px!important;line-height:1.3;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
+    B + ' .shop-list>.shop-item.sh2 .si-t span{font-size:12px!important;line-height:1.3;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}' +
     B + ' .shop-list>.shop-item.sh2 .si-t span+span+span{display:none!important}' +
     B + ' .shop-list>.shop-item.sh2 .buy{min-height:32px!important;font-size:12px!important;padding:0 12px!important}' +
     B + ' .shop-foot .btn{min-height:44px!important;padding:8px!important;font-size:14px!important}' +
@@ -164,7 +164,7 @@
     B + ' .shop-list>.shop-item.sh2{position:relative;display:flex!important;flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important}' +
     B + ' .shop-list>.shop-item.sh2 .si-t{flex:1 1 auto!important;min-width:0}' +
     B + ' .shop-list>.shop-item.sh2 .sh2-btns{display:flex!important;flex-direction:column!important;flex:none;width:86px;gap:4px;align-items:stretch;margin-top:12px}' +
-    B + ' .shop-list>.shop-item.sh2 .sh2-btns .buy{width:100%;min-height:28px!important;padding:0 6px!important;font-size:11.5px!important}' +
+    B + ' .shop-list>.shop-item.sh2 .sh2-btns .buy{width:100%;min-height:28px!important;padding:0 6px!important;font-size:12px!important}' +
     B + ' .shop-list{overflow-x:hidden!important}' +
     B + ' .shop-list>.rbox-bar:not(.dsub-bar){display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:6px;min-height:38px;flex:none;scrollbar-width:none}' +
     B + ' .shop-list>.rbox-bar:not(.dsub-bar)::-webkit-scrollbar{display:none}' +
@@ -214,7 +214,6 @@
     var say = document.createElement('div'); say.className = 'ksh-say'; say.textContent = 'Chào mừng bạn đến với tiệm của tớ! Hôm nay muốn sắm gì nào?';
     if (!document.documentElement.classList.contains('kd-embed')) {   /* trong khung Hành trình thì không dựng chrome của tiệm */
       shop.appendChild(b); shop.appendChild(sg); shop.appendChild(say);
-      var bt = document.createElement('div'); bt.textContent = 'hi103'; bt.style.cssText = 'position:absolute;right:8px;top:2px;z-index:9;font:600 9px sans-serif;color:rgba(255,255,255,.4);pointer-events:none'; shop.appendChild(bt);
     }
     var tb = panel.querySelector('.shop-foot .btn.sec'); if (tb && tb.textContent.trim() === 'Tủ đồ') tb.textContent = 'Tủ đồ';
     paint();

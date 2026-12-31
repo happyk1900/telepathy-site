@@ -71,8 +71,8 @@ function load(){
 /* Hàng đợi thành tựu: mọi trang đều đẩy vào được; Trạm điều phối (shared/kd_achieve.js) hiện bảng hologram, mỗi thành tựu đúng một lần. */
 window.kdAchPush=function(id,title,body,art){try{var L=localStorage,all=JSON.parse(L.getItem('kd_ach_all')||'[]'),q=JSON.parse(L.getItem('kd_ach_q')||'[]');if(all.indexOf(id)>=0)return false;all.push(id);if(all.length>400)all=all.slice(-400);q.push({id:id,t:title,b:body,a:art||'core'});L.setItem('kd_ach_all',JSON.stringify(all));L.setItem('kd_ach_q',JSON.stringify(q.slice(-30)));return true}catch(e){return false}};
 window.kdAchChar=function(id,days){try{var m=window.KD_MASCOTS&&KD_MASCOTS[id];if(!m||id==='kuro')return;var pr=m.price||0;
-  if(m.auto)kdAchPush('char:'+id,'BẠN MỚI: '+m.name.toUpperCase(),'Ngày Vô Ngã '+days+': '+m.name+' đã đồng hành cùng bạn. Vào "Đổi bạn" để chọn bạn ấy.','core');
-  else kdAchPush('char:'+id,m.name.toUpperCase()+' ĐÃ MỞ KHÓA','Bạn đạt '+days+' ngày Vô Ngã nên đủ điều kiện nhận '+m.name+'. Vào "Đổi bạn" và mở bằng '+pr.toLocaleString('vi-VN')+' Coin.','core')}catch(e){}};
+  if(m.auto)kdAchPush('char:'+id,'BẠN MỚI: '+m.name.toUpperCase(),'Ngày Vô Ngã '+days+': '+m.name+' đã đồng hành cùng bạn. Vào "Đổi nhân vật" để chọn bạn ấy.','core');
+  else kdAchPush('char:'+id,m.name.toUpperCase()+' ĐÃ MỞ KHÓA','Bạn đạt '+days+' ngày Vô Ngã nên đủ điều kiện nhận '+m.name+'. Vào "Đổi nhân vật" và mở bằng '+pr.toLocaleString('vi-VN')+' Coin.','core')}catch(e){}};
 D=load();
 /* CHẾ ĐỘ THỬ (chỉ để anh thử): tự nạp Coin đã khóa bằng KD_TEST_COINS=false (xem dưới).
    Trang cửa hàng cũng coi như đã đủ 99 ngày Vô Ngã (cổng VIP không chặn khi thử).
