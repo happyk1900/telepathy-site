@@ -402,6 +402,9 @@ function kdPledge(next) {
     + '#kd-pledge .pl-box{position:relative;height:100dvh;aspect-ratio:756/1344;flex:none}'
     + '#kd-pledge .pl-box img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}'
     + '#kd-pledge .pl-go{position:absolute;left:25%;top:87%;width:50%;height:8.6%;padding:0;border:0;border-radius:20px;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}'
+    + '#kd-pledge .pl-box.web{width:max(100vw,calc(100dvh*1536/640));height:max(100dvh,calc(100vw*640/1536));aspect-ratio:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}'
+    + '@media(min-aspect-ratio:1536/640){#kd-pledge .pl-box.web{width:100vw;height:calc(100vw*640/1536)}}'
+    + '#kd-pledge .pl-box.web .pl-go{left:44.2%;top:88%;width:11.6%;height:8%;border-radius:14px}'
     + '#kd-pledge .pl-go::after{content:"";position:absolute;left:4%;right:4%;top:10%;bottom:10%;border-radius:18px;border:3px solid rgba(255,176,30,.9);opacity:0;animation:plRing 2.8s 1.2s ease-out infinite;pointer-events:none}'
     + '#kd-pledge .pl-go:active{background:rgba(110,55,0,.16);box-shadow:inset 0 4px 10px rgba(110,55,0,.28)}'
     + '#kd-pledge .pl-go:focus-visible{outline:3px solid #4b2fc0;outline-offset:2px}'
@@ -409,6 +412,11 @@ function kdPledge(next) {
     + '@media(prefers-reduced-motion:reduce){#kd-pledge{transition:none}#kd-pledge .pl-go::after{animation:none;display:none}}';
   document.head.appendChild(st);
   var o = document.createElement('div'); o.id = 'kd-pledge'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'K-DRIVE: ứng dụng rèn luyện sức khỏe và kỷ luật cá nhân. Cam kết của chúng tôi');
+  var wide = false; try { wide = window.matchMedia('(min-aspect-ratio: 23/20) and (min-width: 800px)').matches; } catch (e) {}
+  if (wide) {
+    o.innerHTML = '<div class="pl-box web"><img src="assets/img/kd-cam-ket-web.webp" width="1536" height="640" alt="K-DRIVE: sống khỏe mỗi ngày, được thưởng bằng một thế giới để chơi. Cam kết của chúng tôi: dữ liệu sức khỏe ở lại trên điện thoại, không theo dõi hành trình của bạn, chưa có quảng cáo. Bạn cứ yên tâm sử dụng.">'
+      + '<button type="button" class="pl-go" aria-label="Vào thôi"></button></div>';
+  } else
   o.innerHTML = '<div class="pl-box"><img src="assets/img/kd-cam-ket.webp" width="756" height="1344" alt="K-DRIVE, ứng dụng rèn luyện sức khỏe và kỷ luật cá nhân, cùng mini game giải trí bổ ích, kết nối bạn bè toàn quốc. Cam kết của chúng tôi: không lưu Gmail, không lưu dữ liệu cá nhân, không lưu vị trí của bạn. Bạn cứ yên tâm sử dụng.">'
     + '<button type="button" class="pl-go" aria-label="Vào thôi"></button></div>';
   document.documentElement.style.overflow = 'hidden';
