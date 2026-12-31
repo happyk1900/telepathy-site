@@ -48,12 +48,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -83,12 +83,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -118,12 +118,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -153,12 +153,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -188,12 +188,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -223,12 +223,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -258,12 +258,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -293,12 +293,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -328,12 +328,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -363,12 +363,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -398,12 +398,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -433,12 +433,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -468,12 +468,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -503,12 +503,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -538,12 +538,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   },
@@ -573,12 +573,12 @@
       {
         "id": 5,
         "type": "judgment",
-        "name": "Phán đoán 1"
+        "name": "Tập trung 1"
       },
       {
         "id": 6,
         "type": "judgment",
-        "name": "Phán đoán 2"
+        "name": "Tập trung 2"
       }
     ]
   }

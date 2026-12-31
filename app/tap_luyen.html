@@ -187,7 +187,7 @@
         /* chạm vào bài tập thì hỏi lại trước khi bắt đầu */
         function kdStart(u, name) {
             if (!window.KDConfirm) { kdGo(u); return; }
-            KDConfirm.ask({ title: 'Bắt đầu ' + name + '?', body: '<p>Vào là làm việc nhà ngay, xong nhận Coin.</p>', ok: 'Bắt đầu làm', cancel: 'Chưa', onOk: function () { kdGo(u); } });
+            KDConfirm.ask({ title: 'Bắt đầu ' + name + '?', body: '<p>Vào là tập ngay, xong nhận Coin.</p>', ok: 'Bắt đầu làm', cancel: 'Chưa', onOk: function () { kdGo(u); } });
         }
 
         /* loại việc -> trang bài; id lẻ/chẵn trong từng loại -> bài 1 / bài 2 của trang đó */

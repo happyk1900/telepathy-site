@@ -78,7 +78,7 @@
       '<div style="text-align:center;font-size:13.5px;color:#cfc8f5;margin:6px auto 14px;max-width:270px;line-height:1.45;text-wrap:balance">Tìm đồng đội cùng nhịp, hoàn toàn ẩn danh.</div>' +
       '<div style="display:flex;flex-direction:column;gap:8px">' +
       tile('mask', '#7dffd0', 'rgba(150,255,214,.16)', 'Ẩn danh', 'Chỉ hiện biệt danh và bạn đồng hành.') +
-      tile('lock', '#cdbfff', 'rgba(185,166,255,.2)', 'An toàn', 'Dữ liệu cơ thể ở lại trên máy bạn.') +
+      tile('lock', '#cdbfff', 'rgba(185,166,255,.2)', 'An toàn', 'Vị trí làm tròn 2 km, tự xóa.') +
       tile('users', '#ffd45a', 'rgba(255,212,90,.18)', 'Cùng nhịp', 'Gặp người cùng rèn kỷ luật.') +
       '</div><button type="button" id="kdr-go" style="display:block;width:100%;margin-top:14px;border:0;border-radius:14px;background:#FFC83A;color:#3a2200;font:700 15px \'Be Vietnam Pro\',system-ui,sans-serif;padding:12px;cursor:pointer">' + (member ? 'Mở Đồng đội' : 'Mở khóa Đồng đội') + '</button>' +
       '<button type="button" id="kdr-later" style="display:block;width:100%;margin-top:6px;border:0;background:none;color:#cfc8f5;font:500 13px \'Be Vietnam Pro\',system-ui,sans-serif;padding:10px;cursor:pointer">Để sau</button></div>';

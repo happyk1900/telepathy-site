@@ -629,7 +629,7 @@
             const sc1 = v => (Math.round(v * 10) / 10).toString().replace('.', ',');
             let chLog = {}; try { chLog = JSON.parse(localStorage.getItem('kdrive_chore_log') || '{}') || {}; } catch (e) { chLog = {}; }
             const chDay = chLog[dayKey(entry.date)] || {};
-            const cogRows = [['Trí nhớ', 'thuy_luan', 'thuy'], ['Phản xạ', 'hoa_luan', 'hoa'], ['Phán đoán', 'phong_luan', 'phong']].map(c => {
+            const cogRows = [['Trí nhớ', 'thuy_luan', 'thuy'], ['Phản xạ', 'hoa_luan', 'hoa'], ['Tập trung', 'phong_luan', 'phong']].map(c => {
                 const parts = [];
                 if (qk[c[1]] > 0) parts.push('Test nhanh ' + sc1(qk[c[1]]));
                 /* tập luyện (việc nhà) không tính điểm: hiện chỉ số đo được từng bài; ngày cũ chưa có chỉ số thì chỉ ghi đã tập */
@@ -713,7 +713,7 @@
             })() : '';
             const mushinAct = (entry.acts || []).some(x => x.k === 'mushin');
             const mushinBu = (entry.acts || []).some(x => x.k === 'mushin' && x.bu);   // ngày được bù do quên đồng bộ cân
-            /* SCI = 70 điểm số đo cơ thể + 30 điểm trí não (mỗi bài Trí nhớ, Phản xạ, Phán đoán làm đạt trong ngày được đủ 10). Kỷ luật chứ không xếp hạng:
+            /* SCI = 70 điểm số đo cơ thể + 30 điểm trí não (mỗi bài Trí nhớ, Phản xạ, Tập trung làm đạt trong ngày được đủ 10). Kỷ luật chứ không xếp hạng:
                người không có cân hay đồng hồ vẫn đủ 100 nếu nhập đủ (điểm mỡ và nước chỉ có khi cân đo thật nên phần cơ thể được quy lại về thang 70); ngày đã đạt Vô Ngã là đủ 100. */
             const sciCalc = (() => {
                 const K = window.KDriveCore, ph = entry.phys || {}, vv = k => { const x = ph[k]; return (x && typeof x === 'object') ? (parseFloat(x.val) || 0) : (parseFloat(x != null ? x : entry[k]) || 0); };
@@ -729,7 +729,7 @@
                 if (fatOk) { add('Mỡ', 10, vv('fat') > 0 ? 10 : 0, 'chưa có số'); add('Nước trong cơ thể', 5, vv('water') > 0 ? 5 : 0, 'chưa có số'); }
                 if (body < 0.05 && typeof entry.score === 'number' && entry.score > 0) body = Math.min(70, entry.score * f);   /* sổ cũ không có số đo chi tiết: dùng điểm đã lưu */
                 let brain = 0;
-                [['Trí nhớ', 'thuy_luan'], ['Phản xạ', 'hoa_luan'], ['Phán đoán', 'phong_luan']].forEach(c => { if (qk[c[1]] > 0 || tr[c[1]] > 0) brain += 10; else miss.push(c[0] + ' thiếu 10 (chưa làm bài)'); });
+                [['Trí nhớ', 'thuy_luan'], ['Phản xạ', 'hoa_luan'], ['Tập trung', 'phong_luan']].forEach(c => { if (qk[c[1]] > 0 || tr[c[1]] > 0) brain += 10; else miss.push(c[0] + ' thiếu 10 (chưa làm bài)'); });
                 let total = Math.min(100, body + brain), full = total >= 99.95;
                 if (mushinAct) { total = 100; full = true; }
                 const has = total > 0 || typeof entry.score === 'number';

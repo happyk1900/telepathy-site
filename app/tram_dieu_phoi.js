@@ -965,8 +965,8 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
         /* ---------- ĐIỀU HƯỚNG & ÂM LƯỢNG ---------- */
         /* chạm vào bài đo / bài tập thì hỏi lại trước, bấm nhầm không bị đẩy vào luôn */
         const MODULE_ASK = {
-            'Test nhanh/test_thuy_luan.html': { title: 'Bắt đầu việc chính', sub: 'Hôm nay có 3 phần', icon: 'briefcase', cols: 3, tiles: [{ i: 'brain', img: 'assets/ui/mg/p-thuy.webp', t: 'Trí nhớ', c: 'violet' }, { i: 'bolt', img: 'assets/ui/mg/p-hoa.webp', t: 'Phản xạ', c: 'gold' }, { i: 'target', img: 'assets/ui/mg/p-phong.webp', t: 'Phán đoán', c: 'green' }], ok: 'Vào việc chính', cancel: 'Để sau' },
-            'tap_luyen.html': { title: 'Về phòng thôi', sub: '6 việc nhà đang chờ bạn', icon: 'bed', tone: 'violet', hideNo: true, ok: 'Vào phòng', cancel: 'Để sau' }
+            'Test nhanh/test_thuy_luan.html': { title: 'Bắt đầu việc chính', sub: 'Hôm nay có 3 phần', icon: 'briefcase', cols: 3, tiles: [{ i: 'brain', img: 'assets/ui/mg/p-thuy.webp', t: 'Trí nhớ', c: 'violet' }, { i: 'bolt', img: 'assets/ui/mg/p-hoa.webp', t: 'Phản xạ', c: 'gold' }, { i: 'target', img: 'assets/ui/mg/p-phong.webp', t: 'Tập trung', c: 'green' }], ok: 'Vào việc chính', cancel: 'Để sau' },
+            'tap_luyen.html': { title: 'Tập luyện thêm', sub: '6 mini game trí não đang chờ bạn', icon: 'brain', tone: 'violet', hideNo: true, ok: 'Vào tập luyện', cancel: 'Để sau' }
         };
         /* Nơi làm việc: đã chốt sổ thì thẻ chuyển sang trạng thái khóa đến 00:00 hôm sau */
         /* Nơi công tác theo bạn đồng hành đang dùng (mã bạn đồng hành trong app; kèm tên gọi khác cho dễ đối chiếu) */
@@ -1674,7 +1674,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
                     const d = luanDone(); if (!d.every(Boolean)) {
                         const k = d.indexOf(false) + 1, sc = shiftNow(), left = sc.work[1] - sc.m, urgent = left > 0 && left < 120;
                         let sub = 'Chốt ngày 24:00'; try { sub = 'Còn ' + (3 - d.filter(Boolean).length) + ' bài hôm nay'; } catch (e) { kdErr(e); }
-                        add('work', 'Việc chính: bài ' + k + '/3', 'Test độ nhạy trí não: Trí nhớ, Phản xạ, Phán đoán. ' + sub, 50,   /* việc chính mở tự do, không có giờ hết ca: luôn xếp sau các việc thể lực */ () => goToModule('Test nhanh/test_thuy_luan.html'));
+                        add('work', 'Việc chính: bài ' + k + '/3', 'Test độ nhạy trí não: Trí nhớ, Phản xạ, Tập trung. ' + sub, 50,   /* việc chính mở tự do, không có giờ hết ca: luôn xếp sau các việc thể lực */ () => goToModule('Test nhanh/test_thuy_luan.html'));
                     }
                 }
             } catch (e) { kdErr(e); }
@@ -1688,7 +1688,7 @@ window.addEventListener('unhandledrejection', ev => { kdErr(ev.reason, 'promise'
             try {
                 if (adaptLeft() === 0 && bedState() === 'open') {
                     const lg = (window.KD && KD.dayLog) ? KD.dayLog() : {}, n = Object.keys(lg).filter(k => k.indexOf('chore:') === 0).length;
-                    if (n < 6) add('chore', 'Việc nhà', 'Đã làm ' + n + '/6 việc hôm nay', h >= 19 ? 26 : 40, () => goToModule('tap_luyen.html'));
+                    if (n < 6) add('chore', 'Tập luyện thêm', 'Mini game trí não, đã làm ' + n + '/6', h >= 19 ? 26 : 40, () => goToModule('tap_luyen.html'));
                 }
             } catch (e) { kdErr(e); }
             const sk = mgSkipGet().ids;
